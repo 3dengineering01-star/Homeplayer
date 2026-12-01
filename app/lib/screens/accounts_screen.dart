@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -8,6 +10,7 @@ import '../services/account_store.dart';
 import '../services/connection.dart';
 import '../services/invite_inbox.dart';
 import '../services/licence.dart';
+import '../services/onboarding.dart';
 import '../services/pro.dart';
 import '../services/own_server.dart';
 import '../services/server_status.dart';
@@ -22,6 +25,7 @@ import 'backup_screen.dart';
 import 'downloads_screen.dart';
 import 'join_screen.dart';
 import 'jellyfin_home.dart';
+import 'onboarding_screen.dart';
 import 'pro_screen.dart';
 import 'settings_screen.dart';
 import 'subsonic_browser.dart';
@@ -71,6 +75,8 @@ class _AccountsScreenState extends State<AccountsScreen> with WidgetsBindingObse
       final open = pickStartAccount(accounts, last, offline: await Connection.check());
       // Opened before the list shows, so the list does not flash by on start.
       if (open != null) await _open(open, instant: true);
+      // The same for the introduction on the first start.
+      await _firstStart(accounts);
     }
     final last = await AccountStore.lastOpened();
     if (!mounted) return;
@@ -83,17 +89,68 @@ class _AccountsScreenState extends State<AccountsScreen> with WidgetsBindingObse
   }
 
   /// No servers yet: a friend may have come from an invite on the website, which copied it.
-  Future<void> _inviteFromClipboard() async {
-    final accounts = _accounts;
-    if (_clipboardChecked || accounts == null || accounts.isNotEmpty) return;
+  /// True when its page opened.
+  Future<bool> _inviteFromClipboard([List<Account>? list]) async {
+    final accounts = list ?? _accounts;
+    if (_clipboardChecked || accounts == null || accounts.isNotEmpty) return false;
     // Android lets an app read the clipboard only while its window is in front.
     final state = WidgetsBinding.instance.lifecycleState;
-    if (state != null && state != AppLifecycleState.resumed) return;
+    if (state != null && state != AppLifecycleState.resumed) return false;
     _clipboardChecked = true;
     final invite = await InviteInbox.fromClipboard(accounts);
-    if (invite == null || !mounted) return;
+    if (invite == null || !mounted) return false;
+    // A friend with an invite goes straight to adding the server: no introduction, now or later.
+    await OnboardingStore.markSeen();
+    if (!mounted) return false;
     // Once added, the invite screen opens a fresh server list with the server in it.
-    await Navigator.push(context, MaterialPageRoute<void>(builder: (_) => JoinScreen(invite: invite)));
+    unawaited(Navigator.push(context, MaterialPageRoute<void>(builder: (_) => JoinScreen(invite: invite))));
+    return true;
+  }
+
+  /// The introduction, once, for someone new: not with servers on the phone already, nor for a
+  /// friend who came with an invite (its link, or copied by the website).
+  Future<void> _firstStart(List<Account> accounts) async {
+    // With servers on the phone (an update) the answer does not depend on it: not waited for.
+    final seen = accounts.isEmpty && await OnboardingStore.seen();
+    if (seen) return;
+    final invite = OnboardingStore.inviteOpened || await _inviteFromClipboard(accounts);
+    switch (onboardingStep(seen: seen, servers: accounts.length, invite: invite)) {
+      case OnboardingStep.show:
+        if (mounted) unawaited(_onboard());
+      case OnboardingStep.markSeen:
+        unawaited(OnboardingStore.markSeen());
+      case OnboardingStep.none:
+        break;
+    }
+  }
+
+  Future<void> _onboard() async {
+    final result = await Navigator.push<OnboardingResult>(context, _InstantRoute(builder: (_) => const OnboardingScreen()));
+    // Shown once, however it ended.
+    await OnboardingStore.markSeen();
+    if (result == null || !mounted) return;
+    switch (result.choice) {
+      case OnboardingChoice.addServer:
+        await _add();
+      case OnboardingChoice.ownServer:
+        await Navigator.push(
+          context,
+          MaterialPageRoute<void>(
+            builder: (_) => OwnServerScreen(
+              servers: const [],
+              onAdd: () {
+                Navigator.pop(context);
+                _add();
+              },
+            ),
+          ),
+        );
+      case OnboardingChoice.invite:
+        final invite = result.invite!;
+        // Pasted: not offered again from the clipboard.
+        await InviteInbox.markOffered(invite.code);
+        if (mounted) await Navigator.push(context, MaterialPageRoute<void>(builder: (_) => JoinScreen(invite: invite)));
+    }
   }
 
   Future<void> _add() async {
