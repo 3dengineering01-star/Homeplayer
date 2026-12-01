@@ -5,11 +5,19 @@
 разбирается в серверах. Чужие названия приложений и сервисов (Netflix, Spotify) не упоминать: правила Google Play.
 Ограничения Google Play: название до 30 символов, краткое описание до 80, полное до 4000.
 
-Название «Jellyfin» в заголовке не ставим: это чужой товарный знак, а в описании упоминать серверы можно.
+Jellyfin в названии — только как указание на совместимость («плеер для Jellyfin», «client Jellyfin»), а не как
+имя приложения: так разрешают правила проекта (https://jellyfin.org/docs/general/contributing/branding/ —
+«Floostream, a Jellyfin client» у них образцовый пример). Логотип Jellyfin не используем. Navidrome в название не
+помещается, он в кратком описании.
+
+Название с Jellyfin введено после 0.3.21: по запросам «jellyfin player», «navidrome», «jellyfin music» OwnMedia не было
+в первых 30 результатах Google Play, а приложения выше пишут «Jellyfin» в названии. Прежние названия: en
+`OwnMedia: home media player`, ru `OwnMedia: домашний медиаплеер`, de `OwnMedia: Heim-Mediaplayer`, fr
+`OwnMedia : lecteur multimédia`, es `OwnMedia: multimedia en casa`.
 
 ## English (en-US)
 
-**Название** (27): `OwnMedia: home media player`
+**Название** (29): `OwnMedia: player for Jellyfin`
 
 **Краткое описание** (74): `Play your Jellyfin & Navidrome movies, music and photos. No subscriptions.`
 
@@ -57,7 +65,7 @@ OwnMedia is an independent app, not affiliated with Jellyfin or Navidrome.
 
 ## Русский (ru-RU)
 
-**Название** (29): `OwnMedia: домашний медиаплеер`
+**Название** (28): `OwnMedia: плеер для Jellyfin`
 
 **Краткое описание** (73): `Плеер для Jellyfin и Navidrome: ваши фильмы, музыка и фото. Без подписок.`
 
@@ -105,7 +113,7 @@ OwnMedia — независимое приложение, не связанно�
 
 ## Deutsch (de-DE)
 
-**Название** (26): `OwnMedia: Heim-Mediaplayer`
+**Название** (29): `OwnMedia: Player für Jellyfin`
 
 **Краткое описание** (74): `Player für Jellyfin und Navidrome: deine Filme, Musik und Fotos. Ohne Abo.`
 
@@ -153,7 +161,7 @@ OwnMedia ist eine unabhängige App und steht in keiner Verbindung zu Jellyfin od
 
 ## Français (fr-FR)
 
-**Название** (29): `OwnMedia : lecteur multimédia`
+**Название** (26): `OwnMedia : client Jellyfin`
 
 **Краткое описание** (78): `Lecteur Jellyfin et Navidrome : vos films, musique et photos. Sans abonnement.`
 
@@ -201,7 +209,7 @@ OwnMedia est une application indépendante, sans lien avec Jellyfin ni Navidrome
 
 ## Español (es-ES)
 
-**Название** (28): `OwnMedia: multimedia en casa`
+**Название** (30): `OwnMedia: reproductor Jellyfin`
 
 **Краткое описание** (76): `Reproductor Jellyfin y Navidrome: tus películas, música y fotos. Sin cuotas.`
 
