@@ -102,6 +102,25 @@ path:
   </div>
 </section>
 
+<section id="try" class="try">
+  <div class="wrap try-grid">
+    <div class="try-text">
+      <span class="eyebrow"><span class="dot"></span>Démo en direct</span>
+      <h2>Essayez ici même</h2>
+      <p class="lead">Voici OwnMedia sur un serveur de démo avec des films libres. Touchez l’écran : tout marche comme dans l’app sur votre téléphone.</p>
+      <ul class="try-list">
+        <li><button class="glass" type="button" data-demo-go="movies">{{icon:film}}<span>Ouvrir les films<small>Les affiches d’une bibliothèque Jellyfin</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="player">{{icon:play}}<span>Passer le générique<small>Sintel commence avec « Skip intro » à l’écran</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="seek">{{icon:sliders}}<span>Voir où vous arrivez<small>Faites glisser la barre : une image montre le moment</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="music">{{icon:music}}<span>Écouter l’album<small>Le lecteur de musique, comme sur votre téléphone</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="photos">{{icon:photo}}<span>Voir les photos<small>Les photos de votre serveur en grille</small></span></button></li>
+      </ul>
+      <p class="muted try-note">Rien n’est lu ici : ce sont les écrans de l’app avec des films libres de la Blender Foundation. <a href="{{root}}legal/#credits">Crédits</a>.</p>
+    </div>
+    {{DEMO}}
+  </div>
+</section>
+
 <section id="whats-new">
   <div class="wrap whatsnew">
     <div class="card glass whatsnew-text">
@@ -236,6 +255,43 @@ path:
         <p>Les serveurs Plex et Emby ne sont pas pris en charge ; OwnMedia fonctionne avec Jellyfin et
           Navidrome/Subsonic.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>Regarder est gratuit. Pro pour les extras.</h2>
+      <p>Regarder et écouter restent gratuits pour toujours. OwnMedia Pro ajoute ce qui va au-delà de votre téléphone, en un seul achat.</p>
+    </div>
+    <div class="card glass compare-card">
+      <table class="compare">
+        <caption class="visually-hidden">Ce qu’OwnMedia fait gratuitement et ce qu’ajoute OwnMedia Pro</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Fonction</span></th>
+            <th class="plan" scope="col"><span class="plan-name">Gratuit</span><span class="plan-price">0 €</span><span class="plan-note">pour toujours</span></th>
+            <th class="plan plan-pro" scope="col"><span class="plan-badge">30 jours offerts</span><span class="plan-name">Pro</span><span class="plan-price">{{PRO_PRICE}}</span><span class="plan-note">une fois, pas un abonnement</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Films et séries<small>Depuis Jellyfin, presque tous les fichiers tels quels</small></th><td>{{icon:check}}<span class="visually-hidden">Inclus</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Inclus</span></td></tr>
+          <tr><th scope="row">Musique<small>Jellyfin, Navidrome, Subsonic ; paroles, Instant Mix</small></th><td>{{icon:check}}<span class="visually-hidden">Inclus</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Inclus</span></td></tr>
+          <tr><th scope="row">Photos de votre serveur</th><td>{{icon:check}}<span class="visually-hidden">Inclus</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Inclus</span></td></tr>
+          <tr><th scope="row">Téléchargements hors ligne</th><td>{{icon:check}}<span class="visually-hidden">Inclus</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Inclus</span></td></tr>
+          <tr><th scope="row">« Skip intro » et un aperçu quand vous avancez</th><td>{{icon:check}}<span class="visually-hidden">Inclus</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Inclus</span></td></tr>
+          <tr><th scope="row">À la maison et ailleurs</th><td>{{icon:check}}<span class="visually-hidden">Inclus</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Inclus</span></td></tr>
+          <tr><th scope="row">Partage avec vos proches<small>Liens d’invitation, vous voyez qui a accès</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Non inclus</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Inclus</span></td></tr>
+          <tr><th scope="row">Sauvegarde des photos<small>Les nouvelles photos vont seules sur votre serveur</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Non inclus</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Inclus</span></td></tr>
+          <tr><th scope="row">Android Auto<small>Votre musique sur l’écran de la voiture</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Non inclus</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Inclus</span></td></tr>
+          <tr><th scope="row">« Play on TV »<small>Envoyez un film vers une télé connectée de votre Wi-Fi</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Non inclus</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Inclus</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="compare-foot">
+      <div class="btn-row">{{APP_BUTTON}}</div>
+      <p class="muted">Pro est gratuit 30 jours à partir du jour où l’achat est possible dans l’app, puis un achat unique sur Google Play, qui affiche le prix dans votre devise. Les amis que vous invitez ont Pro si vous l’avez.</p>
     </div>
   </div>
 </section>

@@ -158,4 +158,199 @@
       });
     });
   }
+
+  // Live demo on the front page (demo.html): a small copy of the app on free films. Nothing plays
+  // for real: the clock moves, the seek bar shows a picture of where you land, "Skip intro" skips.
+  var demo = document.querySelector("[data-demo]");
+  if (demo) {
+    var views = {};
+    Array.prototype.forEach.call(demo.querySelectorAll("[data-view]"), function (v) {
+      views[v.getAttribute("data-view")] = v;
+    });
+    var slot = function (view, name) { return views[view].querySelector('[data-slot="' + name + '"]'); };
+    var clock = function (sec) {
+      sec = Math.max(0, Math.round(sec));
+      return Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2);
+    };
+    var INTRO = 58;    // seconds of "intro" in every film of the demo
+    var CREDITS = 45;  // and of "credits" at the end
+    var trail = [];    // the screens behind the current one, for Back
+    var current = "home";
+    var movie = null;
+
+    // One player per screen that plays: the film and the song.
+    var makePlayer = function (view, length, start, onEnd) {
+      var p = { view: view, t: start, length: length, timer: null };
+      var seek = slot(view, "seek");
+      p.update = function () {
+        seek.max = String(p.length);
+        seek.value = String(Math.round(p.t));
+        slot(view, "now").textContent = clock(p.t);
+        slot(view, "total").textContent = clock(p.length);
+        if (p.onUpdate) p.onUpdate();
+      };
+      p.pause = function () {
+        clearInterval(p.timer);
+        p.timer = null;
+        views[view].classList.remove("is-playing");
+        views[view].querySelector("[data-toggle]").setAttribute("aria-label", "Play");
+      };
+      p.play = function () {
+        if (p.timer) return;
+        if (p.t >= p.length) p.t = 0;
+        views[view].classList.add("is-playing");
+        views[view].querySelector("[data-toggle]").setAttribute("aria-label", "Pause");
+        p.timer = setInterval(function () {
+          p.t += 1;
+          if (p.t >= p.length) {
+            p.t = p.length;
+            p.pause();
+            if (onEnd) onEnd();
+          }
+          p.update();
+        }, 1000);
+      };
+      views[view].querySelector("[data-toggle]").addEventListener("click", function () {
+        if (p.timer) p.pause(); else p.play();
+      });
+      seek.addEventListener("input", function () {
+        p.t = Number(seek.value);
+        p.update();
+        if (p.onSeek) p.onSeek();
+      });
+      return p;
+    };
+
+    var song = makePlayer("music", 310, 134);
+    var film = makePlayer("player", 888, 0, function () { back(); });
+    song.update();
+
+    // The film's pictures: Sintel has three frames; the other films show their poster.
+    var frameAt = function (t) {
+      var frames = movie ? movie.frames : [];
+      if (!frames.length) return "";
+      return frames[Math.min(frames.length - 1, Math.floor(t / film.length * frames.length))];
+    };
+    var skip = views.player.querySelector("[data-skip]");
+    var frame = slot("player", "frame");
+    film.onUpdate = function () {
+      var src = frameAt(film.t);
+      if (src && frame.getAttribute("src") !== src) frame.src = src;
+      var intro = film.t < INTRO, credits = film.t >= film.length - CREDITS;
+      skip.hidden = !(intro || credits);
+      skip.textContent = intro ? "Skip intro" : "Skip credits";
+    };
+    skip.addEventListener("click", function () {
+      if (film.t < INTRO) {
+        film.t = INTRO;
+        film.update();
+        film.play();
+      } else {
+        film.pause();
+        back();
+      }
+    });
+
+    // While the seek bar is dragged: a picture of that moment above it, as trickplay does.
+    var preview = slot("player", "preview");
+    var hideTimer = null;
+    film.onSeek = function () {
+      clearTimeout(hideTimer);
+      preview.querySelector("img").src = frameAt(film.t);
+      preview.querySelector("span").textContent = clock(film.t);
+      var at = Math.min(78, Math.max(22, film.t / film.length * 100));
+      preview.style.left = at + "%";
+      preview.hidden = false;
+    };
+    var hidePreview = function () {
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(function () { preview.hidden = true; }, 700);
+    };
+    var filmSeek = slot("player", "seek");
+    filmSeek.addEventListener("change", hidePreview);
+    filmSeek.addEventListener("pointerup", hidePreview);
+    filmSeek.addEventListener("blur", hidePreview);
+
+    var pickMovie = function (btn) {
+      var d = btn.dataset;
+      movie = {
+        title: d.title,
+        frames: (d.frames || d.poster).split(" ")
+      };
+      slot("movie", "backdrop").src = d.backdrop || d.poster;
+      slot("movie", "poster").src = d.poster;
+      slot("movie", "title").textContent = d.title;
+      slot("movie", "year").textContent = d.year;
+      slot("movie", "minutes").textContent = String(Math.round(Number(d.length) / 60));
+      slot("movie", "toast").textContent = "";
+      slot("player", "title").textContent = d.title;
+      film.pause();
+      film.length = Number(d.length);
+      film.t = 0;
+      film.update();
+    };
+
+    var show = function (name, focus) {
+      if (name === current) return;
+      if (current === "player") film.pause();
+      if (current === "music") song.pause();
+      views[current].hidden = true;
+      var v = views[name];
+      v.hidden = false;
+      v.scrollTop = 0;
+      v.classList.remove("demo-in");
+      void v.offsetWidth;  // restart the slide-in
+      v.classList.add("demo-in");
+      current = name;
+      var title = v.querySelector(".demo-title");
+      if (focus && title) title.focus({ preventScroll: true });
+    };
+    var go = function (name) {
+      trail.push(current);
+      show(name, true);
+    };
+    var back = function () {
+      show(trail.pop() || "home", true);
+    };
+
+    demo.addEventListener("click", function (e) {
+      var t = e.target.closest("button");
+      if (!t || !demo.contains(t)) return;
+      if (t.hasAttribute("data-back")) back();
+      else if (t.hasAttribute("data-movie")) { pickMovie(t); go("movie"); }
+      else if (t.hasAttribute("data-go")) {
+        go(t.getAttribute("data-go"));
+        if (current === "music") song.play();
+      } else if (t.hasAttribute("data-toast")) {
+        slot("movie", "toast").textContent = t.getAttribute("data-toast");
+      }
+    });
+
+    // The "things to try" next to the phone take the demo straight there.
+    var sintel = demo.querySelector('[data-movie][data-title="Sintel"]');
+    var routes = {
+      player: ["movies", "movie", "player"],
+      seek: ["movies", "movie", "player"],
+      music: ["music"],
+      photos: ["photos"],
+      movies: ["movies"]
+    };
+    Array.prototype.forEach.call(document.querySelectorAll("[data-demo-go]"), function (btn) {
+      btn.addEventListener("click", function () {
+        var to = btn.getAttribute("data-demo-go");
+        var path = routes[to];
+        if (!path) return;
+        if (path.indexOf("movie") >= 0) pickMovie(sintel);
+        // Back then walks the same way the app would: home, movies, the film, the player.
+        trail = ["home"].concat(path.slice(0, -1));
+        show(path[path.length - 1], to !== "seek");
+        if (to === "music") song.play();
+        var r = demo.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > window.innerHeight) {
+          demo.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        }
+        if (to === "seek") filmSeek.focus({ preventScroll: true });
+      });
+    });
+  }
 })();

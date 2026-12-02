@@ -59,6 +59,9 @@ SETTINGS = {
     "COMPANY_COUNTRY": "Latvia",
     # The app in Google Play (public since 10.11.2026); empty would bring back the "coming soon" texts.
     "PLAY_URL": "https://play.google.com/store/apps/details?id=dev.homeplay.homeplay",
+    # OwnMedia Pro in Google Play, in euro (Play Console → Monetize → In-app products, ownmedia_pro).
+    # The front page shows it in the Free and Pro table; Google Play shows each buyer their own currency.
+    "PRO_PRICE": "9.99",
     # Where OwnMediaSetup.exe is downloaded from; empty while there is no public link. {{root}} makes
     # it a link to the file on this site (copied there from INSTALLER_FILE by the build).
     "INSTALLER_URL": "{{root}}download/OwnMediaSetup.exe",
@@ -117,6 +120,8 @@ _I = {
     "lock": '<rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
     "book": '<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 19.5V4.5"/>',
     "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    "search": '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+    "pause": '<path d="M8.5 5v14M15.5 5v14"/>',
     "box": '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/>',
 }
 
@@ -190,6 +195,11 @@ def snippets(s, lang="en"):
     out["APP_BUTTON"] = out["PLAY_BUTTON"] if s["PLAY_URL"] else out["APK_BUTTON"]
     out["PLAY_LINE"] = u["play_line"] if s["PLAY_URL"] else u["play_line_soon"]
     out["YEAR"] = str(date.today().year)
+    # OwnMedia Pro's price the way the language writes it: €9.99 in English, 9,99 € elsewhere.
+    out["PRO_PRICE"] = f"€{s['PRO_PRICE']}" if lang == "en" else f"{s['PRO_PRICE'].replace('.', ',')}{NBSP}€"
+    # The live demo (demo.html): the same in every language, the app's own words being English.
+    demo = re.sub(r"<!--.*?-->\n?", "", (SRC / "demo.html").read_text(encoding="utf-8"), flags=re.S)
+    out["DEMO"] = re.sub(r"\{\{icon:([a-z-]+)\}\}", lambda m: icon(m.group(1)), demo)
     return out
 
 

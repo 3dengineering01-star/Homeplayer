@@ -2,13 +2,17 @@
 
 Writes into site-src/static/img/: the logo, the favicon, the Apple touch icon and the link preview
 (Open Graph). The screenshots in site-src/static/img/screens/ are real ones from the phone, taken
-on a demo server with free content (see site/README.md); this script does not touch them.
+on a demo server with free content (see site/README.md); this script does not change them, but cuts
+the pictures of the live demo on the front page out of them (img/demo/: posters, film frames, the
+album cover, photos), so the demo shows the same free content.
 
-    python site-src/make_images.py
+    python site-src/make_images.py          # everything
+    python site-src/make_images.py demo     # only the demo pictures
 
 Needs Pillow. Run once, or again after the icon changes; then python site-src/build.py.
 """
 
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -79,8 +83,39 @@ def make_preview(icon):
     img.save(OUT / "og-image.jpg", quality=86, optimize=True, progressive=True)
 
 
+# The live demo's pictures, cut out of the screenshots: name -> (screenshot, box in its pixels, size).
+DEMO = {
+    "poster-bbb": ("library", (19, 113, 195, 376), None),
+    "poster-caminandes": ("library", (212, 113, 388, 376), None),
+    "poster-elephants": ("library", (405, 113, 581, 376), None),
+    "poster-sintel": ("library", (19, 482, 195, 745), None),
+    "poster-tears": ("library", (212, 482, 388, 745), None),
+    "sintel-backdrop": ("movie", (0, 84, 600, 372), None),
+    "frame-1": ("player", (0, 60, 560, 375), (480, 270)),
+    "frame-2": ("player", (840, 150, 1300, 409), None),
+    "cover-dome": ("music", (43, 218, 557, 731), (360, 360)),
+    "photos": ("photos", (0, 104, 600, 858), None),
+}
+
+
+def make_demo():
+    screens = OUT / "screens"
+    out = OUT / "demo"
+    out.mkdir(parents=True, exist_ok=True)
+    for name, (shot, box, size) in DEMO.items():
+        img = Image.open(screens / f"{shot}.webp").convert("RGB").crop(box)
+        if size:
+            img = img.resize(size, Image.LANCZOS)
+        img.save(out / f"{name}.webp", "WEBP", quality=78, method=6)
+        print(f"img/demo/{name}.webp  {img.size}  {(out / f'{name}.webp').stat().st_size // 1024} KB")
+
+
 def main():
+    if sys.argv[1:] == ["demo"]:
+        make_demo()
+        return
     OUT.mkdir(parents=True, exist_ok=True)
+    make_demo()
     icon = Image.open(ICON).convert("RGB")
     make_icons(icon)
     make_preview(icon)
