@@ -18,6 +18,7 @@ import 'services/downloads.dart';
 import 'services/invite_inbox.dart';
 import 'services/pro.dart';
 import 'services/invite_link.dart';
+import 'services/onboarding.dart';
 import 'services/pip.dart';
 import 'services/playback.dart';
 import 'services/quality.dart';
@@ -73,6 +74,9 @@ void _openLink(String link) {
   if (invite == null) return;
   // Opened by its link: the same invite copied by the website is not offered again.
   unawaited(InviteInbox.markOffered(invite.code));
+  // A friend with an invite goes straight to adding the server, without the introduction.
+  OnboardingStore.inviteOpened = true;
+  unawaited(OnboardingStore.markSeen());
   final nav = navigatorKey.currentState;
   if (nav == null) {
     // Started by the link: the first screen is not there yet.
