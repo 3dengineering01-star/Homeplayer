@@ -132,21 +132,26 @@ class _Page extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    // Scrolls when big letters do not fit.
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(24, 8, 24, 8),
-      child: Column(children: [
-        hero,
-        const SizedBox(height: 28),
-        Text(title,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.5)),
-        const SizedBox(height: 10),
-        Text(text,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-        if (child != null) ...[const SizedBox(height: 24), child!],
-      ]),
+    // In the middle of the page on a tall phone; scrolls when big letters do not fit.
+    return LayoutBuilder(
+      builder: (context, box) => SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(24, 8, 24, 8),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: box.maxHeight - 16),
+          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+            hero,
+            const SizedBox(height: 28),
+            Text(title,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.5)),
+            const SizedBox(height: 10),
+            Text(text,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+            if (child != null) ...[const SizedBox(height: 24), child!],
+          ]),
+        ),
+      ),
     );
   }
 }
