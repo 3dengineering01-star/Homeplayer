@@ -73,8 +73,14 @@ jobs:
           sleep 30
           mkdir -p ../shots
           xcrun simctl io "$device" screenshot ../shots/start.png
-          # Still running after 30 s, and no crash report for it.
-          xcrun simctl spawn "$device" launchctl list | grep -q dev.homeplay.homeplay
+          # Still running after 30 s, and no crash report for it. The list is read whole first: grep -q
+          # stops at the first match, the rest of the list then hit a closed pipe ("Broken pipe", exit 141)
+          # and pipefail failed the step although the app was running.
+          running=$(xcrun simctl spawn "$device" launchctl list)
+          if ! grep -q dev.homeplay.homeplay <<<"$running"; then
+            echo "::error::The app is not running in the simulator"
+            exit 1
+          fi
           if ls ~/Library/Logs/DiagnosticReports/Runner* 2>/dev/null; then
             echo "::error::The app crashed in the simulator"
             exit 1
