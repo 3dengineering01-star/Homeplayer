@@ -5,9 +5,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:homeplay/api/jellyfin.dart';
 import 'package:homeplay/models/account.dart';
 import 'package:homeplay/screens/accounts_screen.dart';
+import 'package:homeplay/screens/jellyfin_home.dart';
 import 'package:homeplay/widgets/library_tiles.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 const _account = Account(
     id: 'a', kind: ServerKind.jellyfin, baseUrl: 'http://nas:8096', username: 'u', serverName: 'NAS', token: 't', userId: 'me');
@@ -45,6 +47,76 @@ void main() {
     expect(watchesInLibrary('tvshows'), isTrue);
     expect(watchesInLibrary('music'), isFalse);
     expect(watchesInLibrary('homevideos'), isFalse);
+  });
+
+  test('what is being watched on the whole server: started first, then next up; one failing leaves the other',
+      () async {
+    final seen = <http.Request>[];
+    var nextUpWorks = true;
+    final c = JellyfinClient(
+      _account,
+      'dev',
+      client: MockClient((r) async {
+        seen.add(r);
+        if (r.url.path == '/Shows/NextUp') {
+          if (!nextUpWorks) return http.Response('nope', 404);
+          return http.Response(jsonEncode({'Items': [{'Id': 'e2', 'Name': 'Next'}, {'Id': 'm1', 'Name': 'Dune'}]}), 200);
+        }
+        return http.Response(jsonEncode({'Items': [{'Id': 'm1', 'Name': 'Dune'}]}), 200);
+      }),
+    );
+    expect((await c.watching()).map((i) => i.id), ['m1', 'e2']);
+    expect(seen.any((r) => r.url.queryParameters.containsKey('parentId')), isFalse, reason: 'the whole server');
+
+    nextUpWorks = false;
+    expect((await c.watching()).map((i) => i.id), ['m1']);
+
+    seen.clear();
+    await c.watching(parentId: 'films', withNextUp: false);
+    expect(seen.map((r) => r.url.path), ['/UserItems/Resume']);
+    expect(seen.single.url.queryParameters['parentId'], 'films');
+  });
+
+  testWidgets('the server home shows what is being watched above the libraries, and nothing when nothing is',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.625;
+    addTearDown(tester.view.reset);
+    JellyfinClient home({required bool watching}) => JellyfinClient(
+          _account,
+          'dev',
+          client: MockClient((r) async => switch (r.url.path) {
+                '/UserViews' => http.Response(
+                    jsonEncode({
+                      'Items': [
+                        {'Id': 'films', 'Name': 'Films', 'Type': 'CollectionFolder', 'CollectionType': 'movies'},
+                      ],
+                    }),
+                    200),
+                '/UserItems/Resume' when watching => http.Response(
+                    jsonEncode({
+                      'Items': [
+                        {'Id': 'm1', 'Name': 'Dune', 'Type': 'Movie', 'RunTimeTicks': 93600000000},
+                      ],
+                    }),
+                    200),
+                '/UserItems/Resume' || '/Shows/NextUp' || '/Items' => http.Response(jsonEncode({'Items': []}), 200),
+                _ => http.Response('{}', 200),
+              }),
+        );
+
+    await tester.pumpWidget(MaterialApp(home: JellyfinHome(client: home(watching: true), title: 'NAS')));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('Continue watching'), findsOneWidget);
+    expect(find.text('Dune'), findsOneWidget);
+    expect(find.text('Libraries'), findsOneWidget);
+    expect(tester.getTopLeft(find.text('Continue watching')).dy, lessThan(tester.getTopLeft(find.text('Libraries')).dy));
+
+    await tester.pumpWidget(MaterialApp(home: JellyfinHome(key: UniqueKey(), client: home(watching: false), title: 'NAS')));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('Continue watching'), findsNothing);
+    expect(find.text('Libraries'), findsOneWidget);
   });
 
   test('a library page asks for its type and order and reads the total', () async {

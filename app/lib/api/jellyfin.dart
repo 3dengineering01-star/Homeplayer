@@ -359,6 +359,21 @@ class JellyfinClient {
         'enableUserData': 'true',
       });
 
+  /// What is being watched, in [parentId] or on the whole server: started movies and episodes,
+  /// then the next episode of each show ([withNextUp]). Either list failing (an old server
+  /// without the endpoint) leaves the other.
+  Future<List<JellyfinItem>> watching({String? parentId, bool withNextUp = true}) async {
+    Future<List<JellyfinItem>> safe(Future<List<JellyfinItem>> f) => f.onError((e, _) {
+          debugPrint('homeplay continue watching failed: $e');
+          return const [];
+        });
+    final (started, next) = await (
+      safe(resume(parentId: parentId)),
+      withNextUp ? safe(nextUp(parentId: parentId)) : Future.value(<JellyfinItem>[]),
+    ).wait;
+    return continueWatching(started, next);
+  }
+
   /// One item with everything the details page shows.
   Future<JellyfinItem> item(String id) async => JellyfinItem(await _get('/Items/$id', {
         'userId': account.userId!,

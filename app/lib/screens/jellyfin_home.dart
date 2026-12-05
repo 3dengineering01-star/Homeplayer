@@ -16,8 +16,8 @@ import 'pro_screen.dart';
 import 'share_screen.dart';
 import '../widgets/error_view.dart';
 
-/// A Jellyfin server's front page: its libraries. What is being watched is inside the movie and
-/// show libraries.
+/// A Jellyfin server's front page: what is being watched on the whole server, when anything is,
+/// then its libraries. The movie and show libraries have their own row of what is being watched.
 class JellyfinHome extends StatefulWidget {
   const JellyfinHome({super.key, required this.client, required this.title});
 
@@ -44,9 +44,13 @@ class _JellyfinHomeState extends State<JellyfinHome> with JellyfinActions {
   /// The order and hidden libraries the person chose for this server.
   LibraryOrder _order = const LibraryOrder();
 
+  /// Started movies and episodes, and the next episode of each show, on the whole server.
+  List<JellyfinItem> _watching = const [];
+
   @override
   void initState() {
     super.initState();
+    _loadWatching();
     LibraryOrder.load(client.account.id).then((o) {
       if (mounted) setState(() => _order = o);
     });
@@ -56,7 +60,15 @@ class _JellyfinHomeState extends State<JellyfinHome> with JellyfinActions {
   }
 
   @override
-  void refresh() => setState(() => _libraries = _load());
+  void refresh() {
+    setState(() => _libraries = _load());
+    _loadWatching();
+  }
+
+  Future<void> _loadWatching() async {
+    final watching = await client.watching();
+    if (mounted) setState(() => _watching = watching);
+  }
 
   Future<List<JellyfinItem>> _load() async {
     final libraries = await client.views();
@@ -161,7 +173,10 @@ class _JellyfinHomeState extends State<JellyfinHome> with JellyfinActions {
       body: FutureBuilder<List<JellyfinItem>>(
         future: _libraries,
         builder: (context, snap) {
-          if (snap.connectionState != ConnectionState.done) return const Center(child: CircularProgressIndicator());
+          // Reloaded after a video or a library: the page stays as it was meanwhile.
+          if (snap.connectionState != ConnectionState.done && !snap.hasData) {
+            return const Center(child: CircularProgressIndicator());
+          }
           if (snap.hasError) {
             return ErrorView(error: snap.error!, onRetry: refresh);
           }
@@ -173,6 +188,20 @@ class _JellyfinHomeState extends State<JellyfinHome> with JellyfinActions {
               await _libraries.then((_) {}, onError: (_) {});
             },
             child: ListView(padding: const EdgeInsets.only(bottom: 24), children: [
+              if (_watching.isNotEmpty)
+                Shelf(
+                  title: 'Continue watching',
+                  height: 190,
+                  children: [
+                    for (final w in _watching)
+                      WideCard(
+                        item: w,
+                        client: client,
+                        onTap: () => openItem([w], w),
+                        onLongPress: () => itemActions([w], w),
+                      ),
+                  ],
+                ),
               if (libraries.isNotEmpty)
                 ValueListenableBuilder<Appearance>(
                   valueListenable: AppearanceStore.current,

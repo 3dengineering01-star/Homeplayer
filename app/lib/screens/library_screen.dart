@@ -52,17 +52,9 @@ class _LibraryScreenState extends State<LibraryScreen> with JellyfinActions {
 
   Future<void> _loadWatching() async {
     if (!watchesInLibrary(widget.library.collectionType)) return;
-    final id = widget.library.id;
-    // Either failing (an old server without an endpoint) leaves the other.
-    Future<List<JellyfinItem>> safe(Future<List<JellyfinItem>> f) => f.onError((e, _) {
-          debugPrint('homeplay continue watching failed: $e');
-          return const [];
-        });
-    final (resume, next) = await (
-      safe(client.resume(parentId: id)),
-      widget.library.collectionType == 'tvshows' ? safe(client.nextUp(parentId: id)) : Future.value(<JellyfinItem>[]),
-    ).wait;
-    if (mounted) setState(() => _watching = continueWatching(resume, next));
+    final watching = await client.watching(
+        parentId: widget.library.id, withNextUp: widget.library.collectionType == 'tvshows');
+    if (mounted) setState(() => _watching = watching);
   }
 
   @override

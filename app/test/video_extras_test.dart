@@ -65,6 +65,25 @@ void main() {
       expect(endsVideo(credits, null), isFalse);
       expect(endsVideo(segments.first, const Duration(seconds: 152)), isFalse, reason: 'not credits');
     });
+
+    test('leaving during the end credits is reported at the end, so it counts as watched', () {
+      // A film with long credits: they start at 86%, before Jellyfin's 90%.
+      const film = Duration(seconds: 1500);
+      const before = Duration(seconds: 1299), inCredits = Duration(seconds: 1301), after = Duration(seconds: 1450);
+      expect(stopPosition(before, film, segments), before);
+      expect(stopPosition(inCredits, film, segments), film);
+      expect(stopPosition(after, film, segments), film, reason: 'a scene after the credits');
+      expect(stopPosition(inCredits, null, segments), inCredits, reason: 'length not known');
+      expect(stopPosition(inCredits, film, const []), inCredits, reason: 'no segments');
+      expect(stopPosition(const Duration(seconds: 100), film, segments), const Duration(seconds: 100),
+          reason: 'in the intro');
+    });
+
+    test('credits in the first half are not the end credits', () {
+      const early = [MediaSegment(SegmentKind.outro, Duration(seconds: 200), Duration(seconds: 260))];
+      expect(stopPosition(const Duration(seconds: 230), const Duration(seconds: 1500), early),
+          const Duration(seconds: 230));
+    });
   });
 
   group('pictures for seeking', () {

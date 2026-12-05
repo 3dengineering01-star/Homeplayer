@@ -80,6 +80,19 @@ MediaSegment? skippableAt(List<MediaSegment> segments, Duration position) {
 bool endsVideo(MediaSegment s, Duration? duration) =>
     s.kind == SegmentKind.outro && duration != null && duration > Duration.zero && s.end >= duration - const Duration(seconds: 5);
 
+/// Where to tell the server a video stopped at [position]: at its end once the end credits have
+/// begun, so leaving during the credits counts as watched and the next episode comes up in
+/// Continue watching. Jellyfin only counts a video as watched past 90% of it, and the credits of
+/// a film often start before that. End credits are credits in the second half of the video; a
+/// scene after them still counts as watched. Otherwise [position] as it is.
+Duration stopPosition(Duration position, Duration? duration, List<MediaSegment> segments) {
+  if (duration == null || duration <= Duration.zero || position >= duration) return position;
+  for (final s in segments) {
+    if (s.kind == SegmentKind.outro && s.start * 2 >= duration && position >= s.start) return duration;
+  }
+  return position;
+}
+
 /// The pictures along a video's timeline: [count] pictures of [width]×[height], one every
 /// [interval], laid out in sheets of [columns]×[rows], row by row. Every sheet has the full size,
 /// the last one too: Jellyfin leaves the places after the last picture black.

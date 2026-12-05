@@ -107,10 +107,10 @@ class _VideoViewState extends State<VideoView> {
 
   void _loadExtras() {
     _extras.value = null;
-    final ask = widget.item.extras;
+    final asked = _pb.extrasOf(widget.item);
     final request = _extrasRequest = Object();
-    if (ask == null) return;
-    ask().then((x) {
+    if (asked == null) return;
+    asked.then((x) {
       // An answer for a video that is no longer on the screen is dropped.
       if (mounted && _extrasRequest == request) _extras.value = x;
     }, onError: (Object e) => debugPrint('homeplay video extras: $e'));
