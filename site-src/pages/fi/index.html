@@ -1,0 +1,336 @@
+title: OwnMedia — Jellyfin- ja Navidrome-soitin Androidille
+description: Android-sovellus Jellyfinille ja Navidromelle. Toistaa lähes minkä tahansa tiedoston sellaisenaan, toimii kodin ulkopuolella ilman reitittimen asetuksia ja varmuuskopioi kuvasi palvelimellesi. Ei tiliä, ei mainoksia, ei seurantaa.
+path:
+---
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="eyebrow"><span class="dot"></span>Versio {{APP_VERSION}} Androidille</span>
+      <h1>Elokuvasi ja musiikkisi.<br>Palvelimesi. Yksi&nbsp;sovellus.</h1>
+      <p class="lead">OwnMedia toistaa elokuvat, sarjat, musiikin ja kuvat omalta Jellyfin- tai Navidrome-palvelimeltasi. Lähes mikä tahansa tiedosto toimii sellaisenaan, kotona ja muualla, eikä mitään lähetetä minnekään muualle.</p>
+      <div class="btn-row">
+        {{APP_BUTTON}}
+        <a class="btn btn-glass" href="{{root}}guides/">{{icon:nas}} Ota palvelin käyttöön</a>
+      </div>
+      {{APK_NOTE}}
+      <ul class="hero-points">
+        <li>{{icon:check-circle}} Ei tiliä</li>
+        <li>{{icon:check-circle}} Ei mainoksia</li>
+        <li>{{icon:check-circle}} Ei seurantaa</li>
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <div class="float-chip glass chip-a"><span class="ic i-orange">{{icon:play}}</span><span>Toistaa kaikki tiedostot<small>MKV, HEVC, DTS, ASS</small></span></div>
+      <div class="phone">
+        <img src="{{root}}img/screens/home.webp" width="600" height="1300" alt="OwnMedia: kotipalvelimen kirjastot lasilaattoina ja minisoitin" fetchpriority="high">
+      </div>
+      <div class="float-chip glass chip-b"><span class="ic i-cyan">{{icon:music}}</span><span>Sanat, pikamiksaus<small>ilman taukoja, FLAC 24-bit</small></span></div>
+      <div class="float-chip glass chip-c"><span class="ic i-violet">{{icon:users}}</span><span>Jaa perheelle<small>yksi linkki, ei salasanaa</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Kaikki palvelimeltasi, taskussa</h2>
+      <p>Elokuvat ja sarjat Jellyfinistä, musiikki Jellyfinistä tai Navidromesta, kuvat molempiin suuntiin. Yksi sovellus kahden tai kolmen sijaan.</p>
+    </div>
+    <div class="grid grid-features">
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:music}}</div>
+        <h3>Musiikki kunnolla</h3>
+        <p>Musiikille oma koti: äskettäin lisätyt, äskettäin soitetut, eniten soitetut ja suosikit. Pikamiksaus soittaa kappaleita, jotka muistuttavat rakastamaasi. Sanat seuraavat kappaletta rivi riviltä. Albumit soivat ilman taukoja, ja näet todellisen muodon: FLAC · 24-bit · 96 kHz. Jono on tallessa myös uudelleenkäynnistyksen jälkeen.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:film}}</div>
+        <h3>Toistaa kaikki tiedostot</h3>
+        <p>Rakennettu mpv:n päälle: MKV, HEVC, AV1, DTS, Dolby, FLAC ja muotoillut ASS-tekstitykset sellaisinaan, odottamatta että palvelin muuntaa ne.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:signal}}</div>
+        <h3>Soi huonossakin kentässä</h3>
+        <p>Kun kuuntelet, seuraavat kappaleet tallennetaan puhelimeen, joten musiikki jatkuu tunneleissa, hisseissä ja junassa. Mobiilidatalla valitse 320, 192 tai 128 kbps ja säästä datapakettia.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:users}}</div>
+        <h3><a class="card-anchor" href="#share">Jaa ystäville</a></h3>
+        <p>Lähetä linkki. Ystäväsi hankkii sovelluksen ja liittyy palvelimellesi yhdellä napautuksella — ei salasanaa, ei asetuksia. Näet, kuka katsoo mitä, ja lopetat pääsyn yhdellä painikkeella.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:photo}}</div>
+        <h3>Kuvasi, palvelimellasi</h3>
+        <p>Uudet kuvat ja videot siirtyvät omalle palvelimellesi sekunteja kuvaamisen jälkeen. Ei pilveä, ei kuukausimaksua.</p>
+      </article>
+      <article class="card glass" id="car">
+        <div class="icon i-orange">{{icon:car}}</div>
+        <h3>Televisiossa ja autossa</h3>
+        <p>Toista televisiossa kodin Wi-Fin kautta (<a href="{{root}}guides/tv/">näin</a>). Android Auto musiikillasi ja puhehaulla.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:globe}}</div>
+        <h3>Kodin ulkopuolella</h3>
+        <p>Windowsin asennusohjelma avaa palvelimesi internetiin Tailscalen kautta, ilman reitittimen asetuksia. Käytätkö mieluummin omaa VPN:ää? Sekin toimii.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:download}}</div>
+        <h3>Lataukset offline-käyttöön</h3>
+        <p>Elokuva, kokonainen kausi tai albumi lentokoneeseen. Kohta, johon jäit, välittyy palvelimellesi, kun olet taas verkossa.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:shield}}</div>
+        <h3>Ei ehtoja pienellä präntillä</h3>
+        <p>Ei tiliä, ei mainoksia, ei tilastointia. Sovellus puhuu palvelimiesi kanssa. Kaksi pientä poikkeusta, molemmat helppo kytkeä pois: sanat LRCLIBistä ja päivittäinen tarkistus ownmedia.app-sivulta uuden version varalta.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="try" class="try">
+  <div class="wrap try-grid">
+    <div class="try-text">
+      <span class="eyebrow"><span class="dot"></span>Livedemo</span>
+      <h2>Kokeile tässä</h2>
+      <p class="lead">Tämä on OwnMedia demopalvelimella, jossa on vapaita elokuvia. Napauta näyttöä: se toimii kuin sovellus puhelimessasi.</p>
+      <ul class="try-list">
+        <li><button class="glass" type="button" data-demo-go="movies">{{icon:film}}<span>Avaa elokuvat<small>Julisteet Jellyfin-kirjastosta</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="player">{{icon:play}}<span>Ohita alku<small>Sintel alkaa ”Ohita alku” -painikkeella</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="seek">{{icon:sliders}}<span>Katso, mihin osut<small>Vedä palkkia: kuva näyttää hetken</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="music">{{icon:music}}<span>Soita albumi<small>Musiikkisoitin, kuten puhelimessa</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="photos">{{icon:photo}}<span>Katso kuvia<small>Palvelimesi kuvat ruudukossa</small></span></button></li>
+      </ul>
+      <p class="muted try-note">Täällä mikään ei soi: nämä ovat sovelluksen näkymiä Blender Foundationin vapailla elokuvilla. <a href="{{root}}legal/#credits">Tekijät</a>.</p>
+    </div>
+    {{DEMO}}
+  </div>
+</section>
+
+<section id="whats-new">
+  <div class="wrap whatsnew">
+    <div class="card glass whatsnew-text">
+      <span class="eyebrow"><span class="dot"></span>Versiot 0.3.16–0.3.21</span>
+      <h2>Uutta</h2>
+      <ul class="whatsnew-list">
+        <li>Painikkeet ”Ohita alku” ja ”Ohita lopputekstit” videosoittimessa sekä kuva kohdasta, johon kelaat, palkin yläpuolella ja kun pyyhkäiset sivulle. Jellyfin tekee molemmat: kuvat, kun ”trickplay” on päällä kirjastossa, alun ja lopputekstit Intro Skipperin kaltaisella lisäosalla.</li>
+        <li>Järjestä kirjastot palvelimen etusivulla: vedä ne haluamaasi järjestykseen ja piilota ne, joita et käytä (⋮ → Järjestä kirjastot).</li>
+        <li>Vanhojen MP3-tagien sotkemat nimet (”Êèíî” eikä ”Кино”) näkyvät oikein, ja kokoelma ilman albumin esittäjää pysyy yhtenä albumina.</li>
+        <li>Albumien kannet näkyvät taas (0.3.19 hukkasi ne), ja ne säilyvät puhelimessa käynnistyksestä toiseen.</li>
+        <li>Katsominen ja kuunteleminen ovat ilmaisia pysyvästi. OwnMedia Pro tuo jakamisen ystäville, kuvien varmuuskopioinnin, Android Auton ja toiston televisiossa: ilmainen kuukauden siitä päivästä, kun sen voi ostaa sovelluksessa, sen jälkeen yksi ostos Google Playssa, ei tilaus. Kutsumasi ystävät saavat Pron, kun sinulla on se.</li>
+        <li>Isot musiikkikirjastot aukeavat nopeasti: luettelo säilyy puhelimessa ja näkyy heti, myös sovelluksen sulkemisen jälkeen.</li>
+        <li>Lentotilassa Lataukset aukeavat heti, ja kannet säilyvät puhelimessa.</li>
+        <li>Ilmoita ongelmasta, Asetuksissa: sähköposti meille sovelluksen versiolla, jonka näet ennen lähettämistä.</li>
+        <li>Kutsut yhdellä napautuksella: ystävä hakee sovelluksen ownmedia.app-sivulta, ja se avaa kutsusi itse.</li>
+        <li>Jaa ystäville: uusi kutsu näyttää linkkinsä heti, valmiina lähetettäväksi.</li>
+        <li>Google Playn versio asentuu tämän sivuston version päälle; palvelimesi ja asetuksesi säilyvät.</li>
+        <li>Aiemmin, versioissa 0.3.14 ja 0.3.15: Koti-välilehti musiikille, pikamiksaus, synkronoidut sanat, albumit ilman taukoja, etukäteen tallennetut kappaleet katvealueille ja datansäästö mobiilidatalle.</li>
+      </ul>
+      <div class="btn-row">{{APP_BUTTON}}</div>
+    </div>
+    <div class="whatsnew-shots">{{shot:music-home|The music Home tab with recently added, recently played and favorites|Music home|Recently added, played, favorites}}{{shot:lyrics|The music player with synced lyrics and FLAC 24-bit 96 kHz under the seek bar|Lyrics|Line by line, with the real format}}</div>
+  </div>
+</section>
+
+<section id="share" class="share">
+  <div class="wrap share-grid">
+    <div class="share-text">
+      <h2>Jaa palvelimesi perheen ja ystävien kanssa</h2>
+      <p class="lead">Vanhemmat toisessa kaupungissa, ystävä kaupungin toisella laidalla: lähetä heille linkki, niin elokuvasi ja musiikkisi ovat heidän puhelimessaan. Ei luotavia tilejä, ei selitettäviä salasanoja.</p>
+      <ol class="share-steps">
+        <li><b>Valitse, mitä jaat.</b> Valitse kirjastot. Kuvasi pysyvät yksityisinä, ellet lisää niitä.</li>
+        <li><b>Lähetä linkki</b> millä tahansa viestisovelluksella. Se toimii kerran, yhdelle ihmiselle, 7 päivän ajan.</li>
+        <li><b>He napauttavat ”Lisää OwnMediaan”.</b> Ei nimeä, ei salasanaa. He voivat katsoa ja kuunnella, mutta eivät poistaa mitään tai antaa pääsyä eteenpäin.</li>
+      </ol>
+      <div class="share-control">
+        <h3>Sinä päätät</h3>
+        <p>”Kenellä on pääsy” näyttää jokaisen puhelimen, milloin he viimeksi katsoivat ja mitä on nyt päällä. ”Lopeta pääsy” sulkee sen heti, ja heidän sovelluksensa kertoo siitä.</p>
+      </div>
+      <p class="muted share-note">Ystävät tavoittavat palvelimesi internetin kautta: Windowsin asennusohjelma tekee asetukset puolestasi. <a href="{{root}}guides/remote-access/#friends">Näin jakaminen toimii</a>.</p>
+    </div>
+    <div class="share-shots">
+      <figure class="shot share-shot-owner"><div class="phone"><img src="{{root}}img/screens/share.webp" width="600" height="1300" alt="Jaa ystäville: jaettavat kirjastot ja luettelo niistä, joilla on pääsy" loading="lazy"></div>
+        <figcaption>Sinä<span>Valitse kirjastot, näe kenellä on pääsy</span></figcaption></figure>
+      <figure class="shot share-shot-friend"><div class="phone"><img src="{{root}}img/screens/invite.webp" width="600" height="1300" alt="Kutsu ystävän puhelimessa ja Lisää OwnMediaan -painike" loading="lazy"></div>
+        <figcaption>Ystäväsi<span>Yksi napautus, ja palvelimesi on lisätty</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Aloita kolmessa vaiheessa</h2>
+      <p>Muutama minuutti Windowsissa, noin puoli tuntia NAS:ssa. Kerran.</p>
+    </div>
+    <div class="grid grid-3 steps">
+      <div class="step glass">
+        <div class="step-num">1</div>
+        <h3>Ota palvelin käyttöön</h3>
+        <p class="muted">Windows-tietokoneella yksi asennusohjelma tekee kaiken: Jellyfin, kansiosi, pääsy internetistä. NAS:ssa tai Dockerilla lyhyt ohje.</p>
+        <div class="links"><a href="{{root}}guides/windows/">Windows</a><a href="{{root}}guides/synology/">Synology</a><a href="{{root}}guides/docker/">Docker</a></div>
+      </div>
+      <div class="step glass">
+        <div class="step-num">2</div>
+        <h3>Lisää se sovellukseen</h3>
+        <p class="muted">Kotona OwnMedia löytää palvelimen Wi-Fi-verkostasi itse. Kirjaudu nimellä ja salasanalla, jotka valitsit asennuksessa.</p>
+        <div class="links"><a href="{{root}}download/#android">Hanki sovellus</a></div>
+      </div>
+      <div class="step glass">
+        <div class="step-num">3</div>
+        <h3>Kutsu omasi</h3>
+        <p class="muted">Valitse, mitä jaat, ja lähetä linkki. Ystävät katsovat mistä tahansa; he eivät voi poistaa mitään eivätkä antaa pääsyä eteenpäin.</p>
+        <div class="links"><a href="{{root}}guides/remote-access/">Näin jakaminen toimii</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="different">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Mikä on toisin</h2>
+      <p>Hyviä ilmaisia Jellyfin-sovelluksia on olemassa. Tässä on, mitä OwnMedia tekee omalla tavallaan ja missä se ei ole vielä perillä.</p>
+    </div>
+    <div class="diff">
+      <div class="card glass">
+        <ul>
+          <li>{{icon:check}}<div><b>Video ja musiikki yhdessä</b><span>Jellyfinin elokuvat ja sarjat, Jellyfinin musiikki ja Navidrome tai mikä tahansa Subsonic-palvelin, yhdessä sovelluksessa yhdellä soittimella.</span></div></li>
+          <li>{{icon:check}}<div><b>Puhelin tekee raskaan työn</b><span>mpv-soitin toistaa alkuperäisen tiedoston. Palvelimelta ilman tehokasta näytönohjainta ei pyydetä muuntamaan HEVC:tä tai DTS:ää lennossa.</span></div></li>
+          <li>{{icon:check}}<div><b>Palvelinpuoli mukana</b><span>Windowsin asennusohjelma, joka ottaa käyttöön Jellyfinin ja internet-yhteyden, lisäosa NAS:lle ja Dockerille, kuvien varmuuskopiointi ja kutsut ystäville, tehty toimimaan yhdessä.</span></div></li>
+          <li>{{icon:check}}<div><b>Tehty niille, jotka eivät ole ylläpitäjiä</b><span>Ei avattavia portteja, ei reverse proxya, ei tilejä, joita ystävien pitäisi luoda.</span></div></li>
+        </ul>
+      </div>
+      <div class="card glass">
+        <h3>Ei vielä</h3>
+        <p>Ei sovellusta itse televisioon: ”Toista TV:ssä” lähettää sen sijaan videon puhelimesta älytelevisioon (<a href="{{root}}guides/tv/">näin</a>).</p>
+        <p>Plex- ja Emby-palvelimia ei tueta; OwnMedia toimii Jellyfinin ja Navidromen/Subsonicin kanssa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>Katsominen on ilmaista. Pro lisäominaisuuksille.</h2>
+      <p>Katsominen ja kuunteleminen ovat ilmaisia pysyvästi. OwnMedia Pro lisää sen, mikä menee puhelintasi pidemmälle, yhdellä ostoksella.</p>
+    </div>
+    <div class="card glass compare-card">
+      <table class="compare">
+        <caption class="visually-hidden">Mitä OwnMedia tekee ilmaiseksi ja mitä OwnMedia Pro lisää</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Ominaisuus</span></th>
+            <th class="plan" scope="col"><span class="plan-name">Ilmainen</span><span class="plan-price">€0</span><span class="plan-note">pysyvästi</span></th>
+            <th class="plan plan-pro" scope="col"><span class="plan-badge">30 päivää ilmaiseksi</span><span class="plan-name">Pro</span><span class="plan-price">{{PRO_PRICE}}</span><span class="plan-note">kerran, ei tilaus</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Elokuvat ja sarjat<small>Jellyfinistä, lähes mikä tahansa tiedosto sellaisenaan</small></th><td>{{icon:check}}<span class="visually-hidden">Mukana</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Mukana</span></td></tr>
+          <tr><th scope="row">Musiikki<small>Jellyfin, Navidrome, Subsonic; sanat, pikamiksaus</small></th><td>{{icon:check}}<span class="visually-hidden">Mukana</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Mukana</span></td></tr>
+          <tr><th scope="row">Kuvat palvelimeltasi</th><td>{{icon:check}}<span class="visually-hidden">Mukana</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Mukana</span></td></tr>
+          <tr><th scope="row">Lataukset offline-käyttöön</th><td>{{icon:check}}<span class="visually-hidden">Mukana</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Mukana</span></td></tr>
+          <tr><th scope="row">Ohita alku, kuva kelatessa</th><td>{{icon:check}}<span class="visually-hidden">Mukana</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Mukana</span></td></tr>
+          <tr><th scope="row">Kotona ja muualla</th><td>{{icon:check}}<span class="visually-hidden">Mukana</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Mukana</span></td></tr>
+          <tr><th scope="row">Jaa ystäville<small>Kutsulinkit, näe kenellä on pääsy</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Ei mukana</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Mukana</span></td></tr>
+          <tr><th scope="row">Kuvien varmuuskopiointi<small>Uudet kuvat siirtyvät palvelimellesi itsestään</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Ei mukana</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Mukana</span></td></tr>
+          <tr><th scope="row">Android Auto<small>Musiikkisi auton näytöllä</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Ei mukana</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Mukana</span></td></tr>
+          <tr><th scope="row">Toista TV:ssä<small>Lähetä elokuva Wi-Fi-verkkosi älytelevisioon</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Ei mukana</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Mukana</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="compare-foot">
+      <div class="btn-row">{{APP_BUTTON}}</div>
+      <p class="muted">Pro on ilmainen 30 päivää siitä päivästä, kun sen voi ostaa sovelluksessa, sen jälkeen yksi ostos Google Playssa, joka näyttää hinnan omassa valuutassasi. Kutsumasi ystävät saavat Pron, kun sinulla on se.</p>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="section-head center center">
+      <h2>Kurkistus sisään</h2>
+      <p>”Nestemäinen lasi” -tyyli: huurrettuja kortteja värisi päällä, vaalea tai tumma.</p>
+    </div>
+    <div class="gallery">
+      <div class="gallery-track" tabindex="0" aria-label="Kuvakaappaukset, vieritä sivulle">
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/home.webp" width="600" height="1300" alt="Palvelimen kirjastot lasilaattoina" loading="lazy"></div>
+          <figcaption>Palvelimesi<span>Kirjastot isoina lasilaattoina, minisoitin alla</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/library.webp" width="600" height="1300" alt="Elokuvakirjasto julisteruudukkona" loading="lazy"></div>
+          <figcaption>Kirjastot<span>Julisteet, lajittelu ja ”Jatka katselua”</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/movie.webp" width="600" height="1300" alt="Elokuvan Sintel sivu ja painikkeet Toista ja Toista TV:ssä" loading="lazy"></div>
+          <figcaption>Elokuvan sivu<span>Toista, jatka tai lähetä televisioon</span></figcaption></figure>
+        <figure class="shot shot-wide"><div class="phone landscape"><img src="{{root}}img/screens/player.webp" width="1300" height="566" alt="Videosoitin Sintelin auringonlaskukohtauksen päällä, säätimet ja tekstitykset näkyvissä" loading="lazy"></div>
+          <figcaption>Videosoitin<span>Eleet, ääni- ja tekstitysraidat, nopeus, kuva kuvassa</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/music.webp" width="600" height="1300" alt="Musiikkisoitin ja iso albumin kansi" loading="lazy"></div>
+          <figcaption>Musiikkisoitin<span>Pyyhkäise kantta, jono, taajuuskorjain, uniajastin</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/photos.webp" width="600" height="1300" alt="Kuvat palvelimelta ruudukossa" loading="lazy"></div>
+          <figcaption>Kuvat<span>Palvelimesi kuvat ruudukossa, koko näytöllä, zoomaten</span></figcaption></figure>
+      </div>
+      <div class="gallery-nav" hidden>
+        <button class="glass" type="button" data-dir="prev" aria-label="Näytä edelliset kuvakaappaukset" data-tip="Näytä edelliset kuvakaappaukset">{{icon:left}}</button>
+        <button class="glass" type="button" data-dir="next" aria-label="Näytä seuraavat kuvakaappaukset" data-tip="Näytä seuraavat kuvakaappaukset">{{icon:right}}</button>
+      </div>
+      <p class="credits">Kuvakaappaukset demopalvelimelta, jossa on vapaata sisältöä: <i>Sintel</i>, <i>Big Buck Bunny</i>,
+        <i>Elephants Dream</i>, <i>Tears of Steel</i> ja <i>Caminandes</i> © Blender Foundation (CC BY), musiikki elokuvasta
+        <i>Tears of Steel</i> © Joram Letwory (CC BY-ND 3.0), kuvat NASA. <a href="{{root}}legal/#credits">Lisätietoja</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>Kysymyksiä</h2>
+    </div>
+    <div class="faq">
+      <details class="glass">
+        <summary>Tarvitsenko oman palvelimen?</summary>
+        <div class="answer">
+          <p>Kyllä. OwnMedia toistaa sitä, mitä Jellyfin- tai Navidrome-palvelimellasi on; se ei myy eikä suoratoista omaa sisältöä. Eikö palvelinta vielä ole? Mikä tahansa päällä pysyvä Windows-tietokone käy:
+            <a href="{{root}}guides/windows/">OwnMedian asennusohjelma</a> tekee sen muutamalla napsautuksella. Myös NAS käy.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Mikä on Jellyfin?</summary>
+        <div class="answer">
+          <p>Ilmainen avoimen lähdekoodin mediapalvelin. Se järjestää kansioidesi elokuvat, sarjat, musiikin ja kuvat, hakee julisteet ja kuvaukset ja tarjoaa ne OwnMedian kaltaisille sovelluksille. Navidrome on sama idea, mutta vain musiikille. OwnMedia ei ole kummankaan projektin tekemä.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Tarvitsenko Tailscalea?</summary>
+        <div class="answer">
+          <p>Kotona et: siellä puhelin puhuu palvelimen kanssa Wi-Fin kautta. Kodin ulkopuolella katsomista varten Windowsin asennusohjelma voi ottaa Tailscalen käyttöön puolestasi (ilmainen palvelu; kirjaudut kerran selaimessa). Jos tavoitat palvelimesi jo muuten, VPN:llä tai omalla verkkotunnuksella, OwnMedia käyttää sitä.
+            <a href="{{root}}guides/remote-access/">Lisää etäkäytöstä</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Mitä tiedoilleni tapahtuu?</summary>
+        <div class="answer">
+          <p>Ne pysyvät puhelimesi ja palvelimesi välillä. OwnMedia-tiliä ei ole, eikä sovellus lähetä meille mitään sinusta: ei tilastoja, ei kaatumisraportteja, ei mainoksia. Tämän sivuston sovellus kysyy ownmedia.app-sivulta kerran päivässä, onko uutta versiota; sen voi kytkeä pois. Lisätietoja:
+            <a href="{{root}}privacy/">tietosuojaseloste</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Miten saan uudet versiot?</summary>
+        <div class="answer">
+          <p>Sovellus kertoo, kun uusi versio on saatavilla (Asetukset → Päivitykset). Napauta ladataksesi sen ja asentaaksesi vanhan päälle: palvelimesi, latauksesi ja asetuksesi säilyvät. Uusin versio on aina osoitteessa
+            <a href="{{root}}download/#android">ownmedia.app/download</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Voinko katsoa televisiosta?</summary>
+        <div class="answer">
+          <p>Kyllä. ”Toista TV:ssä” lähettää elokuvan tai jakson useimpiin Wi-Fi-verkkosi älytelevisioihin (ne ottavat vastaan videota puhelimista UPnP/DLNA:n kautta), ja puhelimesta tulee kaukosäädin. Erillistä sovellusta Android TV:lle tai LG:n ja Samsungin televisioille ei ole. <a href="{{root}}guides/tv/">Näin se toimii</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Kuka muu näkee palvelimeni?</summary>
+        <div class="answer">
+          <p>Vain ne, jotka kutsut. ”Jaa ystäville” sovelluksessa tekee kutsulinkin valitsemiisi kirjastoihin; se toimii kerran, 7 päivän ajan. Ystävä lisää palvelimesi yhdellä napautuksella ilman salasanaa ja voi vain katsoa ja kuunnella. Kohdassa ”Kenellä on pääsy” näet jokaisen ystävän puhelimen, milloin hän viimeksi katsoi ja mitä hän katsoo nyt, ja ”Lopeta pääsy” sulkee pääsyn heti.
+            <a href="{{root}}guides/remote-access/#friends">Näin kutsut toimivat</a>.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+

@@ -1,0 +1,336 @@
+title: OwnMedia — player για Jellyfin και Navidrome σε Android
+description: Εφαρμογή Android για Jellyfin και Navidrome. Παίζει σχεδόν κάθε αρχείο όπως είναι, λειτουργεί εκτός σπιτιού χωρίς ρυθμίσεις στο router και κρατά αντίγραφο των φωτογραφιών σας στον server σας. Χωρίς λογαριασμό, χωρίς διαφημίσεις, χωρίς παρακολούθηση.
+path:
+---
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="eyebrow"><span class="dot"></span>Έκδοση {{APP_VERSION}} για Android</span>
+      <h1>Οι ταινίες και η μουσική σας.<br>Ο server σας. Μία&nbsp;εφαρμογή.</h1>
+      <p class="lead">Το OwnMedia παίζει τις ταινίες, τις σειρές, τη μουσική και τις φωτογραφίες από τον δικό σας server Jellyfin ή Navidrome. Σχεδόν κάθε αρχείο παίζει όπως είναι, στο σπίτι και έξω, και τίποτα δεν στέλνεται πουθενά αλλού.</p>
+      <div class="btn-row">
+        {{APP_BUTTON}}
+        <a class="btn btn-glass" href="{{root}}guides/">{{icon:nas}} Ρυθμίστε τον server</a>
+      </div>
+      {{APK_NOTE}}
+      <ul class="hero-points">
+        <li>{{icon:check-circle}} Χωρίς λογαριασμό</li>
+        <li>{{icon:check-circle}} Χωρίς διαφημίσεις</li>
+        <li>{{icon:check-circle}} Χωρίς παρακολούθηση</li>
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <div class="float-chip glass chip-a"><span class="ic i-orange">{{icon:play}}</span><span>Παίζει κάθε αρχείο<small>MKV, HEVC, DTS, ASS</small></span></div>
+      <div class="phone">
+        <img src="{{root}}img/screens/home.webp" width="600" height="1300" alt="OwnMedia: οι βιβλιοθήκες ενός οικιακού server ως γυάλινα πλακίδια, με το mini player" fetchpriority="high">
+      </div>
+      <div class="float-chip glass chip-b"><span class="ic i-cyan">{{icon:music}}</span><span>Στίχοι, άμεσο μιξ<small>χωρίς κενά, FLAC 24-bit</small></span></div>
+      <div class="float-chip glass chip-c"><span class="ic i-violet">{{icon:users}}</span><span>Μοιραστείτε με την οικογένεια<small>ένας σύνδεσμος, χωρίς κωδικό</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Όλα από τον server σας, στην τσέπη</h2>
+      <p>Ταινίες και σειρές από το Jellyfin, μουσική από το Jellyfin ή το Navidrome, φωτογραφίες και προς τις δύο κατευθύνσεις. Μία εφαρμογή αντί για δύο ή τρεις.</p>
+    </div>
+    <div class="grid grid-features">
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:music}}</div>
+        <h3>Μουσική όπως πρέπει</h3>
+        <p>Μια δική της αρχική σελίδα για τη μουσική: πρόσφατες προσθήκες, πρόσφατα παιγμένα, τα πιο παιγμένα και αγαπημένα. Το άμεσο μιξ παίζει κομμάτια σαν αυτό που αγαπάτε. Οι στίχοι κυλούν μαζί με το τραγούδι, γραμμή γραμμή. Τα άλμπουμ παίζουν χωρίς κενά και βλέπετε την πραγματική μορφή: FLAC · 24-bit · 96 kHz. Η ουρά μένει και μετά από επανεκκίνηση.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:film}}</div>
+        <h3>Παίζει κάθε αρχείο</h3>
+        <p>Χτισμένο πάνω στο mpv: MKV, HEVC, AV1, DTS, Dolby, FLAC και μορφοποιημένοι υπότιτλοι ASS όπως είναι, χωρίς αναμονή για να τα μετατρέψει ο server.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:signal}}</div>
+        <h3>Παίζει και με κακό σήμα</h3>
+        <p>Όσο ακούτε, τα επόμενα κομμάτια αποθηκεύονται στο τηλέφωνο, έτσι η μουσική συνεχίζει σε τούνελ, ασανσέρ και στο τρένο. Με δεδομένα κινητής διαλέξτε 320, 192 ή 128 kbps και γλιτώστε δεδομένα.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:users}}</div>
+        <h3><a class="card-anchor" href="#share">Κοινή χρήση με φίλους</a></h3>
+        <p>Στείλτε έναν σύνδεσμο. Ο φίλος σας εγκαθιστά την εφαρμογή και μπαίνει στον server σας με ένα πάτημα — χωρίς κωδικό, χωρίς ρυθμίσεις. Βλέπετε ποιος βλέπει τι και κλείνετε την πρόσβαση με ένα κουμπί.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:photo}}</div>
+        <h3>Οι φωτογραφίες σας, στον server σας</h3>
+        <p>Οι νέες φωτογραφίες και τα βίντεο βρίσκονται στον δικό σας server λίγα δευτερόλεπτα αφού τα τραβήξετε. Χωρίς cloud, χωρίς μηνιαία συνδρομή.</p>
+      </article>
+      <article class="card glass" id="car">
+        <div class="icon i-orange">{{icon:car}}</div>
+        <h3>Στην τηλεόραση και στο αυτοκίνητο</h3>
+        <p>Παίξτε στην τηλεόραση μέσω του Wi-Fi του σπιτιού (<a href="{{root}}guides/tv/">πώς</a>). Android Auto με τη μουσική σας και φωνητική αναζήτηση.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:globe}}</div>
+        <h3>Εκτός σπιτιού</h3>
+        <p>Το πρόγραμμα εγκατάστασης για Windows ανοίγει τον server σας στο internet μέσω Tailscale, χωρίς ρυθμίσεις στο router. Προτιμάτε το δικό σας VPN; Λειτουργεί κι αυτό.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:download}}</div>
+        <h3>Λήψεις για χρήση χωρίς σύνδεση</h3>
+        <p>Μια ταινία, μια ολόκληρη σεζόν ή ένα άλμπουμ για την πτήση. Το σημείο όπου σταματήσατε φτάνει στον server μόλις συνδεθείτε ξανά.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:shield}}</div>
+        <h3>Χωρίς ψιλά γράμματα</h3>
+        <p>Χωρίς λογαριασμό, χωρίς διαφημίσεις, χωρίς στατιστικά. Η εφαρμογή μιλά με τους servers σας. Δύο μικρές εξαιρέσεις, και οι δύο απενεργοποιούνται εύκολα: στίχοι από το LRCLIB και ένας ημερήσιος έλεγχος στο ownmedia.app για νέα έκδοση.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="try" class="try">
+  <div class="wrap try-grid">
+    <div class="try-text">
+      <span class="eyebrow"><span class="dot"></span>Ζωντανό demo</span>
+      <h2>Δοκιμάστε το εδώ</h2>
+      <p class="lead">Αυτό είναι το OwnMedia σε έναν demo server με ελεύθερες ταινίες. Πατήστε την οθόνη: λειτουργεί όπως η εφαρμογή στο τηλέφωνό σας.</p>
+      <ul class="try-list">
+        <li><button class="glass" type="button" data-demo-go="movies">{{icon:film}}<span>Ανοίξτε τις ταινίες<small>Αφίσες από μια βιβλιοθήκη Jellyfin</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="player">{{icon:play}}<span>Παραλείψτε την εισαγωγή<small>Το Sintel ξεκινά με το «Παράλειψη εισαγωγής» στην οθόνη</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="seek">{{icon:sliders}}<span>Δείτε πού θα βρεθείτε<small>Σύρετε τη μπάρα: μια εικόνα δείχνει τη στιγμή</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="music">{{icon:music}}<span>Παίξτε το άλμπουμ<small>Το player μουσικής, όπως στο τηλέφωνο</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="photos">{{icon:photo}}<span>Δείτε τις φωτογραφίες<small>Οι φωτογραφίες του server σας σε πλέγμα</small></span></button></li>
+      </ul>
+      <p class="muted try-note">Εδώ δεν παίζει τίποτα: αυτές είναι οθόνες της εφαρμογής με ελεύθερες ταινίες του Blender Foundation. <a href="{{root}}legal/#credits">Συντελεστές</a>.</p>
+    </div>
+    {{DEMO}}
+  </div>
+</section>
+
+<section id="whats-new">
+  <div class="wrap whatsnew">
+    <div class="card glass whatsnew-text">
+      <span class="eyebrow"><span class="dot"></span>Εκδόσεις 0.3.16 έως 0.3.21</span>
+      <h2>Τι νέο υπάρχει</h2>
+      <ul class="whatsnew-list">
+        <li>Κουμπιά «Παράλειψη εισαγωγής» και «Παράλειψη τίτλων» στο player βίντεο και μια εικόνα του σημείου όπου μεταβαίνετε, πάνω από τη μπάρα και όταν σύρετε στο πλάι. Το Jellyfin φτιάχνει και τα δύο: τις εικόνες όταν το «trickplay» είναι ενεργό για τη βιβλιοθήκη, την εισαγωγή και τους τίτλους με ένα πρόσθετο όπως το Intro Skipper.</li>
+        <li>Ταξινομήστε τις βιβλιοθήκες στην αρχική σελίδα ενός server: σύρετέ τες με τη σειρά σας και κρύψτε όσες δεν χρησιμοποιείτε (⋮ → Ταξινόμηση βιβλιοθηκών).</li>
+        <li>Ονόματα χαλασμένα από παλιά tags MP3 («Êèíî» αντί για «Кино») εμφανίζονται σωστά και μια συλλογή χωρίς καλλιτέχνη άλμπουμ μένει ένα άλμπουμ.</li>
+        <li>Τα εξώφυλλα άλμπουμ φαίνονται ξανά (η 0.3.19 τα έχασε) και μένουν στο τηλέφωνο από τη μία εκκίνηση στην επόμενη.</li>
+        <li>Η προβολή και η ακρόαση είναι πάντα δωρεάν. Το OwnMedia Pro προσθέτει κοινή χρήση με φίλους, αντίγραφο φωτογραφιών, Android Auto και αναπαραγωγή στην τηλεόραση: δωρεάν για έναν μήνα από τη μέρα που θα αγοράζεται μέσα στην εφαρμογή, μετά μία αγορά στο Google Play, όχι συνδρομή. Οι φίλοι που προσκαλείτε έχουν Pro όταν το έχετε εσείς.</li>
+        <li>Μεγάλες μουσικές βιβλιοθήκες ανοίγουν γρήγορα: η λίστα μένει στο τηλέφωνο και εμφανίζεται αμέσως, ακόμη και αφού κλείσει η εφαρμογή.</li>
+        <li>Σε λειτουργία πτήσης οι Λήψεις ανοίγουν αμέσως και τα εξώφυλλα μένουν στο τηλέφωνο.</li>
+        <li>Αναφορά προβλήματος, στις Ρυθμίσεις: ένα email σε εμάς με την έκδοση της εφαρμογής, που το βλέπετε πριν το στείλετε.</li>
+        <li>Προσκλήσεις με ένα πάτημα: ένας φίλος παίρνει την εφαρμογή από το ownmedia.app και εκείνη ανοίγει μόνη της την πρόσκλησή σας.</li>
+        <li>Κοινή χρήση με φίλους: μια νέα πρόσκληση δείχνει αμέσως τον σύνδεσμό της, έτοιμο για αποστολή.</li>
+        <li>Η έκδοση από το Google Play εγκαθίσταται πάνω από αυτή του ιστότοπου· οι servers και οι ρυθμίσεις σας μένουν.</li>
+        <li>Νωρίτερα, στις 0.3.14 και 0.3.15: καρτέλα Αρχική για μουσική, άμεσο μιξ, συγχρονισμένοι στίχοι, άλμπουμ χωρίς κενά, κομμάτια αποθηκευμένα από πριν για σημεία χωρίς σήμα και εξοικονόμηση δεδομένων κινητής.</li>
+      </ul>
+      <div class="btn-row">{{APP_BUTTON}}</div>
+    </div>
+    <div class="whatsnew-shots">{{shot:music-home|The music Home tab with recently added, recently played and favorites|Music home|Recently added, played, favorites}}{{shot:lyrics|The music player with synced lyrics and FLAC 24-bit 96 kHz under the seek bar|Lyrics|Line by line, with the real format}}</div>
+  </div>
+</section>
+
+<section id="share" class="share">
+  <div class="wrap share-grid">
+    <div class="share-text">
+      <h2>Μοιραστείτε τον server σας με οικογένεια και φίλους</h2>
+      <p class="lead">Γονείς σε άλλη πόλη, ένας φίλος στην άλλη άκρη της πόλης: στείλτε τους έναν σύνδεσμο και οι ταινίες και η μουσική σας είναι στο τηλέφωνό τους. Χωρίς λογαριασμούς για δημιουργία, χωρίς κωδικούς για εξήγηση.</p>
+      <ol class="share-steps">
+        <li><b>Διαλέξτε τι θα μοιραστείτε.</b> Διαλέξτε τις βιβλιοθήκες. Οι φωτογραφίες σας μένουν ιδιωτικές, εκτός αν τις προσθέσετε.</li>
+        <li><b>Στείλτε τον σύνδεσμο</b> με οποιαδήποτε εφαρμογή μηνυμάτων. Λειτουργεί μία φορά, για ένα άτομο, για 7 ημέρες.</li>
+        <li><b>Πατούν «Προσθήκη στο OwnMedia».</b> Χωρίς όνομα, χωρίς κωδικό. Μπορούν να βλέπουν και να ακούν, αλλά δεν μπορούν να διαγράψουν τίποτα ούτε να δώσουν την πρόσβαση σε άλλους.</li>
+      </ol>
+      <div class="share-control">
+        <h3>Ο έλεγχος είναι δικός σας</h3>
+        <p>Το «Ποιος έχει πρόσβαση» δείχνει το τηλέφωνο του καθενός, πότε είδε κάτι τελευταία φορά και τι παίζει τώρα. Το «Τέλος πρόσβασης» την κλείνει αμέσως και η εφαρμογή του τον ενημερώνει.</p>
+      </div>
+      <p class="muted share-note">Οι φίλοι φτάνουν στον server σας μέσω internet: το πρόγραμμα εγκατάστασης για Windows το ρυθμίζει για εσάς. <a href="{{root}}guides/remote-access/#friends">Πώς λειτουργεί η κοινή χρήση</a>.</p>
+    </div>
+    <div class="share-shots">
+      <figure class="shot share-shot-owner"><div class="phone"><img src="{{root}}img/screens/share.webp" width="600" height="1300" alt="Κοινή χρήση με φίλους: οι βιβλιοθήκες προς κοινή χρήση και η λίστα όσων έχουν πρόσβαση" loading="lazy"></div>
+        <figcaption>Εσείς<span>Διαλέξτε βιβλιοθήκες, δείτε ποιος έχει πρόσβαση</span></figcaption></figure>
+      <figure class="shot share-shot-friend"><div class="phone"><img src="{{root}}img/screens/invite.webp" width="600" height="1300" alt="Η πρόσκληση στο τηλέφωνο ενός φίλου με το κουμπί Προσθήκη στο OwnMedia" loading="lazy"></div>
+        <figcaption>Ο φίλος σας<span>Ένα πάτημα για να προσθέσει τον server σας</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Ξεκινήστε σε τρία βήματα</h2>
+      <p>Λίγα λεπτά στα Windows, περίπου μισή ώρα σε NAS. Μία φορά.</p>
+    </div>
+    <div class="grid grid-3 steps">
+      <div class="step glass">
+        <div class="step-num">1</div>
+        <h3>Ρυθμίστε τον server</h3>
+        <p class="muted">Σε υπολογιστή με Windows ένα πρόγραμμα εγκατάστασης κάνει τα πάντα: Jellyfin, τους φακέλους σας, πρόσβαση από το internet. Σε NAS ή με Docker: ένας σύντομος οδηγός.</p>
+        <div class="links"><a href="{{root}}guides/windows/">Windows</a><a href="{{root}}guides/synology/">Synology</a><a href="{{root}}guides/docker/">Docker</a></div>
+      </div>
+      <div class="step glass">
+        <div class="step-num">2</div>
+        <h3>Προσθέστε τον στην εφαρμογή</h3>
+        <p class="muted">Στο σπίτι το OwnMedia βρίσκει μόνο του τον server στο Wi-Fi σας. Συνδεθείτε με το όνομα και τον κωδικό που διαλέξατε στην εγκατάσταση.</p>
+        <div class="links"><a href="{{root}}download/#android">Κατεβάστε την εφαρμογή</a></div>
+      </div>
+      <div class="step glass">
+        <div class="step-num">3</div>
+        <h3>Προσκαλέστε τους δικούς σας</h3>
+        <p class="muted">Διαλέξτε τι θα μοιραστείτε και στείλτε τον σύνδεσμο. Οι φίλοι βλέπουν από οπουδήποτε· δεν μπορούν να διαγράψουν τίποτα ούτε να δώσουν την πρόσβαση σε άλλους.</p>
+        <div class="links"><a href="{{root}}guides/remote-access/">Πώς λειτουργεί η κοινή χρήση</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="different">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Τι είναι διαφορετικό</h2>
+      <p>Υπάρχουν καλές δωρεάν εφαρμογές για Jellyfin. Να τι κάνει το OwnMedia με τον δικό του τρόπο και πού δεν έχει φτάσει ακόμη.</p>
+    </div>
+    <div class="diff">
+      <div class="card glass">
+        <ul>
+          <li>{{icon:check}}<div><b>Βίντεο και μουσική μαζί</b><span>Ταινίες και σειρές από το Jellyfin, μουσική από το Jellyfin και το Navidrome ή οποιονδήποτε server Subsonic, σε μία εφαρμογή με ένα player.</span></div></li>
+          <li>{{icon:check}}<div><b>Τη βαριά δουλειά την κάνει το τηλέφωνο</b><span>Το player mpv παίζει το αρχικό αρχείο. Ένας server χωρίς ισχυρή κάρτα γραφικών δεν χρειάζεται να μετατρέπει HEVC ή DTS σε πραγματικό χρόνο.</span></div></li>
+          <li>{{icon:check}}<div><b>Μαζί με το κομμάτι του server</b><span>Ένα πρόγραμμα εγκατάστασης για Windows που ρυθμίζει το Jellyfin και την πρόσβαση από το internet, ένα πρόσθετο για NAS και Docker, αντίγραφο φωτογραφιών και προσκλήσεις για φίλους, φτιαγμένα να δουλεύουν μαζί.</span></div></li>
+          <li>{{icon:check}}<div><b>Για όσους δεν είναι διαχειριστές</b><span>Χωρίς άνοιγμα θυρών, χωρίς reverse proxy, χωρίς λογαριασμούς που πρέπει να φτιάξουν οι φίλοι.</span></div></li>
+        </ul>
+      </div>
+      <div class="card glass">
+        <h3>Όχι ακόμη</h3>
+        <p>Δεν υπάρχει εφαρμογή για την ίδια την τηλεόραση: η «Αναπαραγωγή στην τηλεόραση» στέλνει αντί γι' αυτό το βίντεο από το τηλέφωνο σε μια smart TV (<a href="{{root}}guides/tv/">πώς</a>).</p>
+        <p>Οι servers Plex και Emby δεν υποστηρίζονται· το OwnMedia λειτουργεί με Jellyfin και Navidrome/Subsonic.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>Δωρεάν προβολή. Pro για τα έξτρα.</h2>
+      <p>Η προβολή και η ακρόαση είναι πάντα δωρεάν. Το OwnMedia Pro προσθέτει με μία αγορά ό,τι πηγαίνει πέρα από το τηλέφωνό σας.</p>
+    </div>
+    <div class="card glass compare-card">
+      <table class="compare">
+        <caption class="visually-hidden">Τι κάνει δωρεάν το OwnMedia και τι προσθέτει το OwnMedia Pro</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Λειτουργία</span></th>
+            <th class="plan" scope="col"><span class="plan-name">Δωρεάν</span><span class="plan-price">€0</span><span class="plan-note">για πάντα</span></th>
+            <th class="plan plan-pro" scope="col"><span class="plan-badge">30 ημέρες δωρεάν</span><span class="plan-name">Pro</span><span class="plan-price">{{PRO_PRICE}}</span><span class="plan-note">μία φορά, όχι συνδρομή</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Ταινίες και σειρές<small>Από το Jellyfin, σχεδόν κάθε αρχείο όπως είναι</small></th><td>{{icon:check}}<span class="visually-hidden">Περιλαμβάνεται</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Περιλαμβάνεται</span></td></tr>
+          <tr><th scope="row">Μουσική<small>Jellyfin, Navidrome, Subsonic· στίχοι, άμεσο μιξ</small></th><td>{{icon:check}}<span class="visually-hidden">Περιλαμβάνεται</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Περιλαμβάνεται</span></td></tr>
+          <tr><th scope="row">Φωτογραφίες από τον server σας</th><td>{{icon:check}}<span class="visually-hidden">Περιλαμβάνεται</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Περιλαμβάνεται</span></td></tr>
+          <tr><th scope="row">Λήψεις για χρήση χωρίς σύνδεση</th><td>{{icon:check}}<span class="visually-hidden">Περιλαμβάνεται</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Περιλαμβάνεται</span></td></tr>
+          <tr><th scope="row">Παράλειψη εισαγωγής, εικόνα κατά τη μετάβαση</th><td>{{icon:check}}<span class="visually-hidden">Περιλαμβάνεται</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Περιλαμβάνεται</span></td></tr>
+          <tr><th scope="row">Στο σπίτι και έξω</th><td>{{icon:check}}<span class="visually-hidden">Περιλαμβάνεται</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Περιλαμβάνεται</span></td></tr>
+          <tr><th scope="row">Κοινή χρήση με φίλους<small>Σύνδεσμοι πρόσκλησης, δείτε ποιος έχει πρόσβαση</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Δεν περιλαμβάνεται</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Περιλαμβάνεται</span></td></tr>
+          <tr><th scope="row">Αντίγραφο φωτογραφιών<small>Οι νέες φωτογραφίες πηγαίνουν μόνες τους στον server σας</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Δεν περιλαμβάνεται</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Περιλαμβάνεται</span></td></tr>
+          <tr><th scope="row">Android Auto<small>Η μουσική σας στην οθόνη του αυτοκινήτου</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Δεν περιλαμβάνεται</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Περιλαμβάνεται</span></td></tr>
+          <tr><th scope="row">Αναπαραγωγή στην τηλεόραση<small>Στείλτε μια ταινία σε smart TV στο Wi-Fi σας</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Δεν περιλαμβάνεται</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Περιλαμβάνεται</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="compare-foot">
+      <div class="btn-row">{{APP_BUTTON}}</div>
+      <p class="muted">Το Pro είναι δωρεάν για 30 ημέρες από τη μέρα που θα αγοράζεται μέσα στην εφαρμογή, μετά μία αγορά στο Google Play, που δείχνει την τιμή στο νόμισμά σας. Οι φίλοι που προσκαλείτε έχουν Pro όταν το έχετε εσείς.</p>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="section-head center center">
+      <h2>Μια ματιά μέσα</h2>
+      <p>Η εμφάνιση «υγρού γυαλιού»: θαμπές κάρτες πάνω από τα χρώματά σας, ανοιχτές ή σκούρες.</p>
+    </div>
+    <div class="gallery">
+      <div class="gallery-track" tabindex="0" aria-label="Στιγμιότυπα οθόνης, κύλιση στο πλάι">
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/home.webp" width="600" height="1300" alt="Οι βιβλιοθήκες ενός server ως γυάλινα πλακίδια" loading="lazy"></div>
+          <figcaption>Ο server σας<span>Βιβλιοθήκες ως μεγάλα γυάλινα πλακίδια, από κάτω το mini player</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/library.webp" width="600" height="1300" alt="Μια βιβλιοθήκη ταινιών ως πλέγμα αφισών" loading="lazy"></div>
+          <figcaption>Βιβλιοθήκες<span>Αφίσες, ταξινόμηση και «Συνέχεια προβολής»</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/movie.webp" width="600" height="1300" alt="Η σελίδα της ταινίας Sintel με τα κουμπιά Αναπαραγωγή και Αναπαραγωγή στην τηλεόραση" loading="lazy"></div>
+          <figcaption>Σελίδα ταινίας<span>Παίξτε, συνεχίστε ή στείλτε τη στην τηλεόραση</span></figcaption></figure>
+        <figure class="shot shot-wide"><div class="phone landscape"><img src="{{root}}img/screens/player.webp" width="1300" height="566" alt="Το player βίντεο πάνω από μια σκηνή ηλιοβασιλέματος του Sintel, με χειριστήρια και υπότιτλους" loading="lazy"></div>
+          <figcaption>Player βίντεο<span>Χειρονομίες, κανάλια ήχου και υποτίτλων, ταχύτητα, εικόνα σε εικόνα</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/music.webp" width="600" height="1300" alt="Το player μουσικής με μεγάλο εξώφυλλο άλμπουμ" loading="lazy"></div>
+          <figcaption>Player μουσικής<span>Σύρσιμο εξωφύλλου, ουρά, ισοσταθμιστής, χρονοδιακόπτης ύπνου</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/photos.webp" width="600" height="1300" alt="Φωτογραφίες από τον server σε πλέγμα" loading="lazy"></div>
+          <figcaption>Φωτογραφίες<span>Οι φωτογραφίες του server σας σε πλέγμα, σε πλήρη οθόνη, με ζουμ</span></figcaption></figure>
+      </div>
+      <div class="gallery-nav" hidden>
+        <button class="glass" type="button" data-dir="prev" aria-label="Προηγούμενα στιγμιότυπα οθόνης" data-tip="Προηγούμενα στιγμιότυπα οθόνης">{{icon:left}}</button>
+        <button class="glass" type="button" data-dir="next" aria-label="Επόμενα στιγμιότυπα οθόνης" data-tip="Επόμενα στιγμιότυπα οθόνης">{{icon:right}}</button>
+      </div>
+      <p class="credits">Στιγμιότυπα από demo server με ελεύθερο περιεχόμενο: <i>Sintel</i>, <i>Big Buck Bunny</i>,
+        <i>Elephants Dream</i>, <i>Tears of Steel</i> και <i>Caminandes</i> © Blender Foundation (CC BY), μουσική από
+        <i>Tears of Steel</i> © Joram Letwory (CC BY-ND 3.0), φωτογραφίες NASA. <a href="{{root}}legal/#credits">Λεπτομέρειες</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>Ερωτήσεις</h2>
+    </div>
+    <div class="faq">
+      <details class="glass">
+        <summary>Χρειάζομαι δικό μου server;</summary>
+        <div class="answer">
+          <p>Ναι. Το OwnMedia παίζει ό,τι υπάρχει στον server σας Jellyfin ή Navidrome· δεν πουλά και δεν μεταδίδει δικό του περιεχόμενο. Δεν έχετε ακόμη server; Κάνει οποιοσδήποτε υπολογιστής με Windows που μένει ανοιχτός: το
+            <a href="{{root}}guides/windows/">πρόγραμμα εγκατάστασης του OwnMedia</a> τον ρυθμίζει με λίγα κλικ. Κάνει και ένα NAS.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Τι είναι το Jellyfin;</summary>
+        <div class="answer">
+          <p>Ένας δωρεάν media server ανοιχτού κώδικα. Ταξινομεί τις ταινίες, τις σειρές, τη μουσική και τις φωτογραφίες στους φακέλους σας, φέρνει αφίσες και περιγραφές και τα προσφέρει σε εφαρμογές όπως το OwnMedia. Το Navidrome είναι η ίδια ιδέα, μόνο για μουσική. Το OwnMedia δεν είναι έργο κανενός από τα δύο projects.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Χρειάζομαι Tailscale;</summary>
+        <div class="answer">
+          <p>Στο σπίτι όχι: εκεί το τηλέφωνο μιλά με τον server μέσω του Wi-Fi σας. Για να βλέπετε εκτός σπιτιού, το πρόγραμμα εγκατάστασης για Windows μπορεί να ρυθμίσει το Tailscale για εσάς (δωρεάν υπηρεσία· συνδέεστε μία φορά στον browser). Αν ήδη φτάνετε στον server σας με άλλο τρόπο, με VPN ή δικό σας domain, το OwnMedia χρησιμοποιεί αυτό.
+            <a href="{{root}}guides/remote-access/">Περισσότερα για την πρόσβαση εκτός σπιτιού</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Τι γίνεται με τα δεδομένα μου;</summary>
+        <div class="answer">
+          <p>Μένουν ανάμεσα στο τηλέφωνο και τον server σας. Δεν υπάρχει λογαριασμός OwnMedia και η εφαρμογή δεν μας στέλνει τίποτα για εσάς: ούτε στατιστικά, ούτε αναφορές σφαλμάτων, ούτε διαφημίσεις. Η εφαρμογή από αυτόν τον ιστότοπο ρωτά το ownmedia.app μία φορά τη μέρα αν υπάρχει νέα έκδοση· αυτό απενεργοποιείται. Λεπτομέρειες:
+            <a href="{{root}}privacy/">πολιτική απορρήτου</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Πώς παίρνω τις νέες εκδόσεις;</summary>
+        <div class="answer">
+          <p>Η εφαρμογή σας ειδοποιεί όταν βγει νέα έκδοση (Ρυθμίσεις → Ενημερώσεις). Πατήστε για να την κατεβάσετε και να την εγκαταστήσετε πάνω από την παλιά: οι servers, οι λήψεις και οι ρυθμίσεις σας μένουν. Η νεότερη έκδοση είναι πάντα στο
+            <a href="{{root}}download/#android">ownmedia.app/download</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Μπορώ να βλέπω στην τηλεόραση;</summary>
+        <div class="answer">
+          <p>Ναι. Η «Αναπαραγωγή στην τηλεόραση» στέλνει μια ταινία ή ένα επεισόδιο στις περισσότερες smart TV στο Wi-Fi σας (δέχονται βίντεο από τηλέφωνα μέσω UPnP/DLNA) και το τηλέφωνο γίνεται τηλεχειριστήριο. Δεν υπάρχει ξεχωριστή εφαρμογή για Android TV ή για τηλεοράσεις LG και Samsung. <a href="{{root}}guides/tv/">Πώς λειτουργεί</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Ποιος άλλος βλέπει τον server μου;</summary>
+        <div class="answer">
+          <p>Μόνο όσοι προσκαλέσετε. Η «Κοινή χρήση με φίλους» στην εφαρμογή φτιάχνει έναν σύνδεσμο πρόσκλησης για τις βιβλιοθήκες που διαλέγετε· λειτουργεί μία φορά, για 7 ημέρες. Ο φίλος προσθέτει τον server σας με ένα πάτημα, χωρίς κωδικό, και μπορεί μόνο να βλέπει και να ακούει. Στο «Ποιος έχει πρόσβαση» βλέπετε το τηλέφωνο κάθε φίλου, πότε είδε κάτι τελευταία φορά και τι βλέπει τώρα, και το «Τέλος πρόσβασης» κλείνει αμέσως την πρόσβασή του.
+            <a href="{{root}}guides/remote-access/#friends">Πώς λειτουργούν οι προσκλήσεις</a>.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+

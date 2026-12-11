@@ -1,0 +1,336 @@
+title: OwnMedia — Jellyfin- och Navidrome-spelare för Android
+description: En Android-app för Jellyfin och Navidrome. Spelar nästan alla filer som de är, fungerar borta utan routerinställningar och säkerhetskopierar dina foton till din server. Inget konto, ingen reklam, ingen spårning.
+path:
+---
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="eyebrow"><span class="dot"></span>Version {{APP_VERSION}} för Android</span>
+      <h1>Dina filmer och din musik.<br>Din server. En&nbsp;app.</h1>
+      <p class="lead">OwnMedia spelar filmerna, serierna, musiken och fotona på din egen Jellyfin- eller Navidrome-server. Nästan alla filer spelas som de är, hemma och borta, och inget skickas någon annanstans.</p>
+      <div class="btn-row">
+        {{APP_BUTTON}}
+        <a class="btn btn-glass" href="{{root}}guides/">{{icon:nas}} Ställ in din server</a>
+      </div>
+      {{APK_NOTE}}
+      <ul class="hero-points">
+        <li>{{icon:check-circle}} Inget konto</li>
+        <li>{{icon:check-circle}} Ingen reklam</li>
+        <li>{{icon:check-circle}} Ingen spårning</li>
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <div class="float-chip glass chip-a"><span class="ic i-orange">{{icon:play}}</span><span>Spelar alla filer<small>MKV, HEVC, DTS, ASS</small></span></div>
+      <div class="phone">
+        <img src="{{root}}img/screens/home.webp" width="600" height="1300" alt="OwnMedia: biblioteken på en hemserver som glasplattor, med miniuppspelaren" fetchpriority="high">
+      </div>
+      <div class="float-chip glass chip-b"><span class="ic i-cyan">{{icon:music}}</span><span>Låttexter, direktmix<small>utan pauser, FLAC 24-bit</small></span></div>
+      <div class="float-chip glass chip-c"><span class="ic i-violet">{{icon:users}}</span><span>Dela med familjen<small>en länk, inget lösenord</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Allt på din server, i fickan</h2>
+      <p>Filmer och serier från Jellyfin, musik från Jellyfin eller Navidrome, foton åt båda hållen. En app i stället för två eller tre.</p>
+    </div>
+    <div class="grid grid-features">
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:music}}</div>
+        <h3>Musik på riktigt</h3>
+        <p>Ett hem för din musik: nyligen tillagt, nyligen spelat, mest spelat och favoriter. Direktmix spelar låtar som liknar den du älskar. Låttexten följer låten, rad för rad. Album spelas utan pauser, och du ser det verkliga formatet: FLAC · 24-bit · 96 kHz. Kön finns kvar efter en omstart.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:film}}</div>
+        <h3>Spelar alla filer</h3>
+        <p>Byggd på mpv: MKV, HEVC, AV1, DTS, Dolby, FLAC och formaterade ASS-undertexter, som de är, utan att vänta på att servern konverterar.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:signal}}</div>
+        <h3>Spelar vidare vid dålig täckning</h3>
+        <p>Medan du lyssnar sparas nästa låtar i mobilen, så musiken fortsätter i tunnlar, hissar och på tåget. På mobildata väljer du 320, 192 eller 128 kbps och sparar surf.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:users}}</div>
+        <h3><a class="card-anchor" href="#share">Dela med vänner</a></h3>
+        <p>Skicka en länk. Din vän skaffar appen och går med i din server med ett tryck — inget lösenord, ingen inställning. Du ser vem som tittar på vad och stänger åtkomsten med en knapp.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:photo}}</div>
+        <h3>Dina foton, på din server</h3>
+        <p>Nya foton och videor hamnar på din egen server några sekunder efter att du tagit dem. Inget moln, ingen månadsavgift.</p>
+      </article>
+      <article class="card glass" id="car">
+        <div class="icon i-orange">{{icon:car}}</div>
+        <h3>På tv:n och i bilen</h3>
+        <p>Spela på tv:n via wifi hemma (<a href="{{root}}guides/tv/">så här</a>). Android Auto med din musik och röstsökning.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:globe}}</div>
+        <h3>Borta</h3>
+        <p>Installationsprogrammet för Windows öppnar din server mot internet via Tailscale, utan routerinställningar. Föredrar du ditt eget VPN? Det fungerar också.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:download}}</div>
+        <h3>Nedladdningar för offline</h3>
+        <p>En film, en hel säsong eller ett album till flyget. Var du slutade når din server när du är online igen.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:shield}}</div>
+        <h3>Inga konstigheter</h3>
+        <p>Inget konto, ingen reklam, ingen statistik. Appen pratar med dina servrar. Två små undantag, båda lätta att stänga av: låttexter från LRCLIB och en daglig koll på ownmedia.app efter en ny version.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="try" class="try">
+  <div class="wrap try-grid">
+    <div class="try-text">
+      <span class="eyebrow"><span class="dot"></span>Livedemo</span>
+      <h2>Prova här direkt</h2>
+      <p class="lead">Det här är OwnMedia på en demoserver med fria filmer. Tryck på skärmen: det fungerar som appen i din mobil.</p>
+      <ul class="try-list">
+        <li><button class="glass" type="button" data-demo-go="movies">{{icon:film}}<span>Öppna filmerna<small>Affischer från ett Jellyfin-bibliotek</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="player">{{icon:play}}<span>Hoppa över introt<small>Sintel börjar med ”Hoppa över intro” på skärmen</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="seek">{{icon:sliders}}<span>Se var du hamnar<small>Dra i reglaget: en bild visar ögonblicket</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="music">{{icon:music}}<span>Spela albumet<small>Musikspelaren, som i mobilen</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="photos">{{icon:photo}}<span>Titta på fotona<small>Din servers foton i ett rutnät</small></span></button></li>
+      </ul>
+      <p class="muted try-note">Inget spelas här: det är appens skärmar med fria filmer från Blender Foundation. <a href="{{root}}legal/#credits">Medverkande</a>.</p>
+    </div>
+    {{DEMO}}
+  </div>
+</section>
+
+<section id="whats-new">
+  <div class="wrap whatsnew">
+    <div class="card glass whatsnew-text">
+      <span class="eyebrow"><span class="dot"></span>Version 0.3.16 till 0.3.21</span>
+      <h2>Nyheter</h2>
+      <ul class="whatsnew-list">
+        <li>Knapparna ”Hoppa över intro” och ”Hoppa över eftertexter” i videospelaren, och en bild av stället du spolar till, ovanför reglaget och när du sveper i sidled. Jellyfin gör båda: bilderna när ”trickplay” är på för biblioteket, intro och eftertexter med ett plugin som Intro Skipper.</li>
+        <li>Ordna biblioteken på en servers startsida: dra dem i din ordning och dölj dem du inte använder (⋮ → Ordna bibliotek).</li>
+        <li>Namn som förstörts av gamla MP3-taggar (”Êèíî” i stället för ”Кино”) visas rätt, och ett samlingsalbum utan albumartist förblir ett album.</li>
+        <li>Skivomslagen syns igen (0.3.19 tappade dem), och de stannar i mobilen från en start till nästa.</li>
+        <li>Att titta och lyssna är gratis för alltid. OwnMedia Pro lägger till delning med vänner, fotobackup, Android Auto och uppspelning på tv: gratis i en månad från dagen det går att köpa i appen, sedan ett köp i Google Play, inte ett abonnemang. Vänner du bjuder in får Pro när du har det.</li>
+        <li>Stora musikbibliotek öppnas snabbt: listan sparas i mobilen och visas direkt, även efter att appen varit stängd.</li>
+        <li>I flygplansläge öppnas Nedladdningar direkt, och omslagen sparas i mobilen.</li>
+        <li>Rapportera ett problem, i Inställningar: ett mejl till oss med appens version, som du ser innan du skickar.</li>
+        <li>Inbjudan med ett tryck: en vän hämtar appen från ownmedia.app, och den öppnar din inbjudan själv.</li>
+        <li>Dela med vänner: en ny inbjudan visar sin länk direkt, redo att skicka.</li>
+        <li>Versionen från Google Play installeras över den från den här sidan; dina servrar och inställningar finns kvar.</li>
+        <li>Tidigare, i 0.3.14 och 0.3.15: en Hem-flik för musik, direktmix, synkade låttexter, album utan pauser, låtar som sparas i förväg för döda zoner och datasparläge för mobildata.</li>
+      </ul>
+      <div class="btn-row">{{APP_BUTTON}}</div>
+    </div>
+    <div class="whatsnew-shots">{{shot:music-home|The music Home tab with recently added, recently played and favorites|Music home|Recently added, played, favorites}}{{shot:lyrics|The music player with synced lyrics and FLAC 24-bit 96 kHz under the seek bar|Lyrics|Line by line, with the real format}}</div>
+  </div>
+</section>
+
+<section id="share" class="share">
+  <div class="wrap share-grid">
+    <div class="share-text">
+      <h2>Dela din server med familj och vänner</h2>
+      <p class="lead">Föräldrar i en annan stad, en vän på andra sidan stan: skicka dem en länk, så finns dina filmer och din musik i deras mobil. Inga konton att skapa, inga lösenord att förklara.</p>
+      <ol class="share-steps">
+        <li><b>Välj vad du delar.</b> Välj biblioteken. Dina foton förblir privata om du inte lägger till dem.</li>
+        <li><b>Skicka länken</b> i valfri chattapp. Den fungerar en gång, för en person, i 7 dagar.</li>
+        <li><b>De trycker på ”Lägg till i OwnMedia”.</b> Inget namn, inget lösenord. De kan titta och lyssna, men inte radera något eller lämna åtkomsten vidare.</li>
+      </ol>
+      <div class="share-control">
+        <h3>Du har kontrollen</h3>
+        <p>”Vem har åtkomst” visar varje persons mobil, när de senast tittade och vad som spelas nu. ”Avsluta åtkomst” stänger den direkt, och deras app talar om det.</p>
+      </div>
+      <p class="muted share-note">Vänner når din server via internet: installationsprogrammet för Windows ordnar det åt dig. <a href="{{root}}guides/remote-access/#friends">Så fungerar delning</a>.</p>
+    </div>
+    <div class="share-shots">
+      <figure class="shot share-shot-owner"><div class="phone"><img src="{{root}}img/screens/share.webp" width="600" height="1300" alt="Dela med vänner: biblioteken att dela och listan över vem som har åtkomst" loading="lazy"></div>
+        <figcaption>Du<span>Välj bibliotek, se vem som har åtkomst</span></figcaption></figure>
+      <figure class="shot share-shot-friend"><div class="phone"><img src="{{root}}img/screens/invite.webp" width="600" height="1300" alt="Inbjudan i en väns mobil med knappen Lägg till i OwnMedia" loading="lazy"></div>
+        <figcaption>Din vän<span>Ett tryck för att lägga till din server</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Kom igång i tre steg</h2>
+      <p>Några minuter på Windows, ungefär en halvtimme på en NAS. En gång.</p>
+    </div>
+    <div class="grid grid-3 steps">
+      <div class="step glass">
+        <div class="step-num">1</div>
+        <h3>Ställ in servern</h3>
+        <p class="muted">På en Windows-dator gör ett installationsprogram allt: Jellyfin, dina mappar, åtkomst från internet. På en NAS eller med Docker: en kort guide.</p>
+        <div class="links"><a href="{{root}}guides/windows/">Windows</a><a href="{{root}}guides/synology/">Synology</a><a href="{{root}}guides/docker/">Docker</a></div>
+      </div>
+      <div class="step glass">
+        <div class="step-num">2</div>
+        <h3>Lägg till den i appen</h3>
+        <p class="muted">Hemma hittar OwnMedia servern i ditt wifi själv. Logga in med namnet och lösenordet du valde vid installationen.</p>
+        <div class="links"><a href="{{root}}download/#android">Skaffa appen</a></div>
+      </div>
+      <div class="step glass">
+        <div class="step-num">3</div>
+        <h3>Bjud in dina nära</h3>
+        <p class="muted">Välj vad du delar och skicka länken. Vänner tittar var de än är; de kan inte radera något eller lämna åtkomsten vidare.</p>
+        <div class="links"><a href="{{root}}guides/remote-access/">Så fungerar delning</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="different">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Vad som är annorlunda</h2>
+      <p>Det finns bra gratis Jellyfin-appar. Här är vad OwnMedia gör på sitt eget sätt, och var den inte är framme än.</p>
+    </div>
+    <div class="diff">
+      <div class="card glass">
+        <ul>
+          <li>{{icon:check}}<div><b>Video och musik tillsammans</b><span>Filmer och serier från Jellyfin, musik från Jellyfin och Navidrome eller vilken Subsonic-server som helst, i en app med en spelare.</span></div></li>
+          <li>{{icon:check}}<div><b>Mobilen gör grovjobbet</b><span>mpv-spelaren spelar originalfilen. En server utan kraftigt grafikkort behöver inte konvertera HEVC eller DTS i farten.</span></div></li>
+          <li>{{icon:check}}<div><b>Serverdelen ingår</b><span>Ett installationsprogram för Windows som ställer in Jellyfin och åtkomst från internet, ett plugin för NAS och Docker, fotobackup och inbjudningar för vänner, gjorda för att fungera tillsammans.</span></div></li>
+          <li>{{icon:check}}<div><b>Gjord för den som inte är administratör</b><span>Inga portar att öppna, ingen reverse proxy, inga konton som vänner måste skapa.</span></div></li>
+        </ul>
+      </div>
+      <div class="card glass">
+        <h3>Inte än</h3>
+        <p>Ingen app för själva tv:n: ”Spela på TV” skickar i stället video från mobilen till en smart-tv (<a href="{{root}}guides/tv/">så här</a>).</p>
+        <p>Plex- och Emby-servrar stöds inte; OwnMedia fungerar med Jellyfin och Navidrome/Subsonic.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>Gratis att titta. Pro för extrafunktionerna.</h2>
+      <p>Att titta och lyssna är gratis för alltid. OwnMedia Pro lägger till det som går utöver din mobil, med ett köp.</p>
+    </div>
+    <div class="card glass compare-card">
+      <table class="compare">
+        <caption class="visually-hidden">Vad OwnMedia gör gratis och vad OwnMedia Pro lägger till</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Funktion</span></th>
+            <th class="plan" scope="col"><span class="plan-name">Gratis</span><span class="plan-price">€0</span><span class="plan-note">för alltid</span></th>
+            <th class="plan plan-pro" scope="col"><span class="plan-badge">30 dagar gratis</span><span class="plan-name">Pro</span><span class="plan-price">{{PRO_PRICE}}</span><span class="plan-note">en gång, inget abonnemang</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Filmer och serier<small>Från Jellyfin, nästan alla filer som de är</small></th><td>{{icon:check}}<span class="visually-hidden">Ingår</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Ingår</span></td></tr>
+          <tr><th scope="row">Musik<small>Jellyfin, Navidrome, Subsonic; låttexter, direktmix</small></th><td>{{icon:check}}<span class="visually-hidden">Ingår</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Ingår</span></td></tr>
+          <tr><th scope="row">Foton från din server</th><td>{{icon:check}}<span class="visually-hidden">Ingår</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Ingår</span></td></tr>
+          <tr><th scope="row">Nedladdningar för offline</th><td>{{icon:check}}<span class="visually-hidden">Ingår</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Ingår</span></td></tr>
+          <tr><th scope="row">Hoppa över intro, en bild vid spolning</th><td>{{icon:check}}<span class="visually-hidden">Ingår</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Ingår</span></td></tr>
+          <tr><th scope="row">Hemma och borta</th><td>{{icon:check}}<span class="visually-hidden">Ingår</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Ingår</span></td></tr>
+          <tr><th scope="row">Dela med vänner<small>Inbjudningslänkar, se vem som har åtkomst</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Ingår inte</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Ingår</span></td></tr>
+          <tr><th scope="row">Fotobackup<small>Nya foton går till din server av sig själva</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Ingår inte</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Ingår</span></td></tr>
+          <tr><th scope="row">Android Auto<small>Din musik på bilens skärm</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Ingår inte</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Ingår</span></td></tr>
+          <tr><th scope="row">Spela på TV<small>Skicka en film till en smart-tv i ditt wifi</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Ingår inte</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Ingår</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="compare-foot">
+      <div class="btn-row">{{APP_BUTTON}}</div>
+      <p class="muted">Pro är gratis i 30 dagar från dagen det går att köpa i appen, sedan ett köp i Google Play, som visar priset i din valuta. Vänner du bjuder in får Pro när du har det.</p>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="section-head center center">
+      <h2>En titt inuti</h2>
+      <p>”Flytande glas”-looken: frostade kort över dina färger, ljust eller mörkt.</p>
+    </div>
+    <div class="gallery">
+      <div class="gallery-track" tabindex="0" aria-label="Skärmbilder, rulla i sidled">
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/home.webp" width="600" height="1300" alt="En servers bibliotek som glasplattor" loading="lazy"></div>
+          <figcaption>Din server<span>Bibliotek som stora glasplattor, miniuppspelaren under</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/library.webp" width="600" height="1300" alt="Ett filmbibliotek som ett rutnät av affischer" loading="lazy"></div>
+          <figcaption>Bibliotek<span>Affischer, sortering och ”Fortsätt titta”</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/movie.webp" width="600" height="1300" alt="Sidan för filmen Sintel med knapparna Spela och Spela på TV" loading="lazy"></div>
+          <figcaption>Filmsida<span>Spela, fortsätt eller skicka till tv:n</span></figcaption></figure>
+        <figure class="shot shot-wide"><div class="phone landscape"><img src="{{root}}img/screens/player.webp" width="1300" height="566" alt="Videospelaren över en solnedgångsscen ur Sintel, med kontroller och undertexter" loading="lazy"></div>
+          <figcaption>Videospelare<span>Gester, ljud- och undertextspår, hastighet, bild-i-bild</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/music.webp" width="600" height="1300" alt="Musikspelaren med ett stort skivomslag" loading="lazy"></div>
+          <figcaption>Musikspelare<span>Svep omslaget, kö, equalizer, insomningstimer</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/photos.webp" width="600" height="1300" alt="Foton från servern i ett rutnät" loading="lazy"></div>
+          <figcaption>Foton<span>Din servers foton i ett rutnät, i helskärm, med zoom</span></figcaption></figure>
+      </div>
+      <div class="gallery-nav" hidden>
+        <button class="glass" type="button" data-dir="prev" aria-label="Visa föregående skärmbilder" data-tip="Visa föregående skärmbilder">{{icon:left}}</button>
+        <button class="glass" type="button" data-dir="next" aria-label="Visa nästa skärmbilder" data-tip="Visa nästa skärmbilder">{{icon:right}}</button>
+      </div>
+      <p class="credits">Skärmbilder på en demoserver med fritt innehåll: <i>Sintel</i>, <i>Big Buck Bunny</i>,
+        <i>Elephants Dream</i>, <i>Tears of Steel</i> och <i>Caminandes</i> © Blender Foundation (CC BY), musik från
+        <i>Tears of Steel</i> © Joram Letwory (CC BY-ND 3.0), foton NASA. <a href="{{root}}legal/#credits">Detaljer</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>Frågor</h2>
+    </div>
+    <div class="faq">
+      <details class="glass">
+        <summary>Behöver jag en egen server?</summary>
+        <div class="answer">
+          <p>Ja. OwnMedia spelar det som finns på din Jellyfin- eller Navidrome-server; den säljer eller strömmar inget eget innehåll. Ingen server än? Vilken Windows-dator som helst som står på kan vara en:
+            <a href="{{root}}guides/windows/">OwnMedias installationsprogram</a> ställer in den med några klick. En NAS fungerar också.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Vad är Jellyfin?</summary>
+        <div class="answer">
+          <p>En gratis mediaserver med öppen källkod. Den sorterar filmerna, serierna, musiken och fotona i dina mappar, hämtar affischer och beskrivningar och levererar dem till appar som OwnMedia. Navidrome är samma idé, bara för musik. OwnMedia är inte gjord av något av projekten.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Behöver jag Tailscale?</summary>
+        <div class="answer">
+          <p>Inte hemma: där pratar mobilen med servern över ditt wifi. För att titta borta kan installationsprogrammet för Windows ställa in Tailscale åt dig (en gratistjänst; du loggar in en gång i webbläsaren). Når du redan din server på annat sätt, med ett VPN eller en egen domän, använder OwnMedia det.
+            <a href="{{root}}guides/remote-access/">Mer om åtkomst när du är borta</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Vad händer med mina data?</summary>
+        <div class="answer">
+          <p>De stannar mellan din mobil och din server. Det finns inget OwnMedia-konto, och appen skickar inget om dig till oss: ingen statistik, inga kraschrapporter, ingen reklam. Appen från den här sidan frågar ownmedia.app en gång om dagen om det finns en ny version; det kan du stänga av. Detaljer i
+            <a href="{{root}}privacy/">integritetspolicyn</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Hur får jag nya versioner?</summary>
+        <div class="answer">
+          <p>Appen säger till när en ny version finns (Inställningar → Uppdateringar). Tryck för att ladda ner den och installera den över den gamla: dina servrar, nedladdningar och inställningar finns kvar. Den senaste versionen finns alltid på
+            <a href="{{root}}download/#android">ownmedia.app/download</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Kan jag titta på tv:n?</summary>
+        <div class="answer">
+          <p>Ja. ”Spela på TV” skickar en film eller ett avsnitt till de flesta smart-tv i ditt wifi (de tar emot video från mobiler via UPnP/DLNA), och mobilen blir fjärrkontroll. Det finns ingen separat app för Android TV eller för tv-apparater från LG eller Samsung. <a href="{{root}}guides/tv/">Så fungerar det</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Vem mer kan se min server?</summary>
+        <div class="answer">
+          <p>Bara de du bjuder in. ”Dela med vänner” i appen gör en inbjudningslänk till de bibliotek du väljer; den fungerar en gång, i 7 dagar. Vännen lägger till din server med ett tryck, utan lösenord, och kan bara titta och lyssna. Under ”Vem har åtkomst” ser du varje väns mobil, när de senast tittade och vad de tittar på nu, och ”Avsluta åtkomst” stänger deras åtkomst direkt.
+            <a href="{{root}}guides/remote-access/#friends">Så fungerar inbjudningar</a>.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+

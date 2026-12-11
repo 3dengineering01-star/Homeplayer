@@ -1,0 +1,64 @@
+title: Laadi alla
+description: Laadi alla OwnMedia Androidile, OwnMedia serveri paigaldusprogramm Windowsile ja lisamooduli kataloog NAS-ile ja Dockerile.
+path: download/
+---
+<div class="page-hero">
+  <div class="wrap">
+    <h1>Laadi alla</h1>
+    <p class="lead">Rakendus sinu telefonile ja serveripool sinu arvutile või NAS-ile.</p>
+  </div>
+</div>
+
+<section class="dl">
+  <div class="wrap">
+    <div class="grid grid-3">
+      <article class="dl-card glass" id="android">
+        <div class="icon i-orange">{{icon:phone}}</div>
+        <h2 class="h3">Androidi rakendus</h2>
+        <p class="muted">{{ANDROID_STATE}}</p>
+        <ul>
+          <li>Android 7 ja uuem</li>
+          <li>Jellyfin ja Navidrome / Subsonic</li>
+          <li>{{PLAY_LINE}}</li>
+        </ul>
+        {{APK_META}}
+        <p class="dl-note">Android Auto näitab failist paigaldatud rakendust alles pärast seda, kui lülitad sisse valiku
+          <i>Tundmatud allikad</i> Android Auto arendaja seadetes.</p>
+        <div class="btn-row">{{APP_BUTTON}}<a class="btn btn-glass" href="{{root}}#whats-new">Mis on uut</a></div>
+      </article>
+
+      <article class="dl-card glass" id="windows">
+        <div class="icon i-cyan">{{icon:windows}}</div>
+        <h2 class="h3">Server Windowsile</h2>
+        <p class="muted"><b>OwnMediaSetup.exe</b> paigaldab Jellyfini, lisab sinu kaustad, paneb OwnMedia lisamooduli ja soovi korral avab serveri internetile. Lõpus näitab see QR-koodi sinu telefonile.</p>
+        <ul>
+          <li>Windows 10 või 11, 64-bit</li>
+          <li>Administraatori õigused, internet paigaldamise ajal</li>
+          <li>Jellyfin juba olemas? Lisatakse ainult lisamoodul</li>
+        </ul>
+        {{INSTALLER_META}}
+        <div class="btn-row">{{INSTALLER_BUTTON}}<a class="btn btn-glass" href="{{root}}guides/windows/">Loe juhendit</a></div>
+      </article>
+
+      <article class="dl-card glass" id="nas">
+        <div class="icon i-violet">{{icon:nas}}</div>
+        <h2 class="h3">NAS ja Docker</h2>
+        <p class="muted">Käivita Jellyfin 12.1 või uuem konteineris ja lisa siis Jellyfinis OwnMedia lisamooduli kataloog: Dashboard → Plugins → Manage Repositories → +.</p>
+        <div class="copy">
+          <code id="catalog">{{CATALOG_URL}}</code>
+          <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Kopeeri</button>
+        </div>
+        <div class="btn-row"><a class="btn btn-glass" href="{{root}}guides/synology/">Loe Synology juhendit</a><a class="btn btn-glass" href="{{root}}guides/docker/">Loe Dockeri juhendit</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <div class="card glass">
+      <h2 class="h3">Mida lisamoodul teeb</h2>
+      <p>„Homeplay Backup“ on OwnMedia serveripool: see võtab telefonidest vastu fotode varunduse, teeb sõpradele kutselinke ja näitab QR-koodiga lehte telefoni ühendamiseks. Selle kood on avatud, GPL-litsentsiga (<a href="{{SOURCE_URL}}" rel="noopener">lähtekood</a>). Uued versioonid ilmuvad Jellyfini ise, jaotisse Plugins.</p>
+    </div>
+  </div>
+</section>

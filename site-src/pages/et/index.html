@@ -1,0 +1,336 @@
+title: OwnMedia — Jellyfini ja Navidrome'i mängija Androidile
+description: Androidi rakendus Jellyfinile ja Navidrome'ile. Esitab peaaegu iga faili sellisena, nagu see on, töötab kodust eemal ilma ruuteri seadeteta ja varundab sinu fotod sinu serverisse. Kontot pole, reklaame pole, jälgimist pole.
+path:
+---
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="eyebrow"><span class="dot"></span>Versioon {{APP_VERSION}} Androidile</span>
+      <h1>Sinu filmid ja muusika.<br>Sinu server. Üks&nbsp;rakendus.</h1>
+      <p class="lead">OwnMedia esitab filme, sarju, muusikat ja fotosid sinu enda Jellyfini või Navidrome'i serverist. Peaaegu iga fail mängib nii, nagu see on, kodus ja mujal, ning midagi ei saadeta kuhugi mujale.</p>
+      <div class="btn-row">
+        {{APP_BUTTON}}
+        <a class="btn btn-glass" href="{{root}}guides/">{{icon:nas}} Seadista oma server</a>
+      </div>
+      {{APK_NOTE}}
+      <ul class="hero-points">
+        <li>{{icon:check-circle}} Kontot pole</li>
+        <li>{{icon:check-circle}} Reklaame pole</li>
+        <li>{{icon:check-circle}} Jälgimist pole</li>
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <div class="float-chip glass chip-a"><span class="ic i-orange">{{icon:play}}</span><span>Esitab iga faili<small>MKV, HEVC, DTS, ASS</small></span></div>
+      <div class="phone">
+        <img src="{{root}}img/screens/home.webp" width="600" height="1300" alt="OwnMedia: koduserveri kogud klaasplaatidena koos minimängijaga" fetchpriority="high">
+      </div>
+      <div class="float-chip glass chip-b"><span class="ic i-cyan">{{icon:music}}</span><span>Laulusõnad, kiirmiks<small>pausideta, FLAC 24-bit</small></span></div>
+      <div class="float-chip glass chip-c"><span class="ic i-violet">{{icon:users}}</span><span>Jaga perega<small>üks link, parooli pole</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Kõik sinu serverist, taskus</h2>
+      <p>Filmid ja sarjad Jellyfinist, muusika Jellyfinist või Navidrome'ist, fotod mõlemas suunas. Üks rakendus kahe-kolme asemel.</p>
+    </div>
+    <div class="grid grid-features">
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:music}}</div>
+        <h3>Muusika nii, nagu peab</h3>
+        <p>Muusikale oma avaleht: hiljuti lisatud, hiljuti mängitud, enim mängitud ja lemmikud. Kiirmiks mängib lugusid, mis sarnanevad sinu lemmikuga. Sõnad liiguvad looga kaasa, rida rea haaval. Albumid mängivad pausideta ja näed päris vormingut: FLAC · 24-bit · 96 kHz. Järjekord on alles ka pärast taaskäivitust.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:film}}</div>
+        <h3>Esitab iga faili</h3>
+        <p>Ehitatud mpv peale: MKV, HEVC, AV1, DTS, Dolby, FLAC ja kujundatud ASS-subtiitrid sellisena, nagu need on, ootamata, et server need ümber teisendaks.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:signal}}</div>
+        <h3>Mängib ka nõrga leviga</h3>
+        <p>Kuulamise ajal salvestatakse järgmised lood telefoni, nii et muusika jätkub tunnelites, liftides ja rongis. Mobiilses andmesides vali 320, 192 või 128 kbit/s ja säästa andmemahtu.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:users}}</div>
+        <h3><a class="card-anchor" href="#share">Jaga sõpradega</a></h3>
+        <p>Saada link. Su sõber hangib rakenduse ja liitub sinu serveriga ühe puudutusega — parooli ega seadistamist pole vaja. Näed, kes mida vaatab, ja lõpetad ligipääsu ühe nupuga.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:photo}}</div>
+        <h3>Sinu fotod sinu serveris</h3>
+        <p>Uued fotod ja videod jõuavad sinu enda serverisse mõni sekund pärast pildistamist. Pilve pole, kuutasu pole.</p>
+      </article>
+      <article class="card glass" id="car">
+        <div class="icon i-orange">{{icon:car}}</div>
+        <h3>Teleris ja autos</h3>
+        <p>Esita teleris kodu Wi-Fi kaudu (<a href="{{root}}guides/tv/">kuidas</a>). Android Auto sinu muusika ja häälotsinguga.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:globe}}</div>
+        <h3>Kodust eemal</h3>
+        <p>Windowsi paigaldusprogramm avab sinu serveri internetile Tailscale'i kaudu, ilma ruuteri seadeteta. Eelistad oma VPN-i? See töötab ka.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:download}}</div>
+        <h3>Allalaadimised võrguühenduseta kasutamiseks</h3>
+        <p>Film, terve hooaeg või album lennukisse. Koht, kus pooleli jäid, jõuab serverisse, kui oled jälle võrgus.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:shield}}</div>
+        <h3>Ilma konksudeta</h3>
+        <p>Kontot pole, reklaame pole, statistikat pole. Rakendus suhtleb sinu serveritega. Kaks väikest erandit, mõlemad kergesti välja lülitatavad: laulusõnad LRCLIB-ist ja igapäevane pilk ownmedia.app lehele uue versiooni järele.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="try" class="try">
+  <div class="wrap try-grid">
+    <div class="try-text">
+      <span class="eyebrow"><span class="dot"></span>Otsedemo</span>
+      <h2>Proovi kohe siin</h2>
+      <p class="lead">See on OwnMedia demoserveris vabade filmidega. Puuduta ekraani: see töötab nagu rakendus sinu telefonis.</p>
+      <ul class="try-list">
+        <li><button class="glass" type="button" data-demo-go="movies">{{icon:film}}<span>Ava filmid<small>Postrid Jellyfini kogust</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="player">{{icon:play}}<span>Jäta sissejuhatus vahele<small>Sintel algab ekraanil nupuga „Jäta sissejuhatus vahele“</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="seek">{{icon:sliders}}<span>Vaata, kuhu jõuad<small>Lohista riba: pilt näitab hetke</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="music">{{icon:music}}<span>Mängi albumit<small>Muusikamängija, nagu telefonis</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="photos">{{icon:photo}}<span>Vaata fotosid<small>Sinu serveri fotod ruudustikus</small></span></button></li>
+      </ul>
+      <p class="muted try-note">Siin ei mängi midagi: need on rakenduse ekraanid Blender Foundationi vabade filmidega. <a href="{{root}}legal/#credits">Autorid</a>.</p>
+    </div>
+    {{DEMO}}
+  </div>
+</section>
+
+<section id="whats-new">
+  <div class="wrap whatsnew">
+    <div class="card glass whatsnew-text">
+      <span class="eyebrow"><span class="dot"></span>Versioonid 0.3.16 kuni 0.3.21</span>
+      <h2>Mis on uut</h2>
+      <ul class="whatsnew-list">
+        <li>Nupud „Jäta sissejuhatus vahele“ ja „Jäta tiitrid vahele“ videomängijas ning pilt kohast, kuhu kerid, riba kohal ja külgsuunas pühkides. Mõlemad teeb Jellyfin: pildid, kui kogu jaoks on „trickplay“ sees, sissejuhatuse ja tiitrid lisamooduliga nagu Intro Skipper.</li>
+        <li>Korralda serveri avalehel kogud: lohista need oma järjekorda ja peida need, mida sa ei kasuta (⋮ → Korralda kogusid).</li>
+        <li>Vanade MP3-siltide rikutud nimed („Êèíî“ „Кино“ asemel) paistavad õigesti ning albumiesitajata kogumik jääb üheks albumiks.</li>
+        <li>Albumikaaned on jälle näha (0.3.19 kaotas need) ja jäävad telefoni ühest käivitusest teiseni.</li>
+        <li>Vaatamine ja kuulamine on alatiseks tasuta. OwnMedia Pro lisab jagamise sõpradega, fotode varunduse, Android Auto ja teleris esitamise: kuu aega tasuta alates päevast, mil seda saab rakenduses osta, seejärel üks ost Google Plays, mitte tellimus. Sõbrad, keda kutsud, saavad Pro, kui see on sinul olemas.</li>
+        <li>Suured muusikakogud avanevad kiiresti: loend hoitakse telefonis ja see on kohe näha, ka pärast rakenduse sulgemist.</li>
+        <li>Lennukirežiimis avanevad Allalaadimised kohe ja kaaned hoitakse telefonis.</li>
+        <li>Teata probleemist, seadetes: e-kiri meile rakenduse versiooniga, mida näed enne saatmist.</li>
+        <li>Kutsed ühe puudutusega: sõber hangib rakenduse ownmedia.app lehelt ja see avab sinu kutse ise.</li>
+        <li>Jaga sõpradega: uus kutse näitab kohe oma linki, saatmiseks valmis.</li>
+        <li>Google Play versioon paigaldub selle saidi versiooni peale; sinu serverid ja seaded jäävad alles.</li>
+        <li>Varem, versioonides 0.3.14 ja 0.3.15: muusika avaleht, kiirmiks, sünkroonitud laulusõnad, pausideta albumid, levita kohtade jaoks ette salvestatud lood ja andmesäästja mobiilse andmeside jaoks.</li>
+      </ul>
+      <div class="btn-row">{{APP_BUTTON}}</div>
+    </div>
+    <div class="whatsnew-shots">{{shot:music-home|The music Home tab with recently added, recently played and favorites|Music home|Recently added, played, favorites}}{{shot:lyrics|The music player with synced lyrics and FLAC 24-bit 96 kHz under the seek bar|Lyrics|Line by line, with the real format}}</div>
+  </div>
+</section>
+
+<section id="share" class="share">
+  <div class="wrap share-grid">
+    <div class="share-text">
+      <h2>Jaga oma serverit pere ja sõpradega</h2>
+      <p class="lead">Vanemad teises linnas, sõber teises linna otsas: saada neile link ning sinu filmid ja muusika on nende telefonis. Kontosid pole vaja luua ega paroole selgitada.</p>
+      <ol class="share-steps">
+        <li><b>Vali, mida jagada.</b> Vali kogud. Sinu fotod jäävad privaatseks, kui sa neid ei lisa.</li>
+        <li><b>Saada link</b> mis tahes sõnumirakendusega. See töötab ühe korra, ühele inimesele, 7 päeva.</li>
+        <li><b>Nad puudutavad nuppu „Lisa OwnMediasse“.</b> Nime pole, parooli pole. Nad saavad vaadata ja kuulata, kuid ei saa midagi kustutada ega ligipääsu edasi anda.</li>
+      </ol>
+      <div class="share-control">
+        <h3>Kontroll jääb sinule</h3>
+        <p>„Kellel on ligipääs“ näitab iga inimese telefoni, millal ta viimati vaatas ja mis praegu mängib. „Lõpeta ligipääs“ sulgeb selle kohe ja tema rakendus annab sellest teada.</p>
+      </div>
+      <p class="muted share-note">Sõbrad jõuavad sinu serverini interneti kaudu: Windowsi paigaldusprogramm seadistab selle sinu eest. <a href="{{root}}guides/remote-access/#friends">Kuidas jagamine töötab</a>.</p>
+    </div>
+    <div class="share-shots">
+      <figure class="shot share-shot-owner"><div class="phone"><img src="{{root}}img/screens/share.webp" width="600" height="1300" alt="Jaga sõpradega: jagatavad kogud ja nimekiri neist, kellel on ligipääs" loading="lazy"></div>
+        <figcaption>Sina<span>Vali kogud, vaata, kellel on ligipääs</span></figcaption></figure>
+      <figure class="shot share-shot-friend"><div class="phone"><img src="{{root}}img/screens/invite.webp" width="600" height="1300" alt="Kutse sõbra telefonis nupuga Lisa OwnMediasse" loading="lazy"></div>
+        <figcaption>Sinu sõber<span>Üks puudutus sinu serveri lisamiseks</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Alusta kolme sammuga</h2>
+      <p>Paar minutit Windowsis, umbes pool tundi NAS-is. Üks kord.</p>
+    </div>
+    <div class="grid grid-3 steps">
+      <div class="step glass">
+        <div class="step-num">1</div>
+        <h3>Seadista server</h3>
+        <p class="muted">Windowsi arvutis teeb kõik üks paigaldusprogramm: Jellyfin, sinu kaustad, ligipääs internetist. NAS-is või Dockeriga lühike juhend.</p>
+        <div class="links"><a href="{{root}}guides/windows/">Windows</a><a href="{{root}}guides/synology/">Synology</a><a href="{{root}}guides/docker/">Docker</a></div>
+      </div>
+      <div class="step glass">
+        <div class="step-num">2</div>
+        <h3>Lisa see rakenduses</h3>
+        <p class="muted">Kodus leiab OwnMedia serveri sinu Wi-Fi-võrgust ise. Logi sisse nime ja parooliga, mille valisid paigaldamisel.</p>
+        <div class="links"><a href="{{root}}download/#android">Hangi rakendus</a></div>
+      </div>
+      <div class="step glass">
+        <div class="step-num">3</div>
+        <h3>Kutsu oma inimesed</h3>
+        <p class="muted">Vali, mida jagada, ja saada link. Sõbrad vaatavad kust tahes; nad ei saa midagi kustutada ega ligipääsu edasi anda.</p>
+        <div class="links"><a href="{{root}}guides/remote-access/">Kuidas jagamine töötab</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="different">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Mille poolest see erineb</h2>
+      <p>Häid tasuta Jellyfini rakendusi on olemas. Siin on see, mida OwnMedia teeb omamoodi, ja see, kuhu ta veel jõudnud pole.</p>
+    </div>
+    <div class="diff">
+      <div class="card glass">
+        <ul>
+          <li>{{icon:check}}<div><b>Video ja muusika koos</b><span>Jellyfini filmid ja sarjad, Jellyfini muusika ja Navidrome või mis tahes Subsonicu server ühes rakenduses ühe mängijaga.</span></div></li>
+          <li>{{icon:check}}<div><b>Rasket tööd teeb telefon</b><span>mpv-mängija esitab originaalfaili. Võimsa graafikakaardita serverilt ei nõuta HEVC või DTS-i teisendamist lennult.</span></div></li>
+          <li>{{icon:check}}<div><b>Serveripool on kaasas</b><span>Windowsi paigaldusprogramm, mis seadistab Jellyfini ja ligipääsu internetist, lisamoodul NAS-ile ja Dockerile, fotode varundus ja kutsed sõpradele, tehtud koos töötama.</span></div></li>
+          <li>{{icon:check}}<div><b>Tehtud neile, kes pole administraatorid</b><span>Porte pole vaja avada, reverse proxyt pole vaja, sõbrad ei pea kontosid looma.</span></div></li>
+        </ul>
+      </div>
+      <div class="card glass">
+        <h3>Veel mitte</h3>
+        <p>Telerile endale rakendust pole: „Esita teleris“ saadab hoopis video telefonist nutitelerisse (<a href="{{root}}guides/tv/">kuidas</a>).</p>
+        <p>Plexi ja Emby servereid ei toetata; OwnMedia töötab Jellyfini ja Navidrome'i/Subsonicuga.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>Vaatamine tasuta. Pro lisade jaoks.</h2>
+      <p>Vaatamine ja kuulamine on alatiseks tasuta. OwnMedia Pro lisab ühe ostuga selle, mis läheb sinu telefonist kaugemale.</p>
+    </div>
+    <div class="card glass compare-card">
+      <table class="compare">
+        <caption class="visually-hidden">Mida OwnMedia teeb tasuta ja mida OwnMedia Pro lisab</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Võimalus</span></th>
+            <th class="plan" scope="col"><span class="plan-name">Tasuta</span><span class="plan-price">€0</span><span class="plan-note">alatiseks</span></th>
+            <th class="plan plan-pro" scope="col"><span class="plan-badge">30 päeva tasuta</span><span class="plan-name">Pro</span><span class="plan-price">{{PRO_PRICE}}</span><span class="plan-note">üks kord, mitte tellimus</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Filmid ja sarjad<small>Jellyfinist, peaaegu iga fail sellisena, nagu see on</small></th><td>{{icon:check}}<span class="visually-hidden">Olemas</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Olemas</span></td></tr>
+          <tr><th scope="row">Muusika<small>Jellyfin, Navidrome, Subsonic; laulusõnad, kiirmiks</small></th><td>{{icon:check}}<span class="visually-hidden">Olemas</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Olemas</span></td></tr>
+          <tr><th scope="row">Fotod sinu serverist</th><td>{{icon:check}}<span class="visually-hidden">Olemas</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Olemas</span></td></tr>
+          <tr><th scope="row">Allalaadimised võrguühenduseta kasutamiseks</th><td>{{icon:check}}<span class="visually-hidden">Olemas</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Olemas</span></td></tr>
+          <tr><th scope="row">Sissejuhatuse vahelejätmine, pilt kerimisel</th><td>{{icon:check}}<span class="visually-hidden">Olemas</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Olemas</span></td></tr>
+          <tr><th scope="row">Kodus ja mujal</th><td>{{icon:check}}<span class="visually-hidden">Olemas</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Olemas</span></td></tr>
+          <tr><th scope="row">Jaga sõpradega<small>Kutselingid, näed, kellel on ligipääs</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Pole</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Olemas</span></td></tr>
+          <tr><th scope="row">Fotode varundus<small>Uued fotod lähevad ise sinu serverisse</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Pole</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Olemas</span></td></tr>
+          <tr><th scope="row">Android Auto<small>Sinu muusika auto ekraanil</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Pole</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Olemas</span></td></tr>
+          <tr><th scope="row">Esita teleris<small>Saada film oma Wi-Fi-võrgu nutitelerisse</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Pole</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Olemas</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="compare-foot">
+      <div class="btn-row">{{APP_BUTTON}}</div>
+      <p class="muted">Pro on tasuta 30 päeva alates päevast, mil seda saab rakenduses osta, seejärel üks ost Google Plays, mis näitab hinda sinu valuutas. Sõbrad, keda kutsud, saavad Pro, kui see on sinul olemas.</p>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="section-head center center">
+      <h2>Pilk sisse</h2>
+      <p>„Vedela klaasi“ välimus: mattklaasist kaardid sinu värvide kohal, hele või tume.</p>
+    </div>
+    <div class="gallery">
+      <div class="gallery-track" tabindex="0" aria-label="Ekraanipildid, keri külgsuunas">
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/home.webp" width="600" height="1300" alt="Serveri kogud klaasplaatidena" loading="lazy"></div>
+          <figcaption>Sinu server<span>Kogud suurte klaasplaatidena, all minimängija</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/library.webp" width="600" height="1300" alt="Filmikogu postrite ruudustikuna" loading="lazy"></div>
+          <figcaption>Kogud<span>Postrid, sortimine ja „Jätka vaatamist“</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/movie.webp" width="600" height="1300" alt="Filmi Sintel leht nuppudega Esita ja Esita teleris" loading="lazy"></div>
+          <figcaption>Filmi leht<span>Esita, jätka või saada telerisse</span></figcaption></figure>
+        <figure class="shot shot-wide"><div class="phone landscape"><img src="{{root}}img/screens/player.webp" width="1300" height="566" alt="Videomängija Sinteli päikeseloojangu stseeni kohal, nuppude ja subtiitritega" loading="lazy"></div>
+          <figcaption>Videomängija<span>Žestid, heli- ja subtiitrirajad, kiirus, pilt pildis</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/music.webp" width="600" height="1300" alt="Muusikamängija suure albumikaanega" loading="lazy"></div>
+          <figcaption>Muusikamängija<span>Libista kaant, järjekord, ekvalaiser, unetaimer</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/photos.webp" width="600" height="1300" alt="Fotod serverist ruudustikus" loading="lazy"></div>
+          <figcaption>Fotod<span>Sinu serveri fotod ruudustikus, täisekraanil, suumiga</span></figcaption></figure>
+      </div>
+      <div class="gallery-nav" hidden>
+        <button class="glass" type="button" data-dir="prev" aria-label="Näita eelmisi ekraanipilte" data-tip="Näita eelmisi ekraanipilte">{{icon:left}}</button>
+        <button class="glass" type="button" data-dir="next" aria-label="Näita järgmisi ekraanipilte" data-tip="Näita järgmisi ekraanipilte">{{icon:right}}</button>
+      </div>
+      <p class="credits">Ekraanipildid demoserverist vaba sisuga: <i>Sintel</i>, <i>Big Buck Bunny</i>,
+        <i>Elephants Dream</i>, <i>Tears of Steel</i> ja <i>Caminandes</i> © Blender Foundation (CC BY), muusika filmist
+        <i>Tears of Steel</i> © Joram Letwory (CC BY-ND 3.0), fotod NASA. <a href="{{root}}legal/#credits">Üksikasjad</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>Küsimused</h2>
+    </div>
+    <div class="faq">
+      <details class="glass">
+        <summary>Kas mul on vaja oma serverit?</summary>
+        <div class="answer">
+          <p>Jah. OwnMedia esitab seda, mis on sinu Jellyfini või Navidrome'i serveris; see ei müü ega edasta oma sisu. Serverit veel pole? Selleks sobib iga Windowsi arvuti, mis jääb sisse:
+            <a href="{{root}}guides/windows/">OwnMedia paigaldusprogramm</a> seadistab selle paari klõpsuga. Sobib ka NAS.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Mis on Jellyfin?</summary>
+        <div class="answer">
+          <p>Tasuta avatud lähtekoodiga meediaserver. See sorteerib sinu kaustades olevad filmid, sarjad, muusika ja fotod, toob postrid ja kirjeldused ning pakub neid rakendustele nagu OwnMedia. Navidrome on sama mõte, ainult muusika jaoks. OwnMediat ei tee kumbki projekt.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Kas mul on vaja Tailscale'i?</summary>
+        <div class="answer">
+          <p>Kodus mitte: seal suhtleb telefon serveriga sinu Wi-Fi kaudu. Kodust eemal vaatamiseks saab Windowsi paigaldusprogramm Tailscale'i sinu eest seadistada (tasuta teenus; logid korra brauseris sisse). Kui jõuad oma serverini juba muul viisil, VPN-i või oma domeeniga, kasutab OwnMedia seda.
+            <a href="{{root}}guides/remote-access/">Lähemalt ligipääsust kodust eemal</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Mis juhtub minu andmetega?</summary>
+        <div class="answer">
+          <p>Need jäävad sinu telefoni ja serveri vahele. OwnMedia kontot pole ja rakendus ei saada meile sinu kohta midagi: ei statistikat, ei krahhiraporteid, ei reklaame. Selle saidi rakendus küsib ownmedia.app lehelt kord päevas, kas on uus versioon; selle saab välja lülitada. Üksikasjad:
+            <a href="{{root}}privacy/">privaatsuspoliitika</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Kuidas ma uued versioonid saan?</summary>
+        <div class="answer">
+          <p>Rakendus annab teada, kui uus versioon on väljas (Seaded → Uuendused). Puuduta, et see alla laadida ja vana peale paigaldada: sinu serverid, allalaadimised ja seaded jäävad alles. Uusim versioon on alati aadressil
+            <a href="{{root}}download/#android">ownmedia.app/download</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Kas saan teleris vaadata?</summary>
+        <div class="answer">
+          <p>Jah. „Esita teleris“ saadab filmi või osa enamikku sinu Wi-Fi-võrgu nutiteleritest (need võtavad telefonidest videot vastu UPnP/DLNA kaudu) ja telefon muutub puldiks. Eraldi rakendust Android TV-le ega LG ja Samsungi teleritele pole. <a href="{{root}}guides/tv/">Kuidas see töötab</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Kes veel minu serverit näeb?</summary>
+        <div class="answer">
+          <p>Ainult need, keda sa kutsud. „Jaga sõpradega“ rakenduses teeb kutselingi sinu valitud kogudele; see töötab ühe korra, 7 päeva. Sõber lisab sinu serveri ühe puudutusega, ilma paroolita, ning saab ainult vaadata ja kuulata. Jaotises „Kellel on ligipääs“ näed iga sõbra telefoni, millal ta viimati vaatas ja mida ta praegu vaatab, ning „Lõpeta ligipääs“ sulgeb tema ligipääsu kohe.
+            <a href="{{root}}guides/remote-access/#friends">Kuidas kutsed töötavad</a>.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+

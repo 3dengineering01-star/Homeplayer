@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
+<title>Οδηγοί — OwnMedia</title>
+<meta name="description" content="Πώς να ρυθμίσετε έναν server για το OwnMedia σε Windows, Synology ή Docker, και πώς να βλέπετε εκτός σπιτιού και να προσκαλείτε φίλους.">
+<link rel="canonical" href="https://ownmedia.app/el/guides/">
+<link rel="alternate" hreflang="en" href="https://ownmedia.app/guides/">
+<link rel="alternate" hreflang="de" href="https://ownmedia.app/de/guides/">
+<link rel="alternate" hreflang="fr" href="https://ownmedia.app/fr/guides/">
+<link rel="alternate" hreflang="es" href="https://ownmedia.app/es/guides/">
+<link rel="alternate" hreflang="it" href="https://ownmedia.app/it/guides/">
+<link rel="alternate" hreflang="pt" href="https://ownmedia.app/pt/guides/">
+<link rel="alternate" hreflang="nl" href="https://ownmedia.app/nl/guides/">
+<link rel="alternate" hreflang="da" href="https://ownmedia.app/da/guides/">
+<link rel="alternate" hreflang="sv" href="https://ownmedia.app/sv/guides/">
+<link rel="alternate" hreflang="nb" href="https://ownmedia.app/nb/guides/">
+<link rel="alternate" hreflang="fi" href="https://ownmedia.app/fi/guides/">
+<link rel="alternate" hreflang="et" href="https://ownmedia.app/et/guides/">
+<link rel="alternate" hreflang="lv" href="https://ownmedia.app/lv/guides/">
+<link rel="alternate" hreflang="lt" href="https://ownmedia.app/lt/guides/">
+<link rel="alternate" hreflang="pl" href="https://ownmedia.app/pl/guides/">
+<link rel="alternate" hreflang="cs" href="https://ownmedia.app/cs/guides/">
+<link rel="alternate" hreflang="el" href="https://ownmedia.app/el/guides/">
+<link rel="alternate" hreflang="ru" href="https://ownmedia.app/ru/guides/">
+<link rel="alternate" hreflang="be" href="https://ownmedia.app/be/guides/">
+<link rel="alternate" hreflang="x-default" href="https://ownmedia.app/guides/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OwnMedia">
+<meta property="og:locale" content="el_GR">
+<meta property="og:title" content="Οδηγοί — OwnMedia">
+<meta property="og:description" content="Πώς να ρυθμίσετε έναν server για το OwnMedia σε Windows, Synology ή Docker, και πώς να βλέπετε εκτός σπιτιού και να προσκαλείτε φίλους.">
+<meta property="og:url" content="https://ownmedia.app/el/guides/">
+<meta property="og:image" content="https://ownmedia.app/img/og-image.jpg?v=bcb906ff">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OwnMedia: ταινίες, μουσική και φωτογραφίες από τον δικό σας διακομιστή">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080a0f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../img/favicon-32.png?v=670ec50d" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png?v=71be1fb5">
+<link rel="preload" href="../../fonts/bricolage-grotesque-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css?v=3645ff86">
+<script src="../../js/site.js?v=3645ff86" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../el/" aria-label="Αρχική OwnMedia">
+      <img src="../../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="">OwnMedia
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../el/download/">Λήψη</a>
+      <a href="../../el/guides/" aria-current="page">Οδηγοί</a>
+      <a href="../../privacy/">Απόρρητο</a>
+      <a href="../../el/support/">Υποστήριξη</a>
+      <details class="lang">
+        <summary aria-label="Γλώσσα: Ελληνικά"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>EL</span></summary>
+        <div class="lang-panel"><a href="../../guides/" hreflang="en" lang="en">English</a><a href="../../de/guides/" hreflang="de" lang="de">Deutsch</a><a href="../../fr/guides/" hreflang="fr" lang="fr">Français</a><a href="../../es/guides/" hreflang="es" lang="es">Español</a><a href="../../it/guides/" hreflang="it" lang="it">Italiano</a><a href="../../pt/guides/" hreflang="pt" lang="pt">Português</a><a href="../../nl/guides/" hreflang="nl" lang="nl">Nederlands</a><a href="../../da/guides/" hreflang="da" lang="da">Dansk</a><a href="../../sv/guides/" hreflang="sv" lang="sv">Svenska</a><a href="../../nb/guides/" hreflang="nb" lang="nb">Norsk</a><a href="../../fi/guides/" hreflang="fi" lang="fi">Suomi</a><a href="../../et/guides/" hreflang="et" lang="et">Eesti</a><a href="../../lv/guides/" hreflang="lv" lang="lv">Latviešu</a><a href="../../lt/guides/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../pl/guides/" hreflang="pl" lang="pl">Polski</a><a href="../../cs/guides/" hreflang="cs" lang="cs">Čeština</a><a href="../../el/guides/" hreflang="el" lang="el" aria-current="true">Ελληνικά</a><a href="../../ru/guides/" hreflang="ru" lang="ru">Русский</a><a href="../../be/guides/" hreflang="be" lang="be">Беларуская</a></div>
+      </details>
+      <a class="btn btn-small" href="../../el/download/#android">Λήψη εφαρμογής</a>
+    </nav>
+    <details class="menu">
+      <summary class="tip-below" aria-label="Άνοιγμα μενού" data-tip="Άνοιγμα μενού"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav class="menu-panel" aria-label="Main">
+        <a href="../../el/">Αρχική</a>
+        <a href="../../el/download/">Λήψη</a>
+      <a href="../../el/guides/" aria-current="page">Οδηγοί</a>
+      <a href="../../privacy/">Απόρρητο</a>
+      <a href="../../el/support/">Υποστήριξη</a>
+        <a class="btn" href="../../el/download/#android">Λήψη εφαρμογής</a>
+        <div class="menu-langs"><a href="../../guides/" hreflang="en" lang="en">English</a><a href="../../de/guides/" hreflang="de" lang="de">Deutsch</a><a href="../../fr/guides/" hreflang="fr" lang="fr">Français</a><a href="../../es/guides/" hreflang="es" lang="es">Español</a><a href="../../it/guides/" hreflang="it" lang="it">Italiano</a><a href="../../pt/guides/" hreflang="pt" lang="pt">Português</a><a href="../../nl/guides/" hreflang="nl" lang="nl">Nederlands</a><a href="../../da/guides/" hreflang="da" lang="da">Dansk</a><a href="../../sv/guides/" hreflang="sv" lang="sv">Svenska</a><a href="../../nb/guides/" hreflang="nb" lang="nb">Norsk</a><a href="../../fi/guides/" hreflang="fi" lang="fi">Suomi</a><a href="../../et/guides/" hreflang="et" lang="et">Eesti</a><a href="../../lv/guides/" hreflang="lv" lang="lv">Latviešu</a><a href="../../lt/guides/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../pl/guides/" hreflang="pl" lang="pl">Polski</a><a href="../../cs/guides/" hreflang="cs" lang="cs">Čeština</a><a href="../../el/guides/" hreflang="el" lang="el" aria-current="true">Ελληνικά</a><a href="../../ru/guides/" hreflang="ru" lang="ru">Русский</a><a href="../../be/guides/" hreflang="be" lang="be">Беларуская</a></div>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+<div class="page-hero">
+  <div class="wrap">
+    <h1>Οδηγοί</h1>
+    <p class="lead">Ρυθμίστε τον server μία φορά και μετά όλα γίνονται στην εφαρμογή. Διαλέξτε πού βρίσκονται οι ταινίες και η μουσική σας.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="grid grid-2">
+      <a class="card glass card-link" href="../../guides/windows/">
+        <div class="icon i-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5.5 10.5 4.5v7H3zM12.5 4.2 21 3v8.5h-8.5zM3 12.5h7.5v7L3 18.5zM12.5 12.5H21V21l-8.5-1.2z"/></svg></div>
+        <h2 class="h3">Υπολογιστής με Windows</h2>
+        <p>Ένα πρόγραμμα εγκατάστασης: Jellyfin, οι φάκελοί σας, πρόσβαση από το internet και κωδικός QR για το τηλέφωνο. Η πιο γρήγορη αρχή.</p>
+      </a>
+      <a class="card glass card-link" href="../../guides/synology/">
+        <div class="icon i-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 11h8"/><circle cx="12" cy="16.5" r="1.5"/></svg></div>
+        <h2 class="h3">Synology NAS</h2>
+        <p>Jellyfin στο Container Manager, το πρόσθετο OwnMedia από τον κατάλογο, Tailscale για το internet. Περίπου μισή ώρα.</p>
+      </a>
+      <a class="card glass card-link" href="../../guides/docker/">
+        <div class="icon i-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/></svg></div>
+        <h2 class="h3">Docker σε Linux ή άλλο NAS</h2>
+        <p>Το ίδιο αρχείο compose και ο ίδιος κατάλογος προσθέτων, για κάθε μηχάνημα που τρέχει Docker.</p>
+      </a>
+      <a class="card glass card-link" href="../../guides/tv/">
+        <div class="icon i-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h2 class="h3">Δείτε στην τηλεόραση</h2>
+        <p>Στείλτε μια ταινία από το τηλέφωνο σε smart TV στο Wi-Fi σας και χρησιμοποιήστε το τηλέφωνο ως τηλεχειριστήριο.</p>
+      </a>
+      <a class="card glass card-link" href="../../guides/remote-access/">
+        <div class="icon i-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+        <h2 class="h3">Εκτός σπιτιού και φίλοι</h2>
+        <p>Πώς το OwnMedia φτάνει στον server σας μέσω internet, πώς να γίνει πιο γρήγορο, πώς λειτουργούν οι προσκλήσεις για φίλους και πώς να κλείσετε την πρόσβαση κάποιου.</p>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../el/"><img src="../../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="" loading="lazy">OwnMedia</a>
+        <p>Ταινίες, σειρές, μουσική και φωτογραφίες από τον δικό σας διακομιστή, στο κινητό σας Android.</p>
+      </div>
+      <div>
+        <h2>Εφαρμογή</h2>
+        <ul>
+          <li><a href="../../el/#features">Δυνατότητες</a></li>
+          <li><a href="../../el/#whats-new">Τι νέο υπάρχει</a></li>
+          <li><a href="../../el/#share">Κοινή χρήση με φίλους</a></li>
+          <li><a href="../../el/download/">Λήψη</a></li>
+          <li><a href="../../el/#screens">Στιγμιότυπα οθόνης</a></li>
+          <li><a href="../../el/#faq">Συχνές ερωτήσεις</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Βοήθεια</h2>
+        <ul>
+          <li><a href="../../guides/windows/">Διακομιστής σε Windows</a></li>
+          <li><a href="../../guides/synology/">Synology NAS</a></li>
+          <li><a href="../../guides/docker/">Docker</a></li>
+          <li><a href="../../guides/remote-access/">Εκτός σπιτιού και φίλοι</a></li>
+          <li><a href="../../guides/tv/">Προβολή στην τηλεόραση</a></li>
+          <li><a href="../../el/support/">Υποστήριξη</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Εταιρεία</h2>
+        <address>
+          MROYA SIA<br>
+          <a class="mail-link" data-u="troppus" data-d="ppa.aidemnwo">support (at) ownmedia.app</a>
+        </address>
+        <ul>
+          <li><a href="../../legal/">Στοιχεία εταιρείας (στα αγγλικά)</a></li>
+          <li><a href="../../privacy/">Πολιτική απορρήτου (στα αγγλικά)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 MROYA SIA. Χωρίς cookies, χωρίς στατιστικά, χωρίς παρακολούθηση.</span>
+      <span>Το OwnMedia είναι ανεξάρτητο έργο, χωρίς σχέση με το Jellyfin, το Navidrome, το Plex ή το Tailscale.</span>
+    </div>
+    <nav class="footer-langs" aria-label="Γλώσσα"><div class="footer-langs-list"><a href="../../guides/" hreflang="en" lang="en">English</a><a href="../../de/guides/" hreflang="de" lang="de">Deutsch</a><a href="../../fr/guides/" hreflang="fr" lang="fr">Français</a><a href="../../es/guides/" hreflang="es" lang="es">Español</a><a href="../../it/guides/" hreflang="it" lang="it">Italiano</a><a href="../../pt/guides/" hreflang="pt" lang="pt">Português</a><a href="../../nl/guides/" hreflang="nl" lang="nl">Nederlands</a><a href="../../da/guides/" hreflang="da" lang="da">Dansk</a><a href="../../sv/guides/" hreflang="sv" lang="sv">Svenska</a><a href="../../nb/guides/" hreflang="nb" lang="nb">Norsk</a><a href="../../fi/guides/" hreflang="fi" lang="fi">Suomi</a><a href="../../et/guides/" hreflang="et" lang="et">Eesti</a><a href="../../lv/guides/" hreflang="lv" lang="lv">Latviešu</a><a href="../../lt/guides/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../pl/guides/" hreflang="pl" lang="pl">Polski</a><a href="../../cs/guides/" hreflang="cs" lang="cs">Čeština</a><a href="../../el/guides/" hreflang="el" lang="el" aria-current="true">Ελληνικά</a><a href="../../ru/guides/" hreflang="ru" lang="ru">Русский</a><a href="../../be/guides/" hreflang="be" lang="be">Беларуская</a></div></nav>
+  </div>
+</footer>
+</body>
+</html>

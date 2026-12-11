@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
+<title>OwnMedia — плеер Jellyfin и Navidrome для Android</title>
+<meta name="description" content="Приложение для Android к Jellyfin и Navidrome. Играет почти любой файл как есть, работает вне дома без настройки роутера, сохраняет ваши фото на ваш сервер. Без аккаунта, без рекламы, без слежки.">
+<link rel="canonical" href="https://ownmedia.app/ru/">
+<link rel="alternate" hreflang="en" href="https://ownmedia.app/">
+<link rel="alternate" hreflang="de" href="https://ownmedia.app/de/">
+<link rel="alternate" hreflang="fr" href="https://ownmedia.app/fr/">
+<link rel="alternate" hreflang="es" href="https://ownmedia.app/es/">
+<link rel="alternate" hreflang="it" href="https://ownmedia.app/it/">
+<link rel="alternate" hreflang="pt" href="https://ownmedia.app/pt/">
+<link rel="alternate" hreflang="nl" href="https://ownmedia.app/nl/">
+<link rel="alternate" hreflang="da" href="https://ownmedia.app/da/">
+<link rel="alternate" hreflang="sv" href="https://ownmedia.app/sv/">
+<link rel="alternate" hreflang="nb" href="https://ownmedia.app/nb/">
+<link rel="alternate" hreflang="fi" href="https://ownmedia.app/fi/">
+<link rel="alternate" hreflang="et" href="https://ownmedia.app/et/">
+<link rel="alternate" hreflang="lv" href="https://ownmedia.app/lv/">
+<link rel="alternate" hreflang="lt" href="https://ownmedia.app/lt/">
+<link rel="alternate" hreflang="pl" href="https://ownmedia.app/pl/">
+<link rel="alternate" hreflang="cs" href="https://ownmedia.app/cs/">
+<link rel="alternate" hreflang="el" href="https://ownmedia.app/el/">
+<link rel="alternate" hreflang="ru" href="https://ownmedia.app/ru/">
+<link rel="alternate" hreflang="be" href="https://ownmedia.app/be/">
+<link rel="alternate" hreflang="x-default" href="https://ownmedia.app/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OwnMedia", "description": "Приложение для Android к Jellyfin и Navidrome. Играет почти любой файл как есть, работает вне дома без настройки роутера, сохраняет ваши фото на ваш сервер. Без аккаунта, без рекламы, без слежки.", "url": "https://ownmedia.app/ru/", "inLanguage": "ru", "operatingSystem": "Android", "applicationCategory": "MultimediaApplication", "image": "https://ownmedia.app/img/apple-touch-icon.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "MROYA SIA", "url": "https://ownmedia.app"}, "installUrl": "https://play.google.com/store/apps/details?id=dev.homeplay.homeplay", "downloadUrl": "https://play.google.com/store/apps/details?id=dev.homeplay.homeplay", "softwareVersion": "0.3.21"}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OwnMedia">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="OwnMedia — плеер Jellyfin и Navidrome для Android">
+<meta property="og:description" content="Приложение для Android к Jellyfin и Navidrome. Играет почти любой файл как есть, работает вне дома без настройки роутера, сохраняет ваши фото на ваш сервер. Без аккаунта, без рекламы, без слежки.">
+<meta property="og:url" content="https://ownmedia.app/ru/">
+<meta property="og:image" content="https://ownmedia.app/img/og-image.jpg?v=bcb906ff">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OwnMedia: фильмы, музыка и фото с вашего собственного сервера">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080a0f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../img/favicon-32.png?v=670ec50d" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=71be1fb5">
+<link rel="preload" href="../fonts/bricolage-grotesque-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css?v=3645ff86">
+<script src="../js/site.js?v=3645ff86" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../ru/" aria-label="Главная OwnMedia">
+      <img src="../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="">OwnMedia
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../ru/download/">Скачать</a>
+      <a href="../ru/guides/">Инструкции</a>
+      <a href="../privacy/">Конфиденциальность</a>
+      <a href="../ru/support/">Поддержка</a>
+      <details class="lang">
+        <summary aria-label="Язык: Русский"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>RU</span></summary>
+        <div class="lang-panel"><a href="../" hreflang="en" lang="en">English</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../it/" hreflang="it" lang="it">Italiano</a><a href="../pt/" hreflang="pt" lang="pt">Português</a><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a><a href="../da/" hreflang="da" lang="da">Dansk</a><a href="../sv/" hreflang="sv" lang="sv">Svenska</a><a href="../nb/" hreflang="nb" lang="nb">Norsk</a><a href="../fi/" hreflang="fi" lang="fi">Suomi</a><a href="../et/" hreflang="et" lang="et">Eesti</a><a href="../lv/" hreflang="lv" lang="lv">Latviešu</a><a href="../lt/" hreflang="lt" lang="lt">Lietuvių</a><a href="../pl/" hreflang="pl" lang="pl">Polski</a><a href="../cs/" hreflang="cs" lang="cs">Čeština</a><a href="../el/" hreflang="el" lang="el">Ελληνικά</a><a href="../ru/" hreflang="ru" lang="ru" aria-current="true">Русский</a><a href="../be/" hreflang="be" lang="be">Беларуская</a></div>
+      </details>
+      <a class="btn btn-small" href="../ru/download/#android">Скачать приложение</a>
+    </nav>
+    <details class="menu">
+      <summary class="tip-below" aria-label="Открыть меню" data-tip="Открыть меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav class="menu-panel" aria-label="Main">
+        <a href="../ru/">Главная</a>
+        <a href="../ru/download/">Скачать</a>
+      <a href="../ru/guides/">Инструкции</a>
+      <a href="../privacy/">Конфиденциальность</a>
+      <a href="../ru/support/">Поддержка</a>
+        <a class="btn" href="../ru/download/#android">Скачать приложение</a>
+        <div class="menu-langs"><a href="../" hreflang="en" lang="en">English</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../it/" hreflang="it" lang="it">Italiano</a><a href="../pt/" hreflang="pt" lang="pt">Português</a><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a><a href="../da/" hreflang="da" lang="da">Dansk</a><a href="../sv/" hreflang="sv" lang="sv">Svenska</a><a href="../nb/" hreflang="nb" lang="nb">Norsk</a><a href="../fi/" hreflang="fi" lang="fi">Suomi</a><a href="../et/" hreflang="et" lang="et">Eesti</a><a href="../lv/" hreflang="lv" lang="lv">Latviešu</a><a href="../lt/" hreflang="lt" lang="lt">Lietuvių</a><a href="../pl/" hreflang="pl" lang="pl">Polski</a><a href="../cs/" hreflang="cs" lang="cs">Čeština</a><a href="../el/" hreflang="el" lang="el">Ελληνικά</a><a href="../ru/" hreflang="ru" lang="ru" aria-current="true">Русский</a><a href="../be/" hreflang="be" lang="be">Беларуская</a></div>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="eyebrow"><span class="dot"></span>Версия 0.3.21 для Android</span>
+      <h1>Ваши фильмы и музыка.<br>Ваш сервер. Одно&nbsp;приложение.</h1>
+      <p class="lead">OwnMedia показывает фильмы, сериалы, музыку и фото с вашего собственного сервера Jellyfin или Navidrome. Почти любой файл играет как есть, дома и вне дома, и ничего никуда не уходит.</p>
+      <div class="btn-row">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=dev.homeplay.homeplay" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg> Доступно в Google Play</a>
+        <a class="btn btn-glass" href="../ru/guides/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 11h8"/><circle cx="12" cy="16.5" r="1.5"/></svg> Настроить сервер</a>
+      </div>
+      <p class="hero-note">Версия 0.3.21. Нет Google Play на телефоне? <a href="../download/OwnMedia.apk" download type="application/vnd.android.package-archive">Скачайте файл приложения</a>.</p>
+      <ul class="hero-points">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Без аккаунта</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Без рекламы</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Без слежки</li>
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <div class="float-chip glass chip-a"><span class="ic i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg></span><span>Играет любой файл<small>MKV, HEVC, DTS, ASS</small></span></div>
+      <div class="phone">
+        <img src="../img/screens/home.webp?v=8f043a1c" width="600" height="1300" alt="OwnMedia: медиатеки домашнего сервера стеклянными плитками и мини-плеер" fetchpriority="high">
+      </div>
+      <div class="float-chip glass chip-b"><span class="ic i-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span>Тексты песен, похожая музыка<small>без пауз, FLAC 24 бит</small></span></div>
+      <div class="float-chip glass chip-c"><span class="ic i-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg></span><span>Доступ для семьи<small>одна ссылка, без пароля</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Всё с вашего сервера — в кармане</h2>
+      <p>Фильмы и сериалы из Jellyfin, музыка из Jellyfin или Navidrome, фото в обе стороны. Одно приложение вместо двух-трёх.</p>
+    </div>
+    <div class="grid grid-features">
+      <article class="card glass">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div>
+        <h3>Музыка как надо</h3>
+        <p>Своя главная для музыки: недавно добавленное, недавно игравшее, самое слушаемое и избранное. «Похожая музыка» включает песни, как та, что вам нравится. Текст идёт вместе с песней, строка за строкой. Альбомы играют без пауз, и видно настоящий формат: FLAC · 24 бит · 96 кГц. Очередь остаётся и после перезапуска.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></div>
+        <h3>Играет любой файл</h3>
+        <p>На основе mpv: MKV, HEVC, AV1, DTS, Dolby, FLAC и оформленные субтитры ASS играют как есть, без ожидания, пока сервер их перекодирует.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20v-3M9 20v-7M14 20V9M19 20V4"/></svg></div>
+        <h3>Играет даже при плохой связи</h3>
+        <p>Пока вы слушаете, следующие песни сохраняются на телефон, и музыка не прерывается в туннелях, лифтах и в поезде. На мобильном интернете выберите 320, 192 или 128 кбит/с и сэкономьте трафик.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg></div>
+        <h3><a class="card-anchor" href="#share">Поделиться с друзьями</a></h3>
+        <p>Отправьте ссылку. Друг ставит приложение и одним нажатием подключается к вашему серверу — без пароля и настроек. Вы видите, кто что смотрит, и закрываете доступ одной кнопкой.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></div>
+        <h3>Ваши фото — на вашем сервере</h3>
+        <p>Новые фото и видео попадают на ваш сервер через несколько секунд после съёмки. Без облака и без абонентской платы.</p>
+      </article>
+      <article class="card glass" id="car">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3zM5 11h14"/><circle cx="7.5" cy="16" r="1"/><circle cx="16.5" cy="16" r="1"/></svg></div>
+        <h3>На телевизоре и в машине</h3>
+        <p>Смотрите на телевизоре через домашний Wi-Fi (<a href="../guides/tv/">как</a>). Android Auto с вашей музыкой и голосовым поиском.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+        <h3>Вне дома</h3>
+        <p>Установщик для Windows открывает доступ к серверу из интернета через Tailscale, без настройки роутера. Предпочитаете свой VPN? Тоже работает.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></div>
+        <h3>Загрузки без интернета</h3>
+        <p>Фильм, целый сезон или альбом в самолёт. Где вы остановились, сервер узнает, когда вы снова будете в сети.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Без подвоха</h3>
+        <p>Без аккаунта, без рекламы, без статистики. Приложение общается с вашими серверами. Два небольших исключения, оба легко выключить: тексты песен из LRCLIB и ежедневная проверка новой версии на ownmedia.app.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="try" class="try">
+  <div class="wrap try-grid">
+    <div class="try-text">
+      <span class="eyebrow"><span class="dot"></span>Живая демонстрация</span>
+      <h2>Попробуйте прямо здесь</h2>
+      <p class="lead">Это OwnMedia на демо-сервере со свободными фильмами. Нажимайте на экран: всё работает как приложение на телефоне.</p>
+      <ul class="try-list">
+        <li><button class="glass" type="button" data-demo-go="movies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg><span>Открыть фильмы<small>Постеры из медиатеки Jellyfin</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg><span>Пропустить заставку<small>Sintel начинается с кнопки «Пропустить заставку»</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="seek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Посмотреть, куда попадёте<small>Потяните полосу перемотки: картинка покажет момент</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Включить альбом<small>Музыкальный плеер, как на телефоне</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span>Посмотреть фото<small>Фото с вашего сервера сеткой</small></span></button></li>
+      </ul>
+      <p class="muted try-note">Здесь ничего не играет: это экраны приложения со свободными фильмами Blender Foundation. <a href="../legal/#credits">Авторы</a>.</p>
+    </div>
+    <div class="phone demo" data-demo role="region" aria-label="OwnMedia demo">
+  <div class="demo-screen">
+
+    <div class="demo-view" data-view="home">
+      <div class="demo-bar"><h3 class="demo-title" tabindex="-1">Home</h3>
+        <span class="demo-bar-icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span></div>
+      <p class="demo-label">Libraries</p>
+      <div class="demo-tiles">
+        <button class="demo-tile t-movies" type="button" data-go="movies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg><b>Movies</b><span>5 movies</span></button>
+        <button class="demo-tile t-music" type="button" data-go="music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><b>Music</b><span>1 album</span></button>
+        <button class="demo-tile t-photos" type="button" data-go="photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><b>Photos</b><span>20 files</span></button>
+      </div>
+      <button class="demo-mini" type="button" data-go="music">
+        <img src="../img/demo/cover-dome.webp?v=0e39ee22" width="44" height="44" alt="" loading="lazy">
+        <span><b>The dome</b><small>Joram Letwory</small></span>
+        <span class="demo-round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg></span>
+      </button>
+    </div>
+
+    <div class="demo-view" data-view="movies" hidden>
+      <div class="demo-bar"><button class="demo-back" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+        <h3 class="demo-title" tabindex="-1">Movies</h3></div>
+      <div class="demo-posters">
+        <button type="button" data-movie data-title="Big Buck Bunny" data-year="2008" data-length="597"
+          data-poster="../img/demo/poster-bbb.webp"><img src="../img/demo/poster-bbb.webp?v=28cc3a0c" width="176" height="263" alt="" loading="lazy"><b>Big Buck Bunny</b><small>2008</small></button>
+        <button type="button" data-movie data-title="Caminandes: Gran Dillama" data-year="2013" data-length="146"
+          data-poster="../img/demo/poster-caminandes.webp"><img src="../img/demo/poster-caminandes.webp?v=b008c1b4" width="176" height="263" alt="" loading="lazy"><b>Caminandes: Gran Dillama</b><small>2013</small></button>
+        <button type="button" data-movie data-title="Elephants Dream" data-year="2006" data-length="654"
+          data-poster="../img/demo/poster-elephants.webp"><img src="../img/demo/poster-elephants.webp?v=17b43272" width="176" height="263" alt="" loading="lazy"><b>Elephants Dream</b><small>2006</small></button>
+        <button type="button" data-movie data-title="Sintel" data-year="2010" data-length="888"
+          data-poster="../img/demo/poster-sintel.webp" data-backdrop="../img/demo/sintel-backdrop.webp"
+          data-frames="../img/demo/frame-1.webp ../img/demo/frame-2.webp ../img/demo/sintel-backdrop.webp"><img src="../img/demo/poster-sintel.webp?v=417333ed" width="176" height="263" alt="" loading="lazy"><b>Sintel</b><small>2010</small></button>
+        <button type="button" data-movie data-title="Tears of Steel" data-year="2012" data-length="734"
+          data-poster="../img/demo/poster-tears.webp"><img src="../img/demo/poster-tears.webp?v=8280b541" width="176" height="263" alt="" loading="lazy"><b>Tears of Steel</b><small>2012</small></button>
+      </div>
+    </div>
+
+    <div class="demo-view demo-movie" data-view="movie" hidden>
+      <div class="demo-backdrop"><img data-slot="backdrop" src="../img/demo/sintel-backdrop.webp?v=b8b66909" width="600" height="288" alt="" loading="lazy"></div>
+      <div class="demo-bar demo-bar-over"><button class="demo-back" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button></div>
+      <div class="demo-movie-head">
+        <img data-slot="poster" src="../img/demo/poster-sintel.webp?v=417333ed" width="176" height="263" alt="" loading="lazy">
+        <div><h3 class="demo-title" tabindex="-1" data-slot="title">Sintel</h3>
+          <p class="demo-meta"><span data-slot="year">2010</span> · <span data-slot="minutes">15</span> min</p></div>
+      </div>
+      <div class="demo-actions">
+        <button class="demo-play" type="button" data-go="player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg> Play</button>
+        <button class="demo-round demo-cast" type="button" aria-label="Play on TV" data-toast="Play on TV sends the movie to a smart TV on your Wi-Fi."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+      </div>
+      <p class="demo-toast" data-slot="toast" role="status"></p>
+    </div>
+
+    <div class="demo-view demo-player" data-view="player" hidden>
+      <div class="demo-bar"><button class="demo-back" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+        <h3 class="demo-title" tabindex="-1" data-slot="title">Sintel</h3></div>
+      <div class="demo-video">
+        <img data-slot="frame" src="../img/demo/frame-1.webp?v=b99f67f8" width="480" height="270" alt="" loading="lazy">
+        <button class="demo-big" type="button" data-toggle aria-label="Play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 5v14M15.5 5v14"/></svg></button>
+        <button class="demo-skip" type="button" data-skip hidden>Skip intro</button>
+      </div>
+      <div class="demo-seek">
+        <div class="demo-preview" data-slot="preview" hidden><img alt="" width="160" height="90"><span></span></div>
+        <input type="range" min="0" max="888" value="0" step="1" aria-label="Position" data-slot="seek">
+        <p class="demo-times"><span data-slot="now">0:00</span><span data-slot="total">14:48</span></p>
+      </div>
+      <p class="demo-hint">Drag the seek bar: a picture shows where you land.</p>
+    </div>
+
+    <div class="demo-view demo-music" data-view="music" hidden>
+      <div class="demo-bar"><button class="demo-back" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+        <h3 class="demo-title" tabindex="-1">Now playing</h3></div>
+      <img class="demo-cover" src="../img/demo/cover-dome.webp?v=0e39ee22" width="360" height="360" alt="" loading="lazy">
+      <p class="demo-song"><b>The dome</b><span>Joram Letwory</span></p>
+      <div class="demo-seek">
+        <input type="range" min="0" max="310" value="134" step="1" aria-label="Position" data-slot="seek">
+        <p class="demo-times"><span data-slot="now">2:14</span><span data-slot="total">5:10</span></p>
+      </div>
+      <button class="demo-big demo-big-music" type="button" data-toggle aria-label="Play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 5v14M15.5 5v14"/></svg></button>
+    </div>
+
+    <div class="demo-view demo-photos" data-view="photos" hidden>
+      <div class="demo-bar"><button class="demo-back" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+        <h3 class="demo-title" tabindex="-1">Earth from orbit</h3></div>
+      <img src="../img/demo/photos.webp?v=48f2c6cc" width="600" height="754" alt="Twenty photos of the Earth from orbit in a grid" loading="lazy">
+    </div>
+
+  </div>
+</div>
+
+  </div>
+</section>
+
+<section id="whats-new">
+  <div class="wrap whatsnew">
+    <div class="card glass whatsnew-text">
+      <span class="eyebrow"><span class="dot"></span>Версии с 0.3.16 по 0.3.21</span>
+      <h2>Что нового</h2>
+      <ul class="whatsnew-list">
+        <li>Кнопки «Пропустить заставку» и «Пропустить титры» в видеоплеере и картинка места, куда вы перематываете, над полосой перемотки и при свайпе вбок. И то и другое делает Jellyfin: картинки — когда для медиатеки включён «trickplay», заставку и титры — с плагином вроде Intro Skipper.</li>
+        <li>Порядок медиатек на главной сервера: перетащите их в нужном порядке и скройте те, которыми не пользуетесь (⋮ → Порядок медиатек).</li>
+        <li>Названия, испорченные старыми тегами MP3 («Êèíî» вместо «Кино»), показываются правильно, а сборник без исполнителя альбома остаётся одним альбомом.</li>
+        <li>Обложки альбомов снова видны (в 0.3.19 они пропали) и хранятся на телефоне между запусками.</li>
+        <li>Смотреть и слушать — бесплатно навсегда. OwnMedia Pro добавляет доступ для друзей, сохранение фото, Android Auto и показ на ТВ: месяц бесплатно со дня, когда его можно купить в приложении, потом одна покупка в Google Play, а не подписка. Друзья, которых вы пригласили, получают Pro, когда он есть у вас.</li>
+        <li>Большие музыкальные медиатеки открываются быстро: список хранится на телефоне и появляется сразу, даже после закрытия приложения.</li>
+        <li>В режиме полёта «Загрузки» открываются сразу, а обложки хранятся на телефоне.</li>
+        <li>«Сообщить о проблеме» в настройках: письмо нам с версией приложения, которое вы видите перед отправкой.</li>
+        <li>Приглашение в одно нажатие: друг ставит приложение с ownmedia.app, и оно само открывает ваше приглашение.</li>
+        <li>«Поделиться с друзьями»: новое приглашение сразу показывает ссылку, готовую к отправке.</li>
+        <li>Версия из Google Play ставится поверх версии с этого сайта; ваши серверы и настройки сохраняются.</li>
+        <li>Раньше, в 0.3.14 и 0.3.15: главная для музыки, «Похожая музыка», синхронные тексты, альбомы без пауз, песни, сохранённые заранее для мест без связи, и экономия трафика на мобильном интернете.</li>
+      </ul>
+      <div class="btn-row"><a class="btn" href="https://play.google.com/store/apps/details?id=dev.homeplay.homeplay" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg> Доступно в Google Play</a></div>
+    </div>
+    <div class="whatsnew-shots"></div>
+  </div>
+</section>
+
+<section id="share" class="share">
+  <div class="wrap share-grid">
+    <div class="share-text">
+      <h2>Поделитесь сервером с семьёй и друзьями</h2>
+      <p class="lead">Родители в другом городе, друг на другом конце города: отправьте им ссылку, и ваши фильмы и музыка у них в телефоне. Не нужно создавать аккаунты и объяснять пароли.</p>
+      <ol class="share-steps">
+        <li><b>Выберите, чем поделиться.</b> Отметьте медиатеки. Ваши фото остаются личными, если вы их не добавите.</li>
+        <li><b>Отправьте ссылку</b> в любом мессенджере. Она работает один раз, для одного человека, 7 дней.</li>
+        <li><b>Человек нажимает «Добавить в OwnMedia».</b> Без имени и пароля. Можно смотреть и слушать, но нельзя ничего удалить или передать доступ дальше.</li>
+      </ol>
+      <div class="share-control">
+        <h3>Всё под вашим контролем</h3>
+        <p>В разделе «Есть доступ» видно телефон каждого человека, когда он смотрел последний раз и что включено сейчас. «Закрыть доступ» закрывает его сразу, и приложение сообщает об этом.</p>
+      </div>
+      <p class="muted share-note">Друзья подключаются к вашему серверу через интернет: установщик для Windows настроит это за вас. <a href="../guides/remote-access/#friends">Как устроен доступ для друзей</a>.</p>
+    </div>
+    <div class="share-shots">
+      <figure class="shot share-shot-owner"><div class="phone"><img src="../img/screens/share.webp?v=8e21f995" width="600" height="1300" alt="Поделиться с друзьями: медиатеки для доступа и список тех, у кого есть доступ" loading="lazy"></div>
+        <figcaption>Вы<span>Выбираете медиатеки, видите, у кого доступ</span></figcaption></figure>
+      <figure class="shot share-shot-friend"><div class="phone"><img src="../img/screens/invite.webp?v=1fffdc40" width="600" height="1300" alt="Приглашение на телефоне друга с кнопкой «Добавить в OwnMedia»" loading="lazy"></div>
+        <figcaption>Ваш друг<span>Одно нажатие, и ваш сервер добавлен</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Начать за три шага</h2>
+      <p>Несколько минут на Windows, около получаса на NAS. Один раз.</p>
+    </div>
+    <div class="grid grid-3 steps">
+      <div class="step glass">
+        <div class="step-num">1</div>
+        <h3>Настройте сервер</h3>
+        <p class="muted">На компьютере с Windows всё делает один установщик: Jellyfin, ваши папки, доступ из интернета. На NAS или с Docker — короткая инструкция.</p>
+        <div class="links"><a href="../guides/windows/">Windows</a><a href="../guides/synology/">Synology</a><a href="../guides/docker/">Docker</a></div>
+      </div>
+      <div class="step glass">
+        <div class="step-num">2</div>
+        <h3>Добавьте его в приложении</h3>
+        <p class="muted">Дома OwnMedia сама находит сервер в вашем Wi-Fi. Войдите с именем и паролем, которые вы выбрали при установке.</p>
+        <div class="links"><a href="../ru/download/#android">Скачать приложение</a></div>
+      </div>
+      <div class="step glass">
+        <div class="step-num">3</div>
+        <h3>Пригласите своих</h3>
+        <p class="muted">Выберите, чем поделиться, отправьте ссылку. Друзья смотрят откуда угодно, но не могут ничего удалить или передать доступ.</p>
+        <div class="links"><a href="../guides/remote-access/">Как устроен доступ для друзей</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="different">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Чем отличается</h2>
+      <p>Есть хорошие бесплатные приложения для Jellyfin. Вот что OwnMedia делает по-своему и чего пока не умеет.</p>
+    </div>
+    <div class="diff">
+      <div class="card glass">
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><div><b>Видео и музыка вместе</b><span>Фильмы и сериалы Jellyfin, музыка Jellyfin и Navidrome или любого сервера Subsonic — в одном приложении с одним плеером.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><div><b>Тяжёлую работу делает телефон</b><span>Плеер mpv играет оригинальный файл. Серверу без мощной видеокарты не приходится на лету перекодировать HEVC или DTS.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><div><b>Вместе с серверной частью</b><span>Установщик для Windows, который ставит Jellyfin и доступ из интернета, плагин для NAS и Docker, сохранение фото и приглашения для друзей — всё сделано, чтобы работать вместе.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><div><b>Для тех, кто не админ</b><span>Не нужно открывать порты, настраивать reverse proxy или заводить друзьям аккаунты.</span></div></li>
+        </ul>
+      </div>
+      <div class="card glass">
+        <h3>Пока нет</h3>
+        <p>Нет приложения для самого телевизора: вместо этого «Смотреть на ТВ» отправляет видео с телефона на смарт-ТВ (<a href="../guides/tv/">как</a>).</p>
+        <p>Серверы Plex и Emby не поддерживаются; OwnMedia работает с Jellyfin и Navidrome/Subsonic.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>Смотреть — бесплатно. Pro — для дополнительного.</h2>
+      <p>Смотреть и слушать — бесплатно навсегда. OwnMedia Pro добавляет то, что выходит за пределы вашего телефона, одной покупкой.</p>
+    </div>
+    <div class="card glass compare-card">
+      <table class="compare">
+        <caption class="visually-hidden">Что OwnMedia умеет бесплатно и что добавляет OwnMedia Pro</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Возможность</span></th>
+            <th class="plan" scope="col"><span class="plan-name">Бесплатно</span><span class="plan-price">€0</span><span class="plan-note">навсегда</span></th>
+            <th class="plan plan-pro" scope="col"><span class="plan-badge">30 дней бесплатно</span><span class="plan-name">Pro</span><span class="plan-price">9,99 €</span><span class="plan-note">один раз, не подписка</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Фильмы и сериалы<small>Из Jellyfin, почти любой файл как есть</small></th><td><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Есть</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Есть</span></td></tr>
+          <tr><th scope="row">Музыка<small>Jellyfin, Navidrome, Subsonic; тексты, похожая музыка</small></th><td><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Есть</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Есть</span></td></tr>
+          <tr><th scope="row">Фото с вашего сервера</th><td><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Есть</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Есть</span></td></tr>
+          <tr><th scope="row">Загрузки без интернета</th><td><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Есть</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Есть</span></td></tr>
+          <tr><th scope="row">Пропуск заставки, картинка при перемотке</th><td><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Есть</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Есть</span></td></tr>
+          <tr><th scope="row">Дома и вне дома</th><td><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Есть</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Есть</span></td></tr>
+          <tr><th scope="row">Поделиться с друзьями<small>Ссылки-приглашения, видно, у кого доступ</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Нет</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Есть</span></td></tr>
+          <tr><th scope="row">Сохранение фото<small>Новые фото сами уходят на ваш сервер</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Нет</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Есть</span></td></tr>
+          <tr><th scope="row">Android Auto<small>Ваша музыка на экране машины</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Нет</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Есть</span></td></tr>
+          <tr><th scope="row">Смотреть на ТВ<small>Отправьте фильм на смарт-ТВ в вашем Wi-Fi</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Нет</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Есть</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="compare-foot">
+      <div class="btn-row"><a class="btn" href="https://play.google.com/store/apps/details?id=dev.homeplay.homeplay" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg> Доступно в Google Play</a></div>
+      <p class="muted">Pro бесплатен 30 дней со дня, когда его можно купить в приложении, потом одна покупка в Google Play, который покажет цену в вашей валюте. Друзья, которых вы пригласили, получают Pro, когда он есть у вас.</p>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="section-head center center">
+      <h2>Как это выглядит</h2>
+      <p>«Жидкое стекло»: матовые карточки поверх ваших цветов, светлая или тёмная тема.</p>
+    </div>
+    <div class="gallery">
+      <div class="gallery-track" tabindex="0" aria-label="Скриншоты, листайте вбок">
+        <figure class="shot"><div class="phone"><img src="../img/screens/home.webp?v=8f043a1c" width="600" height="1300" alt="Медиатеки сервера стеклянными плитками" loading="lazy"></div>
+          <figcaption>Ваш сервер<span>Медиатеки большими стеклянными плитками, внизу мини-плеер</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="../img/screens/library.webp?v=28ce7e5e" width="600" height="1300" alt="Медиатека фильмов сеткой постеров" loading="lazy"></div>
+          <figcaption>Медиатеки<span>Постеры, сортировка и «Продолжить просмотр»</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="../img/screens/movie.webp?v=6c5e7ebb" width="600" height="1300" alt="Страница фильма Sintel с кнопками воспроизведения и показа на ТВ" loading="lazy"></div>
+          <figcaption>Страница фильма<span>Смотреть, продолжить или отправить на телевизор</span></figcaption></figure>
+        <figure class="shot shot-wide"><div class="phone landscape"><img src="../img/screens/player.webp?v=7af46a7c" width="1300" height="566" alt="Видеоплеер поверх закатной сцены из Sintel, с кнопками и субтитрами" loading="lazy"></div>
+          <figcaption>Видеоплеер<span>Жесты, аудиодорожки и субтитры, скорость, картинка в картинке</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="../img/screens/music.webp?v=3c7d1fbf" width="600" height="1300" alt="Музыкальный плеер с большой обложкой альбома" loading="lazy"></div>
+          <figcaption>Музыкальный плеер<span>Листайте обложку, очередь, эквалайзер, таймер сна</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="../img/screens/photos.webp?v=91a52bb9" width="600" height="1300" alt="Фото с сервера сеткой" loading="lazy"></div>
+          <figcaption>Фото<span>Фото с вашего сервера сеткой, на весь экран, с увеличением</span></figcaption></figure>
+      </div>
+      <div class="gallery-nav" hidden>
+        <button class="glass" type="button" data-dir="prev" aria-label="Показать предыдущие скриншоты" data-tip="Показать предыдущие скриншоты"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="glass" type="button" data-dir="next" aria-label="Показать следующие скриншоты" data-tip="Показать следующие скриншоты"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <p class="credits">Скриншоты на демо-сервере со свободным контентом: <i>Sintel</i>, <i>Big Buck Bunny</i>,
+        <i>Elephants Dream</i>, <i>Tears of Steel</i> и <i>Caminandes</i> © Blender Foundation (CC BY), музыка из
+        <i>Tears of Steel</i> © Joram Letwory (CC BY-ND 3.0), фото NASA. <a href="../legal/#credits">Подробнее</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>Вопросы</h2>
+    </div>
+    <div class="faq">
+      <details class="glass">
+        <summary>Нужен ли свой сервер?</summary>
+        <div class="answer">
+          <p>Да. OwnMedia показывает то, что лежит на вашем сервере Jellyfin или Navidrome; своего контента приложение не продаёт и не транслирует. Сервера пока нет? Им может стать любой компьютер с Windows, который не выключается:
+            <a href="../guides/windows/">установщик OwnMedia</a> настроит его за несколько кликов. NAS тоже подойдёт.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Что такое Jellyfin?</summary>
+        <div class="answer">
+          <p>Бесплатный медиасервер с открытым кодом. Он раскладывает фильмы, сериалы, музыку и фото из ваших папок, подтягивает постеры и описания и отдаёт всё приложениям вроде OwnMedia. Navidrome — то же самое, но только для музыки. OwnMedia не сделано ни одним из этих проектов.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Нужен ли Tailscale?</summary>
+        <div class="answer">
+          <p>Дома нет: там телефон говорит с сервером через ваш Wi-Fi. Чтобы смотреть вне дома, установщик для Windows может настроить Tailscale за вас (бесплатный сервис; один раз войти в браузере). Если вы уже подключаетесь к серверу по-другому, через VPN или свой домен, OwnMedia использует этот путь.
+            <a href="../guides/remote-access/">Подробнее о доступе вне дома</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Что происходит с моими данными?</summary>
+        <div class="answer">
+          <p>Они остаются между вашим телефоном и вашим сервером. Аккаунта OwnMedia нет, и приложение ничего не отправляет нам о вас: ни статистики, ни отчётов о сбоях, ни рекламы. Приложение с этого сайта раз в день спрашивает ownmedia.app, нет ли новой версии; это можно выключить. Подробнее в
+            <a href="../privacy/">политике конфиденциальности</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Как получать новые версии?</summary>
+        <div class="answer">
+          <p>Приложение само скажет, когда выйдет новая версия (Настройки → Обновления). Нажмите, чтобы скачать её и поставить поверх старой: ваши серверы, загрузки и настройки сохранятся. Самая новая версия всегда на
+            <a href="../ru/download/#android">ownmedia.app/download</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Можно ли смотреть на телевизоре?</summary>
+        <div class="answer">
+          <p>Да. «Смотреть на ТВ» отправляет фильм или серию на большинство смарт-ТВ в вашем Wi-Fi (они принимают видео с телефонов по UPnP/DLNA), а телефон становится пультом. Отдельного приложения для Android TV и телевизоров LG или Samsung нет. <a href="../guides/tv/">Как это работает</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Кто ещё видит мой сервер?</summary>
+        <div class="answer">
+          <p>Только те, кого вы пригласили. «Поделиться с друзьями» в приложении делает ссылку-приглашение для выбранных медиатек; она работает один раз и 7 дней. Друг добавляет ваш сервер одним нажатием, без пароля, и может только смотреть и слушать. В разделе «Есть доступ» видно телефон каждого друга, когда он смотрел последний раз и что смотрит сейчас, а «Закрыть доступ» сразу закрывает ему доступ.
+            <a href="../guides/remote-access/#friends">Как работают приглашения</a>.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../ru/"><img src="../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="" loading="lazy">OwnMedia</a>
+        <p>Фильмы, сериалы, музыка и фото с вашего собственного сервера на вашем Android-телефоне.</p>
+      </div>
+      <div>
+        <h2>Приложение</h2>
+        <ul>
+          <li><a href="../ru/#features">Возможности</a></li>
+          <li><a href="../ru/#whats-new">Что нового</a></li>
+          <li><a href="../ru/#share">Доступ для друзей</a></li>
+          <li><a href="../ru/download/">Скачать</a></li>
+          <li><a href="../ru/#screens">Скриншоты</a></li>
+          <li><a href="../ru/#faq">Вопросы и ответы</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Помощь</h2>
+        <ul>
+          <li><a href="../guides/windows/">Сервер на Windows</a></li>
+          <li><a href="../guides/synology/">Synology NAS</a></li>
+          <li><a href="../guides/docker/">Docker</a></li>
+          <li><a href="../guides/remote-access/">Вне дома и друзья</a></li>
+          <li><a href="../guides/tv/">Смотреть на телевизоре</a></li>
+          <li><a href="../ru/support/">Поддержка</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Компания</h2>
+        <address>
+          MROYA SIA<br>
+          <a class="mail-link" data-u="troppus" data-d="ppa.aidemnwo">support (at) ownmedia.app</a>
+        </address>
+        <ul>
+          <li><a href="../legal/">Реквизиты компании (на английском)</a></li>
+          <li><a href="../privacy/">Политика конфиденциальности (на английском)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 MROYA SIA. Без cookies, без статистики, без слежки.</span>
+      <span>OwnMedia — независимый проект, не связанный с Jellyfin, Navidrome, Plex или Tailscale.</span>
+    </div>
+    <nav class="footer-langs" aria-label="Язык"><div class="footer-langs-list"><a href="../" hreflang="en" lang="en">English</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../it/" hreflang="it" lang="it">Italiano</a><a href="../pt/" hreflang="pt" lang="pt">Português</a><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a><a href="../da/" hreflang="da" lang="da">Dansk</a><a href="../sv/" hreflang="sv" lang="sv">Svenska</a><a href="../nb/" hreflang="nb" lang="nb">Norsk</a><a href="../fi/" hreflang="fi" lang="fi">Suomi</a><a href="../et/" hreflang="et" lang="et">Eesti</a><a href="../lv/" hreflang="lv" lang="lv">Latviešu</a><a href="../lt/" hreflang="lt" lang="lt">Lietuvių</a><a href="../pl/" hreflang="pl" lang="pl">Polski</a><a href="../cs/" hreflang="cs" lang="cs">Čeština</a><a href="../el/" hreflang="el" lang="el">Ελληνικά</a><a href="../ru/" hreflang="ru" lang="ru" aria-current="true">Русский</a><a href="../be/" hreflang="be" lang="be">Беларуская</a></div></nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,64 @@
+title: Lejupielādēt
+description: Lejupielādējiet OwnMedia Android ierīcēm, OwnMedia servera instalētāju Windows un spraudņu katalogu NAS un Docker vidē.
+path: download/
+---
+<div class="page-hero">
+  <div class="wrap">
+    <h1>Lejupielādēt</h1>
+    <p class="lead">Lietotne jūsu tālrunim un servera daļa jūsu datoram vai NAS.</p>
+  </div>
+</div>
+
+<section class="dl">
+  <div class="wrap">
+    <div class="grid grid-3">
+      <article class="dl-card glass" id="android">
+        <div class="icon i-orange">{{icon:phone}}</div>
+        <h2 class="h3">Android lietotne</h2>
+        <p class="muted">{{ANDROID_STATE}}</p>
+        <ul>
+          <li>Android 7 vai jaunāka</li>
+          <li>Jellyfin un Navidrome / Subsonic</li>
+          <li>{{PLAY_LINE}}</li>
+        </ul>
+        {{APK_META}}
+        <p class="dl-note">Android Auto rāda no faila instalētu lietotni tikai pēc tam, kad ieslēdzat
+          <i>Nezināmi avoti</i> Android Auto izstrādātāja iestatījumos.</p>
+        <div class="btn-row">{{APP_BUTTON}}<a class="btn btn-glass" href="{{root}}#whats-new">Kas jauns</a></div>
+      </article>
+
+      <article class="dl-card glass" id="windows">
+        <div class="icon i-cyan">{{icon:windows}}</div>
+        <h2 class="h3">Serveris Windows</h2>
+        <p class="muted"><b>OwnMediaSetup.exe</b> instalē Jellyfin, pievieno jūsu mapes, ieliek OwnMedia spraudni un, ja vēlaties, atver serveri internetam. Beigās tas parāda QR kodu jūsu tālrunim.</p>
+        <ul>
+          <li>Windows 10 vai 11, 64 bitu</li>
+          <li>Administratora tiesības, internets instalēšanas laikā</li>
+          <li>Jellyfin jau ir? Tiek pievienots tikai spraudnis</li>
+        </ul>
+        {{INSTALLER_META}}
+        <div class="btn-row">{{INSTALLER_BUTTON}}<a class="btn btn-glass" href="{{root}}guides/windows/">Lasīt pamācību</a></div>
+      </article>
+
+      <article class="dl-card glass" id="nas">
+        <div class="icon i-violet">{{icon:nas}}</div>
+        <h2 class="h3">NAS un Docker</h2>
+        <p class="muted">Palaidiet Jellyfin 12.1 vai jaunāku konteinerā un pēc tam pievienojiet Jellyfin OwnMedia spraudņu katalogu: Dashboard → Plugins → Manage Repositories → +.</p>
+        <div class="copy">
+          <code id="catalog">{{CATALOG_URL}}</code>
+          <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Kopēt</button>
+        </div>
+        <div class="btn-row"><a class="btn btn-glass" href="{{root}}guides/synology/">Lasīt pamācību Synology</a><a class="btn btn-glass" href="{{root}}guides/docker/">Lasīt pamācību Docker</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <div class="card glass">
+      <h2 class="h3">Ko dara spraudnis</h2>
+      <p>„Homeplay Backup” ir OwnMedia servera daļa: tas saņem fotoattēlu dublējumus no tālruņiem, veido uzaicinājuma saites draugiem un rāda lapu ar QR kodu tālruņa pievienošanai. Tā kods ir atvērts, ar GPL licenci (<a href="{{SOURCE_URL}}" rel="noopener">pirmkods</a>). Jaunas versijas Jellyfin parādās pašas, sadaļā Plugins.</p>
+    </div>
+  </div>
+</section>

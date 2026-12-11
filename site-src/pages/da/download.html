@@ -1,0 +1,64 @@
+title: Hent
+description: Hent OwnMedia til Android, OwnMedia-serverinstallationsprogrammet til Windows og plugin-kataloget til NAS og Docker.
+path: download/
+---
+<div class="page-hero">
+  <div class="wrap">
+    <h1>Hent</h1>
+    <p class="lead">Appen til din telefon og serverdelen til din computer eller NAS.</p>
+  </div>
+</div>
+
+<section class="dl">
+  <div class="wrap">
+    <div class="grid grid-3">
+      <article class="dl-card glass" id="android">
+        <div class="icon i-orange">{{icon:phone}}</div>
+        <h2 class="h3">Android-app</h2>
+        <p class="muted">{{ANDROID_STATE}}</p>
+        <ul>
+          <li>Android 7 og nyere</li>
+          <li>Jellyfin og Navidrome / Subsonic</li>
+          <li>{{PLAY_LINE}}</li>
+        </ul>
+        {{APK_META}}
+        <p class="dl-note">Android Auto viser først en app, der er installeret fra en fil, når du slår
+          <i>Ukendte kilder</i> til i Android Autos udviklerindstillinger.</p>
+        <div class="btn-row">{{APP_BUTTON}}<a class="btn btn-glass" href="{{root}}#whats-new">Nyheder</a></div>
+      </article>
+
+      <article class="dl-card glass" id="windows">
+        <div class="icon i-cyan">{{icon:windows}}</div>
+        <h2 class="h3">Server til Windows</h2>
+        <p class="muted"><b>OwnMediaSetup.exe</b> installerer Jellyfin, tilføjer dine mapper, sætter OwnMedia-pluginnet ind og åbner, hvis du vil, serveren mod internettet. Til sidst viser det en QR-kode til din telefon.</p>
+        <ul>
+          <li>Windows 10 eller 11, 64-bit</li>
+          <li>Administratorrettigheder, internet under installationen</li>
+          <li>Har du allerede Jellyfin? Så tilføjes kun pluginnet</li>
+        </ul>
+        {{INSTALLER_META}}
+        <div class="btn-row">{{INSTALLER_BUTTON}}<a class="btn btn-glass" href="{{root}}guides/windows/">Læs vejledningen</a></div>
+      </article>
+
+      <article class="dl-card glass" id="nas">
+        <div class="icon i-violet">{{icon:nas}}</div>
+        <h2 class="h3">NAS og Docker</h2>
+        <p class="muted">Kør Jellyfin 12.1 eller nyere i en container, og tilføj derefter OwnMedias plugin-katalog i Jellyfin: Dashboard → Plugins → Manage Repositories → +.</p>
+        <div class="copy">
+          <code id="catalog">{{CATALOG_URL}}</code>
+          <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Kopiér</button>
+        </div>
+        <div class="btn-row"><a class="btn btn-glass" href="{{root}}guides/synology/">Læs vejledningen til Synology</a><a class="btn btn-glass" href="{{root}}guides/docker/">Læs vejledningen til Docker</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <div class="card glass">
+      <h2 class="h3">Hvad pluginnet gør</h2>
+      <p>»Homeplay Backup« er OwnMedias serverdel: den modtager fotobackup fra telefoner, laver invitationslinks til venner og viser siden med QR-koden til at forbinde en telefon. Koden er åben, under GPL (<a href="{{SOURCE_URL}}" rel="noopener">kildekode</a>). Nye versioner dukker selv op i Jellyfin under Plugins.</p>
+    </div>
+  </div>
+</section>
