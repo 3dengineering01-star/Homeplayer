@@ -1,0 +1,336 @@
+title: OwnMedia — leitor Jellyfin e Navidrome para Android
+description: Uma app Android para Jellyfin e Navidrome. Reproduz quase qualquer ficheiro tal como está, funciona fora de casa sem mexer no router, guarda as suas fotos no seu servidor. Sem conta, sem anúncios, sem rastreio.
+path:
+---
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="eyebrow"><span class="dot"></span>Versão {{APP_VERSION}} para Android</span>
+      <h1>Os seus filmes e música.<br>O seu servidor. Uma&nbsp;app.</h1>
+      <p class="lead">O OwnMedia reproduz os filmes, séries, música e fotos do seu próprio servidor Jellyfin ou Navidrome. Quase qualquer ficheiro toca tal como está, em casa e fora, sem nada enviado para outro lado.</p>
+      <div class="btn-row">
+        {{APP_BUTTON}}
+        <a class="btn btn-glass" href="{{root}}guides/">{{icon:nas}} Configurar o servidor</a>
+      </div>
+      {{APK_NOTE}}
+      <ul class="hero-points">
+        <li>{{icon:check-circle}} Sem conta</li>
+        <li>{{icon:check-circle}} Sem anúncios</li>
+        <li>{{icon:check-circle}} Sem rastreio</li>
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <div class="float-chip glass chip-a"><span class="ic i-orange">{{icon:play}}</span><span>Reproduz qualquer ficheiro<small>MKV, HEVC, DTS, ASS</small></span></div>
+      <div class="phone">
+        <img src="{{root}}img/screens/home.webp" width="600" height="1300" alt="OwnMedia: as bibliotecas de um servidor doméstico em mosaicos de vidro, com o mini leitor" fetchpriority="high">
+      </div>
+      <div class="float-chip glass chip-b"><span class="ic i-cyan">{{icon:music}}</span><span>Letras, mix instantâneo<small>sem pausas, FLAC 24 bits</small></span></div>
+      <div class="float-chip glass chip-c"><span class="ic i-violet">{{icon:users}}</span><span>Partilhe com a família<small>um link, sem palavra-passe</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Tudo o que está no seu servidor, no bolso</h2>
+      <p>Filmes e séries do Jellyfin, música do Jellyfin ou do Navidrome, fotos nos dois sentidos. Uma app em vez de duas ou três.</p>
+    </div>
+    <div class="grid grid-features">
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:music}}</div>
+        <h3>Música como deve ser</h3>
+        <p>Um início próprio para a música: adicionadas recentemente, ouvidas recentemente, as mais ouvidas e as favoritas. O mix instantâneo toca músicas parecidas com a que adora. A letra acompanha a música, linha a linha. Os álbuns tocam sem pausas e vê o formato real: FLAC · 24 bits · 96 kHz. A fila continua lá depois de reiniciar.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:film}}</div>
+        <h3>Reproduz qualquer ficheiro</h3>
+        <p>Feito sobre o mpv: MKV, HEVC, AV1, DTS, Dolby, FLAC e legendas ASS com estilo, tal como estão, sem esperar que o servidor converta.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:signal}}</div>
+        <h3>Toca mesmo com pouca rede</h3>
+        <p>Enquanto ouve, as músicas seguintes ficam guardadas no telemóvel, por isso a música continua em túneis, elevadores e no comboio. Nos dados móveis escolha 320, 192 ou 128 kbps e poupe o tarifário.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:users}}</div>
+        <h3><a class="card-anchor" href="#share">Partilhe com amigos</a></h3>
+        <p>Envie um link. O seu amigo instala a app e entra no seu servidor com um toque — sem palavra-passe, sem configuração. Vê quem está a ver o quê e retira o acesso com um botão.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:photo}}</div>
+        <h3>As suas fotos, no seu servidor</h3>
+        <p>As novas fotos e vídeos vão para o seu próprio servidor segundos depois de os tirar. Sem nuvem, sem mensalidade.</p>
+      </article>
+      <article class="card glass" id="car">
+        <div class="icon i-orange">{{icon:car}}</div>
+        <h3>Na TV e no carro</h3>
+        <p>Veja na TV pelo Wi-Fi de casa (<a href="{{root}}guides/tv/">como</a>). Android Auto com a sua música e pesquisa por voz.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:globe}}</div>
+        <h3>Fora de casa</h3>
+        <p>O instalador para Windows abre o seu servidor à internet através do Tailscale, sem mexer no router. Prefere a sua própria VPN? Também funciona.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:download}}</div>
+        <h3>Transferências para ver offline</h3>
+        <p>Um filme, uma temporada inteira ou um álbum para o avião. O ponto onde parou chega ao servidor quando voltar a estar online.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:shield}}</div>
+        <h3>Sem letras pequenas</h3>
+        <p>Sem conta, sem anúncios, sem estatísticas. A app fala com os seus servidores. Duas pequenas exceções, ambas fáceis de desligar: letras do LRCLIB e uma verificação diária em ownmedia.app de uma nova versão.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="try" class="try">
+  <div class="wrap try-grid">
+    <div class="try-text">
+      <span class="eyebrow"><span class="dot"></span>Demonstração ao vivo</span>
+      <h2>Experimente aqui mesmo</h2>
+      <p class="lead">Isto é o OwnMedia num servidor de demonstração com filmes livres. Toque no ecrã: funciona como a app no seu telemóvel.</p>
+      <ul class="try-list">
+        <li><button class="glass" type="button" data-demo-go="movies">{{icon:film}}<span>Abrir os filmes<small>Cartazes de uma biblioteca Jellyfin</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="player">{{icon:play}}<span>Saltar a intro<small>Sintel começa com «Saltar intro» no ecrã</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="seek">{{icon:sliders}}<span>Ver onde vai parar<small>Arraste a barra: uma imagem mostra o momento</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="music">{{icon:music}}<span>Tocar o álbum<small>O leitor de música, como no telemóvel</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="photos">{{icon:photo}}<span>Ver as fotos<small>As fotos do seu servidor em grelha</small></span></button></li>
+      </ul>
+      <p class="muted try-note">Aqui nada toca: são os ecrãs da app com filmes livres da Blender Foundation. <a href="{{root}}legal/#credits">Créditos</a>.</p>
+    </div>
+    {{DEMO}}
+  </div>
+</section>
+
+<section id="whats-new">
+  <div class="wrap whatsnew">
+    <div class="card glass whatsnew-text">
+      <span class="eyebrow"><span class="dot"></span>Versões 0.3.16 a 0.3.21</span>
+      <h2>Novidades</h2>
+      <ul class="whatsnew-list">
+        <li>Botões «Saltar intro» e «Saltar créditos» no leitor de vídeo, e uma imagem do ponto para onde avança, por cima da barra e ao deslizar para o lado. O Jellyfin trata de ambos: as imagens quando o «trickplay» está ligado na biblioteca, a intro e os créditos com um plugin como o Intro Skipper.</li>
+        <li>Organize as bibliotecas na página inicial de um servidor: arraste-as para a ordem que quiser e esconda as que não usa (⋮ → Organizar bibliotecas).</li>
+        <li>Nomes estragados por etiquetas MP3 antigas («Êèíî» em vez de «Кино») aparecem bem, e uma compilação sem artista do álbum continua a ser um só álbum.</li>
+        <li>As capas dos álbuns voltam a aparecer (a 0.3.19 perdeu-as) e ficam no telemóvel de um arranque para o outro.</li>
+        <li>Ver e ouvir é grátis para sempre. O OwnMedia Pro acrescenta a partilha com amigos, a cópia das fotos, o Android Auto e Ver na TV: grátis durante um mês a partir do dia em que puder ser comprado na app, depois uma compra única no Google Play, não uma assinatura. Os amigos que convidar recebem o Pro quando o tiver.</li>
+        <li>Bibliotecas de música grandes abrem depressa: a lista fica no telemóvel e aparece logo, mesmo depois de fechar a app.</li>
+        <li>Em modo de avião, as Transferências abrem logo e as capas ficam no telemóvel.</li>
+        <li>Comunicar um problema, nas Definições: um e-mail para nós com a versão da app, que vê antes de enviar.</li>
+        <li>Convites num toque: um amigo instala a app a partir de ownmedia.app, e ela abre sozinha o seu convite.</li>
+        <li>Partilhar com amigos: um novo convite mostra logo o link, pronto a enviar.</li>
+        <li>A versão do Google Play instala-se por cima da deste site; os seus servidores e definições ficam.</li>
+        <li>Antes, na 0.3.14 e 0.3.15: um separador Início para a música, mix instantâneo, letras sincronizadas, álbuns sem pausas, músicas guardadas antes para zonas sem rede e poupança de dados móveis.</li>
+      </ul>
+      <div class="btn-row">{{APP_BUTTON}}</div>
+    </div>
+    <div class="whatsnew-shots">{{shot:music-home|The music Home tab with recently added, recently played and favorites|Music home|Recently added, played, favorites}}{{shot:lyrics|The music player with synced lyrics and FLAC 24-bit 96 kHz under the seek bar|Lyrics|Line by line, with the real format}}</div>
+  </div>
+</section>
+
+<section id="share" class="share">
+  <div class="wrap share-grid">
+    <div class="share-text">
+      <h2>Partilhe o seu servidor com a família e os amigos</h2>
+      <p class="lead">Os pais noutra cidade, um amigo do outro lado da cidade: envie-lhes um link e os seus filmes e música ficam no telemóvel deles. Sem contas para criar, sem palavras-passe para explicar.</p>
+      <ol class="share-steps">
+        <li><b>Escolha o que partilhar.</b> Escolha as bibliotecas. As suas fotos ficam privadas, a não ser que as adicione.</li>
+        <li><b>Envie o link</b> por qualquer aplicação de mensagens. Funciona uma vez, para uma pessoa, durante 7 dias.</li>
+        <li><b>Tocam em «Adicionar ao OwnMedia».</b> Sem nome, sem palavra-passe. Podem ver e ouvir, mas não podem apagar nada nem passar o acesso a outros.</li>
+      </ol>
+      <div class="share-control">
+        <h3>O controlo continua consigo</h3>
+        <p>«Quem tem acesso» mostra o telemóvel de cada pessoa, quando viu pela última vez e o que está a dar agora. «Retirar acesso» fecha-o logo, e a app dessa pessoa avisa-a.</p>
+      </div>
+      <p class="muted share-note">Os amigos chegam ao seu servidor pela internet: o instalador para Windows prepara isso por si. <a href="{{root}}guides/remote-access/#friends">Como funciona a partilha</a>.</p>
+    </div>
+    <div class="share-shots">
+      <figure class="shot share-shot-owner"><div class="phone"><img src="{{root}}img/screens/share.webp" width="600" height="1300" alt="Partilhar com amigos: as bibliotecas a partilhar e a lista de quem tem acesso" loading="lazy"></div>
+        <figcaption>Você<span>Escolhe as bibliotecas, vê quem tem acesso</span></figcaption></figure>
+      <figure class="shot share-shot-friend"><div class="phone"><img src="{{root}}img/screens/invite.webp" width="600" height="1300" alt="O convite no telemóvel de um amigo com o botão Adicionar ao OwnMedia" loading="lazy"></div>
+        <figcaption>O seu amigo<span>Um toque para adicionar o seu servidor</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Comece em três passos</h2>
+      <p>Alguns minutos no Windows, cerca de meia hora num NAS. Uma vez.</p>
+    </div>
+    <div class="grid grid-3 steps">
+      <div class="step glass">
+        <div class="step-num">1</div>
+        <h3>Configure o servidor</h3>
+        <p class="muted">Num PC com Windows, um só instalador faz tudo: Jellyfin, as suas pastas, acesso pela internet. Num NAS ou com Docker, um guia curto.</p>
+        <div class="links"><a href="{{root}}guides/windows/">Windows</a><a href="{{root}}guides/synology/">Synology</a><a href="{{root}}guides/docker/">Docker</a></div>
+      </div>
+      <div class="step glass">
+        <div class="step-num">2</div>
+        <h3>Adicione-o na app</h3>
+        <p class="muted">Em casa, o OwnMedia encontra sozinho o servidor no seu Wi-Fi. Entre com o nome e a palavra-passe que escolheu na instalação.</p>
+        <div class="links"><a href="{{root}}download/#android">Obter a app</a></div>
+      </div>
+      <div class="step glass">
+        <div class="step-num">3</div>
+        <h3>Convide os seus</h3>
+        <p class="muted">Escolha o que partilhar e envie o link. Os amigos veem de qualquer lado, mas não podem apagar nada nem passar o acesso a outros.</p>
+        <div class="links"><a href="{{root}}guides/remote-access/">Como funciona a partilha</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="different">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>O que tem de diferente</h2>
+      <p>Há boas apps gratuitas para Jellyfin. Eis o que o OwnMedia faz à sua maneira, e onde ainda não chegou.</p>
+    </div>
+    <div class="diff">
+      <div class="card glass">
+        <ul>
+          <li>{{icon:check}}<div><b>Vídeo e música juntos</b><span>Filmes e séries do Jellyfin, música do Jellyfin e do Navidrome ou de qualquer servidor Subsonic, numa app com um só leitor.</span></div></li>
+          <li>{{icon:check}}<div><b>O telemóvel faz o trabalho pesado</b><span>O leitor mpv reproduz o ficheiro original. Um servidor sem uma placa gráfica potente não tem de converter HEVC ou DTS em tempo real.</span></div></li>
+          <li>{{icon:check}}<div><b>Vem com a parte do servidor</b><span>Um instalador para Windows que configura o Jellyfin e o acesso pela internet, um plugin para NAS e Docker, cópia das fotos e convites para amigos, feitos para funcionar em conjunto.</span></div></li>
+          <li>{{icon:check}}<div><b>Feito para quem não é administrador</b><span>Sem portas para abrir, sem reverse proxy, sem contas para os amigos criarem.</span></div></li>
+        </ul>
+      </div>
+      <div class="card glass">
+        <h3>Ainda não</h3>
+        <p>Não há app para a própria TV: em vez disso, «Ver na TV» envia o vídeo do telemóvel para uma smart TV (<a href="{{root}}guides/tv/">como</a>).</p>
+        <p>Os servidores Plex e Emby não são suportados; o OwnMedia funciona com Jellyfin e Navidrome/Subsonic.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>Ver é grátis. O Pro é para os extras.</h2>
+      <p>Ver e ouvir é grátis para sempre. O OwnMedia Pro acrescenta o que vai além do seu telemóvel, numa só compra.</p>
+    </div>
+    <div class="card glass compare-card">
+      <table class="compare">
+        <caption class="visually-hidden">O que o OwnMedia faz de graça e o que o OwnMedia Pro acrescenta</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Funcionalidade</span></th>
+            <th class="plan" scope="col"><span class="plan-name">Grátis</span><span class="plan-price">€0</span><span class="plan-note">para sempre</span></th>
+            <th class="plan plan-pro" scope="col"><span class="plan-badge">30 dias grátis</span><span class="plan-name">Pro</span><span class="plan-price">{{PRO_PRICE}}</span><span class="plan-note">uma vez, não é assinatura</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Filmes e séries<small>Do Jellyfin, quase qualquer ficheiro tal como está</small></th><td>{{icon:check}}<span class="visually-hidden">Incluído</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Incluído</span></td></tr>
+          <tr><th scope="row">Música<small>Jellyfin, Navidrome, Subsonic; letras, mix instantâneo</small></th><td>{{icon:check}}<span class="visually-hidden">Incluído</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Incluído</span></td></tr>
+          <tr><th scope="row">Fotos do seu servidor</th><td>{{icon:check}}<span class="visually-hidden">Incluído</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Incluído</span></td></tr>
+          <tr><th scope="row">Transferências para ver offline</th><td>{{icon:check}}<span class="visually-hidden">Incluído</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Incluído</span></td></tr>
+          <tr><th scope="row">Saltar intro, uma imagem ao avançar</th><td>{{icon:check}}<span class="visually-hidden">Incluído</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Incluído</span></td></tr>
+          <tr><th scope="row">Em casa e fora</th><td>{{icon:check}}<span class="visually-hidden">Incluído</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Incluído</span></td></tr>
+          <tr><th scope="row">Partilhe com amigos<small>Links de convite, vê quem tem acesso</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Não incluído</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Incluído</span></td></tr>
+          <tr><th scope="row">Cópia das fotos<small>As novas fotos vão sozinhas para o seu servidor</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Não incluído</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Incluído</span></td></tr>
+          <tr><th scope="row">Android Auto<small>A sua música no ecrã do carro</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Não incluído</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Incluído</span></td></tr>
+          <tr><th scope="row">Ver na TV<small>Envie um filme para uma smart TV no seu Wi-Fi</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Não incluído</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Incluído</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="compare-foot">
+      <div class="btn-row">{{APP_BUTTON}}</div>
+      <p class="muted">O Pro é grátis durante 30 dias a partir do dia em que puder ser comprado na app, depois é uma compra única no Google Play, que mostra o preço na sua moeda. Os amigos que convidar recebem o Pro quando o tiver.</p>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="section-head center center">
+      <h2>Um olhar por dentro</h2>
+      <p>O estilo «vidro líquido»: cartões foscos sobre as suas cores, claro ou escuro.</p>
+    </div>
+    <div class="gallery">
+      <div class="gallery-track" tabindex="0" aria-label="Capturas de ecrã, deslize para o lado">
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/home.webp" width="600" height="1300" alt="As bibliotecas de um servidor em mosaicos de vidro" loading="lazy"></div>
+          <figcaption>O seu servidor<span>Bibliotecas em grandes mosaicos de vidro, o mini leitor em baixo</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/library.webp" width="600" height="1300" alt="Uma biblioteca de filmes em grelha de cartazes" loading="lazy"></div>
+          <figcaption>Bibliotecas<span>Cartazes, ordenação e «Continuar a ver»</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/movie.webp" width="600" height="1300" alt="A página do filme Sintel com os botões Reproduzir e Ver na TV" loading="lazy"></div>
+          <figcaption>Página do filme<span>Reproduzir, retomar ou enviar para a TV</span></figcaption></figure>
+        <figure class="shot shot-wide"><div class="phone landscape"><img src="{{root}}img/screens/player.webp" width="1300" height="566" alt="O leitor de vídeo sobre uma cena ao pôr do sol de Sintel, com comandos e legendas" loading="lazy"></div>
+          <figcaption>Leitor de vídeo<span>Gestos, faixas de áudio e legendas, velocidade, imagem na imagem</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/music.webp" width="600" height="1300" alt="O leitor de música com uma capa de álbum grande" loading="lazy"></div>
+          <figcaption>Leitor de música<span>Deslize a capa, fila, equalizador, temporizador para dormir</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/photos.webp" width="600" height="1300" alt="Fotos do servidor em grelha" loading="lazy"></div>
+          <figcaption>Fotos<span>As fotos do seu servidor em grelha, em ecrã inteiro, com zoom</span></figcaption></figure>
+      </div>
+      <div class="gallery-nav" hidden>
+        <button class="glass" type="button" data-dir="prev" aria-label="Mostrar as capturas anteriores" data-tip="Mostrar as capturas anteriores">{{icon:left}}</button>
+        <button class="glass" type="button" data-dir="next" aria-label="Mostrar as capturas seguintes" data-tip="Mostrar as capturas seguintes">{{icon:right}}</button>
+      </div>
+      <p class="credits">Capturas num servidor de demonstração com conteúdos livres: <i>Sintel</i>, <i>Big Buck Bunny</i>,
+        <i>Elephants Dream</i>, <i>Tears of Steel</i> e <i>Caminandes</i> © Blender Foundation (CC BY), música de
+        <i>Tears of Steel</i> © Joram Letwory (CC BY-ND 3.0), fotos da NASA. <a href="{{root}}legal/#credits">Detalhes</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>Perguntas</h2>
+    </div>
+    <div class="faq">
+      <details class="glass">
+        <summary>Preciso do meu próprio servidor?</summary>
+        <div class="answer">
+          <p>Sim. O OwnMedia reproduz o que está no seu servidor Jellyfin ou Navidrome; não vende nem transmite conteúdos próprios. Ainda não tem servidor? Qualquer PC com Windows que fique ligado pode sê-lo: o
+            <a href="{{root}}guides/windows/">instalador do OwnMedia</a> configura-o em poucos cliques. Um NAS também serve.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>O que é o Jellyfin?</summary>
+        <div class="answer">
+          <p>Um servidor multimédia gratuito e de código aberto. Organiza os filmes, séries, música e fotos das suas pastas, vai buscar cartazes e descrições e serve-os a apps como o OwnMedia. O Navidrome é a mesma ideia, só para música. O OwnMedia não é feito por nenhum dos dois projetos.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Preciso do Tailscale?</summary>
+        <div class="answer">
+          <p>Em casa não: aí o telemóvel fala com o servidor pelo seu Wi-Fi. Para ver fora de casa, o instalador para Windows pode configurar o Tailscale por si (um serviço gratuito; entra uma vez no navegador). Se já chega ao seu servidor de outra forma, uma VPN ou o seu próprio domínio, o OwnMedia usa essa.
+            <a href="{{root}}guides/remote-access/">Mais sobre o acesso fora de casa</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>O que acontece aos meus dados?</summary>
+        <div class="answer">
+          <p>Ficam entre o seu telemóvel e o seu servidor. Não há conta OwnMedia, e a app não nos envia nada sobre si: sem estatísticas, sem relatórios de erros, sem anúncios. A app deste site pergunta uma vez por dia a ownmedia.app se há uma nova versão; pode desligar isto. Detalhes na
+            <a href="{{root}}privacy/">política de privacidade</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Como recebo as novas versões?</summary>
+        <div class="answer">
+          <p>A app avisa quando sai uma nova versão (Definições → Atualizações). Toque para a transferir e instalar por cima da antiga: os seus servidores, transferências e definições ficam. A versão mais recente está sempre em
+            <a href="{{root}}download/#android">ownmedia.app/download</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Posso ver na TV?</summary>
+        <div class="answer">
+          <p>Sim. «Ver na TV» envia um filme ou um episódio para a maioria das smart TV no seu Wi-Fi (aceitam vídeo de telemóveis por UPnP/DLNA), e o telemóvel passa a ser o comando. Não há uma app à parte para Android TV nem para TV LG ou Samsung. <a href="{{root}}guides/tv/">Como funciona</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Quem mais pode ver o meu servidor?</summary>
+        <div class="answer">
+          <p>Só as pessoas que convidar. «Partilhar com amigos» na app cria um link de convite para as bibliotecas que escolher; funciona uma vez, durante 7 dias. O amigo adiciona o seu servidor com um toque, sem palavra-passe, e só pode ver e ouvir. Em «Quem tem acesso» vê o telemóvel de cada amigo, quando viu pela última vez e o que está a ver agora, e «Retirar acesso» fecha logo o acesso dele.
+            <a href="{{root}}guides/remote-access/#friends">Como funcionam os convites</a>.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
