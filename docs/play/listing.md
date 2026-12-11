@@ -257,6 +257,160 @@ OwnMedia es una app independiente, sin relación con Jellyfin ni Navidrome.
 
 **Категория:** Music & Audio.
 
+## Что нового в 0.3.22 (до 500 символов на язык)
+
+en-US:
+```
+• OwnMedia now speaks 19 languages and follows your phone's language.
+• A short welcome tour on first launch helps you add your server or accept a friend's invitation.
+• "Continue watching" from the whole server at the top of a Jellyfin server's home.
+• Leave a film or episode during the end credits and it counts as watched; the next episode comes up in "Continue watching".
+```
+
+ru-RU:
+```
+• OwnMedia теперь на 19 языках и говорит на языке телефона.
+• При первом запуске короткое знакомство поможет добавить свой сервер или принять приглашение друга.
+• «Продолжить просмотр» со всего сервера в начале главной сервера Jellyfin.
+• Если выйти из фильма или серии на финальных титрах, они засчитываются просмотренными, а в «Продолжить просмотр» встаёт следующая серия.
+```
+
+de-DE:
+```
+• OwnMedia spricht jetzt 19 Sprachen und folgt der Sprache deines Handys.
+• Eine kurze Tour beim ersten Start hilft dir, deinen Server hinzuzufügen oder die Einladung eines Freundes anzunehmen.
+• „Weiterschauen“ vom ganzen Server oben auf der Startseite eines Jellyfin-Servers.
+• Verlässt du einen Film oder eine Folge im Abspann, gilt er als gesehen, und die nächste Folge steht unter „Weiterschauen“.
+```
+
+fr-FR:
+```
+• OwnMedia parle désormais 19 langues et suit la langue de votre téléphone.
+• Une courte visite au premier lancement vous aide à ajouter votre serveur ou à accepter l'invitation d'un ami.
+• « Reprendre » pour tout le serveur, en haut de l'accueil d'un serveur Jellyfin.
+• Quittez un film ou un épisode pendant le générique de fin : il compte comme vu, et l'épisode suivant apparaît dans « Reprendre ».
+```
+
+es-ES:
+```
+• OwnMedia ya habla 19 idiomas y usa el idioma de tu móvil.
+• Un breve recorrido al abrirla por primera vez te ayuda a añadir tu servidor o aceptar la invitación de un amigo.
+• «Seguir viendo» de todo el servidor, arriba en el inicio de un servidor Jellyfin.
+• Si sales de una película o un episodio durante los créditos finales, cuenta como visto y el siguiente episodio aparece en «Seguir viendo».
+```
+
+it-IT:
+```
+• OwnMedia ora parla 19 lingue e segue la lingua del tuo telefono.
+• Un breve tour al primo avvio ti aiuta ad aggiungere il tuo server o ad accettare l'invito di un amico.
+• «Continua a guardare» da tutto il server, in cima alla home di un server Jellyfin.
+• Se esci da un film o un episodio durante i titoli di coda, conta come visto e l'episodio successivo compare in «Continua a guardare».
+```
+
+nl-NL:
+```
+• OwnMedia spreekt nu 19 talen en volgt de taal van je telefoon.
+• Een korte rondleiding bij de eerste start helpt je je server toe te voegen of de uitnodiging van een vriend aan te nemen.
+• „Verder kijken” van de hele server bovenaan de startpagina van een Jellyfin-server.
+• Stop je een film of aflevering tijdens de aftiteling, dan telt die als bekeken en staat de volgende aflevering klaar onder „Verder kijken”.
+```
+
+pl-PL:
+```
+• OwnMedia mówi teraz w 19 językach i używa języka twojego telefonu.
+• Krótkie wprowadzenie przy pierwszym uruchomieniu pomaga dodać serwer lub przyjąć zaproszenie od znajomego.
+• „Oglądaj dalej” z całego serwera na górze strony głównej serwera Jellyfin.
+• Gdy wyjdziesz z filmu lub odcinka podczas napisów końcowych, liczy się jako obejrzany, a w „Oglądaj dalej” pojawia się następny odcinek.
+```
+
+pt-PT:
+```
+• O OwnMedia fala agora 19 línguas e segue a língua do seu telemóvel.
+• Uma breve apresentação no primeiro arranque ajuda-o a adicionar o seu servidor ou a aceitar o convite de um amigo.
+• «Continuar a ver» de todo o servidor, no topo do início de um servidor Jellyfin.
+• Se sair de um filme ou episódio durante os créditos finais, conta como visto e o episódio seguinte aparece em «Continuar a ver».
+```
+
+sv-SE:
+```
+• OwnMedia finns nu på 19 språk och följer mobilens språk.
+• En kort introduktion vid första starten hjälper dig att lägga till din server eller ta emot en väns inbjudan.
+• ”Fortsätt titta” från hela servern högst upp på en Jellyfin-servers startsida.
+• Lämnar du en film eller ett avsnitt under eftertexterna räknas det som sett, och nästa avsnitt dyker upp i ”Fortsätt titta”.
+```
+
+da-DK:
+```
+• OwnMedia taler nu 19 sprog og følger din telefons sprog.
+• En kort rundvisning ved første start hjælper dig med at tilføje din server eller tage imod en vens invitation.
+• »Se videre« fra hele serveren øverst på forsiden af en Jellyfin-server.
+• Forlader du en film eller et afsnit under rulleteksterne, tæller det som set, og næste afsnit dukker op under »Se videre«.
+```
+
+no-NO:
+```
+• OwnMedia snakker nå 19 språk og følger språket på mobilen din.
+• En kort omvisning ved første oppstart hjelper deg å legge til serveren din eller ta imot en venns invitasjon.
+• «Fortsett å se» fra hele serveren øverst på forsiden til en Jellyfin-server.
+• Går du ut av en film eller episode under rulleteksten, teller den som sett, og neste episode dukker opp i «Fortsett å se».
+```
+
+fi-FI:
+```
+• OwnMedia puhuu nyt 19 kieltä ja seuraa puhelimesi kieltä.
+• Lyhyt esittely ensimmäisellä käynnistyskerralla auttaa lisäämään palvelimesi tai hyväksymään ystävän kutsun.
+• ”Jatka katselua” koko palvelimelta Jellyfin-palvelimen etusivun yläosassa.
+• Jos poistut elokuvasta tai jaksosta lopputekstien aikana, se lasketaan katsotuksi ja seuraava jakso näkyy kohdassa ”Jatka katselua”.
+```
+
+cs-CZ:
+```
+• OwnMedia teď mluví 19 jazyky a řídí se jazykem vašeho telefonu.
+• Krátké představení při prvním spuštění vám pomůže přidat server nebo přijmout pozvánku od přítele.
+• „Pokračovat ve sledování“ z celého serveru nahoře na úvodní stránce serveru Jellyfin.
+• Když film nebo díl opustíte během závěrečných titulků, počítá se jako zhlédnutý a v „Pokračovat ve sledování“ se objeví další díl.
+```
+
+el-GR:
+```
+• Το OwnMedia μιλά πλέον 19 γλώσσες και ακολουθεί τη γλώσσα του τηλεφώνου σας.
+• Μια σύντομη ξενάγηση στην πρώτη εκκίνηση σας βοηθά να προσθέσετε τον server σας ή να αποδεχτείτε την πρόσκληση ενός φίλου.
+• «Συνέχεια προβολής» από όλο τον server, στην κορυφή της αρχικής ενός server Jellyfin.
+• Αν βγείτε από μια ταινία ή ένα επεισόδιο στους τίτλους τέλους, μετρά ως προβληθέν και το επόμενο επεισόδιο εμφανίζεται στη «Συνέχεια προβολής».
+```
+
+lt:
+```
+• OwnMedia dabar kalba 19 kalbų ir naudoja jūsų telefono kalbą.
+• Trumpas pristatymas pirmą kartą paleidus padeda pridėti savo serverį arba priimti draugo kvietimą.
+• „Žiūrėti toliau“ iš viso serverio Jellyfin serverio pradžios puslapio viršuje.
+• Jei išeinate iš filmo ar serijos per baigiamuosius titrus, jie laikomi peržiūrėtais, o skiltyje „Žiūrėti toliau“ atsiranda kita serija.
+```
+
+lv:
+```
+• OwnMedia tagad runā 19 valodās un izmanto jūsu tālruņa valodu.
+• Īss iepazīšanās ceļvedis pirmajā palaišanas reizē palīdz pievienot savu serveri vai pieņemt drauga uzaicinājumu.
+• „Turpināt skatīties” no visa servera Jellyfin servera sākumlapas augšā.
+• Ja iziesiet no filmas vai sērijas beigu titru laikā, tā tiek skaitīta kā noskatīta, un sadaļā „Turpināt skatīties” parādās nākamā sērija.
+```
+
+et:
+```
+• OwnMedia räägib nüüd 19 keelt ja kasutab sinu telefoni keelt.
+• Lühike tutvustus esimesel käivitamisel aitab lisada oma serveri või võtta vastu sõbra kutse.
+• „Jätka vaatamist“ kogu serverist Jellyfini serveri avalehe ülaosas.
+• Kui lahkud filmist või osast lõputiitrite ajal, loetakse see vaadatuks ja järgmine osa ilmub jaotisse „Jätka vaatamist“.
+```
+
+be:
+```
+• OwnMedia цяпер на 19 мовах і гаворыць на мове тэлефона.
+• Пры першым запуску кароткае знаёмства дапаможа дадаць свой сервер або прыняць запрашэнне сябра.
+• «Працягнуць прагляд» з усяго сервера ў пачатку галоўнай сервера Jellyfin.
+• Калі выйсці з фільма ці серыі на фінальных цітрах, яны залічваюцца прагледжанымі, а ў «Працягнуць прагляд» з'яўляецца наступная серыя.
+```
+
 ## Что нового в 0.3.21 (до 500 символов на язык)
 
 en-US:
