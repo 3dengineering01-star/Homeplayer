@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
 
 import 'app_localizations.dart';
@@ -22,7 +23,12 @@ Locale appLocale(List<Locale> phone) {
 
 /// The app's texts in [appLocale] of the phone. Reads the phone's languages each time, so a
 /// language changed in the settings shows on the next build.
-AppLocalizations get l10n => lookupAppLocalizations(appLocale(PlatformDispatcher.instance.locales));
+AppLocalizations get l10n =>
+    lookupAppLocalizations(appLocale(debugPhoneLocales ?? PlatformDispatcher.instance.locales));
+
+/// For tests: the phone's languages to use in place of the real ones.
+@visibleForTesting
+List<Locale>? debugPhoneLocales;
 
 /// A day as the phone's language writes it: 11.12.2026, 11/12/2026... English keeps the app's
 /// day.month.year, as US month-first dates read wrong in Europe.

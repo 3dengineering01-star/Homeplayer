@@ -111,7 +111,8 @@ class AppearancePicker extends StatelessWidget {
               if (look.seeThrough) ...[
                 const SizedBox(height: 12),
                 Row(children: [
-                  Text(l10n.backgroundStrength, style: theme.textTheme.bodyMedium),
+                  // Long in some languages: wraps rather than pushing the slider off the screen.
+                  Flexible(child: Text(l10n.backgroundStrength, style: theme.textTheme.bodyMedium)),
                   Expanded(
                     child: Slider(
                       value: look.show,
