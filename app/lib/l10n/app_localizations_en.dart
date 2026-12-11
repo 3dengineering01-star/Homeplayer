@@ -62,7 +62,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String proPitch(int days) {
-    return 'Watching and listening stay free. OwnMedia Pro adds what goes beyond your phone: try it free for $days days, then buy once and keep it. No subscription.';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other:
+          'Watching and listening stay free. OwnMedia Pro adds what goes beyond your phone: try it free for $days days, then buy once and keep it. No subscription.',
+      one: 'Watching and listening stay free. OwnMedia Pro adds what goes beyond your phone: try it free for 1 day, then buy once and keep it. No subscription.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -973,7 +980,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String onbFreeText(int days) {
-    return 'For good. OwnMedia Pro adds what goes beyond your phone, free for the first $days days.';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other:
+          'For good. OwnMedia Pro adds what goes beyond your phone, free for the first $days days.',
+      one: 'For good. OwnMedia Pro adds what goes beyond your phone, free for the first day.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1310,7 +1324,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String seeEvents(int count) {
-    return 'See what is added ($count lines)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'See what is added ($count lines)',
+      one: 'See what is added (1 line)',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2030,7 +2050,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String playingMix(int count) {
-    return 'Playing a mix of $count songs';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Playing a mix of $count songs',
+      one: 'Playing a mix of 1 song',
+    );
+    return '$_temp0';
   }
 
   @override

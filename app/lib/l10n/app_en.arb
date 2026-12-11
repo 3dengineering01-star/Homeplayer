@@ -26,7 +26,7 @@
     }
   },
   "proThanks": "Thank you for supporting OwnMedia. Friends you invite to your server get Pro too.",
-  "proPitch": "Watching and listening stay free. OwnMedia Pro adds what goes beyond your phone: try it free for {days} days, then buy once and keep it. No subscription.",
+  "proPitch": "{days, plural, =1{Watching and listening stay free. OwnMedia Pro adds what goes beyond your phone: try it free for 1 day, then buy once and keep it. No subscription.} other{Watching and listening stay free. OwnMedia Pro adds what goes beyond your phone: try it free for {days} days, then buy once and keep it. No subscription.}}",
   "@proPitch": {
     "placeholders": {
       "days": {
@@ -625,7 +625,7 @@
   "onbHome": "Stays at home",
   "onbHomeCloud": "Your files never go to anyone's cloud.",
   "onbFreeTitle": "Free to watch and listen",
-  "onbFreeText": "For good. OwnMedia Pro adds what goes beyond your phone, free for the first {days} days.",
+  "onbFreeText": "{days, plural, =1{For good. OwnMedia Pro adds what goes beyond your phone, free for the first day.} other{For good. OwnMedia Pro adds what goes beyond your phone, free for the first {days} days.}}",
   "@onbFreeText": {
     "placeholders": {
       "days": {
@@ -819,7 +819,7 @@
   "addRecentEvents": "Add recent app events",
   "addRecentEventsText": "Helps find the cause. Passwords, tokens and links with them are left out",
   "hideEvents": "Hide events",
-  "seeEvents": "See what is added ({count} lines)",
+  "seeEvents": "{count, plural, =1{See what is added (1 line)} other{See what is added ({count} lines)}}",
   "@seeEvents": {
     "placeholders": {
       "count": {
@@ -1337,7 +1337,7 @@
   "softenPictureText": "Blurred, so text over it reads easier",
   "pictureFailed": "Could not use that picture",
   "noSimilarSongs": "The server found no similar songs. Navidrome needs Last.fm set up for this.",
-  "playingMix": "Playing a mix of {count} songs",
+  "playingMix": "{count, plural, =1{Playing a mix of 1 song} other{Playing a mix of {count} songs}}",
   "@playingMix": {
     "placeholders": {
       "count": {

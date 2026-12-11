@@ -5,7 +5,25 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_be.dart';
+import 'app_localizations_cs.dart';
+import 'app_localizations_da.dart';
+import 'app_localizations_de.dart';
+import 'app_localizations_el.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_et.dart';
+import 'app_localizations_fi.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_it.dart';
+import 'app_localizations_lt.dart';
+import 'app_localizations_lv.dart';
+import 'app_localizations_nb.dart';
+import 'app_localizations_nl.dart';
+import 'app_localizations_pl.dart';
+import 'app_localizations_pt.dart';
+import 'app_localizations_ru.dart';
+import 'app_localizations_sv.dart';
 
 // ignore_for_file: type=lint
 
@@ -92,7 +110,27 @@ abstract class AppLocalizations {
       ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('be'),
+    Locale('cs'),
+    Locale('da'),
+    Locale('de'),
+    Locale('el'),
+    Locale('en'),
+    Locale('es'),
+    Locale('et'),
+    Locale('fi'),
+    Locale('fr'),
+    Locale('it'),
+    Locale('lt'),
+    Locale('lv'),
+    Locale('nb'),
+    Locale('nl'),
+    Locale('pl'),
+    Locale('pt'),
+    Locale('ru'),
+    Locale('sv'),
+  ];
 
   /// No description provided for @proFeatureShare.
   ///
@@ -169,7 +207,7 @@ abstract class AppLocalizations {
   /// No description provided for @proPitch.
   ///
   /// In en, this message translates to:
-  /// **'Watching and listening stay free. OwnMedia Pro adds what goes beyond your phone: try it free for {days} days, then buy once and keep it. No subscription.'**
+  /// **'{days, plural, =1{Watching and listening stay free. OwnMedia Pro adds what goes beyond your phone: try it free for 1 day, then buy once and keep it. No subscription.} other{Watching and listening stay free. OwnMedia Pro adds what goes beyond your phone: try it free for {days} days, then buy once and keep it. No subscription.}}'**
   String proPitch(int days);
 
   /// No description provided for @proNoGooglePlay.
@@ -1597,7 +1635,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbFreeText.
   ///
   /// In en, this message translates to:
-  /// **'For good. OwnMedia Pro adds what goes beyond your phone, free for the first {days} days.'**
+  /// **'{days, plural, =1{For good. OwnMedia Pro adds what goes beyond your phone, free for the first day.} other{For good. OwnMedia Pro adds what goes beyond your phone, free for the first {days} days.}}'**
   String onbFreeText(int days);
 
   /// No description provided for @onbBuyOnce.
@@ -2143,7 +2181,7 @@ abstract class AppLocalizations {
   /// No description provided for @seeEvents.
   ///
   /// In en, this message translates to:
-  /// **'See what is added ({count} lines)'**
+  /// **'{count, plural, =1{See what is added (1 line)} other{See what is added ({count} lines)}}'**
   String seeEvents(int count);
 
   /// No description provided for @none.
@@ -3319,7 +3357,7 @@ abstract class AppLocalizations {
   /// No description provided for @playingMix.
   ///
   /// In en, this message translates to:
-  /// **'Playing a mix of {count} songs'**
+  /// **'{count, plural, =1{Playing a mix of 1 song} other{Playing a mix of {count} songs}}'**
   String playingMix(int count);
 
   /// No description provided for @noServerForMix.
@@ -3867,8 +3905,27 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'be',
+    'cs',
+    'da',
+    'de',
+    'el',
+    'en',
+    'es',
+    'et',
+    'fi',
+    'fr',
+    'it',
+    'lt',
+    'lv',
+    'nb',
+    'nl',
+    'pl',
+    'pt',
+    'ru',
+    'sv',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -3877,8 +3934,44 @@ class _AppLocalizationsDelegate
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'be':
+      return AppLocalizationsBe();
+    case 'cs':
+      return AppLocalizationsCs();
+    case 'da':
+      return AppLocalizationsDa();
+    case 'de':
+      return AppLocalizationsDe();
+    case 'el':
+      return AppLocalizationsEl();
     case 'en':
       return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'et':
+      return AppLocalizationsEt();
+    case 'fi':
+      return AppLocalizationsFi();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'it':
+      return AppLocalizationsIt();
+    case 'lt':
+      return AppLocalizationsLt();
+    case 'lv':
+      return AppLocalizationsLv();
+    case 'nb':
+      return AppLocalizationsNb();
+    case 'nl':
+      return AppLocalizationsNl();
+    case 'pl':
+      return AppLocalizationsPl();
+    case 'pt':
+      return AppLocalizationsPt();
+    case 'ru':
+      return AppLocalizationsRu();
+    case 'sv':
+      return AppLocalizationsSv();
   }
 
   throw FlutterError(
