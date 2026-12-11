@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../l10n/l10n.dart';
 import 'app_links.dart';
 
 /// Where the website says which version of the Android app is the newest. publish-app.cmd
@@ -103,20 +104,20 @@ Future<void> offerUpdate(BuildContext context, AppUpdateInfo u) async {
     context: context,
     builder: (c) => AlertDialog(
       icon: const Icon(Icons.system_update),
-      title: Text('OwnMedia ${u.version} is available'),
+      title: Text(l10n.updateAvailable(u.version)),
       content: Text([
         if (u.notes != null) u.notes!,
-        'It downloads in the browser; open the file and install it over this one. Your servers and settings stay.',
+        l10n.updateText,
       ].join('\n\n')),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Later')),
-        FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Download')),
+        TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l10n.later)),
+        FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(l10n.download)),
       ],
     ),
   );
   if (download == true) {
     if (!await AppLinks.view(u.apk.toString())) {
-      messenger?.showSnackBar(SnackBar(content: Text('No browser to download it. The address: ${u.apk}')));
+      messenger?.showSnackBar(SnackBar(content: Text(l10n.noBrowser(u.apk.toString()))));
     }
   } else if (download == false) {
     await AppUpdate.skip(u.build);

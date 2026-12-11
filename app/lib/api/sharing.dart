@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import '../l10n/l10n.dart';
+
 /// Sharing a server with friends, as the Homeplay plugin (1.3+) keeps it: the server's internet
 /// address, the libraries there are and the invites the owner made.
 
@@ -59,9 +61,9 @@ String seenLabel(DateTime at, DateTime now) {
   final day = DateTime(at.year, at.month, at.day), today = DateTime(now.year, now.month, now.day);
   final time = '${at.hour}:${at.minute.toString().padLeft(2, '0')}';
   return switch (today.difference(day).inDays) {
-    0 => 'today $time',
-    1 => 'yesterday $time',
-    _ => '${at.day}.${at.month.toString().padLeft(2, '0')}.${at.year}',
+    0 => l10n.todayAt(time),
+    1 => l10n.yesterdayAt(time),
+    _ => shortDate(at),
   };
 }
 

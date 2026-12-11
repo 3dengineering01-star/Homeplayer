@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import '../l10n/l10n.dart';
 import '../models/account.dart';
 
 /// Where an OwnMedia server gives out its own installer for Windows (plugin 1.4 and later).
@@ -15,7 +16,7 @@ List<String> sharedServers(List<Account> accounts) =>
     [for (final a in accounts) if (a.shared && a.kind == ServerKind.jellyfin) a.baseUrl];
 
 /// What goes to one's own computer: the installer's link and what to do with it.
-String setupMessage(String link) => 'OwnMedia server for Windows. Open this on your computer, download and run it: $link';
+String setupMessage(String link) => l10n.setupMessage(link);
 
 /// The installer's link on the first of [servers] that gives it out; null when none does
 /// (an older server, or none answers). Only the answer's headers are read, not the file.

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../api/common.dart';
 import '../api/jellyfin.dart';
+import '../l10n/l10n.dart';
 import '../widgets/media_cards.dart';
 import 'jellyfin_actions.dart';
 
@@ -131,7 +132,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> with JellyfinActi
     final meta = [
       if (item.year != null) '${item.year}',
       if (item.runTime != null && !_isSeries) runTimeLabel(item.runTime!),
-      if (_isSeries && _seasons.isNotEmpty) '${_seasons.length} ${_seasons.length == 1 ? 'season' : 'seasons'}',
+      if (_isSeries && _seasons.isNotEmpty) l10n.seasonsCount(_seasons.length),
       if (item.ageRating != null && item.ageRating!.isNotEmpty) item.ageRating!,
     ];
     final overview = item.overview;
@@ -203,13 +204,13 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> with JellyfinActi
     final item = _isSeries ? _nextEpisode : _item;
     final resumeAt = item == null || item.played ? Duration.zero : item.resumePosition;
     final label = item == null
-        ? 'Play'
+        ? l10n.play
         : _isSeries
-            ? '${resumeAt > Duration.zero ? 'Resume' : 'Play'} '
-                '${item.seasonNumber != null && item.indexNumber != null ? 'S${item.seasonNumber}E${item.indexNumber}' : item.name}'
+            ? (resumeAt > Duration.zero ? l10n.resumeWhat : l10n.playWhat)(
+                item.seasonNumber != null && item.indexNumber != null ? 'S${item.seasonNumber}E${item.indexNumber}' : item.name)
             : resumeAt > Duration.zero
-                ? 'Resume ${formatDuration(resumeAt)}'
-                : 'Play';
+                ? l10n.resumeWhat(formatDuration(resumeAt))
+                : l10n.play;
     final list = _isSeries ? (_episodes ?? const <JellyfinItem>[]) : [_item];
     return Row(children: [
       Expanded(
@@ -222,13 +223,13 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> with JellyfinActi
       ),
       const SizedBox(width: 8),
       IconButton.filledTonal(
-        tooltip: 'Play on TV',
+        tooltip: l10n.proFeatureTv,
         onPressed: item == null || (_isSeries && _episodes == null) ? null : () => playOnTvItem(item),
         icon: const Icon(Icons.cast),
       ),
       const SizedBox(width: 8),
       IconButton.filledTonal(
-        tooltip: 'More',
+        tooltip: l10n.more,
         onPressed: () => itemActions(list, _isSeries ? _item : item ?? _item),
         icon: const Icon(Icons.more_horiz),
       ),
@@ -310,7 +311,7 @@ class _EpisodeRow extends StatelessWidget {
                       child: CircleAvatar(
                         radius: 10,
                         backgroundColor: theme.colorScheme.primary,
-                        child: Icon(Icons.check, size: 14, color: theme.colorScheme.onPrimary, semanticLabel: 'Watched'),
+                        child: Icon(Icons.check, size: 14, color: theme.colorScheme.onPrimary, semanticLabel: l10n.watched),
                       ),
                     ),
                   if (progress != null)

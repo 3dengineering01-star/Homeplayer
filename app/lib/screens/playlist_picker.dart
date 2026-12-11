@@ -2,26 +2,27 @@ import 'package:flutter/material.dart';
 
 import '../api/common.dart';
 import '../api/jellyfin.dart';
+import '../l10n/l10n.dart';
 
 /// Asks for a playlist name; null when cancelled.
-Future<String?> askPlaylistName(BuildContext context, {String initial = '', String title = 'New playlist'}) {
+Future<String?> askPlaylistName(BuildContext context, {String initial = '', String? title}) {
   final field = TextEditingController(text: initial);
   return showDialog<String>(
     context: context,
     builder: (c) => AlertDialog(
-      title: Text(title),
+      title: Text(title ?? l10n.newPlaylist),
       content: TextField(
         controller: field,
         autofocus: true,
         textCapitalization: TextCapitalization.sentences,
-        decoration: const InputDecoration(labelText: 'Name'),
+        decoration: InputDecoration(labelText: l10n.name),
         onSubmitted: (v) => Navigator.pop(c, v.trim().isEmpty ? null : v.trim()),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(c), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.pop(c), child: Text(l10n.cancel)),
         FilledButton(
           onPressed: () => Navigator.pop(c, field.text.trim().isEmpty ? null : field.text.trim()),
-          child: const Text('Save'),
+          child: Text(l10n.save),
         ),
       ],
     ),
@@ -52,11 +53,11 @@ Future<void> addToPlaylist(
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                child: Text('Add to playlist', style: Theme.of(context).textTheme.titleMedium),
+                child: Text(l10n.addToPlaylist, style: Theme.of(context).textTheme.titleMedium),
               ),
               ListTile(
                 leading: const Icon(Icons.add),
-                title: const Text('New playlist'),
+                title: Text(l10n.newPlaylist),
                 onTap: () async {
                   final name = await askPlaylistName(context);
                   if (name != null && context.mounted) Navigator.pop(context, ('', name));
@@ -74,7 +75,7 @@ Future<void> addToPlaylist(
                   ListTile(
                     leading: const Icon(Icons.queue_music),
                     title: Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-                    subtitle: p.childCount == null ? null : Text(countLabelOf(p.childCount!, 'item')),
+                    subtitle: p.childCount == null ? null : Text(l10n.itemsCount(p.childCount!)),
                     onTap: () => Navigator.pop(context, (p.id, p.name)),
                   ),
             ],
@@ -94,11 +95,9 @@ Future<void> addToPlaylist(
     } else {
       await client.addToPlaylist(id, ids);
     }
-    messenger.showSnackBar(SnackBar(content: Text('Added ${countLabelOf(ids.length, 'item')} to "$name"')));
+    messenger.showSnackBar(SnackBar(content: Text(l10n.addedToPlaylist(l10n.itemsCount(ids.length), name))));
   } catch (e) {
     messenger.showSnackBar(SnackBar(content: Text(describeError(e))));
   }
 }
 
-/// "1 item", "12 items".
-String countLabelOf(int n, String word) => '$n ${n == 1 ? word : '${word}s'}';

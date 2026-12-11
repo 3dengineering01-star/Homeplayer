@@ -9,6 +9,7 @@ import 'package:screen_brightness/screen_brightness.dart';
 import 'package:volume_controller/volume_controller.dart';
 
 import '../api/common.dart';
+import '../l10n/l10n.dart';
 import '../screens/tv_screen.dart';
 import '../services/pip.dart';
 import '../services/playback.dart';
@@ -235,7 +236,7 @@ class _VideoViewState extends State<VideoView> {
     } else {
       final playing = _pb.player.state.playing;
       playing ? _pb.pause() : _pb.play();
-      _flash(playing ? Icons.pause : Icons.play_arrow, playing ? 'Paused' : 'Play');
+      _flash(playing ? Icons.pause : Icons.play_arrow, playing ? l10n.paused : l10n.play);
     }
   }
 
@@ -281,11 +282,11 @@ class _VideoViewState extends State<VideoView> {
         final b = _brightness = dragLevel(_levelStart, delta.dy, size.height);
         _brightnessChanged = true;
         ScreenBrightness.instance.setApplicationScreenBrightness(b).catchError((_) {});
-        _flash(Icons.brightness_6, 'Brightness', level: b, stay: true);
+        _flash(Icons.brightness_6, l10n.brightness, level: b, stay: true);
       case _Drag.volume:
         final v = _volume = dragLevel(_levelStart, delta.dy, size.height);
         VolumeController.instance.setVolume(v).catchError((_) {});
-        _flash(v == 0 ? Icons.volume_off : Icons.volume_up, 'Volume', level: v, stay: true);
+        _flash(v == 0 ? Icons.volume_off : Icons.volume_up, l10n.volume, level: v, stay: true);
       case _Drag.none:
       case _Drag.pinch:
         break;
@@ -400,7 +401,7 @@ class _VideoViewState extends State<VideoView> {
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: IconButton.filledTonal(
-              tooltip: 'Unlock',
+              tooltip: l10n.unlock,
               iconSize: 28,
               onPressed: () {
                 setState(() => _locked = false);
@@ -429,7 +430,7 @@ class _VideoViewState extends State<VideoView> {
 
   Widget _topBar(BuildContext context) => Row(children: [
         IconButton(
-          tooltip: 'Back',
+          tooltip: l10n.back,
           color: Colors.white,
           onPressed: () => Navigator.of(context).maybePop(),
           icon: const Icon(Icons.arrow_back),
@@ -444,7 +445,7 @@ class _VideoViewState extends State<VideoView> {
           ]),
         ),
         IconButton(
-          tooltip: 'Play on TV',
+          tooltip: l10n.proFeatureTv,
           color: Colors.white,
           onPressed: () {
             _hideTimer?.cancel();
@@ -455,7 +456,7 @@ class _VideoViewState extends State<VideoView> {
           icon: const Icon(Icons.cast),
         ),
         IconButton(
-          tooltip: 'Audio, subtitles and quality',
+          tooltip: l10n.audioSubsQuality,
           color: Colors.white,
           onPressed: () {
             _hideTimer?.cancel();
@@ -464,7 +465,7 @@ class _VideoViewState extends State<VideoView> {
           icon: const Icon(Icons.subtitles_outlined),
         ),
         IconButton(
-          tooltip: 'Speed, subtitle size and delays',
+          tooltip: l10n.speedSubsDelays,
           color: Colors.white,
           onPressed: () {
             _hideTimer?.cancel();
@@ -473,7 +474,7 @@ class _VideoViewState extends State<VideoView> {
           icon: const Icon(Icons.tune),
         ),
         IconButton(
-          tooltip: 'Appearance',
+          tooltip: l10n.appearance,
           color: Colors.white,
           onPressed: () {
             _hideTimer?.cancel();
@@ -486,14 +487,14 @@ class _VideoViewState extends State<VideoView> {
   Widget _transport() => Row(mainAxisSize: MainAxisSize.min, children: [
         if (widget.hasPrev)
           IconButton(
-            tooltip: 'Previous',
+            tooltip: l10n.previous,
             color: Colors.white,
             iconSize: 36,
             onPressed: _pb.skipToPrevious,
             icon: const Icon(Icons.skip_previous),
           ),
         IconButton(
-          tooltip: '10 seconds back',
+          tooltip: l10n.back10,
           color: Colors.white,
           iconSize: 40,
           onPressed: () => _seekBy(const Duration(seconds: -10)),
@@ -504,7 +505,7 @@ class _VideoViewState extends State<VideoView> {
           stream: _pb.player.stream.playing,
           initialData: _pb.player.state.playing,
           builder: (context, s) => IconButton(
-            tooltip: s.data! ? 'Pause' : 'Play',
+            tooltip: s.data! ? l10n.pause : l10n.play,
             color: Colors.white,
             iconSize: 64,
             onPressed: s.data! ? _pb.pause : _pb.play,
@@ -513,7 +514,7 @@ class _VideoViewState extends State<VideoView> {
         ),
         const SizedBox(width: 12),
         IconButton(
-          tooltip: '10 seconds forward',
+          tooltip: l10n.forward10,
           color: Colors.white,
           iconSize: 40,
           onPressed: () => _seekBy(const Duration(seconds: 10)),
@@ -521,7 +522,7 @@ class _VideoViewState extends State<VideoView> {
         ),
         if (widget.hasNext)
           IconButton(
-            tooltip: 'Next',
+            tooltip: l10n.next,
             color: Colors.white,
             iconSize: 36,
             onPressed: _pb.skipToNext,
@@ -533,9 +534,9 @@ class _VideoViewState extends State<VideoView> {
     Widget button(String tooltip, IconData icon, VoidCallback onPressed) =>
         IconButton(tooltip: tooltip, color: Colors.white, onPressed: onPressed, icon: Icon(icon));
     return Row(children: [
-      button('Lock the screen', Icons.lock_open, () {
+      button(l10n.lockScreen, Icons.lock_open, () {
         setState(() => _locked = true);
-        _flash(Icons.lock, 'Locked');
+        _flash(Icons.lock, l10n.locked);
         _scheduleHide();
       }),
       const Spacer(),
@@ -549,7 +550,7 @@ class _VideoViewState extends State<VideoView> {
         stream: _pb.player.stream.rate,
         initialData: _pb.player.state.rate,
         builder: (context, rate) => PopupMenuButton<double>(
-          tooltip: 'Speed',
+          tooltip: l10n.speed,
           initialValue: rate.data,
           onOpened: () => _hideTimer?.cancel(),
           onSelected: (s) {
@@ -567,8 +568,8 @@ class _VideoViewState extends State<VideoView> {
           ),
         ),
       ),
-      button('Rotate', Icons.screen_rotation, _rotate),
-      if (_pipAvailable) button('Picture in picture', Icons.picture_in_picture_alt, _enterPip),
+      button(l10n.rotate, Icons.screen_rotation, _rotate),
+      if (_pipAvailable) button(l10n.pip, Icons.picture_in_picture_alt, _enterPip),
     ]);
   }
 }

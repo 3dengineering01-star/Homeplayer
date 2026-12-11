@@ -4,6 +4,7 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../api/common.dart';
+import '../l10n/l10n.dart';
 import 'app_log.dart';
 import 'device_name.dart';
 
@@ -19,7 +20,7 @@ typedef ReportFacts = ({String app, String phone, String system});
 /// of secrets once more here, in case a line got past the first time.
 ({String subject, String body}) problemReport(ReportFacts facts, {List<String>? log}) {
   final b = StringBuffer()
-    ..writeln('What happened, and what did you expect?')
+    ..writeln(l10n.reportQuestion)
     ..writeln()
     ..writeln()
     ..writeln()

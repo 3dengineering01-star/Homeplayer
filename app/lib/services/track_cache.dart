@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../api/common.dart';
+import '../l10n/l10n.dart';
 
 /// The next songs of the queue, saved on the phone ahead of time, so the music goes on through
 /// a tunnel or a dead zone.
@@ -445,6 +446,4 @@ List<String> toEvict(List<({String name, int size, DateTime used})> files, int l
 }
 
 /// "1.2 GB", "340 MB".
-String sizeLabel(int bytes) => bytes >= 1024 * 1024 * 1024
-    ? '${(bytes / (1024 * 1024 * 1024)).toStringAsFixed(1)} GB'
-    : '${(bytes / (1024 * 1024)).round()} MB';
+String sizeLabel(int bytes) => sizeText(bytes);

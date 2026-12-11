@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
 import '../models/account.dart';
 import '../services/licence.dart';
 import '../services/pro.dart';
@@ -80,10 +81,10 @@ class _ProScreenState extends State<ProScreen> {
         builder: (context, s, _) {
           final feature = widget.feature;
           final title = s.bought
-              ? 'OwnMedia Pro is yours'
+              ? l10n.proIsYours
               : s.trialLeft > 0
-                  ? 'Pro free for ${s.trialLeft} more ${s.trialLeft == 1 ? 'day' : 'days'}'
-                  : 'The free month of Pro is over';
+                  ? l10n.proFreeDaysLeft(s.trialLeft)
+                  : l10n.proTrialOver;
           return ListView(
             padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
             children: [
@@ -106,8 +107,7 @@ class _ProScreenState extends State<ProScreen> {
               const SizedBox(height: 12),
               if (feature != null && !s.bought) ...[
                 Text(
-                  '${feature.title} is part of OwnMedia Pro. On a friend\'s server you can also ask its owner: '
-                  'once they buy OwnMedia Pro, everyone they invited gets it too.',
+                  l10n.proFeaturePart(feature.title),
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyLarge,
                 ),
@@ -115,9 +115,8 @@ class _ProScreenState extends State<ProScreen> {
               ],
               Text(
                 s.bought
-                    ? 'Thank you for supporting OwnMedia. Friends you invite to your server get Pro too.'
-                    : 'Watching and listening stay free. OwnMedia Pro adds what goes beyond your phone: try it '
-                        'free for $trialDays days, then buy once and keep it. No subscription.',
+                    ? l10n.proThanks
+                    : l10n.proPitch(trialDays),
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
               ),
@@ -126,11 +125,11 @@ class _ProScreenState extends State<ProScreen> {
                 FilledButton.icon(
                   onPressed: s.price == null ? null : _pro.buy,
                   icon: const Icon(Icons.shopping_bag_outlined),
-                  label: Text(s.price == null ? 'Google Play is not available' : 'Buy for ${s.price}'),
+                  label: Text(s.price == null ? l10n.proNoGooglePlay : l10n.proBuyFor(s.price!)),
                   style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
                 ),
                 const SizedBox(height: 8),
-                TextButton(onPressed: _pro.restore, child: const Text('I bought it before: restore')),
+                TextButton(onPressed: _pro.restore, child: Text(l10n.proRestore)),
               ],
               const SizedBox(height: 16),
               // The buttons first, so they are in view on a small phone; what Pro adds below.

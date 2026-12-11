@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../api/jellyfin.dart';
+import '../l10n/l10n.dart';
 import '../services/music_index.dart';
 import '../services/search_filters.dart';
 import '../services/search_index.dart';
@@ -177,7 +178,7 @@ class _SearchScreenState extends State<SearchScreen> with JellyfinActions {
           focusNode: _focus,
           autofocus: true,
           textInputAction: TextInputAction.search,
-          decoration: const InputDecoration(hintText: 'Search the server', border: InputBorder.none),
+          decoration: InputDecoration(hintText: l10n.searchServerHint, border: InputBorder.none),
           onChanged: (t) => _set(_filters.copyWith(text: t), now: false),
           onSubmitted: (t) {
             _set(_filters.copyWith(text: t));
@@ -187,7 +188,7 @@ class _SearchScreenState extends State<SearchScreen> with JellyfinActions {
         actions: [
           if (_field.text.isNotEmpty)
             IconButton(
-              tooltip: 'Clear',
+              tooltip: l10n.clear,
               icon: const Icon(Icons.close),
               onPressed: () {
                 _field.clear();
@@ -195,7 +196,7 @@ class _SearchScreenState extends State<SearchScreen> with JellyfinActions {
               },
             ),
           IconButton(
-            tooltip: 'Filters',
+            tooltip: l10n.filters,
             icon: Badge(
               isLabelVisible: _filters.extraFilters > 0,
               label: Text('${_filters.extraFilters}'),
@@ -241,13 +242,13 @@ class _SearchScreenState extends State<SearchScreen> with JellyfinActions {
           padding: const EdgeInsets.fromLTRB(16, 16, 8, 4),
           child: Row(
             children: [
-              Expanded(child: Text('Recent', style: theme.textTheme.titleSmall)),
+              Expanded(child: Text(l10n.recent, style: theme.textTheme.titleSmall)),
               TextButton(
                 onPressed: () async {
                   setState(() => _recent = const []);
                   (await SharedPreferences.getInstance()).remove(_recentKey);
                 },
-                child: const Text('Clear'),
+                child: Text(l10n.clear),
               ),
             ],
           ),
@@ -265,8 +266,7 @@ class _SearchScreenState extends State<SearchScreen> with JellyfinActions {
       Padding(
         padding: const EdgeInsets.all(24),
         child: Text(
-          'Type part of a name: tracks, albums, folders, playlists, movies and photos show as you type. '
-          'Or pick a kind and filters: for example Movies, 1990 to 1999, not watched.',
+          l10n.searchHelp,
           style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
         ),
       ),
@@ -298,10 +298,10 @@ class _SearchScreenState extends State<SearchScreen> with JellyfinActions {
         padding: const EdgeInsets.fromLTRB(16, 16, 8, 4),
         child: Row(children: [
           Expanded(
-            child: Text('$title · ${list.length}',
+            child: Text(l10n.tabWithCount(sectionLabel(title), list.length),
                 style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.primary)),
           ),
-          if (!open) TextButton(onPressed: () => setState(() => _expanded.add(title)), child: const Text('Show all')),
+          if (!open) TextButton(onPressed: () => setState(() => _expanded.add(title)), child: Text(l10n.showAll)),
         ]),
       ));
       rows.addAll(list.take(open ? list.length : _sectionRows).map(row));
@@ -309,7 +309,7 @@ class _SearchScreenState extends State<SearchScreen> with JellyfinActions {
 
     Widget itemRow(List<JellyfinItem> list, JellyfinItem item) {
       // Found by the file name and not the title: the file name shows why.
-      final sub = foundByFileName(item, query) ? 'File: ${item.fileName}' : resultSubtitle(item);
+      final sub = foundByFileName(item, query) ? l10n.fileName(item.fileName!) : resultSubtitle(item);
       return ListTile(
         leading: ArtThumb(
           url: item.isPhoto ? client.photoUrl(item, maxSide: 200) : client.imageUrl(item, height: 168),
@@ -326,7 +326,7 @@ class _SearchScreenState extends State<SearchScreen> with JellyfinActions {
 
     Widget? inside(List<JellyfinItem> found) => found.isEmpty
         ? null
-        : HighlightedText('Has: ${found.take(3).map((i) => i.name).join(', ')}${found.length > 3 ? ' and ${found.length - 3} more' : ''}',
+        : HighlightedText(hasText(found.map((i) => i.name).toList()),
             query: query, style: theme.textTheme.bodySmall);
 
     for (final title in const ['Movies', 'Shows', 'Episodes']) {
@@ -346,14 +346,14 @@ class _SearchScreenState extends State<SearchScreen> with JellyfinActions {
         leading: ArtThumb(url: client.imageUrl(h.group.cover, height: 168), headers: client.headers, icon: Icons.person),
         title: HighlightedText(h.group.name, query: query),
         subtitle: inside(h.inside) ??
-            Text('${h.group.trackCount} ${h.group.trackCount == 1 ? 'track' : 'tracks'}', style: theme.textTheme.bodySmall),
+            Text(l10n.tracksCount(h.group.trackCount), style: theme.textTheme.bodySmall),
         onTap: () {
           unawaited(_remember());
           Navigator.of(context).push(MaterialPageRoute(
             builder: (_) => TrackListScreen(
               client: client,
               title: h.group.name,
-              subtitle: 'Artist',
+              subtitle: l10n.artist,
               load: () async => h.group.tracks,
               cover: h.group.cover,
               byAlbum: true,
@@ -370,7 +370,7 @@ class _SearchScreenState extends State<SearchScreen> with JellyfinActions {
         title: HighlightedText(a.name, query: query, maxLines: 2),
         subtitle: inside(h.inside) ??
             HighlightedText(
-              [a.artist, a.year?.toString(), '${a.tracks.length} ${a.tracks.length == 1 ? 'track' : 'tracks'}']
+              [a.artist, a.year?.toString(), l10n.tracksCount(a.tracks.length)]
                   .whereType<String>()
                   .join(' · '),
               query: query,
@@ -404,7 +404,7 @@ class _SearchScreenState extends State<SearchScreen> with JellyfinActions {
           child: Icon(Icons.queue_music_rounded, color: theme.colorScheme.onTertiaryContainer),
         ),
         title: HighlightedText(p.name, query: query),
-        subtitle: inside(h.inside) ?? (p.childCount == null ? null : Text(countLabelOf(p.childCount!, 'item'))),
+        subtitle: inside(h.inside) ?? (p.childCount == null ? null : Text(l10n.itemsCount(p.childCount!))),
         onTap: () => _openPlaylist(p),
       );
     });
@@ -420,10 +420,10 @@ class _SearchScreenState extends State<SearchScreen> with JellyfinActions {
           padding: const EdgeInsets.all(24),
           child: Text(
             waiting
-                ? 'Looking…'
+                ? l10n.looking
                 : f.kind == SearchKind.artists && query.trim().isEmpty
-                    ? 'Type an artist\'s name'
-                    : 'Nothing found. Try fewer letters or filters.',
+                    ? l10n.typeArtistName
+                    : l10n.nothingFound,
             textAlign: TextAlign.center,
           ),
         ),
@@ -495,16 +495,16 @@ class _FiltersSheetState extends State<_FiltersSheet> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Filters', style: theme.textTheme.titleMedium),
-                heading('Year'),
+                Text(l10n.filters, style: theme.textTheme.titleMedium),
+                heading(l10n.year),
                 Row(
                   children: [
                     Expanded(
                       child: TextField(
                         controller: _from,
                         keyboardType: TextInputType.number,
-                        decoration: const InputDecoration(
-                          labelText: 'From',
+                        decoration: InputDecoration(
+                          labelText: l10n.from,
                           hintText: '1990',
                           border: OutlineInputBorder(),
                         ),
@@ -516,8 +516,8 @@ class _FiltersSheetState extends State<_FiltersSheet> {
                       child: TextField(
                         controller: _to,
                         keyboardType: TextInputType.number,
-                        decoration: const InputDecoration(
-                          labelText: 'To',
+                        decoration: InputDecoration(
+                          labelText: l10n.to,
                           hintText: '1999',
                           border: OutlineInputBorder(),
                         ),
@@ -526,7 +526,7 @@ class _FiltersSheetState extends State<_FiltersSheet> {
                     ),
                   ],
                 ),
-                heading('Watched'),
+                heading(l10n.watched),
                 SizedBox(
                   width: double.infinity,
                   child: SegmentedButton<Watched>(
@@ -542,7 +542,7 @@ class _FiltersSheetState extends State<_FiltersSheet> {
                     onSelectionChanged: (s) => setState(() => _f = _f.copyWith(watched: s.first)),
                   ),
                 ),
-                heading('Order'),
+                heading(l10n.order),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
@@ -555,13 +555,13 @@ class _FiltersSheetState extends State<_FiltersSheet> {
                       ),
                   ],
                 ),
-                heading('Genres'),
+                heading(l10n.genres),
                 FutureBuilder<List<String>>(
                   future: widget.genres,
                   builder: (context, snap) {
                     if (snap.connectionState != ConnectionState.done) return const LinearProgressIndicator();
                     final all = snap.data ?? const [];
-                    if (all.isEmpty) return const Text('The server has no genres.');
+                    if (all.isEmpty) return Text(l10n.noGenres);
                     return Wrap(
                       spacing: 8,
                       runSpacing: 8,
@@ -583,10 +583,10 @@ class _FiltersSheetState extends State<_FiltersSheet> {
                   children: [
                     TextButton(
                       onPressed: () => Navigator.pop(context, SearchFilters(text: _f.text, kind: _f.kind)),
-                      child: const Text('Reset'),
+                      child: Text(l10n.reset),
                     ),
                     const Spacer(),
-                    FilledButton(onPressed: () => Navigator.pop(context, _f), child: const Text('Show results')),
+                    FilledButton(onPressed: () => Navigator.pop(context, _f), child: Text(l10n.showResults)),
                   ],
                 ),
               ],

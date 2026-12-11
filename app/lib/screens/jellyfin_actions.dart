@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../api/common.dart';
 import '../api/jellyfin.dart';
+import '../l10n/l10n.dart';
 import '../services/downloads.dart';
 import '../services/playback.dart';
 import '../services/quality.dart';
@@ -134,8 +135,7 @@ mixin JellyfinActions<T extends StatefulWidget> on State<T> {
           versionId = remembered.id;
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: Text('Playing ${remembered.name.isNotEmpty ? remembered.name : remembered.resolution}. '
-                  'Long-press it in the list to choose another version.'),
+              content: Text(l10n.playingVersion(remembered.name.isNotEmpty ? remembered.name : remembered.resolution ?? '')),
               duration: const Duration(seconds: 4),
             ));
           }
@@ -208,73 +208,73 @@ mixin JellyfinActions<T extends StatefulWidget> on State<T> {
             if (item.type == 'Audio')
               ListTile(
                 leading: Icon(client.isFavorite(item) ? Icons.favorite : Icons.favorite_border),
-                title: Text(client.isFavorite(item) ? 'Remove from favorites' : 'Add to favorites'),
+                title: Text(client.isFavorite(item) ? l10n.removeFromFavorites : l10n.addToFavorites),
                 onTap: () => Navigator.pop(context, 'favorite'),
               ),
             if (item.isPlayable || item.type == 'MusicAlbum')
               ListTile(
                 leading: const Icon(Icons.queue_music),
-                title: const Text('Add to playlist'),
+                title: Text(l10n.addToPlaylist),
                 onTap: () => Navigator.pop(context, 'playlist'),
               ),
             if ((item.type == 'Audio' || item.type == 'MusicAlbum') && SaveToPhone.available)
               ListTile(
                 leading: const Icon(Icons.save_alt),
-                title: const Text("Save to phone's Music"),
-                subtitle: const Text('The file itself, for any player on the phone'),
+                title: Text(l10n.saveToPhoneMusic),
+                subtitle: Text(l10n.saveToPhoneMusicText),
                 onTap: () => Navigator.pop(context, 'phone'),
               ),
             if (const {'Audio', 'MusicAlbum', 'MusicArtist'}.contains(item.type))
               ListTile(
                 leading: const Icon(Icons.radio_outlined),
-                title: const Text('Instant mix'),
-                subtitle: const Text('Similar songs from the server'),
+                title: Text(l10n.instantMix),
+                subtitle: Text(l10n.instantMixText),
                 onTap: () => Navigator.pop(context, 'mix'),
               ),
             if (item.type == 'Audio' || item.type == 'MusicAlbum') ...[
               ListTile(
                 leading: const Icon(Icons.playlist_play),
-                title: const Text('Play next'),
+                title: Text(l10n.playNext),
                 onTap: () => Navigator.pop(context, 'next'),
               ),
               ListTile(
                 leading: const Icon(Icons.playlist_add),
-                title: const Text('Add to queue'),
+                title: Text(l10n.addToQueue),
                 onTap: () => Navigator.pop(context, 'queue'),
               ),
             ],
             if (item.isPlayable && !item.isPhoto)
               ListTile(
                 leading: const Icon(Icons.cast),
-                title: const Text('Play on TV'),
-                subtitle: const Text('On a TV on this Wi-Fi, the phone as its remote'),
+                title: Text(l10n.proFeatureTv),
+                subtitle: Text(l10n.playOnTvText),
                 onTap: () => Navigator.pop(context, 'tv'),
               ),
             if (item.isPlayable && saved == null)
               ListTile(
                 leading: const Icon(Icons.download_outlined),
-                title: const Text('Download'),
-                subtitle: const Text('To watch or listen without a connection'),
+                title: Text(l10n.download),
+                subtitle: Text(l10n.downloadText),
                 onTap: () => Navigator.pop(context, 'download'),
               ),
             if (saved != null)
               ListTile(
                 leading: const Icon(Icons.delete_outline),
-                title: Text(saved.state == DownloadState.done ? 'Delete download' : 'Cancel download'),
+                title: Text(saved.state == DownloadState.done ? l10n.deleteDownload : l10n.cancelDownload),
                 subtitle: saved.size > 0 ? Text(sizeLabel(saved.size)) : null,
                 onTap: () => Navigator.pop(context, 'delete'),
               ),
             if (item.isFolder)
               ListTile(
                 leading: const Icon(Icons.download_for_offline_outlined),
-                title: const Text('Download all'),
-                subtitle: const Text('Every episode, track or video inside'),
+                title: Text(l10n.downloadAll),
+                subtitle: Text(l10n.downloadAllText),
                 onTap: () => Navigator.pop(context, 'all'),
               ),
             if (item.versionCount > 1)
               ListTile(
                 leading: const Icon(Icons.movie_filter_outlined),
-                title: const Text('Choose version'),
+                title: Text(l10n.chooseVersion),
                 onTap: () => Navigator.pop(context, 'version'),
               ),
           ]),
@@ -298,7 +298,7 @@ mixin JellyfinActions<T extends StatefulWidget> on State<T> {
         final on = !client.isFavorite(item);
         try {
           await client.setFavorite(item.id, on);
-          messenger.showSnackBar(SnackBar(content: Text(on ? 'Added to favorites' : 'Removed from favorites')));
+          messenger.showSnackBar(SnackBar(content: Text(on ? l10n.addedToFavorites : l10n.removedFromFavorites)));
           refresh();
         } catch (e) {
           messenger.showSnackBar(SnackBar(content: Text(describeError(e))));
@@ -336,17 +336,17 @@ mixin JellyfinActions<T extends StatefulWidget> on State<T> {
         action == 'next' ? await pb.playNext(tracks) : await pb.addToQueue(tracks);
         messenger.showSnackBar(SnackBar(
             content: Text(!wasPlaying
-                ? 'Playing'
+                ? l10n.playing
                 : action == 'next'
-                    ? 'Plays next'
-                    : 'Added to the queue')));
+                    ? l10n.playsNext
+                    : l10n.addedToQueue)));
       case 'version':
         await openItem(items, item, pickVersion: true);
       case 'delete':
         await downloads.remove(item.id);
       case 'download':
         await downloads.add(client, [item], group: item.seriesName ?? item.album ?? item.name);
-        messenger.showSnackBar(const SnackBar(content: Text('Downloading. See Downloads on the server list.')));
+        messenger.showSnackBar(SnackBar(content: Text(l10n.downloadingSeeDownloads)));
       case 'all':
         final List<JellyfinItem> all;
         try {
@@ -358,23 +358,23 @@ mixin JellyfinActions<T extends StatefulWidget> on State<T> {
         final fresh = all.where((i) => downloads.find(i.id) == null).toList();
         if (!mounted) return;
         if (fresh.isEmpty) {
-          messenger.showSnackBar(const SnackBar(content: Text('Everything here is already downloaded')));
+          messenger.showSnackBar(SnackBar(content: Text(l10n.allDownloadedAlready)));
           return;
         }
         final ok = await showDialog<bool>(
           context: context,
           builder: (c) => AlertDialog(
-            title: Text('Download ${fresh.length} ${fresh.length == 1 ? 'item' : 'items'}?'),
-            content: Text('From "${item.name}". They download in the background, also with the app closed.'),
+            title: Text(l10n.downloadItemsQ(fresh.length)),
+            content: Text(l10n.downloadFromText(item.name)),
             actions: [
-              TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-              FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Download')),
+              TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l10n.cancel)),
+              FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(l10n.download)),
             ],
           ),
         );
         if (ok != true) return;
         await downloads.add(client, fresh, group: item.name);
-        messenger.showSnackBar(SnackBar(content: Text('Downloading ${fresh.length}. See Downloads on the server list.')));
+        messenger.showSnackBar(SnackBar(content: Text(l10n.downloadingCount(fresh.length))));
     }
   }
 
@@ -383,16 +383,13 @@ mixin JellyfinActions<T extends StatefulWidget> on State<T> {
     final messenger = ScaffoldMessenger.of(context);
     try {
       final (:queued, :already) = await SaveToPhone.save(client, tracks);
-      final there = already == 0 ? '' : ' ${already == 1 ? 'One is' : '$already are'} already there.';
+      final what = queued == 1 && already == 0
+          ? l10n.quoted(tracks.firstWhere((t) => t.type == 'Audio').name)
+          : l10n.tracksCount(queued);
       messenger.showSnackBar(SnackBar(
         content: Text(queued == 0
-            ? (already == 0
-                ? 'Nothing to save'
-                : already == 1
-                ? 'Already in Music/Homeplay'
-                : 'All $already already in Music/Homeplay')
-            : 'Saving ${queued == 1 && already == 0 ? '"${tracks.firstWhere((t) => t.type == 'Audio').name}"' : '$queued ${queued == 1 ? 'track' : 'tracks'}'} '
-                'to Music/Homeplay.$there The notification shows the progress.'),
+            ? (already == 0 ? l10n.saveNothing : l10n.saveAlreadyAll(already))
+            : [l10n.savingTo(what), if (already > 0) l10n.saveSomeAlready(already), l10n.saveProgressNote].join(' ')),
       ));
     } catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(describeError(e))));
@@ -425,7 +422,7 @@ mixin JellyfinActions<T extends StatefulWidget> on State<T> {
               child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-                  child: Text('Version',
+                  child: Text(l10n.version,
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Theme.of(context).colorScheme.primary)),
                 ),
                 for (final v in versions)
@@ -438,8 +435,8 @@ mixin JellyfinActions<T extends StatefulWidget> on State<T> {
                 CheckboxListTile(
                   value: remember,
                   onChanged: (on) => setSheetState(() => remember = on ?? false),
-                  title: const Text('Remember my choice'),
-                  subtitle: const Text('Next time play this resolution without asking'),
+                  title: Text(l10n.rememberChoice),
+                  subtitle: Text(l10n.rememberChoiceText),
                 ),
               ]),
             ),
@@ -454,12 +451,12 @@ mixin JellyfinActions<T extends StatefulWidget> on State<T> {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             ListTile(
               leading: const Icon(Icons.play_circle_outline),
-              title: Text('Resume from ${formatDuration(position)}'),
+              title: Text(l10n.resumeFrom(formatDuration(position))),
               onTap: () => Navigator.pop(context, position),
             ),
             ListTile(
               leading: const Icon(Icons.replay),
-              title: const Text('Start over'),
+              title: Text(l10n.startOver),
               onTap: () => Navigator.pop(context, Duration.zero),
             ),
           ]),

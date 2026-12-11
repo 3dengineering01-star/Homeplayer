@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../l10n/l10n.dart';
 import '../services/invite_link.dart';
 import '../services/licence.dart';
 import '../widgets/glass.dart';
@@ -77,8 +78,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               padding: const EdgeInsets.fromLTRB(8, 4, 8, 0),
               // Skip leads to the choice of how to start; there, Later goes to the server list.
               child: _last
-                  ? TextButton(onPressed: () => Navigator.pop(context), child: const Text('Later'))
-                  : TextButton(onPressed: () => _go(_count - 1), child: const Text('Skip')),
+                  ? TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.later))
+                  : TextButton(onPressed: () => _go(_count - 1), child: Text(l10n.skip)),
             ),
           ),
           Expanded(
@@ -110,7 +111,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               child: FilledButton(
                 onPressed: () => _go(_page + 1),
                 style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-                child: Text(_page == _count - 2 ? 'How to start' : 'Next'),
+                child: Text(_page == _count - 2 ? l10n.howToStart : l10n.next),
               ),
             ),
           ),
@@ -160,11 +161,10 @@ class _Welcome extends StatelessWidget {
   const _Welcome();
 
   @override
-  Widget build(BuildContext context) => const _Page(
-        hero: _HomeHero(),
-        title: 'Your movies and music, from your own server',
-        text: 'OwnMedia plays what is on your Jellyfin or Navidrome server: movies, shows and music, '
-            'at home and on the go.',
+  Widget build(BuildContext context) => _Page(
+        hero: const _HomeHero(),
+        title: l10n.onbHomeTitle,
+        text: l10n.onbHomeText,
       );
 }
 
@@ -215,12 +215,12 @@ class _Features extends StatelessWidget {
         flat: scheme.primaryContainer,
         size: 112,
       ),
-      title: 'Plays it as it is',
-      text: 'Made for your own collection, with nothing in between.',
-      child: const _Points(points: [
-        (Icons.high_quality_rounded, 'Original quality', 'Movies and music play as they are, without converting on the server.'),
-        (Icons.download_for_offline_rounded, 'Offline too', 'Download to the phone and watch or listen without the internet.'),
-        (Icons.lock_rounded, 'Stays at home', 'Your files never go to anyone\'s cloud.'),
+      title: l10n.onbPlaysTitle,
+      text: l10n.onbPlaysText,
+      child: _Points(points: [
+        (Icons.high_quality_rounded, l10n.onbQuality, l10n.onbQualityText),
+        (Icons.download_for_offline_rounded, l10n.onbOffline, l10n.onbOfflineText),
+        (Icons.lock_rounded, l10n.onbHome, l10n.onbHomeCloud),
       ]),
     );
   }
@@ -248,12 +248,12 @@ class _Pro extends StatelessWidget {
         flat: scheme.tertiaryContainer,
         size: 112,
       ),
-      title: 'Free to watch and listen',
-      text: 'For good. OwnMedia Pro adds what goes beyond your phone, free for the first $trialDays days.',
+      title: l10n.onbFreeTitle,
+      text: l10n.onbFreeText(trialDays),
       child: Column(children: [
         _Points(points: [for (final f in ProFeature.values) (_icons[f]!, f.title, f.what)]),
         const SizedBox(height: 12),
-        Text('Then buy it once and keep it. No subscription.',
+        Text(l10n.onbBuyOnce,
             textAlign: TextAlign.center, style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
       ]),
     );
@@ -315,27 +315,27 @@ class _Start extends StatelessWidget {
         flat: scheme.secondaryContainer,
         size: 96,
       ),
-      title: 'How do you want to start?',
-      text: 'You can add more servers any time.',
+      title: l10n.onbStartTitle,
+      text: l10n.onbStartText,
       child: Column(children: [
         _Choice(
           icon: Icons.dns_rounded,
-          title: 'I have a server',
-          text: 'Jellyfin or Navidrome, at home or online',
+          title: l10n.onbHaveServer,
+          text: l10n.onbHaveServerText,
           onTap: onAdd,
         ),
         const SizedBox(height: 12),
         _Choice(
           icon: Icons.group_rounded,
-          title: 'A friend invited me',
-          text: 'Open the invite from your friend',
+          title: l10n.onbInvited,
+          text: l10n.onbInvitedText,
           onTap: onInvited,
         ),
         const SizedBox(height: 12),
         _Choice(
           icon: Icons.computer_rounded,
-          title: 'I don\'t have a server yet',
-          text: 'Make your own on your computer, in a few clicks',
+          title: l10n.onbNoServer,
+          text: l10n.onbNoServerText,
           onTap: onOwn,
         ),
       ]),
@@ -408,7 +408,7 @@ class _InviteSheetState extends State<_InviteSheet> {
     final invite = text == null ? null : parseInvite(text.trim());
     if (!mounted) return;
     if (invite == null) {
-      setState(() => _error = 'No invite found. Copy the whole link from your friend\'s message, then try again.');
+      setState(() => _error = l10n.noInviteFound);
       return;
     }
     Navigator.pop(context, invite);
@@ -422,17 +422,16 @@ class _InviteSheetState extends State<_InviteSheet> {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text('Open your invite', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+          Text(l10n.openYourInvite, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),
-          const Text('Tap the invite link in your friend\'s message on this phone: OwnMedia opens it by itself, '
-              'and one button adds their server. No name or password needed.'),
+          Text(l10n.openYourInviteText),
           const SizedBox(height: 8),
-          const Text('Copied the link? Paste it here.'),
+          Text(l10n.pasteHere),
           const SizedBox(height: 16),
           FilledButton.tonalIcon(
             onPressed: _paste,
             icon: const Icon(Icons.content_paste_rounded),
-            label: const Text('Paste the invite'),
+            label: Text(l10n.pasteInvite),
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
           ),
           if (_error != null) ...[
@@ -456,7 +455,7 @@ class _Dots extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-        label: 'Page ${current + 1} of $count',
+        label: l10n.pageOf(current + 1, count),
         child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           for (var i = 0; i < count; i++)
             AnimatedContainer(

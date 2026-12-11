@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../api/jellyfin.dart';
+import '../l10n/l10n.dart';
 import '../services/playback.dart';
 import '../services/search_index.dart';
 import 'highlighted_text.dart';
@@ -49,7 +50,7 @@ class TrackTile extends StatelessWidget {
           ),
           title: HighlightedText(item.name,
               query: query, style: now ? const TextStyle(fontWeight: FontWeight.w700) : null),
-          subtitle: switch (foundByFileName(item, query) ? 'File: ${item.fileName}' : item.subtitle) {
+          subtitle: switch (foundByFileName(item, query) ? l10n.fileName(item.fileName!) : item.subtitle) {
             null => null,
             final sub => HighlightedText(sub, query: query),
           },
@@ -58,7 +59,7 @@ class TrackTile extends StatelessWidget {
                   stream: pb!.player.stream.playing,
                   initialData: pb.player.state.playing,
                   builder: (context, s) => Icon(s.data! ? Icons.graphic_eq : Icons.pause,
-                      color: scheme.primary, semanticLabel: s.data! ? 'Playing' : 'Paused'),
+                      color: scheme.primary, semanticLabel: s.data! ? l10n.playing : l10n.paused),
                 )
               : item.runTime == null
                   ? null

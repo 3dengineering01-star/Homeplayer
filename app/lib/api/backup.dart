@@ -4,6 +4,7 @@ import 'dart:math';
 
 import 'package:http/http.dart' as http;
 
+import '../l10n/l10n.dart';
 import 'common.dart';
 import 'jellyfin.dart';
 
@@ -51,14 +52,14 @@ class BackupApi {
   String get _base => _jellyfin.account.baseUrl;
 
   void _checkAuth(http.Response res) {
-    if (res.statusCode == 401) throw ApiException('Session expired. Remove the server and sign in again.');
+    if (res.statusCode == 401) throw ApiException(l10n.sessionExpired);
   }
 
   Future<BackupServerStatus> status() async {
     final res = await _http.get(Uri.parse('$_base/HomeplayBackup/Info'), headers: _jellyfin.headers).timeout(_timeout);
     if (res.statusCode == 404) return BackupServerStatus.missing;
     _checkAuth(res);
-    if (res.statusCode != 200) throw ApiException('Server answered ${res.statusCode} for backup info');
+    if (res.statusCode != 200) throw ApiException(l10n.serverAnsweredFor(res.statusCode, 'backup info'));
     final j = jsonDecode(res.body) as Map<String, dynamic>;
     if (j['Friend'] == true) return BackupServerStatus.shared;
     return ((j['Configured'] ?? j['configured']) as bool? ?? false)
@@ -76,7 +77,7 @@ class BackupApi {
         )
         .timeout(_timeout);
     _checkAuth(res);
-    if (res.statusCode != 200) throw ApiException('Server answered ${res.statusCode} for backup check');
+    if (res.statusCode != 200) throw ApiException(l10n.serverAnsweredFor(res.statusCode, 'backup check'));
     return {
       for (final e in (jsonDecode(res.body) as List).cast<Map<String, dynamic>>())
         ((e['Id'] ?? e['id']) as String): UploadState.fromJson(e),
@@ -116,17 +117,17 @@ class BackupApi {
             .put(uri, headers: {..._jellyfin.headers, 'Content-Type': 'application/octet-stream'}, body: bytes)
             .timeout(_chunkTimeout);
         _checkAuth(res);
-        if (res.statusCode == 507) throw ApiException('The server has no room for $name');
+        if (res.statusCode == 507) throw ApiException(l10n.noRoomFor(name));
         if (res.statusCode != 200 && res.statusCode != 409) {
-          throw ApiException('Server answered ${res.statusCode} while backing up $name');
+          throw ApiException(l10n.serverAnsweredWhile(res.statusCode, name));
         }
         final state = UploadState.fromJson(jsonDecode(res.body) as Map<String, dynamic>);
         onProgress?.call(state.done ? size : state.offset, size);
         if (state.done) return;
         // 409: the server has a different amount than we thought, e.g. after a lost answer.
         // Going on from its offset is right, but not forever.
-        if (res.statusCode == 409 && ++conflicts > 3) throw ApiException('The server keeps refusing $name');
-        if (res.statusCode == 200 && state.offset <= at) throw ApiException('The server took nothing of $name');
+        if (res.statusCode == 409 && ++conflicts > 3) throw ApiException(l10n.serverRefuses(name));
+        if (res.statusCode == 200 && state.offset <= at) throw ApiException(l10n.serverTookNothing(name));
         at = state.offset;
       }
     } finally {
@@ -137,10 +138,10 @@ class BackupApi {
 
 /// Short text for an error during backup.
 String describeBackupError(Object e) {
-  if (e is SocketException) return 'No connection to the server';
+  if (e is SocketException) return l10n.noConnectionToServer;
   // Android's answer when photo access was taken away in the system settings.
   if (e.toString().contains('SecurityException')) {
-    return 'No access to photos. Open the backup settings in OwnMedia to allow it.';
+    return l10n.backupStopAccess;
   }
   return describeError(e);
 }

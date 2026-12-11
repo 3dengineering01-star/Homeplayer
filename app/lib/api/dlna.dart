@@ -6,6 +6,8 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:xml/xml.dart';
 
+import '../l10n/l10n.dart';
+
 /// A TV or other player on the home network that plays a link it is given (a UPnP/DLNA
 /// "media renderer": LG, Samsung, Sony, Philips TVs and many receivers have one built in).
 class TvDevice {
@@ -169,10 +171,10 @@ Map<String, String> parseSoapAnswer(String body, String action) {
   final fault = doc.descendantElements.where((e) => e.localName == 'UPnPError').firstOrNull;
   if (fault != null) {
     String part(String name) => fault.descendantElements.where((e) => e.localName == name).map((e) => e.innerText).firstOrNull ?? '';
-    throw DlnaException('The TV refused $action (${part('errorCode')} ${part('errorDescription')})'.replaceAll(' )', ')'));
+    throw DlnaException(l10n.tvRefused(action, '${part('errorCode')} ${part('errorDescription')}'.trim()));
   }
   final answer = doc.descendantElements.where((e) => e.localName == '${action}Response').firstOrNull;
-  if (answer == null) throw DlnaException('The TV gave no answer to $action');
+  if (answer == null) throw DlnaException(l10n.tvNoAnswerTo(action));
   return {for (final c in answer.childElements) c.localName: c.innerText};
 }
 
@@ -225,7 +227,7 @@ class DlnaTv implements TvControl {
         )
         .timeout(const Duration(seconds: 5));
     if (res.statusCode != 200 && res.statusCode != 500) {
-      throw DlnaException('The TV answered ${res.statusCode} to $action');
+      throw DlnaException(l10n.tvAnswered(res.statusCode, action));
     }
     return parseSoapAnswer(utf8.decode(res.bodyBytes, allowMalformed: true), action);
   }

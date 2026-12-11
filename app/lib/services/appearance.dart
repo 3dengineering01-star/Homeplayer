@@ -9,16 +9,22 @@ import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../l10n/l10n.dart';
+
 /// Light or dark: as the phone, or fixed. Black is dark with true black backgrounds, which
 /// OLED screens show by switching the pixels off.
 enum ThemeBrightness {
-  system('System'),
-  light('Light'),
-  dark('Dark'),
-  black('Black');
+  system,
+  light,
+  dark,
+  black;
 
-  const ThemeBrightness(this.label);
-  final String label;
+  String get label => switch (this) {
+        system => l10n.themeSystem,
+        light => l10n.themeLight,
+        dark => l10n.themeDark,
+        black => l10n.themeBlack,
+      };
 
   ThemeMode get mode => switch (this) {
         ThemeBrightness.system => ThemeMode.system,
@@ -29,18 +35,28 @@ enum ThemeBrightness {
 
 /// The app's colours: from the wallpaper (Material You) or one of these.
 enum Palette {
-  wallpaper('Wallpaper', Color(0xFF7CC4FF)),
-  sky('Sky', Color(0xFF7CC4FF)),
-  violet('Violet', Color(0xFF8E6CF0)),
-  emerald('Emerald', Color(0xFF2FA36B)),
-  sunset('Sunset', Color(0xFFF08A3C)),
-  ruby('Ruby', Color(0xFFD9364F)),
-  rose('Rose', Color(0xFFE76FA8)),
-  gold('Gold', Color(0xFFD4A62A)),
-  graphite('Graphite', Color(0xFF6B7280));
+  wallpaper(Color(0xFF7CC4FF)),
+  sky(Color(0xFF7CC4FF)),
+  violet(Color(0xFF8E6CF0)),
+  emerald(Color(0xFF2FA36B)),
+  sunset(Color(0xFFF08A3C)),
+  ruby(Color(0xFFD9364F)),
+  rose(Color(0xFFE76FA8)),
+  gold(Color(0xFFD4A62A)),
+  graphite(Color(0xFF6B7280));
 
-  const Palette(this.label, this.seed);
-  final String label;
+  const Palette(this.seed);
+  String get label => switch (this) {
+        wallpaper => l10n.paletteWallpaper,
+        sky => l10n.paletteSky,
+        violet => l10n.paletteViolet,
+        emerald => l10n.paletteEmerald,
+        sunset => l10n.paletteSunset,
+        ruby => l10n.paletteRuby,
+        rose => l10n.paletteRose,
+        gold => l10n.paletteGold,
+        graphite => l10n.paletteGraphite,
+      };
 
   /// Base colour; for [wallpaper], what is used where the phone has no wallpaper colours.
   final Color seed;
@@ -49,18 +65,28 @@ enum Palette {
 /// What lies behind the screens: the theme's plain colour, a colour blend, the user's own
 /// picture, or the phone's home screen wallpaper seen through the app.
 enum Backdrop {
-  plain('Plain', []),
-  theme('Theme', []),
-  aurora('Aurora', [Color(0xFF00C9A7), Color(0xFF2C73D2), Color(0xFF845EC2)]),
-  sunset('Sunset', [Color(0xFFFFC371), Color(0xFFFF6A88), Color(0xFF8E44AD)]),
-  ocean('Ocean', [Color(0xFF6DD5ED), Color(0xFF2193B0), Color(0xFF1C3F94)]),
-  forest('Forest', [Color(0xFFB8E994), Color(0xFF38A169), Color(0xFF134E5E)]),
-  night('Night', [Color(0xFF2C5364), Color(0xFF203A43), Color(0xFF0F2027)]),
-  picture('Picture', []),
-  wallpaper('Home screen', []);
+  plain([]),
+  theme([]),
+  aurora([Color(0xFF00C9A7), Color(0xFF2C73D2), Color(0xFF845EC2)]),
+  sunset([Color(0xFFFFC371), Color(0xFFFF6A88), Color(0xFF8E44AD)]),
+  ocean([Color(0xFF6DD5ED), Color(0xFF2193B0), Color(0xFF1C3F94)]),
+  forest([Color(0xFFB8E994), Color(0xFF38A169), Color(0xFF134E5E)]),
+  night([Color(0xFF2C5364), Color(0xFF203A43), Color(0xFF0F2027)]),
+  picture([]),
+  wallpaper([]);
 
-  const Backdrop(this.label, this.colors);
-  final String label;
+  const Backdrop(this.colors);
+  String get label => switch (this) {
+        plain => l10n.backdropPlain,
+        theme => l10n.backdropTheme,
+        aurora => l10n.backdropAurora,
+        sunset => l10n.paletteSunset,
+        ocean => l10n.backdropOcean,
+        forest => l10n.backdropForest,
+        night => l10n.backdropNight,
+        picture => l10n.backdropPicture,
+        wallpaper => l10n.backdropHomeScreen,
+      };
 
   /// A fixed blend's colours, top left to bottom right; empty for the others.
   final List<Color> colors;
@@ -72,12 +98,16 @@ bool get wallpaperBackdropAvailable => defaultTargetPlatform == TargetPlatform.a
 
 /// How the home screen shows the server's libraries.
 enum LibraryLayout {
-  tiles('Tiles', Icons.grid_view),
-  list('List', Icons.view_list),
-  circles('Circles', Icons.apps);
+  tiles(Icons.grid_view),
+  list(Icons.view_list),
+  circles(Icons.apps);
 
-  const LibraryLayout(this.label, this.icon);
-  final String label;
+  const LibraryLayout(this.icon);
+  String get label => switch (this) {
+        tiles => l10n.layoutTiles,
+        list => l10n.layoutList,
+        circles => l10n.layoutCircles,
+      };
   final IconData icon;
 }
 

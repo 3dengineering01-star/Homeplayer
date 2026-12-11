@@ -3,32 +3,45 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../api/jellyfin.dart';
+import '../l10n/l10n.dart';
 import '../services/appearance.dart';
 import 'glass.dart';
 import 'pressable.dart';
 
 /// How the home screen shows a library: its icon, the Jellyfin item types it counts
 /// (null: nothing worth counting) and the words for one and many of them.
-typedef LibraryKind = ({IconData icon, String? types, String one, String many});
+typedef LibraryKind = ({IconData icon, String? types, String noun});
 
 LibraryKind libraryKind(String? collectionType) => switch (collectionType) {
-  'movies' => (icon: Icons.movie_outlined, types: 'Movie', one: 'movie', many: 'movies'),
-  'tvshows' => (icon: Icons.tv, types: 'Series', one: 'show', many: 'shows'),
-  'music' => (icon: Icons.library_music_outlined, types: 'MusicAlbum', one: 'album', many: 'albums'),
-  'musicvideos' => (icon: Icons.music_video_outlined, types: 'MusicVideo', one: 'clip', many: 'clips'),
-  'boxsets' => (icon: Icons.collections_bookmark_outlined, types: 'BoxSet', one: 'collection', many: 'collections'),
-  'homevideos' => (icon: Icons.perm_media_outlined, types: 'Video,Photo', one: 'file', many: 'files'),
-  'photos' => (icon: Icons.photo_library_outlined, types: 'Photo', one: 'photo', many: 'photos'),
-  'playlists' => (icon: Icons.queue_music, types: 'Playlist', one: 'playlist', many: 'playlists'),
-  'books' => (icon: Icons.menu_book_outlined, types: 'Book', one: 'book', many: 'books'),
-  _ => (icon: Icons.folder_outlined, types: null, one: 'item', many: 'items'),
+  'movies' => (icon: Icons.movie_outlined, types: 'Movie', noun: 'movie'),
+  'tvshows' => (icon: Icons.tv, types: 'Series', noun: 'show'),
+  'music' => (icon: Icons.library_music_outlined, types: 'MusicAlbum', noun: 'album'),
+  'musicvideos' => (icon: Icons.music_video_outlined, types: 'MusicVideo', noun: 'clip'),
+  'boxsets' => (icon: Icons.collections_bookmark_outlined, types: 'BoxSet', noun: 'collection'),
+  'homevideos' => (icon: Icons.perm_media_outlined, types: 'Video,Photo', noun: 'file'),
+  'photos' => (icon: Icons.photo_library_outlined, types: 'Photo', noun: 'photo'),
+  'playlists' => (icon: Icons.queue_music, types: 'Playlist', noun: 'playlist'),
+  'books' => (icon: Icons.menu_book_outlined, types: 'Book', noun: 'book'),
+  _ => (icon: Icons.folder_outlined, types: null, noun: 'item'),
 };
 
 /// Music libraries without album tags hold bare tracks: counted as tracks instead of albums.
-const LibraryKind tracksKind = (icon: Icons.library_music_outlined, types: 'Audio', one: 'track', many: 'tracks');
+const LibraryKind tracksKind = (icon: Icons.library_music_outlined, types: 'Audio', noun: 'track');
 
 /// "1 movie", "124 movies".
-String countLabel(int n, LibraryKind kind) => '$n ${n == 1 ? kind.one : kind.many}';
+String countLabel(int n, LibraryKind kind) => switch (kind.noun) {
+      'movie' => l10n.moviesCount(n),
+      'show' => l10n.showsCount(n),
+      'album' => l10n.albumsCount(n),
+      'clip' => l10n.clipsCount(n),
+      'collection' => l10n.collectionsCount(n),
+      'file' => l10n.filesCount(n),
+      'photo' => l10n.photosCount(n),
+      'playlist' => l10n.playlistsCount(n),
+      'book' => l10n.booksCount(n),
+      'track' => l10n.tracksCount(n),
+      _ => l10n.itemsCount(n),
+    };
 
 /// The hue of the [index]th library tile: the theme's own hue turned by a fifth of the colour
 /// wheel per tile, so neighbouring tiles differ clearly while staying in the theme's mood.
@@ -286,7 +299,7 @@ class LibraryLayoutButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => PopupMenuButton<LibraryLayout>(
-    tooltip: 'View',
+    tooltip: l10n.view,
     icon: Icon(look.libraries.icon),
     initialValue: look.libraries,
     onSelected: (l) => AppearanceStore.set(look.copyWith(libraries: l)),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../api/common.dart';
 import '../api/jellyfin.dart';
+import '../l10n/l10n.dart';
 import '../models/account.dart';
 import '../services/account_store.dart';
 import '../services/device_name.dart';
@@ -87,7 +88,7 @@ class _JoinScreenState extends State<JoinScreen> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Invite')),
+      appBar: AppBar(title: Text(l10n.invite)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
         children: [
@@ -110,8 +111,7 @@ class _JoinScreenState extends State<JoinScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            'shares movies and music with you. Add it to watch and listen on this phone; '
-            'you do not need a name or password.',
+            l10n.joinSharesText,
             textAlign: TextAlign.center,
             style: theme.textTheme.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
           ),
@@ -123,7 +123,7 @@ class _JoinScreenState extends State<JoinScreen> {
             icon: _busy
                 ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
                 : const Icon(Icons.add),
-            label: const Text('Add to OwnMedia'),
+            label: Text(l10n.addToOwnMedia),
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
           ),
           if (_error != null) ...[
@@ -139,7 +139,7 @@ class _JoinScreenState extends State<JoinScreen> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Invite')),
+      appBar: AppBar(title: Text(l10n.invite)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         children: [
@@ -152,13 +152,13 @@ class _JoinScreenState extends State<JoinScreen> {
           ),
           const SizedBox(height: 16),
           Text(
-            '${added.serverName} is added',
+            l10n.serverAdded(added.serverName),
             textAlign: TextAlign.center,
             style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 4),
           Text(
-            'It is in your server list now. Watch and listen any time.',
+            l10n.serverAddedText,
             textAlign: TextAlign.center,
             style: theme.textTheme.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
           ),
@@ -166,7 +166,7 @@ class _JoinScreenState extends State<JoinScreen> {
           FilledButton.icon(
             onPressed: _open,
             icon: const Icon(Icons.play_arrow_rounded),
-            label: Text('Open ${added.serverName}'),
+            label: Text(l10n.openServer(added.serverName)),
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
           ),
           const SizedBox(height: 28),
