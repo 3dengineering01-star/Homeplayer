@@ -313,7 +313,7 @@ class _Header extends StatelessWidget {
               if (onAddAll != null)
                 IconButton(tooltip: l10n.addToPlaylist, onPressed: onAddAll, icon: const Icon(Icons.playlist_add)),
               if (onSave != null)
-                IconButton(tooltip: "Save to phone's Music", onPressed: onSave, icon: const Icon(Icons.save_alt)),
+                IconButton(tooltip: l10n.saveToPhoneMusic, onPressed: onSave, icon: const Icon(Icons.save_alt)),
             ],
           ),
         ],

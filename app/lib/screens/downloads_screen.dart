@@ -137,9 +137,9 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
           body: !_ready
               ? const Center(child: CircularProgressIndicator())
               : entries.isEmpty
-                  ? const Center(
+                  ? Center(
                       child: Padding(
-                        padding: EdgeInsets.all(32),
+                        padding: const EdgeInsets.all(32),
                         child: Text(
                           l10n.nothingDownloaded,
                           textAlign: TextAlign.center,

@@ -10,7 +10,7 @@ import '../services/track_lookup.dart';
 Future<void> playInstantMix(BuildContext context,
     {required String from, required Future<List<PlayItem>> Function() load, PlayItem? seed}) async {
   final messenger = ScaffoldMessenger.of(context);
-  messenger.showSnackBar(SnackBar(content: Text('Making a mix from "$from"…')));
+  messenger.showSnackBar(SnackBar(content: Text(l10n.makingMix(from))));
   final List<PlayItem> mix;
   try {
     mix = await load();

@@ -161,8 +161,8 @@ class _Welcome extends StatelessWidget {
   const _Welcome();
 
   @override
-  Widget build(BuildContext context) => const _Page(
-        hero: _HomeHero(),
+  Widget build(BuildContext context) => _Page(
+        hero: const _HomeHero(),
         title: l10n.onbHomeTitle,
         text: l10n.onbHomeText,
       );

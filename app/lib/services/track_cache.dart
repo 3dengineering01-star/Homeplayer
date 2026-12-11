@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../api/common.dart';
+import '../l10n/l10n.dart';
 
 /// The next songs of the queue, saved on the phone ahead of time, so the music goes on through
 /// a tunnel or a dead zone.

@@ -135,7 +135,7 @@ mixin JellyfinActions<T extends StatefulWidget> on State<T> {
           versionId = remembered.id;
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: Text(l10n.playingVersion(remembered.name.isNotEmpty ? remembered.name : remembered.resolution)),
+              content: Text(l10n.playingVersion(remembered.name.isNotEmpty ? remembered.name : remembered.resolution ?? '')),
               duration: const Duration(seconds: 4),
             ));
           }

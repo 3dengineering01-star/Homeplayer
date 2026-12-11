@@ -139,7 +139,7 @@ class _LyricsViewState extends State<_LyricsView> {
             if (l.source != null)
               Padding(
                 padding: const EdgeInsets.only(top: 24),
-                child: Text(l10n.lyricsFrom(l.source), style: theme.textTheme.bodySmall),
+                child: Text(l10n.lyricsFrom(l.source!), style: theme.textTheme.bodySmall),
               ),
           ]),
         );

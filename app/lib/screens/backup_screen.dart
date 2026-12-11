@@ -182,7 +182,7 @@ class _BackupScreenState extends State<BackupScreen> {
                 const Divider(),
                 ListTile(
                   leading: const Icon(Icons.photo_library_outlined),
-                  title: Text('$_onServer on the server'),
+                  title: Text(l10n.onServerCount(_onServer)),
                   subtitle: Text(settings.since == null
                       ? l10n.allPhotosVideos
                       : l10n.takenSince(_ago(settings.since!))),

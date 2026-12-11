@@ -15,6 +15,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../api/common.dart';
 import '../api/jellyfin.dart';
 import '../api/subsonic.dart';
+import '../l10n/l10n.dart';
 import 'account_store.dart';
 import 'audio_details.dart';
 import 'audio_effects.dart';
@@ -47,9 +48,9 @@ class Playback extends BaseAudioHandler with SeekHandler {
   static Future<void> init() async {
     _instance = await AudioService.init(
       builder: Playback._,
-      config: const AudioServiceConfig(
+      config: AudioServiceConfig(
         androidNotificationChannelId: 'dev.homeplay.playback',
-        androidNotificationChannelName: 'Playback',
+        androidNotificationChannelName: l10n.playbackChannel,
         androidNotificationIcon: 'drawable/ic_notification',
         // Paused: the notification stays but can be swiped away. Stopped: it goes. With the
         // defaults it stayed after Stop, detached from the service and impossible to dismiss.

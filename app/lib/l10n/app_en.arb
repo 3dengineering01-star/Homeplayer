@@ -538,11 +538,11 @@
   "hasTracksMore": "Has: {names} and {count} more",
   "@hasTracksMore": {
     "placeholders": {
-      "count": {
-        "type": "int"
-      },
       "names": {
         "type": "String"
+      },
+      "count": {
+        "type": "int"
       }
     }
   },
@@ -557,11 +557,11 @@
   "tabWithCount": "{name} · {count}",
   "@tabWithCount": {
     "placeholders": {
-      "count": {
-        "type": "int"
-      },
       "name": {
         "type": "String"
+      },
+      "count": {
+        "type": "int"
       }
     }
   },
@@ -650,10 +650,10 @@
   "pageOf": "Page {page} of {count}",
   "@pageOf": {
     "placeholders": {
-      "count": {
+      "page": {
         "type": "int"
       },
-      "page": {
+      "count": {
         "type": "int"
       }
     }
@@ -672,10 +672,10 @@
   "addedToPlaylist": "Added {what} to \"{name}\"",
   "@addedToPlaylist": {
     "placeholders": {
-      "name": {
+      "what": {
         "type": "String"
       },
-      "what": {
+      "name": {
         "type": "String"
       }
     }
@@ -729,9 +729,6 @@
   "proSettingsTrial": "{days, plural, =1{Sharing, photo backup, Android Auto and TV: free for 1 more day} other{Sharing, photo backup, Android Auto and TV: free for {days} more days}}",
   "@proSettingsTrial": {
     "placeholders": {
-      "Sharing": {
-        "type": "String"
-      },
       "days": {
         "type": "int"
       }
@@ -781,10 +778,10 @@
   "sizeOfMax": "{used} of {max} at most",
   "@sizeOfMax": {
     "placeholders": {
-      "max": {
+      "used": {
         "type": "String"
       },
-      "used": {
+      "max": {
         "type": "String"
       }
     }
@@ -1021,10 +1018,10 @@
   "inviteMessage": "{server}: I share my movies and music with you in OwnMedia. Open this link on your phone: {link}",
   "@inviteMessage": {
     "placeholders": {
-      "link": {
+      "server": {
         "type": "String"
       },
-      "server": {
+      "link": {
         "type": "String"
       }
     }
@@ -1236,11 +1233,11 @@
   "tvAnswered": "The TV answered {code} to {action}",
   "@tvAnswered": {
     "placeholders": {
-      "action": {
-        "type": "String"
-      },
       "code": {
         "type": "int"
+      },
+      "action": {
+        "type": "String"
       }
     }
   },
@@ -1431,10 +1428,10 @@
   "indexOf": "{index} of {count}",
   "@indexOf": {
     "placeholders": {
-      "count": {
+      "index": {
         "type": "int"
       },
-      "index": {
+      "count": {
         "type": "int"
       }
     }
@@ -1558,5 +1555,22 @@
   "lockScreen": "Lock the screen",
   "locked": "Locked",
   "rotate": "Rotate",
-  "pip": "Picture in picture"
+  "pip": "Picture in picture",
+  "playlistMade": "\"{name}\" made. Long-press tracks or albums to add them.",
+  "@playlistMade": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "makingMix": "Making a mix from \"{from}\"…",
+  "@makingMix": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "playbackChannel": "Playback"
 }

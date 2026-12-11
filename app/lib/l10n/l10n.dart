@@ -24,14 +24,18 @@ Locale appLocale(List<Locale> phone) {
 /// language changed in the settings shows on the next build.
 AppLocalizations get l10n => lookupAppLocalizations(appLocale(PlatformDispatcher.instance.locales));
 
-/// A day as the phone's language writes it: 11.12.2026, 12/11/2026...
+/// A day as the phone's language writes it: 11.12.2026, 11/12/2026... English keeps the app's
+/// day.month.year, as US month-first dates read wrong in Europe.
 String shortDate(DateTime t) {
-  try {
-    return DateFormat.yMd(l10n.localeName).format(t);
-  } catch (_) {
-    // Date names not loaded (tests without the app's start).
-    return DateFormat.yMd().format(t);
+  final locale = l10n.localeName;
+  if (locale != 'en') {
+    try {
+      return DateFormat.yMd(locale).format(t);
+    } catch (_) {
+      // Date names not loaded (tests without the app's start): the app's own form.
+    }
   }
+  return '${t.day}.${t.month.toString().padLeft(2, '0')}.${t.year}';
 }
 
 /// "1.4 GB", "350 MB", with the language's decimal point and units.

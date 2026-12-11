@@ -40,23 +40,6 @@ String sectionLabel(String key) => switch (key) {
       _ => key,
     };
 
-/// A section's name from [groupResults] in the app's language.
-String sectionLabel(String key) => switch (key) {
-      'Movies' => l10n.movies,
-      'Shows' => l10n.shows,
-      'Episodes' => l10n.episodes,
-      'Artists' => l10n.artists,
-      'Albums' => l10n.albums,
-      'Tracks' => l10n.tracks,
-      'Videos' => l10n.videos,
-      'Collections' => l10n.collections,
-      'Playlists' => l10n.playlists,
-      'Photos' => l10n.photos,
-      'Folders' => l10n.folders,
-      'Other' => l10n.other,
-      _ => key,
-    };
-
 /// The line under a result: what it is and what it belongs to.
 String resultSubtitle(JellyfinItem i) {
   final parts = switch (i.type) {

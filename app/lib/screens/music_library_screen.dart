@@ -643,7 +643,7 @@ class PlaylistList extends StatelessWidget {
     try {
       await client.createPlaylist(name, const []);
       onChanged();
-      messenger.showSnackBar(SnackBar(content: Text('"$name" made. Long-press tracks or albums to add them.')));
+      messenger.showSnackBar(SnackBar(content: Text(l10n.playlistMade(name))));
     } catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(describeError(e))));
     }
