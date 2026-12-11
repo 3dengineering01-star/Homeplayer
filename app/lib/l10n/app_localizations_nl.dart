@@ -1753,7 +1753,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get paletteEmerald => 'Smaragd';
 
   @override
-  String get paletteSunset => 'Zonsondergang';
+  String get paletteSunset => 'Avondrood';
 
   @override
   String get paletteRuby => 'Robijn';
@@ -1774,7 +1774,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get backdropTheme => 'Thema';
 
   @override
-  String get backdropAurora => 'Noorderlicht';
+  String get backdropAurora => 'Poollicht';
 
   @override
   String get backdropOcean => 'Oceaan';

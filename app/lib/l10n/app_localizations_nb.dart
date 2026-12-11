@@ -1739,7 +1739,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get themeBlack => 'Svart';
 
   @override
-  String get paletteWallpaper => 'Bakgrunnsbilde';
+  String get paletteWallpaper => 'Bakgrunn';
 
   @override
   String get paletteSky => 'Himmel';
@@ -1787,7 +1787,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get backdropPicture => 'Bilde';
 
   @override
-  String get backdropHomeScreen => 'Startskjerm';
+  String get backdropHomeScreen => 'Hjemskjerm';
 
   @override
   String get layoutTiles => 'Fliser';

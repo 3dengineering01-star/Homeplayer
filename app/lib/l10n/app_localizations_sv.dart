@@ -1737,7 +1737,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get themeBlack => 'Svart';
 
   @override
-  String get paletteWallpaper => 'Bakgrundsbild';
+  String get paletteWallpaper => 'Bakgrund';
 
   @override
   String get paletteSky => 'Himmel';

@@ -1779,7 +1779,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get paletteGraphite => 'Grafit';
 
   @override
-  String get backdropPlain => 'Jednobarevné';
+  String get backdropPlain => 'Jednolité';
 
   @override
   String get backdropTheme => 'Motiv';

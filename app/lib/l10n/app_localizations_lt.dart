@@ -1778,7 +1778,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get paletteGraphite => 'Grafitas';
 
   @override
-  String get backdropPlain => 'Vienspalvis';
+  String get backdropPlain => 'Vientisas';
 
   @override
   String get backdropTheme => 'Tema';
@@ -1796,7 +1796,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get backdropNight => 'Naktis';
 
   @override
-  String get backdropPicture => 'Paveikslėlis';
+  String get backdropPicture => 'Nuotrauka';
 
   @override
   String get backdropHomeScreen => 'Pradžios ekranas';

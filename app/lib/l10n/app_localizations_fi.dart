@@ -1749,7 +1749,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get paletteEmerald => 'Smaragdi';
 
   @override
-  String get paletteSunset => 'Auringonlasku';
+  String get paletteSunset => 'Iltarusko';
 
   @override
   String get paletteRuby => 'Rubiini';
@@ -1764,7 +1764,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get paletteGraphite => 'Grafiitti';
 
   @override
-  String get backdropPlain => 'Yksivärinen';
+  String get backdropPlain => 'Tasainen';
 
   @override
   String get backdropTheme => 'Teema';
@@ -1785,7 +1785,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get backdropPicture => 'Kuva';
 
   @override
-  String get backdropHomeScreen => 'Aloitusnäyttö';
+  String get backdropHomeScreen => 'Kotinäyttö';
 
   @override
   String get layoutTiles => 'Ruudut';

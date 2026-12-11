@@ -202,7 +202,7 @@ class _BackdropChoice extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 4),
-            Text(backdrop.label, style: theme.textTheme.labelSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+            TileLabel(backdrop.label, style: theme.textTheme.labelSmall),
           ]),
         ),
       ),
@@ -260,8 +260,7 @@ class _Swatch extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 4),
-            Text(palette.label,
-                style: Theme.of(context).textTheme.labelSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+            TileLabel(palette.label, style: Theme.of(context).textTheme.labelSmall),
           ]),
         ),
       ),
@@ -287,4 +286,18 @@ void showAppearanceSheet(BuildContext context) {
       ),
     ),
   );
+}
+
+/// The name under a colour or background tile, which is narrow: words go on two lines, and a single
+/// long word (German, Finnish...) shrinks a little to fit rather than being cut off.
+class TileLabel extends StatelessWidget {
+  const TileLabel(this.text, {super.key, this.style});
+
+  final String text;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) => text.contains(' ')
+      ? Text(text, style: style, maxLines: 2, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis)
+      : FittedBox(fit: BoxFit.scaleDown, child: Text(text, style: style, maxLines: 1));
 }

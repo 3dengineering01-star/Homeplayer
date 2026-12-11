@@ -1761,13 +1761,13 @@ class AppLocalizationsEl extends AppLocalizations {
   String get paletteEmerald => 'Σμαράγδι';
 
   @override
-  String get paletteSunset => 'Ηλιοβασίλεμα';
+  String get paletteSunset => 'Δύση';
 
   @override
   String get paletteRuby => 'Ρουμπίνι';
 
   @override
-  String get paletteRose => 'Τριαντάφυλλο';
+  String get paletteRose => 'Ροζ';
 
   @override
   String get paletteGold => 'Χρυσό';
