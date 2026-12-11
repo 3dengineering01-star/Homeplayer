@@ -3,6 +3,8 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 
+import '../l10n/l10n.dart';
+
 /// OwnMedia Pro: watching and listening are free; what goes beyond the phone ([ProFeature]) is
 /// free for a month, then one purchase on Google Play. Friends who joined a server by invite get
 /// it when the owner of that server bought it: the owner's app leaves the signed purchase on the
@@ -21,18 +23,26 @@ const trialDays = 30;
 /// What OwnMedia Pro adds. Everything else (watching, listening, downloads, search, the
 /// equalizer...) is free for good.
 enum ProFeature {
-  share('Sharing with friends', 'Invite friends to your server and see who has access.'),
-  backup('Photo backup', 'New photos and videos go to your own server by themselves.'),
-  car('Android Auto', "Your music on the car's screen, with voice search."),
-  tv('Play on TV', 'Send a movie to a smart TV on your Wi-Fi; the phone is the remote.');
-
-  const ProFeature(this.title, this.what);
+  share,
+  backup,
+  car,
+  tv;
 
   /// Its name, as the app shows it.
-  final String title;
+  String get title => switch (this) {
+        share => l10n.proFeatureShare,
+        backup => l10n.proFeatureBackup,
+        car => 'Android Auto',
+        tv => l10n.proFeatureTv,
+      };
 
   /// One line on what it does.
-  final String what;
+  String get what => switch (this) {
+        share => l10n.proFeatureShareWhat,
+        backup => l10n.proFeatureBackupWhat,
+        car => l10n.proFeatureCarWhat,
+        tv => l10n.proFeatureTvWhat,
+      };
 }
 
 /// When the free month starts: the day the purchase first became possible on this phone, so the

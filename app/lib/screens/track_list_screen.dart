@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../api/common.dart';
 import '../api/jellyfin.dart';
+import '../l10n/l10n.dart';
 import '../services/music_index.dart';
 import '../services/save_to_phone.dart';
 import '../widgets/media_cards.dart';
@@ -22,7 +23,7 @@ class TrackListScreen extends StatefulWidget {
     this.cover,
     this.byAlbum = false,
     this.playlist,
-    this.emptyText = 'Nothing here',
+    this.emptyText,
   });
 
   /// An album from the server.
@@ -33,7 +34,7 @@ class TrackListScreen extends StatefulWidget {
       cover = album,
       byAlbum = false,
       playlist = null,
-      emptyText = 'Nothing here';
+      emptyText = null;
 
   /// An artist from the server's search, with their tracks album by album.
   TrackListScreen.artist({super.key, required this.client, required JellyfinItem artist})
@@ -43,26 +44,26 @@ class TrackListScreen extends StatefulWidget {
       cover = artist,
       byAlbum = true,
       playlist = null,
-      emptyText = 'Nothing here';
+      emptyText = null;
 
   /// A playlist: tracks can be taken out, and the playlist deleted.
   TrackListScreen.playlist({super.key, required this.client, required JellyfinItem this.playlist})
     : title = playlist.name,
-      subtitle = 'Playlist',
+      subtitle = l10n.playlist,
       load = (() => client.playlistItems(playlist.id)),
       cover = playlist,
       byAlbum = false,
-      emptyText = 'Empty. Long-press a track or an album and choose "Add to playlist".';
+      emptyText = l10n.emptyPlaylist;
 
   /// The tracks marked with a heart: a playlist that fills itself.
   TrackListScreen.favorites({super.key, required this.client})
-    : title = 'Favorites',
-      subtitle = 'Tracks you marked with ♥',
+    : title = l10n.favorites,
+      subtitle = l10n.favoritesSubtitle,
       load = client.favoriteTracks,
       cover = null,
       byAlbum = false,
       playlist = null,
-      emptyText = 'No favorites yet. Tap ♥ in the player, or long-press a track and choose "Add to favorites".';
+      emptyText = l10n.emptyFavorites;
 
   final JellyfinClient client;
   final String title;
@@ -76,8 +77,8 @@ class TrackListScreen extends StatefulWidget {
   final bool byAlbum;
   final JellyfinItem? playlist;
 
-  /// What the page says when there are no tracks.
-  final String emptyText;
+  /// What the page says when there are no tracks; "Nothing here" when null.
+  final String? emptyText;
 
   @override
   State<TrackListScreen> createState() => _TrackListScreenState();
@@ -108,11 +109,11 @@ class _TrackListScreenState extends State<TrackListScreen> with JellyfinActions 
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Delete playlist?'),
-        content: Text('"${widget.title}". The music itself stays on the server.'),
+        title: Text(l10n.deletePlaylistQ),
+        content: Text(l10n.deletePlaylistText(widget.title)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Delete')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l10n.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(l10n.delete)),
         ],
       ),
     );
@@ -135,12 +136,12 @@ class _TrackListScreenState extends State<TrackListScreen> with JellyfinActions 
         actions: [
           if (widget.playlist != null)
             PopupMenuButton<VoidCallback>(
-              tooltip: 'More',
+              tooltip: l10n.more,
               onSelected: (a) => a(),
               itemBuilder: (_) => [
                 PopupMenuItem(
                   value: _deletePlaylist,
-                  child: const ListTile(leading: Icon(Icons.delete_outline), title: Text('Delete playlist')),
+                  child: ListTile(leading: const Icon(Icons.delete_outline), title: Text(l10n.deletePlaylist)),
                 ),
               ],
             ),
@@ -173,7 +174,7 @@ class _TrackListScreenState extends State<TrackListScreen> with JellyfinActions 
               Padding(
                 padding: const EdgeInsets.all(32),
                 child: Center(
-                  child: Text(widget.emptyText, textAlign: TextAlign.center),
+                  child: Text(widget.emptyText ?? l10n.nothingHere, textAlign: TextAlign.center),
                 ),
               ),
           ];
@@ -185,7 +186,7 @@ class _TrackListScreenState extends State<TrackListScreen> with JellyfinActions 
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
                   child: Text(
-                    album.isEmpty ? 'Other tracks' : album,
+                    album.isEmpty ? l10n.otherTracks : album,
                     style: Theme.of(context).textTheme.titleSmall
                         ?.copyWith(color: Theme.of(context).colorScheme.primary),
                   ),
@@ -202,7 +203,7 @@ class _TrackListScreenState extends State<TrackListScreen> with JellyfinActions 
                   t,
                   extra: [
                     if (widget.playlist != null && t.playlistEntryId != null)
-                      (icon: Icons.playlist_remove, label: 'Remove from playlist', run: () => _remove(t)),
+                      (icon: Icons.playlist_remove, label: l10n.removeFromPlaylist, run: () => _remove(t)),
                   ],
                 ),
               ),
@@ -252,7 +253,7 @@ class _Header extends StatelessWidget {
     final url = cover == null ? null : client.imageUrl(cover!, height: 360);
     final length = tracks.fold(Duration.zero, (sum, t) => sum + (t.runTime ?? Duration.zero));
     final facts = [
-      '${tracks.length} ${tracks.length == 1 ? 'track' : 'tracks'}',
+      l10n.tracksCount(tracks.length),
       if (length > Duration.zero) runTimeLabel(length),
     ].join(' · ');
     return Padding(
@@ -298,7 +299,7 @@ class _Header extends StatelessWidget {
                 child: FilledButton.icon(
                   onPressed: tracks.isEmpty ? null : onPlay,
                   icon: const Icon(Icons.play_arrow),
-                  label: const Text('Play'),
+                  label: Text(l10n.play),
                 ),
               ),
               const SizedBox(width: 8),
@@ -306,11 +307,11 @@ class _Header extends StatelessWidget {
                 child: FilledButton.tonalIcon(
                   onPressed: tracks.isEmpty ? null : onShuffle,
                   icon: const Icon(Icons.shuffle),
-                  label: const Text('Shuffle'),
+                  label: Text(l10n.shuffle),
                 ),
               ),
               if (onAddAll != null)
-                IconButton(tooltip: 'Add to playlist', onPressed: onAddAll, icon: const Icon(Icons.playlist_add)),
+                IconButton(tooltip: l10n.addToPlaylist, onPressed: onAddAll, icon: const Icon(Icons.playlist_add)),
               if (onSave != null)
                 IconButton(tooltip: "Save to phone's Music", onPressed: onSave, icon: const Icon(Icons.save_alt)),
             ],

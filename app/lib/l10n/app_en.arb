@@ -1,0 +1,1562 @@
+{
+  "@@locale": "en",
+  "proFeatureShare": "Sharing with friends",
+  "proFeatureShareWhat": "Invite friends to your server and see who has access.",
+  "proFeatureBackup": "Photo backup",
+  "proFeatureBackupWhat": "New photos and videos go to your own server by themselves.",
+  "proFeatureCarWhat": "Your music on the car's screen, with voice search.",
+  "proFeatureTv": "Play on TV",
+  "proFeatureTvWhat": "Send a movie to a smart TV on your Wi-Fi; the phone is the remote.",
+  "proIsYours": "OwnMedia Pro is yours",
+  "proFreeDaysLeft": "{days, plural, =1{Pro free for 1 more day} other{Pro free for {days} more days}}",
+  "@proFreeDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "proTrialOver": "The free month of Pro is over",
+  "proFeaturePart": "{feature} is part of OwnMedia Pro. On a friend's server you can also ask its owner: once they buy OwnMedia Pro, everyone they invited gets it too.",
+  "@proFeaturePart": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "proThanks": "Thank you for supporting OwnMedia. Friends you invite to your server get Pro too.",
+  "proPitch": "Watching and listening stay free. OwnMedia Pro adds what goes beyond your phone: try it free for {days} days, then buy once and keep it. No subscription.",
+  "@proPitch": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "proNoGooglePlay": "Google Play is not available",
+  "proBuyFor": "Buy for {price}",
+  "@proBuyFor": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "proRestore": "I bought it before: restore",
+  "proMsgThanks": "Thank you! OwnMedia Pro is yours.",
+  "proMsgPending": "Waiting for the payment. OwnMedia Pro opens once Google Play confirms it.",
+  "proMsgFailed": "The purchase did not go through: {error}",
+  "@proMsgFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "unknownError": "unknown error",
+  "proMsgNoPlay": "Google Play is not available on this phone.",
+  "proMsgCannotStart": "Google Play could not start the purchase. Try again in a moment.",
+  "proMsgYours": "OwnMedia Pro is yours.",
+  "proMsgFound": "Found it: OwnMedia Pro is yours again.",
+  "proMsgNone": "No purchase of OwnMedia Pro on this Google account.",
+  "proMsgNoReach": "Could not reach Google Play. Check the connection.",
+  "removeServerQ": "Remove server?",
+  "cancel": "Cancel",
+  "remove": "Remove",
+  "settings": "Settings",
+  "tagline": "Your home media, everywhere",
+  "whereTo": "{greeting}. Where to?",
+  "@whereTo": {
+    "placeholders": {
+      "greeting": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingMorning": "Good morning",
+  "greetingAfternoon": "Good afternoon",
+  "greetingEvening": "Good evening",
+  "greetingNight": "Good night",
+  "downloads": "Downloads",
+  "appearance": "Appearance",
+  "checking": "Checking…",
+  "online": "Online",
+  "noConnection": "No connection",
+  "notReachable": "Not reachable",
+  "lastOpened": "Last opened",
+  "more": "More",
+  "open": "Open",
+  "removeServer": "Remove server",
+  "addServer": "Add a server",
+  "jellyfinOrNavidrome": "Jellyfin or Navidrome",
+  "ownServerCardTitle": "Your own OwnMedia",
+  "ownServerCardText": "Your movies and music from your computer, in a few clicks",
+  "offlineDownloadsPlay": "No connection. Downloads still play.",
+  "emptyTitle": "Movies, shows and music from your own server",
+  "emptyText": "Add your Jellyfin or Navidrome server to start.",
+  "addYourServer": "Add your server",
+  "makeYourOwn": "No server yet? Make your own",
+  "sizeGb": "{size} GB",
+  "@sizeGb": {
+    "placeholders": {
+      "size": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "sizeMb": "{size} MB",
+  "@sizeMb": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "inviteLink": "Invite link",
+  "continueLabel": "Continue",
+  "notInviteLink": "That is not an invite link. It looks like https://…/Homeplay/Join/…",
+  "lookingForJellyfin": "Looking for Jellyfin on your network…",
+  "noServerFoundSearchAgain": "No server found on this network. Search again",
+  "searchAgain": "Search again",
+  "addServerTitle": "Add server",
+  "pasteInviteLink": "Have an invite link? Paste it",
+  "serverAddress": "Server address",
+  "serverAddressHelp": "For example 192.168.1.10:{port}.\nAway from home: the Tailscale address, 100.x.y.z:{port}",
+  "@serverAddressHelp": {
+    "placeholders": {
+      "port": {
+        "type": "String"
+      }
+    }
+  },
+  "username": "Username",
+  "password": "Password",
+  "connect": "Connect",
+  "makeYourOwnOnComputer": "No server yet? Make your own on your computer",
+  "noPhotoAccess": "No access to photos",
+  "noPhotoAccessText": "OwnMedia needs access to your photos and videos to back them up.",
+  "openSettings": "Open settings",
+  "whatToBackUp": "What to back up?",
+  "allPhotosVideos": "All photos and videos",
+  "allPhotosVideosText": "Everything on the phone, then new ones as they appear",
+  "onlyNewOnes": "Only new ones",
+  "takenFromNow": "Taken from now on",
+  "justNow": "just now",
+  "minutesAgo": "{n, plural, =1{1 min ago} other{{n} min ago}}",
+  "@minutesAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{n, plural, =1{1 h ago} other{{n} h ago}}",
+  "@hoursAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "checkingServer": "Checking the server…",
+  "backupPluginMissing": "Install the Homeplay Backup plugin on this Jellyfin server to back up photos to it.",
+  "backupNoFolder": "The plugin is installed, but has no folder yet. Set it in Jellyfin: Dashboard → Plugins → Homeplay Backup.",
+  "backupFriendServer": "This server is shared with you by a friend: photos are backed up only to your own server.",
+  "backupReady": "The server is ready to take photos.",
+  "backUpPhotosVideos": "Back up photos and videos",
+  "backupOnText": "To {server}, by Wi-Fi or mobile data, soon after each new photo",
+  "@backupOnText": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "backupElsewhere": "Now backing up to another server; turning this on moves it here",
+  "backupOffText": "Copies go to {server}; nothing is deleted from the phone",
+  "@backupOffText": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "onServerCount": "{count, plural, =1{1 on the server} other{{count} on the server}}",
+  "@onServerCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "takenSince": "Taken since {when}",
+  "@takenSince": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "notRunYet": "Not run yet",
+  "lastRun": "Last run {when}",
+  "@lastRun": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "lookingForPhotos": "Looking for new photos… {sent} sent",
+  "@lookingForPhotos": {
+    "placeholders": {
+      "sent": {
+        "type": "int"
+      }
+    }
+  },
+  "fileSent": "{file} · {sent} sent",
+  "@fileSent": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "sent": {
+        "type": "int"
+      }
+    }
+  },
+  "stopping": "Stopping…",
+  "stop": "Stop",
+  "backUpNow": "Back up now",
+  "backupNote": "Files go to the backup folder on the server, one folder per month taken, e.g. 2026-10. Large videos continue where they stopped if the connection drops.",
+  "resumeFrom": "Resume from {time}",
+  "@resumeFrom": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "startOver": "Start over",
+  "deleteDownloadQ": "Delete download?",
+  "cancelDownloadQ": "Cancel download?",
+  "keep": "Keep",
+  "delete": "Delete",
+  "watched": "Watched",
+  "notOnServerYet": "Not on the server yet",
+  "waiting": "Waiting…",
+  "pausedUntilConnection": "Paused, continues when the connection is back",
+  "downloadFailed": "Failed. Delete it and download again.",
+  "percentOf": "{percent}% of {size}",
+  "@percentOf": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "percent": "{percent}%",
+  "@percent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadsWithSize": "Downloads · {size}",
+  "@downloadsWithSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingDownloaded": "Nothing downloaded yet.\nLong-press a movie, an episode, a season or an album to download it.",
+  "notifDownloading": "Downloading · {progress}",
+  "@notifDownloading": {
+    "placeholders": {
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDownloaded": "Downloaded",
+  "notifDownloadFailed": "Download failed",
+  "notifSavingToMusic": "Saving to Music",
+  "notifProgressOf": "{done} of {total}",
+  "@notifProgressOf": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSavedToMusic": "Saved to Music",
+  "notifSavedIn": "{total} in Music/Homeplay",
+  "@notifSavedIn": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "notifNotAllSaved": "Not all saved",
+  "notifFailedOf": "{failed} of {total} failed",
+  "@notifFailedOf": {
+    "placeholders": {
+      "failed": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "equalizer": "Equalizer",
+  "equalizerText": "For music; videos play as they are",
+  "equalizerFailed": "The player on this phone could not turn the equalizer on",
+  "eqCustom": "Custom",
+  "volumeLevelling": "Volume levelling",
+  "volumeLevellingText": "Evens out loud and quiet tracks using their ReplayGain tags",
+  "eqFlat": "Flat",
+  "eqBassBoost": "Bass boost",
+  "eqBassTreble": "Bass and treble",
+  "eqTrebleBoost": "Treble boost",
+  "eqVocal": "Vocal",
+  "eqClassical": "Classical",
+  "eqElectronic": "Electronic",
+  "off": "Off",
+  "track": "Track",
+  "album": "Album",
+  "seasonsCount": "{count, plural, =1{1 season} other{{count} seasons}}",
+  "@seasonsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "play": "Play",
+  "playWhat": "Play {what}",
+  "@playWhat": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "resumeWhat": "Resume {what}",
+  "@resumeWhat": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "search": "Search",
+  "folders": "Folders",
+  "arrangeLibraries": "Arrange libraries",
+  "shareWithFriends": "Share with friends",
+  "allServers": "All servers",
+  "continueWatching": "Continue watching",
+  "libraries": "Libraries",
+  "noLibraries": "No libraries on this server",
+  "allLibrariesHidden": "All libraries are hidden",
+  "reset": "Reset",
+  "arrangeLibrariesHelp": "Drag to change the order. Untick a library to hide it on this phone; nothing changes on the server.",
+  "invite": "Invite",
+  "joinSharesText": "Shares movies and music with you. Add the server to watch and listen on this phone, no name or password needed.",
+  "addToOwnMedia": "Add to OwnMedia",
+  "serverAdded": "{server} is added",
+  "@serverAdded": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "serverAddedText": "It is in your server list now. Watch and listen any time.",
+  "openServer": "Open {server}",
+  "@openServer": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "sort": "Sort",
+  "nothingHere": "Nothing here",
+  "sortName": "Name",
+  "sortDateAdded": "Date added",
+  "sortYear": "Year",
+  "sortRating": "Rating",
+  "playingVersion": "Playing {version}. Long-press it in the list to choose another version.",
+  "@playingVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "removeFromFavorites": "Remove from favorites",
+  "addToFavorites": "Add to favorites",
+  "addToPlaylist": "Add to playlist",
+  "saveToPhoneMusic": "Save to phone's Music",
+  "saveToPhoneMusicText": "The file itself, for any player on the phone",
+  "instantMix": "Instant mix",
+  "instantMixText": "Similar songs from the server",
+  "playNext": "Play next",
+  "addToQueue": "Add to queue",
+  "playOnTvText": "On a TV on this Wi-Fi, the phone as its remote",
+  "download": "Download",
+  "downloadText": "To watch or listen without a connection",
+  "deleteDownload": "Delete download",
+  "cancelDownload": "Cancel download",
+  "downloadAll": "Download all",
+  "downloadAllText": "Every episode, track or video inside",
+  "chooseVersion": "Choose version",
+  "addedToFavorites": "Added to favorites",
+  "removedFromFavorites": "Removed from favorites",
+  "playing": "Playing",
+  "playsNext": "Plays next",
+  "addedToQueue": "Added to the queue",
+  "downloadingSeeDownloads": "Downloading. See Downloads on the server list.",
+  "allDownloadedAlready": "Everything here is already downloaded",
+  "downloadItemsQ": "{count, plural, =1{Download 1 item?} other{Download {count} items?}}",
+  "@downloadItemsQ": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadFromText": "From \"{name}\". They download in the background, also with the app closed.",
+  "@downloadFromText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadingCount": "Downloading {count}. See Downloads on the server list.",
+  "@downloadingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "saveNothing": "Nothing to save",
+  "saveAlreadyAll": "{count, plural, =1{Already in Music/Homeplay} other{All {count} already in Music/Homeplay}}",
+  "@saveAlreadyAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "savingTo": "Saving {what} to Music/Homeplay.",
+  "@savingTo": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "quoted": "\"{name}\"",
+  "@quoted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tracksCount": "{count, plural, =1{1 track} other{{count} tracks}}",
+  "@tracksCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "saveSomeAlready": "{count, plural, =1{One is already there.} other{{count} are already there.}}",
+  "@saveSomeAlready": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "saveProgressNote": "The notification shows the progress.",
+  "version": "Version",
+  "rememberChoice": "Remember my choice",
+  "rememberChoiceText": "Next time play this resolution without asking",
+  "shuffle": "Shuffle",
+  "playCount": "Play {count}",
+  "@playCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "foldersCount": "{count, plural, =1{1 folder} other{{count} folders}}",
+  "@foldersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "albumsCount": "{count, plural, =1{1 album} other{{count} albums}}",
+  "@albumsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hasTracks": "Has: {names}",
+  "@hasTracks": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "hasTracksMore": "Has: {names} and {count} more",
+  "@hasTracksMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "tabHome": "Home",
+  "artists": "Artists",
+  "albums": "Albums",
+  "tracks": "Tracks",
+  "playlists": "Playlists",
+  "serverNoAnswerCached": "The server did not answer: this is the library as it was last time.",
+  "musicSearchHint": "Artist, album or track",
+  "closeSearch": "Close search",
+  "tabWithCount": "{name} · {count}",
+  "@tabWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "artist": "Artist",
+  "shuffleAll": "Shuffle all {count}",
+  "@shuffleAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recentlyAdded": "Recently added",
+  "recentlyPlayed": "Recently played",
+  "mostPlayed": "Most played",
+  "favorites": "Favorites",
+  "musicHomeEmpty": "Play some music: what you listen to most shows up here.",
+  "newPlaylist": "New playlist",
+  "favoritesText": "Tracks you marked with ♥, gathered here by themselves",
+  "noPlaylistFound": "No playlist named so or holding \"{query}\".",
+  "@noPlaylistFound": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "noPlaylistsYet": "No playlists yet. Make one here, or long-press a track or an album and choose \"Add to playlist\".",
+  "nothingHereFor": "Nothing here for \"{query}\". The other tabs may have it.",
+  "@nothingHereFor": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "loadingTracks": "Loading tracks: {loaded} of {total}",
+  "@loadingTracks": {
+    "placeholders": {
+      "loaded": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "loadingTracksOnce": "Only this once: next time the library opens at once.",
+  "later": "Later",
+  "skip": "Skip",
+  "howToStart": "How to start",
+  "next": "Next",
+  "onbHomeTitle": "Your movies and music, from your own server",
+  "onbHomeText": "OwnMedia plays what is on your Jellyfin or Navidrome server: movies, shows and music, at home and on the go.",
+  "onbPlaysTitle": "Plays it as it is",
+  "onbPlaysText": "Made for your own collection, with nothing in between.",
+  "onbQuality": "Original quality",
+  "onbQualityText": "Movies and music play as they are, without converting on the server.",
+  "onbOffline": "Offline too",
+  "onbOfflineText": "Download to the phone and watch or listen without the internet.",
+  "onbHome": "Stays at home",
+  "onbHomeCloud": "Your files never go to anyone's cloud.",
+  "onbFreeTitle": "Free to watch and listen",
+  "onbFreeText": "For good. OwnMedia Pro adds what goes beyond your phone, free for the first {days} days.",
+  "@onbFreeText": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "onbBuyOnce": "Then buy it once and keep it. No subscription.",
+  "onbStartTitle": "How do you want to start?",
+  "onbStartText": "You can add more servers any time.",
+  "onbHaveServer": "I have a server",
+  "onbHaveServerText": "Jellyfin or Navidrome, at home or online",
+  "onbInvited": "A friend invited me",
+  "onbInvitedText": "Open the invite from your friend",
+  "onbNoServer": "I don't have a server yet",
+  "onbNoServerText": "Make your own on your computer, in a few clicks",
+  "noInviteFound": "No invite found. Copy the whole link from your friend's message, then try again.",
+  "openYourInvite": "Open your invite",
+  "openYourInviteText": "Tap the invite link in your friend's message on this phone: OwnMedia opens it by itself, and one button adds their server. No name or password needed.",
+  "pasteHere": "Copied the link? Paste it here.",
+  "pasteInvite": "Paste the invite",
+  "pageOf": "Page {page} of {count}",
+  "@pageOf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "nothingPlaying": "Nothing is playing",
+  "name": "Name",
+  "save": "Save",
+  "itemsCount": "{count, plural, =1{1 item} other{{count} items}}",
+  "@itemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addedToPlaylist": "Added {what} to \"{name}\"",
+  "@addedToPlaylist": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "searchServerHint": "Search the server",
+  "clear": "Clear",
+  "filters": "Filters",
+  "recent": "Recent",
+  "searchHelp": "Type part of a name: tracks, albums, folders, playlists, movies and photos show as you type. Or pick a kind and filters: for example Movies, 1990 to 1999, not watched.",
+  "showAll": "Show all",
+  "fileName": "File: {name}",
+  "@fileName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "looking": "Looking…",
+  "typeArtistName": "Type an artist's name",
+  "nothingFound": "Nothing found. Try fewer letters or filters.",
+  "year": "Year",
+  "from": "From",
+  "to": "To",
+  "order": "Order",
+  "genres": "Genres",
+  "noGenres": "The server has no genres.",
+  "showResults": "Show results",
+  "movies": "Movies",
+  "shows": "Shows",
+  "episodes": "Episodes",
+  "videos": "Videos",
+  "collections": "Collections",
+  "photos": "Photos",
+  "other": "Other",
+  "all": "All",
+  "any": "Any",
+  "notWatched": "Not watched",
+  "bestMatch": "Best match",
+  "newest": "Newest",
+  "newestVersion": "You have the newest version, {version}",
+  "@newestVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateNoReach": "Could not reach ownmedia.app. Check the connection.",
+  "proBought": "Bought. Thank you!",
+  "proSettingsTrial": "{days, plural, =1{Sharing, photo backup, Android Auto and TV: free for 1 more day} other{Sharing, photo backup, Android Auto and TV: free for {days} more days}}",
+  "@proSettingsTrial": {
+    "placeholders": {
+      "Sharing": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "proSettings": "Sharing, photo backup, Android Auto and TV",
+  "videoQuality": "Video quality",
+  "onWifi": "On Wi-Fi",
+  "onMobileData": "On mobile data",
+  "videoQualityOnWifi": "Video quality on Wi-Fi",
+  "videoQualityOnMobile": "Video quality on mobile data",
+  "videoQualityHelp": "Above the chosen bitrate the server converts the video, so it plays smoothly on a slow connection. Auto measures the connection before each video. Converted videos keep text subtitles, but not picture ones (Blu-ray PGS). You can also switch quality while a video plays, with the subtitles button in the player.",
+  "music": "Music",
+  "musicOnMobile": "Music on mobile data",
+  "bestSound": "The file as it is, best sound",
+  "mbPerHour": "About {mb} MB an hour",
+  "@mbPerHour": {
+    "placeholders": {
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "musicQualityHelp": "Larger files are converted by the server to MP3 of this size, to spend less of your data plan. On Wi-Fi and for downloads music always comes as it is. It applies to songs started from now on.",
+  "saveSongsAhead": "Save songs ahead",
+  "saveAheadOn": "{count, plural, =1{The next song of the queue · {size} saved now} other{The next {count} songs of the queue · {size} saved now}}",
+  "@saveAheadOn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "songsCount": "{count, plural, =1{1 song} other{{count} songs}}",
+  "@songsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recommended": "Recommended",
+  "deleteSavedSongs": "Delete saved songs",
+  "sizeOfMax": "{used} of {max} at most",
+  "@sizeOfMax": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      },
+      "used": {
+        "type": "String"
+      }
+    }
+  },
+  "saveAheadHelp": "While music plays, the next songs of the queue are saved on the phone, so they play on through a tunnel or a dead zone. On mobile data they take data too, at the size chosen above. The oldest saved songs are deleted by themselves; downloads are kept apart.",
+  "lyricsLrclib": "Lyrics from LRCLIB",
+  "lyricsLrclibText": "When your server has none, the song's title, artist and length are looked up on lrclib.net, a free collection of lyrics",
+  "updates": "Updates",
+  "tellNewVersions": "Tell me about new versions",
+  "tellNewVersionsText": "Once a day the app asks ownmedia.app which version is the newest",
+  "checkNow": "Check now",
+  "thisVersion": "This is version {version}",
+  "@thisVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "reportProblem": "Report a problem",
+  "reportProblemText": "Write to us from your mail app. Nothing is sent without you",
+  "licenses": "Open-source licenses",
+  "licensesText": "The free software OwnMedia is built with",
+  "noMailApp": "No mail app found",
+  "reportCopied": "The report is copied. Paste it into a message to {to}.",
+  "@reportCopied": {
+    "placeholders": {
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "ok": "OK",
+  "reportText": "Your mail app opens with a message to OwnMedia support. It has the app version, the phone model and the Android version. You can read and change it before sending.",
+  "addRecentEvents": "Add recent app events",
+  "addRecentEventsText": "Helps find the cause. Passwords, tokens and links with them are left out",
+  "hideEvents": "Hide events",
+  "seeEvents": "See what is added ({count} lines)",
+  "@seeEvents": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "none": "(none)",
+  "writeEmail": "Write email",
+  "original": "Original",
+  "auto": "Auto",
+  "bestPicture": "The file as it is, best picture",
+  "autoQualityText": "Measures the connection and converts only when the file would not fit",
+  "cappedQualityText": "The server converts larger files to this",
+  "mbits": "{mbits} Mbit/s",
+  "@mbits": {
+    "placeholders": {
+      "mbits": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "kbps": "{kbps} kbps",
+  "@kbps": {
+    "placeholders": {
+      "kbps": {
+        "type": "int"
+      }
+    }
+  },
+  "reportQuestion": "What happened, and what did you expect?",
+  "updateAvailable": "OwnMedia {version} is available",
+  "@updateAvailable": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateText": "It downloads in the browser; open the file and install it over this one. Your servers and settings stay.",
+  "noBrowser": "No browser to download it. The address: {url}",
+  "@noBrowser": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "sendInvite": "Send the invite",
+  "linkCopied": "Link copied. Paste it in a message to {friend}.",
+  "@linkCopied": {
+    "placeholders": {
+      "friend": {
+        "type": "String"
+      }
+    }
+  },
+  "endAccessQ": "End {friend}'s access?",
+  "@endAccessQ": {
+    "placeholders": {
+      "friend": {
+        "type": "String"
+      }
+    }
+  },
+  "takeInviteBackQ": "Take the invite back?",
+  "endAccessPhone": "The phone that joined by this invite will no longer see your server, at once. You can invite {friend} again later.",
+  "@endAccessPhone": {
+    "placeholders": {
+      "friend": {
+        "type": "String"
+      }
+    }
+  },
+  "endAccessDevice": "The {device} that joined by this invite will no longer see your server, at once. You can invite {friend} again later.",
+  "@endAccessDevice": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      },
+      "friend": {
+        "type": "String"
+      }
+    }
+  },
+  "linkWillStop": "The link will stop working.",
+  "retry": "Retry",
+  "friendsReachAt": "Friends reach your server at",
+  "change": "Change",
+  "nobodyYet": "Nobody yet. Invite a friend: you get a link to send them. It works once, and you can take it back any time.",
+  "inviteFriend": "Invite a friend",
+  "whoHasAccess": "Who has access ({count})",
+  "@whoHasAccess": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "whoHasAccessHelp": "A link works for whoever uses it first. If you do not know a phone here, or someone you did not invite watches, end their access.",
+  "invitesNotUsed": "Invites not used",
+  "linkReady": "The link for {friend} is ready",
+  "@linkReady": {
+    "placeholders": {
+      "friend": {
+        "type": "String"
+      }
+    }
+  },
+  "linkReadyText": "Send it in a message. It works once, for whoever opens it first.",
+  "sendLink": "Send the link",
+  "copyLink": "Copy the link",
+  "internetFirst": "First: your server on the internet",
+  "internetFirstText": "Friends are not on your Wi-Fi, so they reach your server over the internet. OwnMediaSetup does it for you with the free Tailscale service, with no router settings:",
+  "internetStep1": "On the computer with the server, run OwnMediaSetup again and keep \"Let friends watch from anywhere\" ticked.",
+  "internetStep2": "Sign in to Tailscale in the browser window that opens, and allow what it asks.",
+  "internetStep3": "Come back here and pull down to refresh: the address is already filled in.",
+  "haveAddress": "I have an address already",
+  "linkNotUsed": "Link not used yet · works until {date}",
+  "@linkNotUsed": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "joinedOn": "Joined {date}",
+  "@joinedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "joinedOnFrom": "Joined {date} from {device}",
+  "@joinedOnFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "linkExpired": "Link expired, not used",
+  "watchingNow": "Watching now: {what}",
+  "@watchingNow": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "lastSeen": "Last seen {when}",
+  "@lastSeen": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "notSeenSinceJoining": "Not seen since joining",
+  "endAccess": "End access",
+  "friendsName": "Friend's name",
+  "theySee": "They see:",
+  "personalLibrary": "Personal: not shared unless you tick it",
+  "inviteRules": "They can watch and listen, and cannot delete anything or invite others. The link works once, for 7 days.\nShare only what you have the right to share: your own videos, photos and music, or what its owners allow you to share.",
+  "makeLink": "Make the link",
+  "typeTailscaleAddress": "Type the address Tailscale showed, like https://goodman.tail1234.ts.net",
+  "notWebAddress": "That is not a web address. It looks like https://goodman.tail1234.ts.net",
+  "serverNoAnswerAddress": "Your server does not answer at this address. On the server computer, run OwnMediaSetup again with \"Let friends watch from anywhere\" ticked. Then try again.",
+  "otherServerAddress": "This address leads to another server, not to this one.",
+  "internetAddress": "Internet address",
+  "addressFromTailscale": "Address from Tailscale",
+  "addressFromTailscaleHelp": "For example https://goodman.tail1234.ts.net",
+  "checkingFriendsReach": "Checking that friends can reach your server…",
+  "saveAnyway": "Save anyway",
+  "todayAt": "today {time}",
+  "@todayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "yesterdayAt": "yesterday {time}",
+  "@yesterdayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteMessage": "{server}: I share my movies and music with you in OwnMedia. Open this link on your phone: {link}",
+  "@inviteMessage": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      },
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "setupMessage": "OwnMedia server for Windows. Open this on your computer, download and run it: {link}",
+  "@setupMessage": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyArtists": "No artists yet. Has the server finished scanning?",
+  "shuffleAllPlain": "Shuffle all",
+  "favoriteAlbums": "Favorite albums",
+  "favoriteSongs": "Favorite songs",
+  "playNextOrQueue": "Play next or add to the queue",
+  "playlist": "Playlist",
+  "emptyPlaylist": "Empty. Long-press a track or an album and choose \"Add to playlist\".",
+  "favoritesSubtitle": "Tracks you marked with ♥",
+  "emptyFavorites": "No favorites yet. Tap ♥ in the player, or long-press a track and choose \"Add to favorites\".",
+  "deletePlaylistQ": "Delete playlist?",
+  "deletePlaylistText": "\"{name}\". The music itself stays on the server.",
+  "@deletePlaylistText": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deletePlaylist": "Delete playlist",
+  "otherTracks": "Other tracks",
+  "removeFromPlaylist": "Remove from playlist",
+  "tvDownloadOnPhone": "A download lives on the phone, the TV cannot open it. Play it from the server instead.",
+  "tvConverting": "The server is converting this video for the connection. Choose the original quality first.",
+  "lookingForTvs": "Looking for TVs on this Wi-Fi…",
+  "noTvFound": "No TV found. Turn the TV on and connect it to the same Wi-Fi as the phone. Most TVs (LG, Samsung, Sony, Philips) accept videos from phones when on; on some, connecting with phones has to be allowed in the TV's network settings, e.g. \"LG Connect Apps\" on LG.",
+  "onTv": "On {tv}",
+  "@onTv": {
+    "placeholders": {
+      "tv": {
+        "type": "String"
+      }
+    }
+  },
+  "stopped": "Stopped",
+  "openingOnTv": "Opening on the TV…",
+  "pausedOnTv": "Paused on the TV",
+  "playingOnTv": "Playing on the TV",
+  "tvHomeNetwork": "The TV takes the video from the server over your home network",
+  "tvInternet": "The TV takes the video over the internet: large videos may pause to load. At home, the phone finds the server on the Wi-Fi when both are on it.",
+  "back10": "10 seconds back",
+  "forward10": "10 seconds forward",
+  "pause": "Pause",
+  "close": "Close",
+  "stopOnTv": "Stop on TV",
+  "tvGoingBack": "Going back keeps it playing on the TV. The bar at the bottom brings this remote back.",
+  "tvLost": "The TV stopped answering. It may have closed the video, gone to standby or lost the Wi-Fi.",
+  "tvCannotOpen": "The TV could not open the file. It must reach the server at {host}: add the server by its home address (for example 192.168.1.10:8096) and try again.",
+  "@tvCannotOpen": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "tvNoAnswerWifi": "The TV did not answer. Is it on and on the same Wi-Fi?",
+  "tvNoAnswer": "The TV did not answer.",
+  "unknownArtist": "Unknown artist",
+  "unknownAlbum": "Unknown album",
+  "variousArtists": "Various artists",
+  "sortTitle": "Title",
+  "sortLength": "Length",
+  "sortMostTracks": "Most tracks",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeBlack": "Black",
+  "paletteWallpaper": "Wallpaper",
+  "paletteSky": "Sky",
+  "paletteViolet": "Violet",
+  "paletteEmerald": "Emerald",
+  "paletteSunset": "Sunset",
+  "paletteRuby": "Ruby",
+  "paletteRose": "Rose",
+  "paletteGold": "Gold",
+  "paletteGraphite": "Graphite",
+  "backdropPlain": "Plain",
+  "backdropTheme": "Theme",
+  "backdropAurora": "Aurora",
+  "backdropOcean": "Ocean",
+  "backdropForest": "Forest",
+  "backdropNight": "Night",
+  "backdropPicture": "Picture",
+  "backdropHomeScreen": "Home screen",
+  "layoutTiles": "Tiles",
+  "layoutList": "List",
+  "layoutCircles": "Circles",
+  "backupStopPro": "Photo backup is part of OwnMedia Pro, and its free month is over. Buy OwnMedia Pro to keep backing up photos.",
+  "backupStopAccess": "No access to photos. Open the backup settings in OwnMedia to allow it.",
+  "backupStopPlugin": "The Homeplay Backup plugin is not installed on the server.",
+  "backupStopFolder": "The server has no backup folder yet. Set it in Jellyfin: Dashboard → Plugins → Homeplay Backup.",
+  "backupStopShared": "This server is a friend's, shared with you: photos go to your own server only.",
+  "phone": "Phone",
+  "unknownLanguage": "Unknown language",
+  "mono": "Mono",
+  "stereo": "Stereo",
+  "trackNumber": "{label} · Track {number}",
+  "@trackNumber": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "skipIntro": "Skip intro",
+  "skipRecap": "Skip recap",
+  "skipCredits": "Skip credits",
+  "skipPreview": "Skip preview",
+  "skipAd": "Skip ad",
+  "fitFit": "Fit",
+  "fitFill": "Fill",
+  "fitStretch": "Stretch",
+  "share": "Share",
+  "sessionExpired": "Session expired. Remove the server and sign in again.",
+  "serverAnsweredFor": "Server answered {code} for {what}",
+  "@serverAnsweredFor": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "serverAnswered": "Server answered {code}",
+  "@serverAnswered": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "noRoomFor": "The server has no room for {name}",
+  "@noRoomFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "serverAnsweredWhile": "Server answered {code} while backing up {name}",
+  "@serverAnsweredWhile": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "serverRefuses": "The server keeps refusing {name}",
+  "@serverRefuses": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "serverTookNothing": "The server took nothing of {name}",
+  "@serverTookNothing": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noConnectionToServer": "No connection to the server",
+  "thisAudioFormat": "this audio format",
+  "enterServerAddress": "Enter the server address",
+  "invalidServerAddress": "Invalid server address",
+  "errOffline": "No connection. Downloaded movies and music still play: open Downloads.",
+  "errUnreachable": "Cannot reach the server. Check the address, and that the phone is on the same network or Tailscale.",
+  "errTimeout": "The server did not answer in time. Check the connection and try again.",
+  "tvRefused": "The TV refused {action} ({details})",
+  "@tvRefused": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "tvNoAnswerTo": "The TV gave no answer to {action}",
+  "@tvNoAnswerTo": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "tvAnswered": "The TV answered {code} to {action}",
+  "@tvAnswered": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "accessEnded": "The owner of this server ended your access. Remove the server, or ask them for a new invite.",
+  "wrongPassword": "Wrong username or password",
+  "notJellyfin": "Server answered {code}. Is this a Jellyfin server?",
+  "@notJellyfin": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "sharingNeedsNewer": "Sharing needs the newer OwnMedia on the server computer. Run the new OwnMediaSetup there.",
+  "noInvitesHere": "This server does not take invites. Is the link right?",
+  "notAllowed": "The server does not allow this for your user.",
+  "audioNotSupported": "{format} isn't supported on this phone, and the server can't convert it",
+  "@audioNotSupported": {
+    "placeholders": {
+      "format": {
+        "type": "String"
+      }
+    }
+  },
+  "audioConverted": "{format} isn't supported on this phone, so the server converts the sound.",
+  "@audioConverted": {
+    "placeholders": {
+      "format": {
+        "type": "String"
+      }
+    }
+  },
+  "pictureSubsOff": "Picture subtitles are off in this mode.",
+  "videoCannotConvert": "The server can't convert this video, so it plays as it is and may stutter",
+  "videoConverted": "Converted by the server to {bitrate} for this connection.",
+  "@videoConverted": {
+    "placeholders": {
+      "bitrate": {
+        "type": "String"
+      }
+    }
+  },
+  "durationHM": "{h} h {m} min",
+  "@durationHM": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "durationH": "{h} h",
+  "@durationH": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "durationM": "{m} min",
+  "@durationM": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "durationS": "{s} s",
+  "@durationS": {
+    "placeholders": {
+      "s": {
+        "type": "int"
+      }
+    }
+  },
+  "notSubsonic": "Server answered {code}. Is this a Subsonic server?",
+  "@notSubsonic": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "notSubsonicServer": "Not a Subsonic server",
+  "blackSaves": "Black saves battery on OLED screens.",
+  "coloursFollowWallpaper": "Colours follow your wallpaper (Android 12 and newer).",
+  "liquidGlass": "Liquid glass",
+  "liquidGlassText": "Cards and panels as frosted glass over a colourful background",
+  "librariesOnHome": "Libraries on the home screen",
+  "background": "Background",
+  "anotherPicture": "Another picture",
+  "wallpaperShowsThrough": "Your home screen wallpaper shows through the app.",
+  "backgroundStrength": "Background strength",
+  "softenPicture": "Soften the picture",
+  "softenPictureText": "Blurred, so text over it reads easier",
+  "pictureFailed": "Could not use that picture",
+  "noSimilarSongs": "The server found no similar songs. Navidrome needs Last.fm set up for this.",
+  "playingMix": "Playing a mix of {count} songs",
+  "@playingMix": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noServerForMix": "This track has no server to ask for similar songs",
+  "moviesCount": "{count, plural, =1{1 movie} other{{count} movies}}",
+  "@moviesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "showsCount": "{count, plural, =1{1 show} other{{count} shows}}",
+  "@showsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clipsCount": "{count, plural, =1{1 clip} other{{count} clips}}",
+  "@clipsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "collectionsCount": "{count, plural, =1{1 collection} other{{count} collections}}",
+  "@collectionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filesCount": "{count, plural, =1{1 file} other{{count} files}}",
+  "@filesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "photosCount": "{count, plural, =1{1 photo} other{{count} photos}}",
+  "@photosCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playlistsCount": "{count, plural, =1{1 playlist} other{{count} playlists}}",
+  "@playlistsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "booksCount": "{count, plural, =1{1 book} other{{count} books}}",
+  "@booksCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "view": "View",
+  "lyricsFailed": "Lyrics could not be loaded",
+  "noLyrics": "No lyrics for this song",
+  "noLyricsText": "Neither your server nor LRCLIB has them. The server shows lyrics from an .lrc or .txt file next to the song, or from its tags.",
+  "lyricsFrom": "Lyrics from {source}",
+  "@lyricsFrom": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "allShort": "All",
+  "tvNotAnswering": "The TV does not answer",
+  "nowPlaying": "Now playing",
+  "indexOf": "{index} of {count}",
+  "@indexOf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "instantMixTooltip": "Instant mix: songs like this one",
+  "queue": "Queue",
+  "shuffleOn": "Shuffle on",
+  "shuffleOff": "Shuffle off",
+  "previous": "Previous",
+  "repeatOff": "Repeat off",
+  "repeatAll": "Repeat all",
+  "repeatOne": "Repeat this track",
+  "speed": "Speed",
+  "lyrics": "Lyrics",
+  "sleepTimer": "Sleep timer",
+  "sleepTimerText": "The music pauses by itself",
+  "turnOff": "Turn off",
+  "inMinutes": "{m, plural, =1{In 1 minute} other{In {m} minutes}}",
+  "@inMinutes": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "inHours": "In {h} h",
+  "@inHours": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "inHoursMinutes": "In {h} h {m} min",
+  "@inHoursMinutes": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "whenTrackEnds": "When this track ends",
+  "sendToComputer": "Send to your computer",
+  "linkCopiedShort": "Link copied",
+  "lookingForInstaller": "Looking for the installer…",
+  "askForInstaller": "Ask whoever told you about OwnMedia for the file OwnMediaSetup.exe and copy it to your computer.",
+  "sendYourselfLink": "Send yourself the link, for example in a messenger or by email. Open it on the computer: OwnMediaSetup downloads.",
+  "sendLinkToComputer": "Send the link to my computer",
+  "copyLinkShort": "Copy link",
+  "ownServerText": "Movies, music and photos from your own computer on this phone. Free, and nothing goes to the cloud. You need a computer with Windows.",
+  "ownStep1": "Get the installer on your computer",
+  "ownStep2": "Run OwnMediaSetup on the computer",
+  "ownStep2Text": "Choose the folders with your movies, shows, music and photos, then your name and a password. It sets everything up by itself in a few minutes.",
+  "ownStep3": "Add it on this phone",
+  "ownStep3Text": "Keep the phone on the same Wi-Fi as the computer. Tap Add your server: OwnMedia finds the computer by itself. Enter the name and password from step 2.",
+  "yourOwnServer": "Your own server",
+  "instantMixQueueText": "This song, then similar ones from the server",
+  "queueCount": "{count, plural, =1{Queue · 1 track} other{Queue · {count} tracks}}",
+  "@queueCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playedCount": "{count} played",
+  "@playedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "measuringConnection": "Measuring the connection…",
+  "switchingTo": "Switching to {quality}…",
+  "@switchingTo": {
+    "placeholders": {
+      "quality": {
+        "type": "String"
+      }
+    }
+  },
+  "audio": "Audio",
+  "noAudio": "No audio",
+  "notSupportedPhone": "Not supported on this phone",
+  "subtitles": "Subtitles",
+  "quality": "Quality",
+  "nowOriginal": "Now: the original file",
+  "nowConverted": "Now: converted to {bitrate}",
+  "@nowConverted": {
+    "placeholders": {
+      "bitrate": {
+        "type": "String"
+      }
+    }
+  },
+  "measureNow": "Measure the connection now",
+  "paused": "Paused",
+  "size": "Size",
+  "height": "Height",
+  "bottom": "Bottom",
+  "colour": "Colour",
+  "colourText": "Plain subtitles; styled ones keep their own",
+  "white": "White",
+  "yellow": "Yellow",
+  "subtitleDelay": "Subtitle delay",
+  "subtitleDelayHint": "Plus: subtitles appear later",
+  "sound": "Sound",
+  "soundDelay": "Sound delay",
+  "soundDelayHint": "Plus: sound plays later",
+  "resetAll": "Reset all",
+  "brightness": "Brightness",
+  "volume": "Volume",
+  "unlock": "Unlock",
+  "back": "Back",
+  "audioSubsQuality": "Audio, subtitles and quality",
+  "speedSubsDelays": "Speed, subtitle size and delays",
+  "lockScreen": "Lock the screen",
+  "locked": "Locked",
+  "rotate": "Rotate",
+  "pip": "Picture in picture"
+}

@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import '../api/common.dart';
 import '../api/dlna.dart';
+import '../l10n/l10n.dart';
 
 /// Whether [a] and [b] lead to the same file on the server, whatever address each uses: the
 /// stream links end in `/<item id>/stream`.
@@ -83,7 +84,7 @@ class TvCast extends ChangeNotifier {
   /// Longer than the TV ever takes to answer: without an answer for this long, the phone slept.
   static const silence = Duration(seconds: 20);
 
-  static const lostMessage = 'The TV stopped answering. It may have closed the video, gone to standby or lost the Wi-Fi.';
+  static String get lostMessage => l10n.tvLost;
 
   /// Sends the file to the TV and starts it at [startAt]. On failure [error] says why.
   Future<void> start({Duration startAt = Duration.zero}) async {
@@ -105,8 +106,7 @@ class TvCast extends ChangeNotifier {
       await tv.open(item.url, metadata);
       await tv.play();
       if (!await _waitPlaying()) {
-        _fail('The TV could not open the file. It must reach the server at ${item.url.host}: '
-            'add the server by its home address (for example 192.168.1.10:8096) and try again.');
+        _fail(l10n.tvCannotOpen(item.url.host));
         return;
       }
       if (startAt > Duration.zero) {
@@ -122,7 +122,7 @@ class TvCast extends ChangeNotifier {
       _timer = Timer.periodic(pollEvery, (_) => poll());
       _notify();
     } catch (e) {
-      _fail(e is DlnaException ? e.message : 'The TV did not answer. Is it on and on the same Wi-Fi?');
+      _fail(e is DlnaException ? e.message : l10n.tvNoAnswerWifi);
       debugPrint('homeplay TV start failed: $e');
     }
   }
@@ -212,7 +212,7 @@ class TvCast extends ChangeNotifier {
       then();
       error = null;
     } catch (e) {
-      error = e is DlnaException ? e.message : 'The TV did not answer.';
+      error = e is DlnaException ? e.message : l10n.tvNoAnswer;
     }
     _notify();
   }

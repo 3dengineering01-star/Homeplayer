@@ -445,6 +445,4 @@ List<String> toEvict(List<({String name, int size, DateTime used})> files, int l
 }
 
 /// "1.2 GB", "340 MB".
-String sizeLabel(int bytes) => bytes >= 1024 * 1024 * 1024
-    ? '${(bytes / (1024 * 1024 * 1024)).toStringAsFixed(1)} GB'
-    : '${(bytes / (1024 * 1024)).round()} MB';
+String sizeLabel(int bytes) => sizeText(bytes);

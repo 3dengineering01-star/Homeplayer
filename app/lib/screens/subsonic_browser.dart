@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../api/common.dart';
 import '../api/subsonic.dart';
+import '../l10n/l10n.dart';
 import '../services/playback.dart';
 import '../widgets/async_list.dart';
 import '../widgets/media_cards.dart';
@@ -22,7 +23,7 @@ class SubsonicArtists extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(title),
-          bottom: const TabBar(tabs: [Tab(text: 'Home'), Tab(text: 'Artists')]),
+          bottom: TabBar(tabs: [Tab(text: l10n.tabHome), Tab(text: l10n.artists)]),
         ),
         body: TabBarView(children: [
           SubsonicHome(client: client),
@@ -34,7 +35,7 @@ class SubsonicArtists extends StatelessWidget {
 
   Widget _artists(BuildContext context) => AsyncList<SubsonicEntry>(
         load: client.artists,
-        emptyText: 'No artists yet. Has the server finished scanning?',
+        emptyText: l10n.emptyArtists,
         itemBuilder: (context, items, i) {
           final a = items[i];
           return ListTile(
@@ -125,15 +126,15 @@ class _SubsonicHomeState extends State<SubsonicHome> {
                 child: FilledButton.tonalIcon(
                   onPressed: _shuffleAll,
                   icon: const Icon(Icons.shuffle),
-                  label: const Text('Shuffle all'),
+                  label: Text(l10n.shuffleAllPlain),
                 ),
               ),
-              if (s.newest.isNotEmpty) _albums('Recently added', s.newest),
-              if (s.recent.isNotEmpty) _albums('Recently played', s.recent),
-              if (s.frequent.isNotEmpty) _albums('Most played', s.frequent),
-              if (s.starred.isNotEmpty) _albums('Favorite albums', s.starred),
+              if (s.newest.isNotEmpty) _albums(l10n.recentlyAdded, s.newest),
+              if (s.recent.isNotEmpty) _albums(l10n.recentlyPlayed, s.recent),
+              if (s.frequent.isNotEmpty) _albums(l10n.mostPlayed, s.frequent),
+              if (s.starred.isNotEmpty) _albums(l10n.favoriteAlbums, s.starred),
               if (s.songs.isNotEmpty) ...[
-                const SectionTitle('Favorite songs'),
+                SectionTitle(l10n.favoriteSongs),
                 for (final (i, song) in s.songs.take(10).indexed)
                   ListTile(
                     leading: ArtThumb(url: widget.client.coverUrl(song.coverArt, size: 168), icon: Icons.music_note),
@@ -146,7 +147,7 @@ class _SubsonicHomeState extends State<SubsonicHome> {
               if (s.recent.isEmpty && s.frequent.isEmpty)
                 Padding(
                   padding: const EdgeInsets.all(24),
-                  child: Text('Play some music: what you listen to most shows up here.',
+                  child: Text(l10n.musicHomeEmpty,
                       style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
                 ),
             ]),
@@ -236,7 +237,7 @@ class SubsonicSongs extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(album.title), actions: [
         IconButton(
-          tooltip: 'Play next or add to the queue',
+          tooltip: l10n.playNextOrQueue,
           icon: const Icon(Icons.playlist_add),
           onPressed: () async {
             final messenger = ScaffoldMessenger.of(context);

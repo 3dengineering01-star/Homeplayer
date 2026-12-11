@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../api/jellyfin.dart';
 import '../api/subsonic.dart';
+import '../l10n/l10n.dart';
 import '../models/account.dart';
 import '../services/account_store.dart';
 import '../services/connection.dart';
@@ -179,11 +180,11 @@ class _AccountsScreenState extends State<AccountsScreen> with WidgetsBindingObse
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Remove server?'),
+        title: Text(l10n.removeServerQ),
         content: Text('${a.serverName}\n${a.username} @ ${a.baseUrl}'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Remove')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l10n.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(l10n.remove)),
         ],
       ),
     );
@@ -211,7 +212,7 @@ class _AccountsScreenState extends State<AccountsScreen> with WidgetsBindingObse
                 actions: [
                   IconButton(
                     icon: const Icon(Icons.settings_outlined),
-                    tooltip: 'Settings',
+                    tooltip: l10n.settings,
                     onPressed: () => push(const SettingsScreen()),
                   ),
                 ],
@@ -226,19 +227,19 @@ class _AccountsScreenState extends State<AccountsScreen> with WidgetsBindingObse
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      accounts.isEmpty ? 'Your home media, everywhere' : '${greeting(DateTime.now())}. Where to?',
+                      accounts.isEmpty ? l10n.tagline : l10n.whereTo(greeting(DateTime.now())),
                       style: theme.textTheme.titleMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                     ),
                     const SizedBox(height: 12),
                     Wrap(spacing: 8, runSpacing: 8, children: [
                       ActionChip(
                         avatar: const Icon(Icons.download_for_offline_outlined),
-                        label: const Text('Downloads'),
+                        label: Text(l10n.downloads),
                         onPressed: openDownloads,
                       ),
                       ActionChip(
                         avatar: const Icon(Icons.palette_outlined),
-                        label: const Text('Appearance'),
+                        label: Text(l10n.appearance),
                         onPressed: () => showAppearanceSheet(context),
                       ),
                       // The last week of the free month of Pro; after it, nothing here (the app stays
@@ -248,7 +249,7 @@ class _AccountsScreenState extends State<AccountsScreen> with WidgetsBindingObse
                         builder: (context, s, _) => s.onTrial && s.trialLeft <= 7
                             ? ActionChip(
                                 avatar: const Icon(Icons.workspace_premium_outlined),
-                                label: Text('Pro free for ${s.trialLeft} more ${s.trialLeft == 1 ? 'day' : 'days'}'),
+                                label: Text(l10n.proFreeDaysLeft(s.trialLeft)),
                                 onPressed: () => push(const ProScreen()),
                               )
                             : const SizedBox.shrink(),
@@ -387,9 +388,9 @@ class _ServerCard extends StatelessWidget {
     final icon = jellyfin ? Icons.video_library_rounded : Icons.library_music_rounded;
     final host = Uri.tryParse(account.baseUrl)?.host ?? account.baseUrl;
     final (dot, status) = switch (online) {
-      null => (fg.withValues(alpha: 0.4), 'Checking…'),
-      true => (const Color(0xFF2EB872), 'Online'),
-      false => (const Color(0xFFE5484D), phoneOffline ? 'No connection' : 'Not reachable'),
+      null => (fg.withValues(alpha: 0.4), l10n.checking),
+      true => (const Color(0xFF2EB872), l10n.online),
+      false => (const Color(0xFFE5484D), phoneOffline ? l10n.noConnection : l10n.notReachable),
     };
     final glass = GlassLook.from(context).on;
     final content = Stack(children: [
@@ -411,10 +412,10 @@ class _ServerCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(color: fg.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(20)),
-                child: Text('Last opened', style: theme.textTheme.labelSmall?.copyWith(color: fg)),
+                child: Text(l10n.lastOpened, style: theme.textTheme.labelSmall?.copyWith(color: fg)),
               ),
             IconButton(
-              tooltip: 'More',
+              tooltip: l10n.more,
               icon: Icon(Icons.more_vert, color: fg),
               onPressed: () => _menu(context),
             ),
@@ -497,7 +498,7 @@ class _ServerCard extends StatelessWidget {
             ListTile(title: Text(account.serverName, maxLines: 1, overflow: TextOverflow.ellipsis), subtitle: Text(account.baseUrl)),
             ListTile(
               leading: const Icon(Icons.play_circle_outline),
-              title: const Text('Open'),
+              title: Text(l10n.open),
               onTap: () {
                 Navigator.pop(sheet);
                 onOpen();
@@ -506,7 +507,7 @@ class _ServerCard extends StatelessWidget {
             if (onBackup != null)
               ListTile(
                 leading: const Icon(Icons.backup_outlined),
-                title: const Text('Photo backup'),
+                title: Text(l10n.proFeatureBackup),
                 onTap: () {
                   Navigator.pop(sheet);
                   onBackup!();
@@ -514,7 +515,7 @@ class _ServerCard extends StatelessWidget {
               ),
             ListTile(
               leading: const Icon(Icons.delete_outline),
-              title: const Text('Remove server'),
+              title: Text(l10n.removeServer),
               onTap: () {
                 Navigator.pop(sheet);
                 onRemove();
@@ -548,8 +549,8 @@ class _AddCard extends StatelessWidget {
         const SizedBox(width: 16),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Add a server', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
-            Text('Jellyfin or Navidrome', style: theme.textTheme.bodySmall),
+            Text(l10n.addServer, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+            Text(l10n.jellyfinOrNavidrome, style: theme.textTheme.bodySmall),
           ]),
         ),
       ]),
@@ -590,9 +591,9 @@ class _OwnServerCard extends StatelessWidget {
         const SizedBox(width: 16),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Your own OwnMedia',
+            Text(l10n.ownServerCardTitle,
                 style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600, color: scheme.onSecondaryContainer)),
-            Text('Your movies and music from your computer, in a few clicks',
+            Text(l10n.ownServerCardText,
                 style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSecondaryContainer)),
           ]),
         ),
@@ -628,8 +629,8 @@ class _OfflineNote extends StatelessWidget {
         child: Row(children: [
           Icon(Icons.cloud_off_rounded, color: scheme.onSurfaceVariant),
           const SizedBox(width: 12),
-          const Expanded(child: Text('No connection. Downloads still play.')),
-          TextButton(onPressed: onDownloads, child: const Text('Open')),
+          Expanded(child: Text(l10n.offlineDownloadsPlay)),
+          TextButton(onPressed: onDownloads, child: Text(l10n.open)),
         ]),
       ),
     );
@@ -666,15 +667,15 @@ class _Welcome extends StatelessWidget {
           child: Icon(Icons.home_rounded, size: 72, color: scheme.onPrimaryContainer),
         ),
         const SizedBox(height: 24),
-        Text('Movies, shows and music from your own server',
+        Text(l10n.emptyTitle,
             textAlign: TextAlign.center, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
         const SizedBox(height: 8),
-        Text('Add your Jellyfin or Navidrome server to start.',
+        Text(l10n.emptyText,
             textAlign: TextAlign.center, style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
         const SizedBox(height: 24),
-        FilledButton.icon(onPressed: onAdd, icon: const Icon(Icons.add), label: const Text('Add your server')),
+        FilledButton.icon(onPressed: onAdd, icon: const Icon(Icons.add), label: Text(l10n.addYourServer)),
         const SizedBox(height: 8),
-        TextButton(onPressed: onOwn, child: const Text('No server yet? Make your own')),
+        TextButton(onPressed: onOwn, child: Text(l10n.makeYourOwn)),
       ]),
     );
   }

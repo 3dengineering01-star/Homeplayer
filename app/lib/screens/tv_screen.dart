@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../api/common.dart';
 import '../api/dlna.dart';
+import '../l10n/l10n.dart';
 import '../services/licence.dart';
 import '../services/pro.dart';
 import '../services/tv_cast.dart';
@@ -19,8 +20,8 @@ Future<void> playOnTv(BuildContext context, PlayItem item, {Duration startAt = D
   if (!canPlayOnTv(item)) {
     messenger.showSnackBar(SnackBar(
         content: Text(item.url.scheme == 'file'
-            ? 'A download lives on the phone, the TV cannot open it. Play it from the server instead.'
-            : 'The server is converting this video for the connection. Choose the original quality first.')));
+            ? l10n.tvDownloadOnPhone
+            : l10n.tvConverting)));
     return;
   }
   // Play on TV is part of OwnMedia Pro.
@@ -92,21 +93,18 @@ class _TvPickerState extends State<_TvPicker> {
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-          child: Text('Play on TV', style: theme.textTheme.titleMedium),
+          child: Text(l10n.proFeatureTv, style: theme.textTheme.titleMedium),
         ),
         if (found == null)
-          const ListTile(
-            leading: SizedBox.square(dimension: 24, child: CircularProgressIndicator(strokeWidth: 2.5)),
-            title: Text('Looking for TVs on this Wi-Fi…'),
+          ListTile(
+            leading: const SizedBox.square(dimension: 24, child: CircularProgressIndicator(strokeWidth: 2.5)),
+            title: Text(l10n.lookingForTvs),
           )
         else if (found.isEmpty)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
             child: Text(
-              'No TV found. Turn the TV on and connect it to the same Wi-Fi as the phone. '
-              'Most TVs (LG, Samsung, Sony, Philips) accept videos from phones when on; on some, '
-              'connecting with phones has to be allowed in the TV\'s network settings, '
-              'e.g. "LG Connect Apps" on LG.',
+              l10n.noTvFound,
               style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
           )
@@ -123,7 +121,7 @@ class _TvPickerState extends State<_TvPicker> {
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
             child: Align(
               alignment: Alignment.centerLeft,
-              child: TextButton.icon(onPressed: _look, icon: const Icon(Icons.refresh), label: const Text('Search again')),
+              child: TextButton.icon(onPressed: _look, icon: const Icon(Icons.refresh), label: Text(l10n.searchAgain)),
             ),
           ),
       ]),
@@ -170,7 +168,7 @@ class _TvRemoteScreenState extends State<TvRemoteScreen> {
     final theme = Theme.of(context);
     final item = _cast.item;
     return Scaffold(
-      appBar: AppBar(title: Text('On ${_cast.tvName}', maxLines: 1, overflow: TextOverflow.ellipsis)),
+      appBar: AppBar(title: Text(l10n.onTv(_cast.tvName), maxLines: 1, overflow: TextOverflow.ellipsis)),
       body: ListenableBuilder(
         listenable: _cast,
         builder: (context, _) {
@@ -201,12 +199,12 @@ class _TvRemoteScreenState extends State<TvRemoteScreen> {
             Text(
               _cast.error ??
                   (_cast.ended
-                      ? 'Stopped'
+                      ? l10n.stopped
                       : loading
-                          ? 'Opening on the TV…'
+                          ? l10n.openingOnTv
                           : _cast.state == TvState.paused
-                              ? 'Paused on the TV'
-                              : 'Playing on the TV'),
+                              ? l10n.pausedOnTv
+                              : l10n.playingOnTv),
               textAlign: TextAlign.center,
               style: TextStyle(color: _cast.error != null ? theme.colorScheme.error : theme.colorScheme.primary),
             ),
@@ -215,9 +213,8 @@ class _TvRemoteScreenState extends State<TvRemoteScreen> {
               // The TV fetches the file itself: over the home network at full speed, or through the
               // internet (the server's internet address), where large videos may stop to load.
               isHomeHost(item.url.host)
-                  ? 'The TV takes the video from the server over your home network'
-                  : 'The TV takes the video over the internet: large videos may pause to load. '
-                      'At home, the phone finds the server on the Wi-Fi when both are on it.',
+                  ? l10n.tvHomeNetwork
+                  : l10n.tvInternet,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
@@ -244,21 +241,21 @@ class _TvRemoteScreenState extends State<TvRemoteScreen> {
             const SizedBox(height: 8),
             Row(mainAxisAlignment: MainAxisAlignment.center, children: [
               IconButton(
-                tooltip: '10 seconds back',
+                tooltip: l10n.back10,
                 iconSize: 36,
                 onPressed: ready ? () => _cast.seekBy(const Duration(seconds: -10)) : null,
                 icon: const Icon(Icons.replay_10),
               ),
               const SizedBox(width: 16),
               IconButton.filled(
-                tooltip: _cast.state == TvState.playing ? 'Pause' : 'Play',
+                tooltip: _cast.state == TvState.playing ? l10n.pause : l10n.play,
                 iconSize: 48,
                 onPressed: ready ? _cast.togglePause : null,
                 icon: Icon(_cast.state == TvState.playing ? Icons.pause : Icons.play_arrow),
               ),
               const SizedBox(width: 16),
               IconButton(
-                tooltip: '10 seconds forward',
+                tooltip: l10n.forward10,
                 iconSize: 36,
                 onPressed: ready ? () => _cast.seekBy(const Duration(seconds: 10)) : null,
                 icon: const Icon(Icons.forward_10),
@@ -270,7 +267,7 @@ class _TvRemoteScreenState extends State<TvRemoteScreen> {
                   ? FilledButton.tonalIcon(
                       onPressed: () => Navigator.of(context).maybePop(),
                       icon: const Icon(Icons.close),
-                      label: const Text('Close'),
+                      label: Text(l10n.close),
                     )
                   : FilledButton.tonalIcon(
                       onPressed: () async {
@@ -279,12 +276,12 @@ class _TvRemoteScreenState extends State<TvRemoteScreen> {
                         nav.maybePop();
                       },
                       icon: const Icon(Icons.stop),
-                      label: const Text('Stop on TV'),
+                      label: Text(l10n.stopOnTv),
                     ),
             ),
             if (!_cast.ended) ...[
               const SizedBox(height: 12),
-              Text('Going back keeps it playing on the TV. The bar at the bottom brings this remote back.',
+              Text(l10n.tvGoingBack,
                   textAlign: TextAlign.center, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
             ],
           ]);

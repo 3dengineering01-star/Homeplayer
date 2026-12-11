@@ -10,6 +10,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../api/common.dart';
 import '../api/jellyfin.dart';
+import '../l10n/l10n.dart';
 import '../models/account.dart';
 import 'account_store.dart';
 import 'save_to_phone.dart';
@@ -163,10 +164,7 @@ DownloadState stateOf(TaskStatus status) => switch (status) {
     };
 
 /// "1.4 GB", "350 MB".
-String sizeLabel(int bytes) {
-  const mb = 1024 * 1024, gb = mb * 1024;
-  return bytes >= gb ? '${(bytes / gb).toStringAsFixed(1)} GB' : '${(bytes / mb).round()} MB';
-}
+String sizeLabel(int bytes) => sizeText(bytes);
 
 /// Movies, episodes and tracks downloaded to the phone for playing without a connection.
 /// The big file goes through background_downloader (keeps going with the app closed,
@@ -199,9 +197,10 @@ class Downloads {
       }
     }
     FileDownloader().configureNotification(
-      running: const TaskNotification('{displayName}', 'Downloading · {progress}'),
-      complete: const TaskNotification('{displayName}', 'Downloaded'),
-      error: const TaskNotification('{displayName}', 'Download failed'),
+      // {progress} and the like are filled in by the downloader.
+      running: TaskNotification('{displayName}', l10n.notifDownloading('{progress}')),
+      complete: TaskNotification('{displayName}', l10n.notifDownloaded),
+      error: TaskNotification('{displayName}', l10n.notifDownloadFailed),
       progressBar: true,
     );
     FileDownloader().updates.listen(_onUpdate);

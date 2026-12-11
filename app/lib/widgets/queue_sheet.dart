@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../api/common.dart';
+import '../l10n/l10n.dart';
 import '../services/playback.dart';
 import 'artwork.dart';
 import 'instant_mix.dart';
@@ -17,19 +18,19 @@ Future<void> showQueueMenu(BuildContext context, String title, List<PlayItem> tr
         ListTile(title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis)),
         ListTile(
           leading: const Icon(Icons.playlist_play),
-          title: const Text('Play next'),
+          title: Text(l10n.playNext),
           onTap: () => Navigator.pop(context, 'next'),
         ),
         ListTile(
           leading: const Icon(Icons.playlist_add),
-          title: const Text('Add to queue'),
+          title: Text(l10n.addToQueue),
           onTap: () => Navigator.pop(context, 'queue'),
         ),
         if (single != null)
           ListTile(
             leading: const Icon(Icons.radio_outlined),
-            title: const Text('Instant mix'),
-            subtitle: const Text('This song, then similar ones from the server'),
+            title: Text(l10n.instantMix),
+            subtitle: Text(l10n.instantMixQueueText),
             onTap: () => Navigator.pop(context, 'mix'),
           ),
       ]),
@@ -45,10 +46,10 @@ Future<void> showQueueMenu(BuildContext context, String title, List<PlayItem> tr
   action == 'next' ? await pb.playNext(tracks) : await pb.addToQueue(tracks);
   messenger.showSnackBar(SnackBar(
       content: Text(!wasPlaying
-          ? 'Playing'
+          ? l10n.playing
           : action == 'next'
-              ? 'Plays next'
-              : 'Added to the queue')));
+              ? l10n.playsNext
+              : l10n.addedToQueue)));
 }
 
 /// The queue: tap to play, drag the handle to reorder, swipe to remove. What already played
@@ -102,14 +103,14 @@ class _QueueListState extends State<_QueueList> {
               Expanded(
                 child: Text(
                     [
-                      'Queue · ${list.length} ${list.length == 1 ? 'track' : 'tracks'}',
-                      if (playing > 0 && playing < list.length) '$playing played',
+                      l10n.queueCount(list.length),
+                      if (playing > 0 && playing < list.length) l10n.playedCount(playing),
                     ].join(' · '),
                     style: theme.textTheme.titleMedium),
               ),
               FilterChip(
                 avatar: const Icon(Icons.shuffle, size: 18),
-                label: const Text('Shuffle'),
+                label: Text(l10n.shuffle),
                 selected: pb.shuffle.value,
                 onSelected: pb.setShuffle,
               ),

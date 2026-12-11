@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../api/dlna.dart';
+import '../l10n/l10n.dart';
 import '../services/appearance.dart';
 import '../services/playback.dart';
 import '../services/tv_cast.dart';
@@ -80,7 +81,7 @@ class MiniPlayer extends StatelessWidget {
                       // The queue from the last run is not in the player yet (see Playback.restoreQueue).
                       if (pb.restored.value)
                         IconButton.filled(
-                          icon: const Icon(Icons.play_arrow, semanticLabel: 'Play'),
+                          icon: Icon(Icons.play_arrow, semanticLabel: l10n.play),
                           onPressed: pb.play,
                         )
                       else
@@ -88,11 +89,11 @@ class MiniPlayer extends StatelessWidget {
                           stream: pb.player.stream.playing,
                           initialData: pb.player.state.playing,
                           builder: (context, s) => IconButton.filled(
-                            icon: Icon(s.data! ? Icons.pause : Icons.play_arrow, semanticLabel: s.data! ? 'Pause' : 'Play'),
+                            icon: Icon(s.data! ? Icons.pause : Icons.play_arrow, semanticLabel: s.data! ? l10n.pause : l10n.play),
                             onPressed: s.data! ? pb.pause : pb.play,
                           ),
                         ),
-                      IconButton(icon: const Icon(Icons.close, semanticLabel: 'Stop'), onPressed: pb.stop),
+                      IconButton(icon: Icon(Icons.close, semanticLabel: l10n.stop), onPressed: pb.stop),
                     ]),
                   ),
                   if (!pb.restored.value) _Progress(pb: pb),
@@ -144,7 +145,7 @@ class TvBar extends StatelessWidget {
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
-                                Text(cast.error != null ? 'The TV does not answer' : 'On ${cast.tvName}',
+                                Text(cast.error != null ? l10n.tvNotAnswering : l10n.onTv(cast.tvName),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: theme.textTheme.bodySmall?.copyWith(
@@ -152,10 +153,10 @@ class TvBar extends StatelessWidget {
                               ]),
                             ),
                             IconButton.filled(
-                              icon: Icon(playing ? Icons.pause : Icons.play_arrow, semanticLabel: playing ? 'Pause' : 'Play'),
+                              icon: Icon(playing ? Icons.pause : Icons.play_arrow, semanticLabel: playing ? l10n.pause : l10n.play),
                               onPressed: cast.error == null ? cast.togglePause : null,
                             ),
-                            IconButton(icon: const Icon(Icons.stop, semanticLabel: 'Stop on TV'), onPressed: cast.stop),
+                            IconButton(icon: Icon(Icons.stop, semanticLabel: l10n.stopOnTv), onPressed: cast.stop),
                           ]),
                         ),
                         LinearProgressIndicator(

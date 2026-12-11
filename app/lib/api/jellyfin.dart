@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import '../l10n/l10n.dart';
 import '../models/account.dart';
 import '../services/device_name.dart';
 import '../services/mojibake.dart';
@@ -215,7 +216,7 @@ class MediaVersion {
   static String? _size(int? bytes) {
     if (bytes == null || bytes <= 0) return null;
     const gb = 1024 * 1024 * 1024;
-    return bytes >= gb ? '${(bytes / gb).toStringAsFixed(1)} GB' : '${(bytes / (1024 * 1024)).round()} MB';
+    return bytes >= gb ? l10n.sizeGb(bytes / gb) : l10n.sizeMb((bytes / (1024 * 1024)).round());
   }
 }
 
@@ -247,8 +248,8 @@ class JellyfinClient {
   /// What the server's "no longer signed in" means: for a friend, that the owner ended the access
   /// (their sign-in is removed); otherwise an expired session.
   String get signedOut => account.shared
-      ? 'The owner of this server ended your access. Remove the server, or ask them for a new invite.'
-      : 'Session expired. Remove the server and sign in again.';
+      ? l10n.accessEnded
+      : l10n.sessionExpired;
 
   /// A read refused for the sign-in itself: 401, or for a friend also 403, which Jellyfin 12.1
   /// answers once the owner removed the friend's user.
@@ -267,8 +268,8 @@ class JellyfinClient {
           body: jsonEncode({'Username': username, 'Pw': password}),
         )
         .timeout(_timeout);
-    if (res.statusCode == 401) throw ApiException('Wrong username or password');
-    if (res.statusCode != 200) throw ApiException('Server answered ${res.statusCode}. Is this a Jellyfin server?');
+    if (res.statusCode == 401) throw ApiException(l10n.wrongPassword);
+    if (res.statusCode != 200) throw ApiException(l10n.notJellyfin(res.statusCode));
     final j = jsonDecode(res.body) as Map<String, dynamic>;
     final userId = (j['User'] as Map)['Id'] as String;
     final serverName = await _serverName(baseUrl) ?? Uri.parse(baseUrl).host;
@@ -296,7 +297,7 @@ class JellyfinClient {
     final uri = Uri.parse('$_base$path').replace(queryParameters: query);
     final res = await _http.get(uri, headers: headers).timeout(_timeout);
     if (_lostAccess(res.statusCode)) throw ApiException(signedOut);
-    if (res.statusCode != 200) throw ApiException('Server answered ${res.statusCode} for $path');
+    if (res.statusCode != 200) throw ApiException(l10n.serverAnsweredFor(res.statusCode, path));
     return jsonDecode(res.body) as Map<String, dynamic>;
   }
 
@@ -333,7 +334,7 @@ class JellyfinClient {
     final uri = Uri.parse('$_base$path').replace(queryParameters: query);
     final res = await _http.get(uri, headers: headers).timeout(_timeout);
     if (_lostAccess(res.statusCode)) throw ApiException(signedOut);
-    if (res.statusCode != 200) throw ApiException('Server answered ${res.statusCode} for $path');
+    if (res.statusCode != 200) throw ApiException(l10n.serverAnsweredFor(res.statusCode, path));
     final body = jsonDecode(res.body);
     // Most answer with {Items: [...]}, a few with a bare list.
     final raw = body is List ? body : ((body as Map<String, dynamic>)['Items'] as List?) ?? const [];
@@ -549,7 +550,7 @@ class JellyfinClient {
     final res = await _http.get(Uri.parse('$_base/Audio/$itemId/Lyrics'), headers: headers).timeout(_timeout);
     if (res.statusCode == 404) return null;
     if (_lostAccess(res.statusCode)) throw ApiException(signedOut);
-    if (res.statusCode != 200) throw ApiException('Server answered ${res.statusCode} for lyrics');
+    if (res.statusCode != 200) throw ApiException(l10n.serverAnsweredFor(res.statusCode, 'lyrics'));
     return lyricsFromJellyfin(jsonDecode(res.body));
   }
 
@@ -635,8 +636,8 @@ class JellyfinClient {
       401 => signedOut,
       403 => "Only the server's owner can share it.",
       404 when path == '/Homeplay/Sharing' =>
-        'Sharing needs the newer OwnMedia on the server computer. Run the new OwnMediaSetup there.',
-      _ => serverMessage(res.body) ?? 'Server answered ${res.statusCode}',
+        l10n.sharingNeedsNewer,
+      _ => serverMessage(res.body) ?? l10n.serverAnswered(res.statusCode),
     });
   }
 
@@ -700,8 +701,8 @@ class JellyfinClient {
         .timeout(_timeout);
     if (res.statusCode != 200) {
       throw ApiException(switch (res.statusCode) {
-        404 when serverMessage(res.body) == null => 'This server does not take invites. Is the link right?',
-        _ => serverMessage(res.body) ?? 'Server answered ${res.statusCode}',
+        404 when serverMessage(res.body) == null => l10n.noInvitesHere,
+        _ => serverMessage(res.body) ?? l10n.serverAnswered(res.statusCode),
       });
     }
     final j = jsonDecode(res.body) as Map<String, dynamic>;
@@ -776,8 +777,8 @@ class JellyfinClient {
     if (body != null) req.body = jsonEncode(body);
     final res = await http.Response.fromStream(await _http.send(req).timeout(_timeout));
     if (res.statusCode == 401) throw ApiException(signedOut);
-    if (res.statusCode == 403) throw ApiException('The server does not allow this for your user.');
-    if (res.statusCode >= 300) throw ApiException('Server answered ${res.statusCode} for $path');
+    if (res.statusCode == 403) throw ApiException(l10n.notAllowed);
+    if (res.statusCode >= 300) throw ApiException(l10n.serverAnsweredFor(res.statusCode, path));
     if (res.body.isEmpty) return null;
     final j = jsonDecode(res.body);
     return j is Map<String, dynamic> ? j : null;
@@ -984,7 +985,7 @@ class JellyfinClient {
       final res = await _http
           .get(Uri.parse('$_base/Playback/BitrateTest').replace(queryParameters: {'size': '$size'}), headers: headers)
           .timeout(const Duration(seconds: 10));
-      if (res.statusCode != 200) throw ApiException('Server answered ${res.statusCode} for BitrateTest');
+      if (res.statusCode != 200) throw ApiException(l10n.serverAnsweredFor(res.statusCode, 'BitrateTest'));
       return res.bodyBytes.length * 8 / (watch.elapsedMicroseconds / 1e6);
     }
 
@@ -1053,11 +1054,13 @@ class JellyfinClient {
     final url = convertedSource?['TranscodingUrl'] as String?;
     // The URL carries the access token, so it never goes to the log.
     debugPrint('homeplay conversion for ${item.name}: ${url == null ? 'refused' : 'ok'}');
-    if (url == null) return played.copyWith(notice: '$wanted isn\'t supported on this phone, and the server can\'t convert it');
+    if (url == null) return played.copyWith(notice: l10n.audioNotSupported(wanted));
     return direct.copyWith(
       url: Uri.parse('$_base$url'),
-      notice: '$wanted isn\'t supported on this phone, so the server converts the sound.'
-          '${convertedSource != null && losesSubtitles(convertedSource) ? ' Picture subtitles are off in this mode.' : ''}',
+      notice: [
+        l10n.audioConverted(wanted),
+        if (convertedSource != null && losesSubtitles(convertedSource)) l10n.pictureSubsOff,
+      ].join(' '),
       // Its stop report also ends the conversion on the server.
       reporter: _reporter(item, convertedSource?['Id'] as String?, converted['PlaySessionId'] as String?, 'Transcode'),
       withQuality: again,
@@ -1082,14 +1085,16 @@ class JellyfinClient {
     debugPrint('homeplay conversion to ${bitrateLabel(cap)} for ${item.name}: ${url == null ? 'refused' : 'ok'}');
     if (url == null) {
       return direct.copyWith(
-        notice: 'The server can\'t convert this video, so it plays as it is and may stutter',
+        notice: l10n.videoCannotConvert,
         withQuality: again,
       );
     }
     return direct.copyWith(
       url: Uri.parse('$_base$url'),
-      notice: 'Converted by the server to ${bitrateLabel(cap)} for this connection.'
-          '${losesSubtitles(convertedSource!) ? ' Picture subtitles are off in this mode.' : ''}',
+      notice: [
+        l10n.videoConverted(bitrateLabel(cap)),
+        if (losesSubtitles(convertedSource!)) l10n.pictureSubsOff,
+      ].join(' '),
       reporter: _reporter(item, convertedSource['Id'] as String?, converted['PlaySessionId'] as String?, 'Transcode'),
       convertedTo: cap,
       withQuality: again,
@@ -1115,7 +1120,7 @@ class JellyfinClient {
           }),
         )
         .timeout(_timeout);
-    if (res.statusCode != 200) throw ApiException('Server answered ${res.statusCode} for PlaybackInfo');
+    if (res.statusCode != 200) throw ApiException(l10n.serverAnsweredFor(res.statusCode, 'PlaybackInfo'));
     return jsonDecode(res.body) as Map<String, dynamic>;
   }
 
@@ -1237,13 +1242,18 @@ class _JellyfinReporter implements PlaybackReporter {
 
 /// How a library grid is sorted.
 enum LibrarySort {
-  name('Name', 'SortName', false),
-  added('Date added', 'DateCreated,SortName', true),
-  year('Year', 'ProductionYear,PremiereDate,SortName', true),
-  rating('Rating', 'CommunityRating,SortName', true);
+  name('SortName', false),
+  added('DateCreated,SortName', true),
+  year('ProductionYear,PremiereDate,SortName', true),
+  rating('CommunityRating,SortName', true);
 
-  const LibrarySort(this.label, this.sortBy, this.descending);
-  final String label;
+  const LibrarySort(this.sortBy, this.descending);
+  String get label => switch (this) {
+        name => l10n.sortName,
+        added => l10n.sortDateAdded,
+        year => l10n.sortYear,
+        rating => l10n.sortRating,
+      };
   final String sortBy;
   final bool descending;
 }
@@ -1271,9 +1281,9 @@ List<JellyfinItem> continueWatching(List<JellyfinItem> resume, List<JellyfinItem
 
 /// "2 h 15 min", "48 min", "20 s".
 String runTimeLabel(Duration d) {
-  if (d < const Duration(minutes: 1)) return '${d.inSeconds} s';
+  if (d < const Duration(minutes: 1)) return l10n.durationS(d.inSeconds);
   final h = d.inHours, m = d.inMinutes.remainder(60);
-  return h > 0 ? (m > 0 ? '$h h $m min' : '$h h') : '${d.inMinutes} min';
+  return h > 0 ? (m > 0 ? l10n.durationHM(h, m) : l10n.durationH(h)) : l10n.durationM(d.inMinutes);
 }
 
 /// The number a file name starts with, as in "01-Cluster One.mp3" or "3. Time.flac"; null when

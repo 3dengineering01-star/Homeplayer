@@ -3,6 +3,7 @@ import 'package:photo_manager/photo_manager.dart';
 
 import '../api/backup.dart';
 import '../api/jellyfin.dart';
+import '../l10n/l10n.dart';
 import '../models/account.dart';
 import '../services/account_store.dart';
 import '../services/backup.dart';
@@ -68,11 +69,11 @@ class _BackupScreenState extends State<BackupScreen> {
       final open = await showDialog<bool>(
         context: context,
         builder: (c) => AlertDialog(
-          title: const Text('No access to photos'),
-          content: const Text('OwnMedia needs access to your photos and videos to back them up.'),
+          title: Text(l10n.noPhotoAccess),
+          content: Text(l10n.noPhotoAccessText),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-            FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Open settings')),
+            TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l10n.cancel)),
+            FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(l10n.openSettings)),
           ],
         ),
       );
@@ -83,22 +84,22 @@ class _BackupScreenState extends State<BackupScreen> {
     final everything = await showDialog<bool>(
       context: context,
       builder: (c) => SimpleDialog(
-        title: const Text('What to back up?'),
+        title: Text(l10n.whatToBackUp),
         children: [
           SimpleDialogOption(
             onPressed: () => Navigator.pop(c, true),
-            child: const ListTile(
-              leading: Icon(Icons.photo_library_outlined),
-              title: Text('All photos and videos'),
-              subtitle: Text('Everything on the phone, then new ones as they appear'),
+            child: ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: Text(l10n.allPhotosVideos),
+              subtitle: Text(l10n.allPhotosVideosText),
             ),
           ),
           SimpleDialogOption(
             onPressed: () => Navigator.pop(c, false),
-            child: const ListTile(
-              leading: Icon(Icons.new_releases_outlined),
-              title: Text('Only new ones'),
-              subtitle: Text('Taken from now on'),
+            child: ListTile(
+              leading: const Icon(Icons.new_releases_outlined),
+              title: Text(l10n.onlyNewOnes),
+              subtitle: Text(l10n.takenFromNow),
             ),
           ),
         ],
@@ -128,29 +129,29 @@ class _BackupScreenState extends State<BackupScreen> {
 
   String _ago(DateTime t) {
     final d = DateTime.now().difference(t);
-    if (d.inMinutes < 1) return 'just now';
-    if (d.inHours < 1) return '${d.inMinutes} min ago';
-    if (d.inDays < 1) return '${d.inHours} h ago';
-    return '${t.day}.${t.month.toString().padLeft(2, '0')}.${t.year}';
+    if (d.inMinutes < 1) return l10n.justNow;
+    if (d.inHours < 1) return l10n.minutesAgo(d.inMinutes);
+    if (d.inDays < 1) return l10n.hoursAgo(d.inHours);
+    return shortDate(t);
   }
 
   Widget _serverCard(ThemeData theme) {
     final (icon, text) = switch ((_server, _serverError)) {
       (_, final String error) => (Icons.cloud_off, error),
-      (null, _) => (Icons.hourglass_empty, 'Checking the server...'),
+      (null, _) => (Icons.hourglass_empty, l10n.checkingServer),
       (BackupServerStatus.missing, _) => (
           Icons.extension_off,
-          'Install the Homeplay Backup plugin on this Jellyfin server to back up photos to it.'
+          l10n.backupPluginMissing
         ),
       (BackupServerStatus.notConfigured, _) => (
           Icons.folder_off,
-          'The plugin is installed, but has no folder yet. Set it in Jellyfin: Dashboard → Plugins → Homeplay Backup.'
+          l10n.backupNoFolder
         ),
       (BackupServerStatus.shared, _) => (
           Icons.group_outlined,
-          "This server is shared with you by a friend: photos are backed up only to your own server."
+          l10n.backupFriendServer
         ),
-      (BackupServerStatus.ready, _) => (Icons.cloud_done, 'The server is ready to take photos.'),
+      (BackupServerStatus.ready, _) => (Icons.cloud_done, l10n.backupReady),
     };
     return ListTile(leading: Icon(icon, color: theme.colorScheme.primary), title: Text(text));
   }
@@ -162,18 +163,18 @@ class _BackupScreenState extends State<BackupScreen> {
     final ready = _server == BackupServerStatus.ready;
     final progress = _progress;
     return Scaffold(
-      appBar: AppBar(title: const Text('Photo backup')),
+      appBar: AppBar(title: Text(l10n.proFeatureBackup)),
       body: settings == null
           ? const Center(child: CircularProgressIndicator())
           : ListView(children: [
               _serverCard(theme),
               SwitchListTile(
-                title: const Text('Back up photos and videos'),
+                title: Text(l10n.backUpPhotosVideos),
                 subtitle: Text(_here
-                    ? 'To ${widget.account.serverName}, by Wi-Fi or mobile data, soon after each new photo'
+                    ? l10n.backupOnText(widget.account.serverName)
                     : settings.enabled
-                        ? 'Now backing up to another server; turning this on moves it here'
-                        : 'Copies go to ${widget.account.serverName}; nothing is deleted from the phone'),
+                        ? l10n.backupElsewhere
+                        : l10n.backupOffText(widget.account.serverName)),
                 value: _here,
                 onChanged: _running || (!ready && !_here) ? null : _toggle,
               ),
@@ -183,21 +184,21 @@ class _BackupScreenState extends State<BackupScreen> {
                   leading: const Icon(Icons.photo_library_outlined),
                   title: Text('$_onServer on the server'),
                   subtitle: Text(settings.since == null
-                      ? 'All photos and videos'
-                      : 'Taken since ${_ago(settings.since!)}'),
+                      ? l10n.allPhotosVideos
+                      : l10n.takenSince(_ago(settings.since!))),
                 ),
                 ListTile(
                   leading: Icon(settings.lastError == null ? Icons.schedule : Icons.error_outline,
                       color: settings.lastError == null ? null : theme.colorScheme.error),
-                  title: Text(settings.lastRun == null ? 'Not run yet' : 'Last run ${_ago(settings.lastRun!)}'),
+                  title: Text(settings.lastRun == null ? l10n.notRunYet : l10n.lastRun(_ago(settings.lastRun!))),
                   subtitle: settings.lastError == null ? null : Text(settings.lastError!),
                 ),
                 if (progress != null)
                   ListTile(
                     leading: const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 3)),
                     title: Text(progress.current == null
-                        ? 'Looking for new photos... ${progress.sent} sent'
-                        : '${progress.current} · ${progress.sent} sent'),
+                        ? l10n.lookingForPhotos(progress.sent)
+                        : l10n.fileSent(progress.current!, progress.sent)),
                     subtitle: progress.fileSize > 0
                         ? Padding(
                             padding: const EdgeInsets.only(top: 8),
@@ -211,20 +212,19 @@ class _BackupScreenState extends State<BackupScreen> {
                       ? OutlinedButton.icon(
                           onPressed: _stopping ? null : () => setState(() => _stopping = true),
                           icon: const Icon(Icons.stop),
-                          label: Text(_stopping ? 'Stopping...' : 'Stop'),
+                          label: Text(_stopping ? l10n.stopping : l10n.stop),
                         )
                       : FilledButton.icon(
                           onPressed: ready ? _runNow : null,
                           icon: const Icon(Icons.backup),
-                          label: const Text('Back up now'),
+                          label: Text(l10n.backUpNow),
                         ),
                 ),
               ],
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: Text(
-                  'Files go to the backup folder on the server, one folder per month taken, e.g. 2026-10. '
-                  'Large videos continue where they stopped if the connection drops.',
+                  l10n.backupNote,
                   style: theme.textTheme.bodySmall,
                 ),
               ),

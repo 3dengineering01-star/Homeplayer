@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../api/common.dart';
+import '../l10n/l10n.dart';
 import '../services/downloads.dart';
 import '../services/playback.dart';
 import 'player_screen.dart';
@@ -40,12 +41,12 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             ListTile(
               leading: const Icon(Icons.play_circle_outline),
-              title: Text('Resume from ${formatDuration(entry.position)}'),
+              title: Text(l10n.resumeFrom(formatDuration(entry.position))),
               onTap: () => Navigator.pop(context, entry.position),
             ),
             ListTile(
               leading: const Icon(Icons.replay),
-              title: const Text('Start over'),
+              title: Text(l10n.startOver),
               onTap: () => Navigator.pop(context, Duration.zero),
             ),
           ]),
@@ -63,11 +64,11 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text(e.state == DownloadState.done ? 'Delete download?' : 'Cancel download?'),
+        title: Text(e.state == DownloadState.done ? l10n.deleteDownloadQ : l10n.cancelDownloadQ),
         content: Text(e.title),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Delete')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l10n.keep)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(l10n.delete)),
         ],
       ),
     );
@@ -79,8 +80,8 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
             Text([
               if (e.subtitle != null) e.subtitle!,
               sizeLabel(e.size),
-              if (e.watched) 'Watched',
-              if (e.unsynced) 'Not on the server yet',
+              if (e.watched) l10n.watched,
+              if (e.unsynced) l10n.notOnServerYet,
             ].join(' · ')),
             if (e.isVideo && !e.watched && e.position > Duration.zero && e.duration > Duration.zero)
               Padding(
@@ -91,12 +92,12 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                     borderRadius: BorderRadius.circular(2)),
               ),
           ]),
-        DownloadState.queued => const Text('Waiting...'),
-        DownloadState.paused => const Text('Paused, continues when the connection is back'),
-        DownloadState.failed => Text('Failed. Delete it and download again.',
+        DownloadState.queued => Text(l10n.waiting),
+        DownloadState.paused => Text(l10n.pausedUntilConnection),
+        DownloadState.failed => Text(l10n.downloadFailed,
             style: TextStyle(color: Theme.of(context).colorScheme.error)),
         DownloadState.running => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('${(e.progress * 100).round()}%${e.size > 0 ? ' of ${sizeLabel(e.size)}' : ''}'),
+            Text(e.size > 0 ? l10n.percentOf((e.progress * 100).round(), sizeLabel(e.size)) : l10n.percent((e.progress * 100).round())),
             Padding(
               padding: const EdgeInsets.only(top: 6),
               child: LinearProgressIndicator(value: e.progress, minHeight: 3, borderRadius: BorderRadius.circular(2)),
@@ -132,7 +133,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
           groups.putIfAbsent(e.group ?? '', () => []).add(e);
         }
         return Scaffold(
-          appBar: AppBar(title: Text(total > 0 ? 'Downloads · ${sizeLabel(total)}' : 'Downloads')),
+          appBar: AppBar(title: Text(total > 0 ? l10n.downloadsWithSize(sizeLabel(total)) : l10n.downloads)),
           body: !_ready
               ? const Center(child: CircularProgressIndicator())
               : entries.isEmpty
@@ -140,7 +141,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                       child: Padding(
                         padding: EdgeInsets.all(32),
                         child: Text(
-                          'Nothing downloaded yet.\nLong-press a movie, an episode, a season or an album to download it.',
+                          l10n.nothingDownloaded,
                           textAlign: TextAlign.center,
                         ),
                       ),
@@ -161,7 +162,7 @@ class _DownloadsScreenState extends State<DownloadsScreen> {
                             onTap: e.state == DownloadState.done ? () => _play(group, e) : null,
                             trailing: IconButton(
                               icon: const Icon(Icons.delete_outline),
-                              tooltip: 'Delete',
+                              tooltip: l10n.delete,
                               onPressed: () => _delete(e),
                             ),
                           ),

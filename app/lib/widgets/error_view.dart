@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../api/common.dart';
+import '../l10n/l10n.dart';
 import '../screens/downloads_screen.dart';
 import '../services/connection.dart';
 
@@ -22,11 +23,11 @@ class ErrorView extends StatelessWidget {
               Text(errorMessage(error, offline: offline), textAlign: TextAlign.center),
               const SizedBox(height: 16),
               Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 8, children: [
-                FilledButton(onPressed: onRetry, child: const Text('Retry')),
+                FilledButton(onPressed: onRetry, child: Text(l10n.retry)),
                 if (netProblem(error, offline: offline) != null)
                   OutlinedButton.icon(
                     icon: const Icon(Icons.download_for_offline_outlined),
-                    label: const Text('Downloads'),
+                    label: Text(l10n.downloads),
                     onPressed: () =>
                         Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const DownloadsScreen())),
                   ),

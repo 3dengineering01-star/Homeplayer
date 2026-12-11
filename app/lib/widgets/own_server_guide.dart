@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../l10n/l10n.dart';
 import '../services/app_links.dart';
 import '../services/own_server.dart';
 
@@ -41,7 +42,7 @@ class _OwnServerGuideState extends State<OwnServerGuide> {
   Future<void> _send() async {
     final link = _link!;
     try {
-      await AppLinks.share(setupMessage(link), title: 'Send to your computer');
+      await AppLinks.share(setupMessage(link), title: l10n.sendToComputer);
     } catch (_) {
       await _copy();
     }
@@ -49,31 +50,30 @@ class _OwnServerGuideState extends State<OwnServerGuide> {
 
   Future<void> _copy() async {
     await Clipboard.setData(ClipboardData(text: _link!));
-    if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Link copied')));
+    if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.linkCopiedShort)));
   }
 
   Widget _download(ThemeData theme) {
     if (_looking) {
-      return const Row(children: [
-        SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)),
-        SizedBox(width: 12),
-        Expanded(child: Text('Looking for the installer…')),
+      return Row(children: [
+        const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)),
+        const SizedBox(width: 12),
+        Expanded(child: Text(l10n.lookingForInstaller)),
       ]);
     }
     if (_link == null) {
-      return const Text('Ask whoever told you about OwnMedia for the file OwnMediaSetup.exe and copy it to your computer.');
+      return Text(l10n.askForInstaller);
     }
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      const Text('Send yourself the link, for example in a messenger or by email. '
-          'Open it on the computer: OwnMediaSetup downloads.'),
+      Text(l10n.sendYourselfLink),
       const SizedBox(height: 12),
       Wrap(spacing: 8, runSpacing: 8, children: [
         FilledButton.tonalIcon(
           onPressed: _send,
           icon: const Icon(Icons.send_to_mobile_outlined),
-          label: const Text('Send the link to my computer'),
+          label: Text(l10n.sendLinkToComputer),
         ),
-        TextButton.icon(onPressed: _copy, icon: const Icon(Icons.copy, size: 18), label: const Text('Copy link')),
+        TextButton.icon(onPressed: _copy, icon: const Icon(Icons.copy, size: 18), label: Text(l10n.copyLinkShort)),
       ]),
     ]);
   }
@@ -87,30 +87,27 @@ class _OwnServerGuideState extends State<OwnServerGuide> {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Your own OwnMedia', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+          Text(l10n.ownServerCardTitle, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
           Text(
-            'Movies, music and photos from your own computer on this phone. '
-            'Free, and nothing goes to the cloud. You need a computer with Windows.',
+            l10n.ownServerText,
             style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
           ),
           const SizedBox(height: 16),
-          _Step(number: 1, title: 'Get the installer on your computer', child: _download(theme)),
-          const _Step(
+          _Step(number: 1, title: l10n.ownStep1, child: _download(theme)),
+          _Step(
             number: 2,
-            title: 'Run OwnMediaSetup on the computer',
-            child: Text('Choose the folders with your movies, shows, music and photos, then your name and a password. '
-                'It sets everything up by itself in a few minutes.'),
+            title: l10n.ownStep2,
+            child: Text(l10n.ownStep2Text),
           ),
           _Step(
             number: 3,
-            title: 'Add it on this phone',
+            title: l10n.ownStep3,
             last: true,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('Keep the phone on the same Wi-Fi as the computer. Tap Add your server: '
-                  'OwnMedia finds the computer by itself. Enter the name and password from step 2.'),
+              Text(l10n.ownStep3Text),
               const SizedBox(height: 12),
-              FilledButton.icon(onPressed: widget.onAdd, icon: const Icon(Icons.add), label: const Text('Add your server')),
+              FilledButton.icon(onPressed: widget.onAdd, icon: const Icon(Icons.add), label: Text(l10n.addYourServer)),
             ]),
           ),
         ]),
@@ -162,7 +159,7 @@ class OwnServerScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Your own server')),
+        appBar: AppBar(title: Text(l10n.yourOwnServer)),
         body: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           children: [OwnServerGuide(servers: servers, onAdd: onAdd)],

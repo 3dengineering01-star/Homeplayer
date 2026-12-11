@@ -1,6 +1,7 @@
 import 'package:media_kit/media_kit.dart';
 
 import '../api/common.dart';
+import '../l10n/l10n.dart';
 
 bool _real(String id) => id != 'auto' && id != 'no';
 
@@ -37,12 +38,12 @@ const _languages = {
   'jpn': '日本語', 'ja': '日本語',
 };
 
-String languageName(String? code) => code == null ? 'Unknown language' : _languages[code] ?? code.toUpperCase();
+String languageName(String? code) => code == null ? l10n.unknownLanguage : _languages[code] ?? code.toUpperCase();
 
 String _channels(int? n) => switch (n) {
       null => '',
-      1 => 'Mono',
-      2 => 'Stereo',
+      1 => l10n.mono,
+      2 => l10n.stereo,
       6 => '5.1',
       8 => '7.1',
       final n => '${n}ch',
@@ -71,5 +72,5 @@ String subtitleLabel(SubtitleTrack t) => _join([languageName(t.language), t.titl
 /// carry two tracks with no language or title.
 List<String> distinctLabels(List<String> labels) => [
       for (var i = 0; i < labels.length; i++)
-        labels.where((l) => l == labels[i]).length > 1 ? '${labels[i]} · Track ${i + 1}' : labels[i],
+        labels.where((l) => l == labels[i]).length > 1 ? l10n.trackNumber(labels[i], i + 1) : labels[i],
     ];
