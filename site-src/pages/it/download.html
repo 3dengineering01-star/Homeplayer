@@ -1,0 +1,64 @@
+title: Download
+description: Scarica OwnMedia per Android, il programma di installazione del server OwnMedia per Windows e il catalogo del plugin per NAS e Docker.
+path: download/
+---
+<div class="page-hero">
+  <div class="wrap">
+    <h1>Download</h1>
+    <p class="lead">L'app per il telefono e la parte server per il computer o il NAS.</p>
+  </div>
+</div>
+
+<section class="dl">
+  <div class="wrap">
+    <div class="grid grid-3">
+      <article class="dl-card glass" id="android">
+        <div class="icon i-orange">{{icon:phone}}</div>
+        <h2 class="h3">App Android</h2>
+        <p class="muted">{{ANDROID_STATE}}</p>
+        <ul>
+          <li>Android 7 e successivi</li>
+          <li>Jellyfin e Navidrome / Subsonic</li>
+          <li>{{PLAY_LINE}}</li>
+        </ul>
+        {{APK_META}}
+        <p class="dl-note">Android Auto mostra un'app installata da un file solo dopo che hai attivato
+          <i>Origini sconosciute</i> nelle impostazioni sviluppatore di Android Auto.</p>
+        <div class="btn-row">{{APP_BUTTON}}<a class="btn btn-glass" href="{{root}}#whats-new">Novità</a></div>
+      </article>
+
+      <article class="dl-card glass" id="windows">
+        <div class="icon i-cyan">{{icon:windows}}</div>
+        <h2 class="h3">Server per Windows</h2>
+        <p class="muted"><b>OwnMediaSetup.exe</b> installa Jellyfin, aggiunge le tue cartelle, mette il plugin OwnMedia e, se vuoi, apre il server a internet. Alla fine mostra un codice QR per il telefono.</p>
+        <ul>
+          <li>Windows 10 o 11, 64 bit</li>
+          <li>Diritti di amministratore, internet durante l'installazione</li>
+          <li>Hai già Jellyfin? Viene aggiunto solo il plugin</li>
+        </ul>
+        {{INSTALLER_META}}
+        <div class="btn-row">{{INSTALLER_BUTTON}}<a class="btn btn-glass" href="{{root}}guides/windows/">Leggi la guida</a></div>
+      </article>
+
+      <article class="dl-card glass" id="nas">
+        <div class="icon i-violet">{{icon:nas}}</div>
+        <h2 class="h3">NAS e Docker</h2>
+        <p class="muted">Avvia Jellyfin 12.1 o successivo in un container, poi aggiungi il catalogo del plugin OwnMedia in Jellyfin: Dashboard → Plugins → Manage Repositories → +.</p>
+        <div class="copy">
+          <code id="catalog">{{CATALOG_URL}}</code>
+          <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Copia</button>
+        </div>
+        <div class="btn-row"><a class="btn btn-glass" href="{{root}}guides/synology/">Leggi la guida per Synology</a><a class="btn btn-glass" href="{{root}}guides/docker/">Leggi la guida per Docker</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <div class="card glass">
+      <h2 class="h3">Cosa fa il plugin</h2>
+      <p>«Homeplay Backup» è la parte server di OwnMedia: riceve il backup delle foto dai telefoni, crea i link di invito per gli amici e mostra la pagina con il codice QR per collegare un telefono. Il suo codice è aperto, sotto licenza GPL (<a href="{{SOURCE_URL}}" rel="noopener">sorgente</a>). Le nuove versioni compaiono da sole in Jellyfin, sotto Plugins.</p>
+    </div>
+  </div>
+</section>

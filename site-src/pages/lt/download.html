@@ -1,0 +1,64 @@
+title: Atsisiųsti
+description: Atsisiųskite OwnMedia Android įrenginiams, OwnMedia serverio diegimo programą „Windows“ ir įskiepių katalogą NAS bei „Docker“.
+path: download/
+---
+<div class="page-hero">
+  <div class="wrap">
+    <h1>Atsisiųsti</h1>
+    <p class="lead">Programėlė jūsų telefonui ir serverio dalis jūsų kompiuteriui ar NAS.</p>
+  </div>
+</div>
+
+<section class="dl">
+  <div class="wrap">
+    <div class="grid grid-3">
+      <article class="dl-card glass" id="android">
+        <div class="icon i-orange">{{icon:phone}}</div>
+        <h2 class="h3">Android programėlė</h2>
+        <p class="muted">{{ANDROID_STATE}}</p>
+        <ul>
+          <li>Android 7 ar naujesnė</li>
+          <li>Jellyfin ir Navidrome / Subsonic</li>
+          <li>{{PLAY_LINE}}</li>
+        </ul>
+        {{APK_META}}
+        <p class="dl-note">„Android Auto“ rodo iš failo įdiegtą programėlę tik tada, kai įjungiate
+          <i>Nežinomi šaltiniai</i> „Android Auto“ kūrėjo nustatymuose.</p>
+        <div class="btn-row">{{APP_BUTTON}}<a class="btn btn-glass" href="{{root}}#whats-new">Kas naujo</a></div>
+      </article>
+
+      <article class="dl-card glass" id="windows">
+        <div class="icon i-cyan">{{icon:windows}}</div>
+        <h2 class="h3">Serveris „Windows“</h2>
+        <p class="muted"><b>OwnMediaSetup.exe</b> įdiegia Jellyfin, prideda jūsų aplankus, įdeda OwnMedia įskiepį ir, jei norite, atveria serverį internetui. Pabaigoje parodo QR kodą jūsų telefonui.</p>
+        <ul>
+          <li>Windows 10 arba 11, 64 bitų</li>
+          <li>Administratoriaus teisės, internetas diegimo metu</li>
+          <li>Jellyfin jau turite? Pridedamas tik įskiepis</li>
+        </ul>
+        {{INSTALLER_META}}
+        <div class="btn-row">{{INSTALLER_BUTTON}}<a class="btn btn-glass" href="{{root}}guides/windows/">Skaityti vadovą</a></div>
+      </article>
+
+      <article class="dl-card glass" id="nas">
+        <div class="icon i-violet">{{icon:nas}}</div>
+        <h2 class="h3">NAS ir Docker</h2>
+        <p class="muted">Paleiskite Jellyfin 12.1 ar naujesnį konteineryje, tada Jellyfin pridėkite OwnMedia įskiepių katalogą: Dashboard → Plugins → Manage Repositories → +.</p>
+        <div class="copy">
+          <code id="catalog">{{CATALOG_URL}}</code>
+          <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Kopijuoti</button>
+        </div>
+        <div class="btn-row"><a class="btn btn-glass" href="{{root}}guides/synology/">Skaityti Synology vadovą</a><a class="btn btn-glass" href="{{root}}guides/docker/">Skaityti Docker vadovą</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <div class="card glass">
+      <h2 class="h3">Ką daro įskiepis</h2>
+      <p>„Homeplay Backup“ yra OwnMedia serverio dalis: jis priima nuotraukų atsargines kopijas iš telefonų, kuria kvietimo nuorodas draugams ir rodo puslapį su QR kodu telefonui prijungti. Jo kodas atviras, pagal GPL licenciją (<a href="{{SOURCE_URL}}" rel="noopener">šaltinio kodas</a>). Naujos versijos Jellyfin atsiranda pačios, skiltyje Plugins.</p>
+    </div>
+  </div>
+</section>

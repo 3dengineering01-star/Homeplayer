@@ -1,0 +1,336 @@
+title: OwnMedia — плэер Jellyfin і Navidrome для Android
+description: Праграма для Android да Jellyfin і Navidrome. Грае амаль любы файл як ёсць, працуе па-за домам без налад роўтара, захоўвае вашы фота на ваш сервер. Без акаўнта, без рэкламы, без сачэння.
+path:
+---
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="eyebrow"><span class="dot"></span>Версія {{APP_VERSION}} для Android</span>
+      <h1>Вашы фільмы і музыка.<br>Ваш сервер. Адна&nbsp;праграма.</h1>
+      <p class="lead">OwnMedia паказвае фільмы, серыялы, музыку і фота з вашага ўласнага сервера Jellyfin або Navidrome. Амаль любы файл грае як ёсць, дома і па-за домам, і нічога нікуды не сыходзіць.</p>
+      <div class="btn-row">
+        {{APP_BUTTON}}
+        <a class="btn btn-glass" href="{{root}}guides/">{{icon:nas}} Наладзіць сервер</a>
+      </div>
+      {{APK_NOTE}}
+      <ul class="hero-points">
+        <li>{{icon:check-circle}} Без акаўнта</li>
+        <li>{{icon:check-circle}} Без рэкламы</li>
+        <li>{{icon:check-circle}} Без сачэння</li>
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <div class="float-chip glass chip-a"><span class="ic i-orange">{{icon:play}}</span><span>Грае любы файл<small>MKV, HEVC, DTS, ASS</small></span></div>
+      <div class="phone">
+        <img src="{{root}}img/screens/home.webp" width="600" height="1300" alt="OwnMedia: медыятэкі хатняга сервера шклянымі пліткамі і міні-плэер" fetchpriority="high">
+      </div>
+      <div class="float-chip glass chip-b"><span class="ic i-cyan">{{icon:music}}</span><span>Тэксты песень, падобная музыка<small>без паўз, FLAC 24 біт</small></span></div>
+      <div class="float-chip glass chip-c"><span class="ic i-violet">{{icon:users}}</span><span>Доступ для сям'і<small>адна спасылка, без пароля</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Усё з вашага сервера — у кішэні</h2>
+      <p>Фільмы і серыялы з Jellyfin, музыка з Jellyfin або Navidrome, фота ў абодва бакі. Адна праграма замест дзвюх-трох.</p>
+    </div>
+    <div class="grid grid-features">
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:music}}</div>
+        <h3>Музыка як трэба</h3>
+        <p>Свая галоўная для музыкі: нядаўна дададзенае, нядаўна прайгранае, найчасцей слуханае і любімае. «Падобная музыка» ўключае песні, як тая, што вам падабаецца. Тэкст ідзе разам з песняй, радок за радком. Альбомы граюць без паўз, і відаць сапраўдны фармат: FLAC · 24 біт · 96 кГц. Чарга застаецца і пасля перазапуску.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:film}}</div>
+        <h3>Грае любы файл</h3>
+        <p>На аснове mpv: MKV, HEVC, AV1, DTS, Dolby, FLAC і аформленыя субцітры ASS граюць як ёсць, без чакання, пакуль сервер іх перакадуе.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:signal}}</div>
+        <h3>Грае нават пры дрэннай сувязі</h3>
+        <p>Пакуль вы слухаеце, наступныя песні захоўваюцца на тэлефон, і музыка не перапыняецца ў тунэлях, ліфтах і ў цягніку. На мабільным інтэрнэце выберыце 320, 192 або 128 кбіт/с і зберажыце трафік.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:users}}</div>
+        <h3><a class="card-anchor" href="#share">Падзяліцца з сябрамі</a></h3>
+        <p>Дашліце спасылку. Сябар ставіць праграму і адным націскам падключаецца да вашага сервера — без пароля і налад. Вы бачыце, хто што глядзіць, і закрываеце доступ адной кнопкай.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:photo}}</div>
+        <h3>Вашы фота — на вашым серверы</h3>
+        <p>Новыя фота і відэа трапляюць на ваш сервер праз некалькі секунд пасля здымкі. Без воблака і без штомесячнай платы.</p>
+      </article>
+      <article class="card glass" id="car">
+        <div class="icon i-orange">{{icon:car}}</div>
+        <h3>На тэлевізары і ў машыне</h3>
+        <p>Глядзіце на тэлевізары праз хатні Wi-Fi (<a href="{{root}}guides/tv/">як</a>). Android Auto з вашай музыкай і галасавым пошукам.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:globe}}</div>
+        <h3>Па-за домам</h3>
+        <p>Усталёўшчык для Windows адкрывае доступ да сервера з інтэрнэту праз Tailscale, без налад роўтара. Аддаяце перавагу свайму VPN? Таксама працуе.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:download}}</div>
+        <h3>Спампоўкі без інтэрнэту</h3>
+        <p>Фільм, цэлы сезон або альбом у самалёт. Дзе вы спыніліся, сервер даведаецца, калі вы зноў будзеце ў сетцы.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:shield}}</div>
+        <h3>Без падвоху</h3>
+        <p>Без акаўнта, без рэкламы, без статыстыкі. Праграма звяртаецца да вашых сервераў. Два невялікія выключэнні, абодва лёгка адключыць: тэксты песень з LRCLIB і штодзённая праверка новай версіі на ownmedia.app.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="try" class="try">
+  <div class="wrap try-grid">
+    <div class="try-text">
+      <span class="eyebrow"><span class="dot"></span>Жывая дэманстрацыя</span>
+      <h2>Паспрабуйце проста тут</h2>
+      <p class="lead">Гэта OwnMedia на дэма-серверы са свабоднымі фільмамі. Націскайце на экран: усё працуе як праграма на тэлефоне.</p>
+      <ul class="try-list">
+        <li><button class="glass" type="button" data-demo-go="movies">{{icon:film}}<span>Адкрыць фільмы<small>Постэры з медыятэкі Jellyfin</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="player">{{icon:play}}<span>Прапусціць застаўку<small>Sintel пачынаецца з кнопкі «Прапусціць застаўку»</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="seek">{{icon:sliders}}<span>Паглядзець, куды трапіце<small>Пацягніце паласу перамоткі: карцінка пакажа момант</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="music">{{icon:music}}<span>Уключыць альбом<small>Музычны плэер, як на тэлефоне</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="photos">{{icon:photo}}<span>Паглядзець фота<small>Фота з вашага сервера сеткай</small></span></button></li>
+      </ul>
+      <p class="muted try-note">Тут нічога не грае: гэта экраны праграмы са свабоднымі фільмамі Blender Foundation. <a href="{{root}}legal/#credits">Аўтары</a>.</p>
+    </div>
+    {{DEMO}}
+  </div>
+</section>
+
+<section id="whats-new">
+  <div class="wrap whatsnew">
+    <div class="card glass whatsnew-text">
+      <span class="eyebrow"><span class="dot"></span>Версіі з 0.3.16 па 0.3.21</span>
+      <h2>Што новага</h2>
+      <ul class="whatsnew-list">
+        <li>Кнопкі «Прапусціць застаўку» і «Прапусціць тытры» ў відэаплэеры і карцінка месца, куды вы перамотваеце, над паласой перамоткі і пры свайпе ўбок. І тое і другое робіць Jellyfin: карцінкі — калі для медыятэкі ўключаны «trickplay», застаўку і тытры — з плагінам кшталту Intro Skipper.</li>
+        <li>Парадак медыятэк на галоўнай сервера: перацягніце іх у патрэбным парадку і схавайце тыя, якімі не карыстаецеся (⋮ → Парадак медыятэк).</li>
+        <li>Назвы, сапсаваныя старымі тэгамі MP3 («Êèíî» замест «Кино»), паказваюцца правільна, а зборнік без выканаўцы альбома застаецца адным альбомам.</li>
+        <li>Вокладкі альбомаў зноў бачныя (у 0.3.19 яны зніклі) і захоўваюцца на тэлефоне паміж запускамі.</li>
+        <li>Глядзець і слухаць — бясплатна назаўсёды. OwnMedia Pro дадае доступ для сяброў, захаванне фота, Android Auto і паказ на ТБ: месяц бясплатна з дня, калі яго можна купіць у праграме, потым адна пакупка ў Google Play, а не падпіска. Сябры, якіх вы запрасілі, атрымліваюць Pro, калі ён ёсць у вас.</li>
+        <li>Вялікія музычныя медыятэкі адкрываюцца хутка: спіс захоўваецца на тэлефоне і з'яўляецца адразу, нават пасля закрыцця праграмы.</li>
+        <li>У рэжыме палёту «Загрузкі» адкрываюцца адразу, а вокладкі захоўваюцца на тэлефоне.</li>
+        <li>«Паведаміць пра праблему» ў наладах: ліст нам з версіяй праграмы, які вы бачыце перад адпраўкай.</li>
+        <li>Запрашэнне ў адзін націск: сябар ставіць праграму з ownmedia.app, і яна сама адкрывае ваша запрашэнне.</li>
+        <li>«Падзяліцца з сябрамі»: новае запрашэнне адразу паказвае спасылку, гатовую да адпраўкі.</li>
+        <li>Версія з Google Play ставіцца паверх версіі з гэтага сайта; вашы серверы і налады захоўваюцца.</li>
+        <li>Раней, у 0.3.14 і 0.3.15: галоўная для музыкі, «Падобная музыка», сінхронныя тэксты, альбомы без паўз, песні, загадзя захаваныя для месцаў без сувязі, і эканомія трафіку на мабільным інтэрнэце.</li>
+      </ul>
+      <div class="btn-row">{{APP_BUTTON}}</div>
+    </div>
+    <div class="whatsnew-shots">{{shot:music-home|The music Home tab with recently added, recently played and favorites|Music home|Recently added, played, favorites}}{{shot:lyrics|The music player with synced lyrics and FLAC 24-bit 96 kHz under the seek bar|Lyrics|Line by line, with the real format}}</div>
+  </div>
+</section>
+
+<section id="share" class="share">
+  <div class="wrap share-grid">
+    <div class="share-text">
+      <h2>Падзяліцеся серверам з сям'ёй і сябрамі</h2>
+      <p class="lead">Бацькі ў іншым горадзе, сябар на другім канцы горада: дашліце ім спасылку, і вашы фільмы і музыка ў іх у тэлефоне. Не трэба ствараць акаўнты і тлумачыць паролі.</p>
+      <ol class="share-steps">
+        <li><b>Выберыце, чым падзяліцца.</b> Адзначце медыятэкі. Вашы фота застаюцца асабістымі, калі вы іх не дадасце.</li>
+        <li><b>Дашліце спасылку</b> у любым месенджары. Яна працуе адзін раз, для аднаго чалавека, 7 дзён.</li>
+        <li><b>Чалавек націскае «Дадаць у OwnMedia».</b> Без імя і пароля. Можна глядзець і слухаць, але нельга нічога выдаліць або перадаць доступ далей.</li>
+      </ol>
+      <div class="share-control">
+        <h3>Усё пад вашым кантролем</h3>
+        <p>У раздзеле «Маюць доступ» відаць тэлефон кожнага чалавека, калі ён глядзеў апошні раз і што ўключана зараз. «Закрыць доступ» закрывае яго адразу, і праграма паведамляе пра гэта.</p>
+      </div>
+      <p class="muted share-note">Сябры падключаюцца да вашага сервера праз інтэрнэт: усталёўшчык для Windows наладзіць гэта за вас. <a href="{{root}}guides/remote-access/#friends">Як уладкаваны доступ для сяброў</a>.</p>
+    </div>
+    <div class="share-shots">
+      <figure class="shot share-shot-owner"><div class="phone"><img src="{{root}}img/screens/share.webp" width="600" height="1300" alt="Падзяліцца з сябрамі: медыятэкі для доступу і спіс тых, хто мае доступ" loading="lazy"></div>
+        <figcaption>Вы<span>Выбіраеце медыятэкі, бачыце, хто мае доступ</span></figcaption></figure>
+      <figure class="shot share-shot-friend"><div class="phone"><img src="{{root}}img/screens/invite.webp" width="600" height="1300" alt="Запрашэнне на тэлефоне сябра з кнопкай «Дадаць у OwnMedia»" loading="lazy"></div>
+        <figcaption>Ваш сябар<span>Адзін націск, і ваш сервер дададзены</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Пачаць за тры крокі</h2>
+      <p>Некалькі хвілін на Windows, каля паўгадзіны на NAS. Адзін раз.</p>
+    </div>
+    <div class="grid grid-3 steps">
+      <div class="step glass">
+        <div class="step-num">1</div>
+        <h3>Наладзьце сервер</h3>
+        <p class="muted">На камп'ютары з Windows усё робіць адзін усталёўшчык: Jellyfin, вашы папкі, доступ з інтэрнэту. На NAS або з Docker — кароткая інструкцыя.</p>
+        <div class="links"><a href="{{root}}guides/windows/">Windows</a><a href="{{root}}guides/synology/">Synology</a><a href="{{root}}guides/docker/">Docker</a></div>
+      </div>
+      <div class="step glass">
+        <div class="step-num">2</div>
+        <h3>Дадайце яго ў праграме</h3>
+        <p class="muted">Дома OwnMedia сама знаходзіць сервер у вашым Wi-Fi. Увайдзіце з імем і паролем, якія вы выбралі пры ўсталёўцы.</p>
+        <div class="links"><a href="{{root}}download/#android">Спампаваць праграму</a></div>
+      </div>
+      <div class="step glass">
+        <div class="step-num">3</div>
+        <h3>Запрасіце сваіх</h3>
+        <p class="muted">Выберыце, чым падзяліцца, дашліце спасылку. Сябры глядзяць адкуль заўгодна, але не могуць нічога выдаліць або перадаць доступ.</p>
+        <div class="links"><a href="{{root}}guides/remote-access/">Як уладкаваны доступ для сяброў</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="different">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Чым адрозніваецца</h2>
+      <p>Ёсць добрыя бясплатныя праграмы для Jellyfin. Вось што OwnMedia робіць па-свойму і чаго пакуль не ўмее.</p>
+    </div>
+    <div class="diff">
+      <div class="card glass">
+        <ul>
+          <li>{{icon:check}}<div><b>Відэа і музыка разам</b><span>Фільмы і серыялы Jellyfin, музыка Jellyfin і Navidrome або любога сервера Subsonic — у адной праграме з адным плэерам.</span></div></li>
+          <li>{{icon:check}}<div><b>Цяжкую працу робіць тэлефон</b><span>Плэер mpv грае арыгінальны файл. Серверу без магутнай відэакарты не даводзіцца на ляту перакадаваць HEVC або DTS.</span></div></li>
+          <li>{{icon:check}}<div><b>Разам з сервернай часткай</b><span>Усталёўшчык для Windows, які ставіць Jellyfin і доступ з інтэрнэту, плагін для NAS і Docker, захаванне фота і запрашэнні для сяброў — усё зроблена, каб працаваць разам.</span></div></li>
+          <li>{{icon:check}}<div><b>Для тых, хто не адмін</b><span>Не трэба адкрываць парты, наладжваць reverse proxy або заводзіць сябрам акаўнты.</span></div></li>
+        </ul>
+      </div>
+      <div class="card glass">
+        <h3>Пакуль няма</h3>
+        <p>Няма праграмы для самога тэлевізара: замест гэтага «Глядзець на ТБ» адпраўляе відэа з тэлефона на смарт-ТБ (<a href="{{root}}guides/tv/">як</a>).</p>
+        <p>Серверы Plex і Emby не падтрымліваюцца; OwnMedia працуе з Jellyfin і Navidrome/Subsonic.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>Глядзець — бясплатна. Pro — для дадатковага.</h2>
+      <p>Глядзець і слухаць — бясплатна назаўсёды. OwnMedia Pro дадае тое, што выходзіць за межы вашага тэлефона, адной пакупкай.</p>
+    </div>
+    <div class="card glass compare-card">
+      <table class="compare">
+        <caption class="visually-hidden">Што OwnMedia ўмее бясплатна і што дадае OwnMedia Pro</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Магчымасць</span></th>
+            <th class="plan" scope="col"><span class="plan-name">Бясплатна</span><span class="plan-price">€0</span><span class="plan-note">назаўсёды</span></th>
+            <th class="plan plan-pro" scope="col"><span class="plan-badge">30 дзён бясплатна</span><span class="plan-name">Pro</span><span class="plan-price">{{PRO_PRICE}}</span><span class="plan-note">адзін раз, не падпіска</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Фільмы і серыялы<small>З Jellyfin, амаль любы файл як ёсць</small></th><td>{{icon:check}}<span class="visually-hidden">Ёсць</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Ёсць</span></td></tr>
+          <tr><th scope="row">Музыка<small>Jellyfin, Navidrome, Subsonic; тэксты, падобная музыка</small></th><td>{{icon:check}}<span class="visually-hidden">Ёсць</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Ёсць</span></td></tr>
+          <tr><th scope="row">Фота з вашага сервера</th><td>{{icon:check}}<span class="visually-hidden">Ёсць</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Ёсць</span></td></tr>
+          <tr><th scope="row">Спампоўкі без інтэрнэту</th><td>{{icon:check}}<span class="visually-hidden">Ёсць</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Ёсць</span></td></tr>
+          <tr><th scope="row">Пропуск застаўкі, карцінка пры перамотцы</th><td>{{icon:check}}<span class="visually-hidden">Ёсць</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Ёсць</span></td></tr>
+          <tr><th scope="row">Дома і па-за домам</th><td>{{icon:check}}<span class="visually-hidden">Ёсць</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Ёсць</span></td></tr>
+          <tr><th scope="row">Падзяліцца з сябрамі<small>Спасылкі-запрашэнні, відаць, хто мае доступ</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Няма</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Ёсць</span></td></tr>
+          <tr><th scope="row">Захаванне фота<small>Новыя фота самі ідуць на ваш сервер</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Няма</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Ёсць</span></td></tr>
+          <tr><th scope="row">Android Auto<small>Ваша музыка на экране машыны</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Няма</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Ёсць</span></td></tr>
+          <tr><th scope="row">Глядзець на ТБ<small>Адпраўце фільм на смарт-ТБ у вашым Wi-Fi</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Няма</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Ёсць</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="compare-foot">
+      <div class="btn-row">{{APP_BUTTON}}</div>
+      <p class="muted">Pro бясплатны 30 дзён з дня, калі яго можна купіць у праграме, потым адна пакупка ў Google Play, які пакажа цану ў вашай валюце. Сябры, якіх вы запрасілі, атрымліваюць Pro, калі ён ёсць у вас.</p>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="section-head center center">
+      <h2>Як гэта выглядае</h2>
+      <p>«Вадкае шкло»: матавыя карткі паверх вашых колераў, светлая або цёмная тэма.</p>
+    </div>
+    <div class="gallery">
+      <div class="gallery-track" tabindex="0" aria-label="Скрыншоты, гартайце ўбок">
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/home.webp" width="600" height="1300" alt="Медыятэкі сервера шклянымі пліткамі" loading="lazy"></div>
+          <figcaption>Ваш сервер<span>Медыятэкі вялікімі шклянымі пліткамі, унізе міні-плэер</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/library.webp" width="600" height="1300" alt="Медыятэка фільмаў сеткай постэраў" loading="lazy"></div>
+          <figcaption>Медыятэкі<span>Постэры, сартаванне і «Працягнуць прагляд»</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/movie.webp" width="600" height="1300" alt="Старонка фільма Sintel з кнопкамі прайгравання і паказу на ТБ" loading="lazy"></div>
+          <figcaption>Старонка фільма<span>Глядзець, працягнуць або адправіць на тэлевізар</span></figcaption></figure>
+        <figure class="shot shot-wide"><div class="phone landscape"><img src="{{root}}img/screens/player.webp" width="1300" height="566" alt="Відэаплэер на фоне сцэны заходу сонца з Sintel, з кнопкамі і субцітрамі" loading="lazy"></div>
+          <figcaption>Відэаплэер<span>Жэсты, аўдыядарожкі і субцітры, хуткасць, карцінка ў карцінцы</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/music.webp" width="600" height="1300" alt="Музычны плэер з вялікай вокладкай альбома" loading="lazy"></div>
+          <figcaption>Музычны плэер<span>Гартайце вокладку, чарга, эквалайзер, таймер сну</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/photos.webp" width="600" height="1300" alt="Фота з сервера сеткай" loading="lazy"></div>
+          <figcaption>Фота<span>Фота з вашага сервера сеткай, на ўвесь экран, з павелічэннем</span></figcaption></figure>
+      </div>
+      <div class="gallery-nav" hidden>
+        <button class="glass" type="button" data-dir="prev" aria-label="Паказаць папярэднія скрыншоты" data-tip="Паказаць папярэднія скрыншоты">{{icon:left}}</button>
+        <button class="glass" type="button" data-dir="next" aria-label="Паказаць наступныя скрыншоты" data-tip="Паказаць наступныя скрыншоты">{{icon:right}}</button>
+      </div>
+      <p class="credits">Скрыншоты на дэма-серверы са свабодным кантэнтам: <i>Sintel</i>, <i>Big Buck Bunny</i>,
+        <i>Elephants Dream</i>, <i>Tears of Steel</i> і <i>Caminandes</i> © Blender Foundation (CC BY), музыка з
+        <i>Tears of Steel</i> © Joram Letwory (CC BY-ND 3.0), фота NASA. <a href="{{root}}legal/#credits">Падрабязней</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>Пытанні</h2>
+    </div>
+    <div class="faq">
+      <details class="glass">
+        <summary>Ці патрэбны свой сервер?</summary>
+        <div class="answer">
+          <p>Так. OwnMedia паказвае тое, што ляжыць на вашым серверы Jellyfin або Navidrome; свайго кантэнту праграма не прадае і не трансліруе. Сервера пакуль няма? Ім можа стаць любы камп'ютар з Windows, які не выключаецца:
+            <a href="{{root}}guides/windows/">усталёўшчык OwnMedia</a> наладзіць яго за некалькі клікаў. NAS таксама падыдзе.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Што такое Jellyfin?</summary>
+        <div class="answer">
+          <p>Бясплатны медыясервер з адкрытым кодам. Ён раскладвае фільмы, серыялы, музыку і фота з вашых папак, падцягвае постэры і апісанні і аддае ўсё праграмам кшталту OwnMedia. Navidrome — тое ж самае, але толькі для музыкі. OwnMedia не зроблена ніводным з гэтых праектаў.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Ці патрэбны Tailscale?</summary>
+        <div class="answer">
+          <p>Дома не: там тэлефон размаўляе з серверам праз ваш Wi-Fi. Каб глядзець па-за домам, усталёўшчык для Windows можа наладзіць Tailscale за вас (бясплатны сэрвіс; адзін раз увайсці ў браўзеры). Калі вы ўжо падключаецеся да сервера па-іншаму, праз VPN або свой дамен, OwnMedia карыстаецца гэтым шляхам.
+            <a href="{{root}}guides/remote-access/">Падрабязней пра доступ па-за домам</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Што адбываецца з маімі данымі?</summary>
+        <div class="answer">
+          <p>Яны застаюцца паміж вашым тэлефонам і вашым серверам. Акаўнта OwnMedia няма, і праграма нічога не адпраўляе нам пра вас: ні статыстыкі, ні справаздач пра збоі, ні рэкламы. Праграма з гэтага сайта раз на дзень пытае ownmedia.app, ці няма новай версіі; гэта можна адключыць. Падрабязней у
+            <a href="{{root}}privacy/">палітыцы прыватнасці</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Як атрымліваць новыя версіі?</summary>
+        <div class="answer">
+          <p>Праграма сама скажа, калі выйдзе новая версія (Налады → Абнаўленні). Націсніце, каб спампаваць яе і паставіць паверх старой: вашы серверы, загрузкі і налады захаваюцца. Самая новая версія заўсёды на
+            <a href="{{root}}download/#android">ownmedia.app/download</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Ці можна глядзець на тэлевізары?</summary>
+        <div class="answer">
+          <p>Так. «Глядзець на ТБ» адпраўляе фільм або серыю на большасць смарт-ТБ у вашым Wi-Fi (яны прымаюць відэа з тэлефонаў па UPnP/DLNA), а тэлефон становіцца пультам. Асобнай праграмы для Android TV і тэлевізараў LG або Samsung няма. <a href="{{root}}guides/tv/">Як гэта працуе</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Хто яшчэ бачыць мой сервер?</summary>
+        <div class="answer">
+          <p>Толькі тыя, каго вы запрасілі. «Падзяліцца з сябрамі» ў праграме робіць спасылку-запрашэнне для выбраных медыятэк; яна працуе адзін раз і 7 дзён. Сябар дадае ваш сервер адным націскам, без пароля, і можа толькі глядзець і слухаць. У раздзеле «Маюць доступ» відаць тэлефон кожнага сябра, калі ён глядзеў апошні раз і што глядзіць зараз, а «Закрыць доступ» адразу закрывае яму доступ.
+            <a href="{{root}}guides/remote-access/#friends">Як працуюць запрашэнні</a>.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+

@@ -1,5 +1,5 @@
-// OwnMedia site: opens an English page in the visitor's language when the browser prefers German,
-// French or Spanish and the page has that translation (its <link rel="alternate" hreflang>).
+// OwnMedia site: opens an English page in the visitor's language when the browser prefers one of the
+// site's other languages and the page has that translation (its <link rel="alternate" hreflang>).
 // Loaded in the <head> of English pages only, before anything is drawn, so the English page
 // doesn't flash first. A language picked in the switcher wins (site.js remembers it in this
 // browser's localStorage, nothing else is stored and nothing leaves the browser); English picked
@@ -15,6 +15,7 @@
     var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
     for (var i = 0; i < prefs.length; i++) {
       var code = String(prefs[i]).slice(0, 2).toLowerCase();
+      if (code === "nn" || code === "no") code = "nb";  // Norwegian: the site is in Bokmål
       if (code === "en") return;  // English comes before any language the site has: stay
       if (document.querySelector('link[rel="alternate"][hreflang="' + code + '"]')) { target = code; break; }
     }

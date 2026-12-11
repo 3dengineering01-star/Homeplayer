@@ -1,0 +1,64 @@
+title: Λήψη
+description: Κατεβάστε το OwnMedia για Android, το πρόγραμμα εγκατάστασης server του OwnMedia για Windows και τον κατάλογο προσθέτων για NAS και Docker.
+path: download/
+---
+<div class="page-hero">
+  <div class="wrap">
+    <h1>Λήψη</h1>
+    <p class="lead">Η εφαρμογή για το τηλέφωνό σας και το κομμάτι του server για τον υπολογιστή ή το NAS σας.</p>
+  </div>
+</div>
+
+<section class="dl">
+  <div class="wrap">
+    <div class="grid grid-3">
+      <article class="dl-card glass" id="android">
+        <div class="icon i-orange">{{icon:phone}}</div>
+        <h2 class="h3">Εφαρμογή Android</h2>
+        <p class="muted">{{ANDROID_STATE}}</p>
+        <ul>
+          <li>Android 7 και νεότερα</li>
+          <li>Jellyfin και Navidrome / Subsonic</li>
+          <li>{{PLAY_LINE}}</li>
+        </ul>
+        {{APK_META}}
+        <p class="dl-note">Το Android Auto δείχνει μια εφαρμογή εγκατεστημένη από αρχείο μόνο αφού ενεργοποιήσετε τις
+          <i>Άγνωστες πηγές</i> στις ρυθμίσεις προγραμματιστή του Android Auto.</p>
+        <div class="btn-row">{{APP_BUTTON}}<a class="btn btn-glass" href="{{root}}#whats-new">Τι νέο υπάρχει</a></div>
+      </article>
+
+      <article class="dl-card glass" id="windows">
+        <div class="icon i-cyan">{{icon:windows}}</div>
+        <h2 class="h3">Server για Windows</h2>
+        <p class="muted"><b>OwnMediaSetup.exe</b> εγκαθιστά το Jellyfin, προσθέτει τους φακέλους σας, βάζει το πρόσθετο OwnMedia και, αν θέλετε, ανοίγει τον server στο internet. Στο τέλος δείχνει έναν κωδικό QR για το τηλέφωνό σας.</p>
+        <ul>
+          <li>Windows 10 ή 11, 64-bit</li>
+          <li>Δικαιώματα διαχειριστή, internet κατά την εγκατάσταση</li>
+          <li>Έχετε ήδη Jellyfin; Προστίθεται μόνο το πρόσθετο</li>
+        </ul>
+        {{INSTALLER_META}}
+        <div class="btn-row">{{INSTALLER_BUTTON}}<a class="btn btn-glass" href="{{root}}guides/windows/">Διαβάστε τον οδηγό</a></div>
+      </article>
+
+      <article class="dl-card glass" id="nas">
+        <div class="icon i-violet">{{icon:nas}}</div>
+        <h2 class="h3">NAS και Docker</h2>
+        <p class="muted">Τρέξτε Jellyfin 12.1 ή νεότερο σε container και μετά προσθέστε στο Jellyfin τον κατάλογο προσθέτων του OwnMedia: Dashboard → Plugins → Manage Repositories → +.</p>
+        <div class="copy">
+          <code id="catalog">{{CATALOG_URL}}</code>
+          <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Αντιγραφή</button>
+        </div>
+        <div class="btn-row"><a class="btn btn-glass" href="{{root}}guides/synology/">Διαβάστε τον οδηγό για Synology</a><a class="btn btn-glass" href="{{root}}guides/docker/">Διαβάστε τον οδηγό για Docker</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <div class="card glass">
+      <h2 class="h3">Τι κάνει το πρόσθετο</h2>
+      <p>Το «Homeplay Backup» είναι το κομμάτι του server του OwnMedia: δέχεται τα αντίγραφα φωτογραφιών από τηλέφωνα, φτιάχνει συνδέσμους πρόσκλησης για φίλους και δείχνει τη σελίδα με τον κωδικό QR για σύνδεση τηλεφώνου. Ο κώδικάς του είναι ανοιχτός, με άδεια GPL (<a href="{{SOURCE_URL}}" rel="noopener">πηγαίος κώδικας</a>). Οι νέες εκδόσεις εμφανίζονται μόνες τους στο Jellyfin, στα Plugins.</p>
+    </div>
+  </div>
+</section>

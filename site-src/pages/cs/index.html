@@ -1,0 +1,336 @@
+title: OwnMedia — přehrávač Jellyfin a Navidrome pro Android
+description: Aplikace pro Android pro Jellyfin a Navidrome. Přehraje téměř každý soubor tak, jak je, funguje mimo domov bez nastavování routeru a zálohuje vaše fotky na váš server. Bez účtu, bez reklam, bez sledování.
+path:
+---
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="eyebrow"><span class="dot"></span>Verze {{APP_VERSION}} pro Android</span>
+      <h1>Vaše filmy a hudba.<br>Váš server. Jedna&nbsp;aplikace.</h1>
+      <p class="lead">OwnMedia přehrává filmy, seriály, hudbu a fotky z vašeho vlastního serveru Jellyfin nebo Navidrome. Téměř každý soubor hraje tak, jak je, doma i venku, a nic se neposílá nikam jinam.</p>
+      <div class="btn-row">
+        {{APP_BUTTON}}
+        <a class="btn btn-glass" href="{{root}}guides/">{{icon:nas}} Nastavit server</a>
+      </div>
+      {{APK_NOTE}}
+      <ul class="hero-points">
+        <li>{{icon:check-circle}} Bez účtu</li>
+        <li>{{icon:check-circle}} Bez reklam</li>
+        <li>{{icon:check-circle}} Bez sledování</li>
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <div class="float-chip glass chip-a"><span class="ic i-orange">{{icon:play}}</span><span>Přehraje každý soubor<small>MKV, HEVC, DTS, ASS</small></span></div>
+      <div class="phone">
+        <img src="{{root}}img/screens/home.webp" width="600" height="1300" alt="OwnMedia: knihovny domácího serveru jako skleněné dlaždice a minipřehrávač" fetchpriority="high">
+      </div>
+      <div class="float-chip glass chip-b"><span class="ic i-cyan">{{icon:music}}</span><span>Texty písní, rychlý mix<small>bez pauz, FLAC 24bit</small></span></div>
+      <div class="float-chip glass chip-c"><span class="ic i-violet">{{icon:users}}</span><span>Sdílejte s rodinou<small>jeden odkaz, žádné heslo</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Vše z vašeho serveru, v kapse</h2>
+      <p>Filmy a seriály z Jellyfin, hudba z Jellyfin nebo Navidrome, fotky oběma směry. Jedna aplikace místo dvou nebo tří.</p>
+    </div>
+    <div class="grid grid-features">
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:music}}</div>
+        <h3>Hudba, jak má být</h3>
+        <p>Vlastní úvodní stránka pro hudbu: nedávno přidané, nedávno hrané, nejhranější a oblíbené. Rychlý mix hraje skladby podobné té, kterou máte rádi. Text běží s písní, řádek po řádku. Alba hrají bez pauz a vidíte skutečný formát: FLAC · 24bit · 96 kHz. Fronta zůstane i po restartu.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:film}}</div>
+        <h3>Přehraje každý soubor</h3>
+        <p>Postaveno na mpv: MKV, HEVC, AV1, DTS, Dolby, FLAC a stylované titulky ASS tak, jak jsou, bez čekání, až je server převede.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:signal}}</div>
+        <h3>Hraje i se slabým signálem</h3>
+        <p>Zatímco posloucháte, další skladby se ukládají do telefonu, takže hudba hraje dál v tunelech, výtazích i ve vlaku. Na mobilních datech zvolte 320, 192 nebo 128 kb/s a šetřete data.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:users}}</div>
+        <h3><a class="card-anchor" href="#share">Sdílet s přáteli</a></h3>
+        <p>Pošlete odkaz. Váš přítel si nainstaluje aplikaci a připojí se k vašemu serveru jedním klepnutím — bez hesla, bez nastavování. Vidíte, kdo co sleduje, a přístup ukončíte jedním tlačítkem.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:photo}}</div>
+        <h3>Vaše fotky na vašem serveru</h3>
+        <p>Nové fotky a videa jsou na vašem vlastním serveru pár sekund po pořízení. Žádný cloud, žádný měsíční poplatek.</p>
+      </article>
+      <article class="card glass" id="car">
+        <div class="icon i-orange">{{icon:car}}</div>
+        <h3>V televizi a v autě</h3>
+        <p>Přehrávejte v televizi přes domácí Wi-Fi (<a href="{{root}}guides/tv/">jak</a>). Android Auto s vaší hudbou a hlasovým vyhledáváním.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:globe}}</div>
+        <h3>Mimo domov</h3>
+        <p>Instalátor pro Windows zpřístupní váš server z internetu přes Tailscale, bez nastavování routeru. Dáváte přednost vlastní VPN? I to funguje.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:download}}</div>
+        <h3>Stažené pro offline</h3>
+        <p>Film, celá řada nebo album do letadla. Místo, kde jste skončili, se dostane na server, jakmile budete znovu online.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:shield}}</div>
+        <h3>Bez háčků</h3>
+        <p>Bez účtu, bez reklam, bez statistik. Aplikace komunikuje s vašimi servery. Dvě malé výjimky, obě snadno vypnete: texty písní z LRCLIB a denní kontrola ownmedia.app, zda je nová verze.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="try" class="try">
+  <div class="wrap try-grid">
+    <div class="try-text">
+      <span class="eyebrow"><span class="dot"></span>Živé demo</span>
+      <h2>Vyzkoušejte to tady</h2>
+      <p class="lead">Toto je OwnMedia na demo serveru s volnými filmy. Klepněte na obrazovku: funguje jako aplikace ve vašem telefonu.</p>
+      <ul class="try-list">
+        <li><button class="glass" type="button" data-demo-go="movies">{{icon:film}}<span>Otevřete filmy<small>Plakáty z knihovny Jellyfin</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="player">{{icon:play}}<span>Přeskočte úvod<small>Sintel začíná s tlačítkem „Přeskočit úvod“ na obrazovce</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="seek">{{icon:sliders}}<span>Podívejte se, kam se dostanete<small>Táhněte lištu: obrázek ukáže okamžik</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="music">{{icon:music}}<span>Přehrajte album<small>Hudební přehrávač, jako v telefonu</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="photos">{{icon:photo}}<span>Prohlédněte si fotky<small>Fotky z vašeho serveru v mřížce</small></span></button></li>
+      </ul>
+      <p class="muted try-note">Tady nic nehraje: jsou to obrazovky aplikace s volnými filmy Blender Foundation. <a href="{{root}}legal/#credits">Autoři</a>.</p>
+    </div>
+    {{DEMO}}
+  </div>
+</section>
+
+<section id="whats-new">
+  <div class="wrap whatsnew">
+    <div class="card glass whatsnew-text">
+      <span class="eyebrow"><span class="dot"></span>Verze 0.3.16 až 0.3.21</span>
+      <h2>Co je nového</h2>
+      <ul class="whatsnew-list">
+        <li>Tlačítka „Přeskočit úvod“ a „Přeskočit titulky“ ve video přehrávači a obrázek místa, kam přetáčíte, nad lištou i při přejetí do strany. Obojí vytváří Jellyfin: obrázky, když má knihovna zapnutý „trickplay“, úvod a titulky s pluginem, jako je Intro Skipper.</li>
+        <li>Uspořádejte knihovny na úvodní stránce serveru: přetáhněte je do svého pořadí a skryjte ty, které nepoužíváte (⋮ → Uspořádat knihovny).</li>
+        <li>Názvy poničené starými MP3 tagy („Êèíî“ místo „Кино“) se zobrazují správně a kompilace bez interpreta alba zůstane jedním albem.</li>
+        <li>Obaly alb jsou znovu vidět (0.3.19 je ztratila) a zůstávají v telefonu od jednoho spuštění k dalšímu.</li>
+        <li>Sledování a poslech jsou navždy zdarma. OwnMedia Pro přidává sdílení s přáteli, zálohu fotek, Android Auto a přehrávání v televizi: měsíc zdarma ode dne, kdy jde koupit v aplikaci, potom jeden nákup v Google Play, ne předplatné. Přátelé, které pozvete, dostanou Pro, když ho máte vy.</li>
+        <li>Velké hudební knihovny se otevírají rychle: seznam zůstává v telefonu a ukáže se hned, i po zavření aplikace.</li>
+        <li>V režimu letadla se Stažené otevřou hned a obaly zůstávají v telefonu.</li>
+        <li>Nahlásit problém v Nastavení: e-mail nám s verzí aplikace, který před odesláním vidíte.</li>
+        <li>Pozvánky jedním klepnutím: přítel si stáhne aplikaci z ownmedia.app a ta sama otevře vaši pozvánku.</li>
+        <li>Sdílet s přáteli: nová pozvánka hned ukáže svůj odkaz, připravený k odeslání.</li>
+        <li>Verze z Google Play se nainstaluje přes verzi z tohoto webu; vaše servery a nastavení zůstanou.</li>
+        <li>Dříve, ve verzích 0.3.14 a 0.3.15: karta Domů pro hudbu, rychlý mix, synchronizované texty, alba bez pauz, skladby uložené předem pro místa bez signálu a šetření mobilních dat.</li>
+      </ul>
+      <div class="btn-row">{{APP_BUTTON}}</div>
+    </div>
+    <div class="whatsnew-shots">{{shot:music-home|The music Home tab with recently added, recently played and favorites|Music home|Recently added, played, favorites}}{{shot:lyrics|The music player with synced lyrics and FLAC 24-bit 96 kHz under the seek bar|Lyrics|Line by line, with the real format}}</div>
+  </div>
+</section>
+
+<section id="share" class="share">
+  <div class="wrap share-grid">
+    <div class="share-text">
+      <h2>Sdílejte server s rodinou a přáteli</h2>
+      <p class="lead">Rodiče v jiném městě, přítel na druhém konci města: pošlete jim odkaz a vaše filmy a hudba budou v jejich telefonu. Žádné zakládání účtů, žádné vysvětlování hesel.</p>
+      <ol class="share-steps">
+        <li><b>Vyberte, co sdílet.</b> Vyberte knihovny. Vaše fotky zůstanou soukromé, pokud je nepřidáte.</li>
+        <li><b>Pošlete odkaz</b> jakoukoli aplikací na zprávy. Funguje jednou, pro jednoho člověka, 7 dní.</li>
+        <li><b>Klepnou na „Přidat do OwnMedia“.</b> Žádné jméno, žádné heslo. Mohou sledovat a poslouchat, ale nemohou nic smazat ani předat přístup dál.</li>
+      </ol>
+      <div class="share-control">
+        <h3>Máte to pod kontrolou</h3>
+        <p>„Kdo má přístup“ ukazuje telefon každého člověka, kdy naposledy sledoval a co teď hraje. „Ukončit přístup“ ho hned zavře a jeho aplikace mu to oznámí.</p>
+      </div>
+      <p class="muted share-note">Přátelé se k vašemu serveru dostanou přes internet: instalátor pro Windows to nastaví za vás. <a href="{{root}}guides/remote-access/#friends">Jak sdílení funguje</a>.</p>
+    </div>
+    <div class="share-shots">
+      <figure class="shot share-shot-owner"><div class="phone"><img src="{{root}}img/screens/share.webp" width="600" height="1300" alt="Sdílet s přáteli: knihovny ke sdílení a seznam těch, kdo mají přístup" loading="lazy"></div>
+        <figcaption>Vy<span>Vyberte knihovny, uvidíte, kdo má přístup</span></figcaption></figure>
+      <figure class="shot share-shot-friend"><div class="phone"><img src="{{root}}img/screens/invite.webp" width="600" height="1300" alt="Pozvánka v telefonu přítele s tlačítkem Přidat do OwnMedia" loading="lazy"></div>
+        <figcaption>Váš přítel<span>Jedno klepnutí a váš server je přidaný</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Začněte ve třech krocích</h2>
+      <p>Pár minut ve Windows, asi půl hodiny na NAS. Jednou.</p>
+    </div>
+    <div class="grid grid-3 steps">
+      <div class="step glass">
+        <div class="step-num">1</div>
+        <h3>Nastavte server</h3>
+        <p class="muted">Na počítači s Windows udělá vše jeden instalátor: Jellyfin, vaše složky, přístup z internetu. Na NAS nebo s Dockerem: krátký návod.</p>
+        <div class="links"><a href="{{root}}guides/windows/">Windows</a><a href="{{root}}guides/synology/">Synology</a><a href="{{root}}guides/docker/">Docker</a></div>
+      </div>
+      <div class="step glass">
+        <div class="step-num">2</div>
+        <h3>Přidejte ho v aplikaci</h3>
+        <p class="muted">Doma OwnMedia najde server ve vaší Wi-Fi sama. Přihlaste se jménem a heslem, které jste zvolili při instalaci.</p>
+        <div class="links"><a href="{{root}}download/#android">Stáhnout aplikaci</a></div>
+      </div>
+      <div class="step glass">
+        <div class="step-num">3</div>
+        <h3>Pozvěte své blízké</h3>
+        <p class="muted">Vyberte, co sdílet, a pošlete odkaz. Přátelé sledují odkudkoli; nemohou nic smazat ani předat přístup dál.</p>
+        <div class="links"><a href="{{root}}guides/remote-access/">Jak sdílení funguje</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="different">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Co je jinak</h2>
+      <p>Existují dobré bezplatné aplikace pro Jellyfin. Tady je, co OwnMedia dělá po svém a kam ještě nedošla.</p>
+    </div>
+    <div class="diff">
+      <div class="card glass">
+        <ul>
+          <li>{{icon:check}}<div><b>Video a hudba spolu</b><span>Filmy a seriály z Jellyfin, hudba z Jellyfin a Navidrome nebo jakéhokoli serveru Subsonic, v jedné aplikaci s jedním přehrávačem.</span></div></li>
+          <li>{{icon:check}}<div><b>Těžkou práci dělá telefon</b><span>Přehrávač mpv hraje původní soubor. Server bez výkonné grafické karty nemusí převádět HEVC ani DTS za běhu.</span></div></li>
+          <li>{{icon:check}}<div><b>Se serverovou částí</b><span>Instalátor pro Windows, který nastaví Jellyfin a přístup z internetu, plugin pro NAS a Docker, záloha fotek a pozvánky pro přátele, udělané tak, aby fungovaly spolu.</span></div></li>
+          <li>{{icon:check}}<div><b>Pro ty, kdo nejsou správci</b><span>Žádné otevírání portů, žádná reverse proxy, žádné účty, které by museli zakládat přátelé.</span></div></li>
+        </ul>
+      </div>
+      <div class="card glass">
+        <h3>Zatím ne</h3>
+        <p>Žádná aplikace přímo pro televizi: „Přehrát v televizi“ místo toho posílá video z telefonu do chytré televize (<a href="{{root}}guides/tv/">jak</a>).</p>
+        <p>Servery Plex a Emby nejsou podporovány; OwnMedia funguje s Jellyfin a Navidrome/Subsonic.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>Sledování zdarma. Pro pro něco navíc.</h2>
+      <p>Sledování a poslech jsou navždy zdarma. OwnMedia Pro jedním nákupem přidá to, co přesahuje váš telefon.</p>
+    </div>
+    <div class="card glass compare-card">
+      <table class="compare">
+        <caption class="visually-hidden">Co OwnMedia dělá zdarma a co přidává OwnMedia Pro</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Funkce</span></th>
+            <th class="plan" scope="col"><span class="plan-name">Zdarma</span><span class="plan-price">€0</span><span class="plan-note">navždy</span></th>
+            <th class="plan plan-pro" scope="col"><span class="plan-badge">30 dní zdarma</span><span class="plan-name">Pro</span><span class="plan-price">{{PRO_PRICE}}</span><span class="plan-note">jednou, ne předplatné</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Filmy a seriály<small>Z Jellyfin, téměř každý soubor tak, jak je</small></th><td>{{icon:check}}<span class="visually-hidden">Zahrnuto</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Zahrnuto</span></td></tr>
+          <tr><th scope="row">Hudba<small>Jellyfin, Navidrome, Subsonic; texty písní, rychlý mix</small></th><td>{{icon:check}}<span class="visually-hidden">Zahrnuto</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Zahrnuto</span></td></tr>
+          <tr><th scope="row">Fotky z vašeho serveru</th><td>{{icon:check}}<span class="visually-hidden">Zahrnuto</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Zahrnuto</span></td></tr>
+          <tr><th scope="row">Stažené pro offline</th><td>{{icon:check}}<span class="visually-hidden">Zahrnuto</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Zahrnuto</span></td></tr>
+          <tr><th scope="row">Přeskočení úvodu, obrázek při přetáčení</th><td>{{icon:check}}<span class="visually-hidden">Zahrnuto</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Zahrnuto</span></td></tr>
+          <tr><th scope="row">Doma i venku</th><td>{{icon:check}}<span class="visually-hidden">Zahrnuto</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Zahrnuto</span></td></tr>
+          <tr><th scope="row">Sdílet s přáteli<small>Odkazy s pozvánkou, uvidíte, kdo má přístup</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Nezahrnuto</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Zahrnuto</span></td></tr>
+          <tr><th scope="row">Záloha fotek<small>Nové fotky jdou na váš server samy</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Nezahrnuto</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Zahrnuto</span></td></tr>
+          <tr><th scope="row">Android Auto<small>Vaše hudba na displeji auta</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Nezahrnuto</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Zahrnuto</span></td></tr>
+          <tr><th scope="row">Přehrát v televizi<small>Pošlete film do chytré televize ve vaší Wi-Fi</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Nezahrnuto</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Zahrnuto</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="compare-foot">
+      <div class="btn-row">{{APP_BUTTON}}</div>
+      <p class="muted">Pro je zdarma 30 dní ode dne, kdy jde koupit v aplikaci, potom jeden nákup v Google Play, který ukáže cenu ve vaší měně. Přátelé, které pozvete, dostanou Pro, když ho máte vy.</p>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="section-head center center">
+      <h2>Pohled dovnitř</h2>
+      <p>Vzhled „tekutého skla“: matné karty nad vašimi barvami, světlé nebo tmavé.</p>
+    </div>
+    <div class="gallery">
+      <div class="gallery-track" tabindex="0" aria-label="Snímky obrazovky, posuňte do strany">
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/home.webp" width="600" height="1300" alt="Knihovny serveru jako skleněné dlaždice" loading="lazy"></div>
+          <figcaption>Váš server<span>Knihovny jako velké skleněné dlaždice, dole minipřehrávač</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/library.webp" width="600" height="1300" alt="Filmová knihovna jako mřížka plakátů" loading="lazy"></div>
+          <figcaption>Knihovny<span>Plakáty, řazení a „Pokračovat ve sledování“</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/movie.webp" width="600" height="1300" alt="Stránka filmu Sintel s tlačítky Přehrát a Přehrát v televizi" loading="lazy"></div>
+          <figcaption>Stránka filmu<span>Přehrajte, pokračujte nebo pošlete do televize</span></figcaption></figure>
+        <figure class="shot shot-wide"><div class="phone landscape"><img src="{{root}}img/screens/player.webp" width="1300" height="566" alt="Video přehrávač nad scénou západu slunce ze Sintel, s ovládáním a titulky" loading="lazy"></div>
+          <figcaption>Video přehrávač<span>Gesta, zvukové stopy a titulky, rychlost, obraz v obraze</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/music.webp" width="600" height="1300" alt="Hudební přehrávač s velkým obalem alba" loading="lazy"></div>
+          <figcaption>Hudební přehrávač<span>Přejetí po obalu, fronta, ekvalizér, časovač spánku</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/photos.webp" width="600" height="1300" alt="Fotky ze serveru v mřížce" loading="lazy"></div>
+          <figcaption>Fotky<span>Fotky z vašeho serveru v mřížce, na celou obrazovku, se zoomem</span></figcaption></figure>
+      </div>
+      <div class="gallery-nav" hidden>
+        <button class="glass" type="button" data-dir="prev" aria-label="Zobrazit předchozí snímky obrazovky" data-tip="Zobrazit předchozí snímky obrazovky">{{icon:left}}</button>
+        <button class="glass" type="button" data-dir="next" aria-label="Zobrazit další snímky obrazovky" data-tip="Zobrazit další snímky obrazovky">{{icon:right}}</button>
+      </div>
+      <p class="credits">Snímky obrazovky z demo serveru s volným obsahem: <i>Sintel</i>, <i>Big Buck Bunny</i>,
+        <i>Elephants Dream</i>, <i>Tears of Steel</i> a <i>Caminandes</i> © Blender Foundation (CC BY), hudba z
+        <i>Tears of Steel</i> © Joram Letwory (CC BY-ND 3.0), fotky NASA. <a href="{{root}}legal/#credits">Podrobnosti</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>Otázky</h2>
+    </div>
+    <div class="faq">
+      <details class="glass">
+        <summary>Potřebuji vlastní server?</summary>
+        <div class="answer">
+          <p>Ano. OwnMedia přehrává to, co je na vašem serveru Jellyfin nebo Navidrome; sama obsah neprodává ani nestreamuje. Ještě nemáte server? Poslouží jakýkoli počítač s Windows, který zůstává zapnutý:
+            <a href="{{root}}guides/windows/">instalátor OwnMedia</a> ho nastaví na pár kliknutí. Funguje i NAS.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Co je Jellyfin?</summary>
+        <div class="answer">
+          <p>Bezplatný mediální server s otevřeným kódem. Třídí filmy, seriály, hudbu a fotky ve vašich složkách, stahuje plakáty a popisy a nabízí je aplikacím, jako je OwnMedia. Navidrome je stejný nápad, jen pro hudbu. OwnMedia nevytvořil ani jeden z těchto projektů.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Potřebuji Tailscale?</summary>
+        <div class="answer">
+          <p>Doma ne: tam telefon komunikuje se serverem přes vaši Wi-Fi. Pro sledování mimo domov vám instalátor pro Windows může nastavit Tailscale (bezplatná služba; jednou se přihlásíte v prohlížeči). Pokud se už k serveru dostanete jinak, přes VPN nebo vlastní doménu, OwnMedia použije to.
+            <a href="{{root}}guides/remote-access/">Více o přístupu mimo domov</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Co se děje s mými daty?</summary>
+        <div class="answer">
+          <p>Zůstávají mezi vaším telefonem a serverem. Účet OwnMedia neexistuje a aplikace nám o vás nic neposílá: žádné statistiky, žádná hlášení o pádech, žádné reklamy. Aplikace z tohoto webu se jednou denně ptá ownmedia.app, zda je nová verze; to lze vypnout. Podrobnosti:
+            <a href="{{root}}privacy/">zásady ochrany soukromí</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Jak získám nové verze?</summary>
+        <div class="answer">
+          <p>Aplikace dá vědět, když vyjde nová verze (Nastavení → Aktualizace). Klepnutím ji stáhnete a nainstalujete přes starou: vaše servery, stažené soubory a nastavení zůstanou. Nejnovější verze je vždy na
+            <a href="{{root}}download/#android">ownmedia.app/download</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Můžu sledovat v televizi?</summary>
+        <div class="answer">
+          <p>Ano. „Přehrát v televizi“ pošle film nebo díl do většiny chytrých televizí ve vaší Wi-Fi (přijímají video z telefonů přes UPnP/DLNA) a telefon se stane dálkovým ovladačem. Samostatná aplikace pro Android TV ani pro televize LG a Samsung není. <a href="{{root}}guides/tv/">Jak to funguje</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Kdo další vidí můj server?</summary>
+        <div class="answer">
+          <p>Jen ti, které pozvete. „Sdílet s přáteli“ v aplikaci vytvoří odkaz s pozvánkou do knihoven, které vyberete; funguje jednou, 7 dní. Přítel přidá váš server jedním klepnutím, bez hesla, a může jen sledovat a poslouchat. V části „Kdo má přístup“ vidíte telefon každého přítele, kdy naposledy sledoval a co sleduje teď, a „Ukončit přístup“ jeho přístup hned zavře.
+            <a href="{{root}}guides/remote-access/#friends">Jak pozvánky fungují</a>.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+

@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
+<title>OwnMedia — Jellyfin un Navidrome atskaņotājs Android ierīcēm</title>
+<meta name="description" content="Android lietotne Jellyfin un Navidrome serveriem. Atskaņo gandrīz jebkuru failu tādu, kāds tas ir, darbojas ārpus mājām bez maršrutētāja iestatījumiem un dublē jūsu fotoattēlus jūsu serverī. Bez konta, bez reklāmām, bez izsekošanas.">
+<link rel="canonical" href="https://ownmedia.app/lv/">
+<link rel="alternate" hreflang="en" href="https://ownmedia.app/">
+<link rel="alternate" hreflang="de" href="https://ownmedia.app/de/">
+<link rel="alternate" hreflang="fr" href="https://ownmedia.app/fr/">
+<link rel="alternate" hreflang="es" href="https://ownmedia.app/es/">
+<link rel="alternate" hreflang="it" href="https://ownmedia.app/it/">
+<link rel="alternate" hreflang="pt" href="https://ownmedia.app/pt/">
+<link rel="alternate" hreflang="nl" href="https://ownmedia.app/nl/">
+<link rel="alternate" hreflang="da" href="https://ownmedia.app/da/">
+<link rel="alternate" hreflang="sv" href="https://ownmedia.app/sv/">
+<link rel="alternate" hreflang="nb" href="https://ownmedia.app/nb/">
+<link rel="alternate" hreflang="fi" href="https://ownmedia.app/fi/">
+<link rel="alternate" hreflang="et" href="https://ownmedia.app/et/">
+<link rel="alternate" hreflang="lv" href="https://ownmedia.app/lv/">
+<link rel="alternate" hreflang="lt" href="https://ownmedia.app/lt/">
+<link rel="alternate" hreflang="pl" href="https://ownmedia.app/pl/">
+<link rel="alternate" hreflang="cs" href="https://ownmedia.app/cs/">
+<link rel="alternate" hreflang="el" href="https://ownmedia.app/el/">
+<link rel="alternate" hreflang="ru" href="https://ownmedia.app/ru/">
+<link rel="alternate" hreflang="be" href="https://ownmedia.app/be/">
+<link rel="alternate" hreflang="x-default" href="https://ownmedia.app/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OwnMedia", "description": "Android lietotne Jellyfin un Navidrome serveriem. Atskaņo gandrīz jebkuru failu tādu, kāds tas ir, darbojas ārpus mājām bez maršrutētāja iestatījumiem un dublē jūsu fotoattēlus jūsu serverī. Bez konta, bez reklāmām, bez izsekošanas.", "url": "https://ownmedia.app/lv/", "inLanguage": "lv", "operatingSystem": "Android", "applicationCategory": "MultimediaApplication", "image": "https://ownmedia.app/img/apple-touch-icon.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "MROYA SIA", "url": "https://ownmedia.app"}, "installUrl": "https://play.google.com/store/apps/details?id=dev.homeplay.homeplay", "downloadUrl": "https://play.google.com/store/apps/details?id=dev.homeplay.homeplay", "softwareVersion": "0.3.21"}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OwnMedia">
+<meta property="og:locale" content="lv_LV">
+<meta property="og:title" content="OwnMedia — Jellyfin un Navidrome atskaņotājs Android ierīcēm">
+<meta property="og:description" content="Android lietotne Jellyfin un Navidrome serveriem. Atskaņo gandrīz jebkuru failu tādu, kāds tas ir, darbojas ārpus mājām bez maršrutētāja iestatījumiem un dublē jūsu fotoattēlus jūsu serverī. Bez konta, bez reklāmām, bez izsekošanas.">
+<meta property="og:url" content="https://ownmedia.app/lv/">
+<meta property="og:image" content="https://ownmedia.app/img/og-image.jpg?v=bcb906ff">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OwnMedia: filmas, mūzika un fotoattēli no jūsu servera">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080a0f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../img/favicon-32.png?v=670ec50d" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=71be1fb5">
+<link rel="preload" href="../fonts/bricolage-grotesque-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css?v=3645ff86">
+<script src="../js/site.js?v=3645ff86" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Pāriet uz saturu</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../lv/" aria-label="OwnMedia sākumlapa">
+      <img src="../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="">OwnMedia
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../lv/download/">Lejupielāde</a>
+      <a href="../lv/guides/">Pamācības</a>
+      <a href="../privacy/">Privātums</a>
+      <a href="../lv/support/">Atbalsts</a>
+      <details class="lang">
+        <summary aria-label="Valoda: Latviešu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>LV</span></summary>
+        <div class="lang-panel"><a href="../" hreflang="en" lang="en">English</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../it/" hreflang="it" lang="it">Italiano</a><a href="../pt/" hreflang="pt" lang="pt">Português</a><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a><a href="../da/" hreflang="da" lang="da">Dansk</a><a href="../sv/" hreflang="sv" lang="sv">Svenska</a><a href="../nb/" hreflang="nb" lang="nb">Norsk</a><a href="../fi/" hreflang="fi" lang="fi">Suomi</a><a href="../et/" hreflang="et" lang="et">Eesti</a><a href="../lv/" hreflang="lv" lang="lv" aria-current="true">Latviešu</a><a href="../lt/" hreflang="lt" lang="lt">Lietuvių</a><a href="../pl/" hreflang="pl" lang="pl">Polski</a><a href="../cs/" hreflang="cs" lang="cs">Čeština</a><a href="../el/" hreflang="el" lang="el">Ελληνικά</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a><a href="../be/" hreflang="be" lang="be">Беларуская</a></div>
+      </details>
+      <a class="btn btn-small" href="../lv/download/#android">Iegūt lietotni</a>
+    </nav>
+    <details class="menu">
+      <summary class="tip-below" aria-label="Atvērt izvēlni" data-tip="Atvērt izvēlni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav class="menu-panel" aria-label="Main">
+        <a href="../lv/">Sākums</a>
+        <a href="../lv/download/">Lejupielāde</a>
+      <a href="../lv/guides/">Pamācības</a>
+      <a href="../privacy/">Privātums</a>
+      <a href="../lv/support/">Atbalsts</a>
+        <a class="btn" href="../lv/download/#android">Iegūt lietotni</a>
+        <div class="menu-langs"><a href="../" hreflang="en" lang="en">English</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../it/" hreflang="it" lang="it">Italiano</a><a href="../pt/" hreflang="pt" lang="pt">Português</a><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a><a href="../da/" hreflang="da" lang="da">Dansk</a><a href="../sv/" hreflang="sv" lang="sv">Svenska</a><a href="../nb/" hreflang="nb" lang="nb">Norsk</a><a href="../fi/" hreflang="fi" lang="fi">Suomi</a><a href="../et/" hreflang="et" lang="et">Eesti</a><a href="../lv/" hreflang="lv" lang="lv" aria-current="true">Latviešu</a><a href="../lt/" hreflang="lt" lang="lt">Lietuvių</a><a href="../pl/" hreflang="pl" lang="pl">Polski</a><a href="../cs/" hreflang="cs" lang="cs">Čeština</a><a href="../el/" hreflang="el" lang="el">Ελληνικά</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a><a href="../be/" hreflang="be" lang="be">Беларуская</a></div>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="eyebrow"><span class="dot"></span>Versija 0.3.21 Android ierīcēm</span>
+      <h1>Jūsu filmas un mūzika.<br>Jūsu serveris. Viena&nbsp;lietotne.</h1>
+      <p class="lead">OwnMedia atskaņo filmas, seriālus, mūziku un fotoattēlus no jūsu paša Jellyfin vai Navidrome servera. Gandrīz jebkurš fails tiek atskaņots tāds, kāds tas ir, mājās un ārpus tām, un nekas netiek sūtīts nekur citur.</p>
+      <div class="btn-row">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=dev.homeplay.homeplay" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg> Pieejams Google Play</a>
+        <a class="btn btn-glass" href="../lv/guides/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 11h8"/><circle cx="12" cy="16.5" r="1.5"/></svg> Iestatīt serveri</a>
+      </div>
+      <p class="hero-note">Versija 0.3.21. Tālrunī nav Google Play? <a href="../download/OwnMedia.apk" download type="application/vnd.android.package-archive">Lejupielādējiet lietotnes failu</a>.</p>
+      <ul class="hero-points">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Bez konta</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Bez reklāmām</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Bez izsekošanas</li>
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <div class="float-chip glass chip-a"><span class="ic i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg></span><span>Atskaņo jebkuru failu<small>MKV, HEVC, DTS, ASS</small></span></div>
+      <div class="phone">
+        <img src="../img/screens/home.webp?v=8f043a1c" width="600" height="1300" alt="OwnMedia: mājas servera bibliotēkas kā stikla flīzes un mini atskaņotājs" fetchpriority="high">
+      </div>
+      <div class="float-chip glass chip-b"><span class="ic i-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span>Dziesmu vārdi, tūlītējais mikss<small>bez pauzēm, FLAC 24 bitu</small></span></div>
+      <div class="float-chip glass chip-c"><span class="ic i-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg></span><span>Dalieties ar ģimeni<small>viena saite, bez paroles</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Viss no jūsu servera, kabatā</h2>
+      <p>Filmas un seriāli no Jellyfin, mūzika no Jellyfin vai Navidrome, fotoattēli abos virzienos. Viena lietotne divu vai trīs vietā.</p>
+    </div>
+    <div class="grid grid-features">
+      <article class="card glass">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div>
+        <h3>Mūzika, kā pienākas</h3>
+        <p>Mūzikai sava sākumlapa: nesen pievienotais, nesen atskaņotais, visvairāk atskaņotais un izlase. Tūlītējais mikss atskaņo dziesmas, kas līdzīgas jūsu mīļākajai. Dziesmas vārdi seko dziesmai rindu pa rindai. Albumi skan bez pauzēm, un jūs redzat īsto formātu: FLAC · 24 bitu · 96 kHz. Rinda saglabājas arī pēc restartēšanas.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></div>
+        <h3>Atskaņo jebkuru failu</h3>
+        <p>Veidots uz mpv: MKV, HEVC, AV1, DTS, Dolby, FLAC un noformēti ASS subtitri tādi, kādi tie ir, negaidot, kamēr serveris tos pārveidos.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20v-3M9 20v-7M14 20V9M19 20V4"/></svg></div>
+        <h3>Skan arī ar vāju signālu</h3>
+        <p>Kamēr klausāties, nākamās dziesmas tiek saglabātas tālrunī, tāpēc mūzika turpinās tuneļos, liftos un vilcienā. Mobilajos datos izvēlieties 320, 192 vai 128 kbit/s un taupiet datu apjomu.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg></div>
+        <h3><a class="card-anchor" href="#share">Kopīgot ar draugiem</a></h3>
+        <p>Nosūtiet saiti. Jūsu draugs instalē lietotni un pievienojas jūsu serverim ar vienu pieskārienu — bez paroles, bez iestatīšanas. Jūs redzat, kurš ko skatās, un pārtraucat piekļuvi ar vienu pogu.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></div>
+        <h3>Jūsu fotoattēli jūsu serverī</h3>
+        <p>Jauni fotoattēli un video nonāk jūsu paša serverī dažas sekundes pēc uzņemšanas. Bez mākoņa, bez ikmēneša maksas.</p>
+      </article>
+      <article class="card glass" id="car">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3zM5 11h14"/><circle cx="7.5" cy="16" r="1"/><circle cx="16.5" cy="16" r="1"/></svg></div>
+        <h3>Televizorā un automašīnā</h3>
+        <p>Atskaņojiet televizorā caur mājas Wi-Fi (<a href="../guides/tv/">kā</a>). Android Auto ar jūsu mūziku un balss meklēšanu.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+        <h3>Ārpus mājām</h3>
+        <p>Windows instalētājs atver jūsu serveri internetam caur Tailscale, bez maršrutētāja iestatījumiem. Dodat priekšroku savam VPN? Arī tas darbojas.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></div>
+        <h3>Lejupielādes bezsaistei</h3>
+        <p>Filma, vesela sezona vai albums lidojumam. Vieta, kur apstājāties, nonāk serverī, tiklīdz atkal esat tiešsaistē.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Bez slēptiem nosacījumiem</h3>
+        <p>Bez konta, bez reklāmām, bez statistikas. Lietotne sazinās ar jūsu serveriem. Divi mazi izņēmumi, abus viegli izslēgt: dziesmu vārdi no LRCLIB un ikdienas pārbaude ownmedia.app vietnē, vai ir jauna versija.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="try" class="try">
+  <div class="wrap try-grid">
+    <div class="try-text">
+      <span class="eyebrow"><span class="dot"></span>Tiešsaistes demo</span>
+      <h2>Izmēģiniet tepat</h2>
+      <p class="lead">Tā ir OwnMedia demo serverī ar brīvām filmām. Pieskarieties ekrānam: tas darbojas kā lietotne jūsu tālrunī.</p>
+      <ul class="try-list">
+        <li><button class="glass" type="button" data-demo-go="movies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg><span>Atveriet filmas<small>Plakāti no Jellyfin bibliotēkas</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg><span>Izlaidiet ievadu<small>Sintel sākas ar pogu „Izlaist ievadu” ekrānā</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="seek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Redziet, kur nonāksiet<small>Velciet joslu: attēls parāda brīdi</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Atskaņojiet albumu<small>Mūzikas atskaņotājs, kā tālrunī</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span>Skatiet fotoattēlus<small>Jūsu servera fotoattēli režģī</small></span></button></li>
+      </ul>
+      <p class="muted try-note">Šeit nekas neskan: tie ir lietotnes ekrāni ar Blender Foundation brīvajām filmām. <a href="../legal/#credits">Autori</a>.</p>
+    </div>
+    <div class="phone demo" data-demo role="region" aria-label="OwnMedia demo">
+  <div class="demo-screen">
+
+    <div class="demo-view" data-view="home">
+      <div class="demo-bar"><h3 class="demo-title" tabindex="-1">Home</h3>
+        <span class="demo-bar-icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span></div>
+      <p class="demo-label">Libraries</p>
+      <div class="demo-tiles">
+        <button class="demo-tile t-movies" type="button" data-go="movies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg><b>Movies</b><span>5 movies</span></button>
+        <button class="demo-tile t-music" type="button" data-go="music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><b>Music</b><span>1 album</span></button>
+        <button class="demo-tile t-photos" type="button" data-go="photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><b>Photos</b><span>20 files</span></button>
+      </div>
+      <button class="demo-mini" type="button" data-go="music">
+        <img src="../img/demo/cover-dome.webp?v=0e39ee22" width="44" height="44" alt="" loading="lazy">
+        <span><b>The dome</b><small>Joram Letwory</small></span>
+        <span class="demo-round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg></span>
+      </button>
+    </div>
+
+    <div class="demo-view" data-view="movies" hidden>
+      <div class="demo-bar"><button class="demo-back" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+        <h3 class="demo-title" tabindex="-1">Movies</h3></div>
+      <div class="demo-posters">
+        <button type="button" data-movie data-title="Big Buck Bunny" data-year="2008" data-length="597"
+          data-poster="../img/demo/poster-bbb.webp"><img src="../img/demo/poster-bbb.webp?v=28cc3a0c" width="176" height="263" alt="" loading="lazy"><b>Big Buck Bunny</b><small>2008</small></button>
+        <button type="button" data-movie data-title="Caminandes: Gran Dillama" data-year="2013" data-length="146"
+          data-poster="../img/demo/poster-caminandes.webp"><img src="../img/demo/poster-caminandes.webp?v=b008c1b4" width="176" height="263" alt="" loading="lazy"><b>Caminandes: Gran Dillama</b><small>2013</small></button>
+        <button type="button" data-movie data-title="Elephants Dream" data-year="2006" data-length="654"
+          data-poster="../img/demo/poster-elephants.webp"><img src="../img/demo/poster-elephants.webp?v=17b43272" width="176" height="263" alt="" loading="lazy"><b>Elephants Dream</b><small>2006</small></button>
+        <button type="button" data-movie data-title="Sintel" data-year="2010" data-length="888"
+          data-poster="../img/demo/poster-sintel.webp" data-backdrop="../img/demo/sintel-backdrop.webp"
+          data-frames="../img/demo/frame-1.webp ../img/demo/frame-2.webp ../img/demo/sintel-backdrop.webp"><img src="../img/demo/poster-sintel.webp?v=417333ed" width="176" height="263" alt="" loading="lazy"><b>Sintel</b><small>2010</small></button>
+        <button type="button" data-movie data-title="Tears of Steel" data-year="2012" data-length="734"
+          data-poster="../img/demo/poster-tears.webp"><img src="../img/demo/poster-tears.webp?v=8280b541" width="176" height="263" alt="" loading="lazy"><b>Tears of Steel</b><small>2012</small></button>
+      </div>
+    </div>
+
+    <div class="demo-view demo-movie" data-view="movie" hidden>
+      <div class="demo-backdrop"><img data-slot="backdrop" src="../img/demo/sintel-backdrop.webp?v=b8b66909" width="600" height="288" alt="" loading="lazy"></div>
+      <div class="demo-bar demo-bar-over"><button class="demo-back" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button></div>
+      <div class="demo-movie-head">
+        <img data-slot="poster" src="../img/demo/poster-sintel.webp?v=417333ed" width="176" height="263" alt="" loading="lazy">
+        <div><h3 class="demo-title" tabindex="-1" data-slot="title">Sintel</h3>
+          <p class="demo-meta"><span data-slot="year">2010</span> · <span data-slot="minutes">15</span> min</p></div>
+      </div>
+      <div class="demo-actions">
+        <button class="demo-play" type="button" data-go="player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg> Play</button>
+        <button class="demo-round demo-cast" type="button" aria-label="Play on TV" data-toast="Play on TV sends the movie to a smart TV on your Wi-Fi."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+      </div>
+      <p class="demo-toast" data-slot="toast" role="status"></p>
+    </div>
+
+    <div class="demo-view demo-player" data-view="player" hidden>
+      <div class="demo-bar"><button class="demo-back" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+        <h3 class="demo-title" tabindex="-1" data-slot="title">Sintel</h3></div>
+      <div class="demo-video">
+        <img data-slot="frame" src="../img/demo/frame-1.webp?v=b99f67f8" width="480" height="270" alt="" loading="lazy">
+        <button class="demo-big" type="button" data-toggle aria-label="Play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 5v14M15.5 5v14"/></svg></button>
+        <button class="demo-skip" type="button" data-skip hidden>Skip intro</button>
+      </div>
+      <div class="demo-seek">
+        <div class="demo-preview" data-slot="preview" hidden><img alt="" width="160" height="90"><span></span></div>
+        <input type="range" min="0" max="888" value="0" step="1" aria-label="Position" data-slot="seek">
+        <p class="demo-times"><span data-slot="now">0:00</span><span data-slot="total">14:48</span></p>
+      </div>
+      <p class="demo-hint">Drag the seek bar: a picture shows where you land.</p>
+    </div>
+
+    <div class="demo-view demo-music" data-view="music" hidden>
+      <div class="demo-bar"><button class="demo-back" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+        <h3 class="demo-title" tabindex="-1">Now playing</h3></div>
+      <img class="demo-cover" src="../img/demo/cover-dome.webp?v=0e39ee22" width="360" height="360" alt="" loading="lazy">
+      <p class="demo-song"><b>The dome</b><span>Joram Letwory</span></p>
+      <div class="demo-seek">
+        <input type="range" min="0" max="310" value="134" step="1" aria-label="Position" data-slot="seek">
+        <p class="demo-times"><span data-slot="now">2:14</span><span data-slot="total">5:10</span></p>
+      </div>
+      <button class="demo-big demo-big-music" type="button" data-toggle aria-label="Play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 5v14M15.5 5v14"/></svg></button>
+    </div>
+
+    <div class="demo-view demo-photos" data-view="photos" hidden>
+      <div class="demo-bar"><button class="demo-back" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+        <h3 class="demo-title" tabindex="-1">Earth from orbit</h3></div>
+      <img src="../img/demo/photos.webp?v=48f2c6cc" width="600" height="754" alt="Twenty photos of the Earth from orbit in a grid" loading="lazy">
+    </div>
+
+  </div>
+</div>
+
+  </div>
+</section>
+
+<section id="whats-new">
+  <div class="wrap whatsnew">
+    <div class="card glass whatsnew-text">
+      <span class="eyebrow"><span class="dot"></span>Versijas no 0.3.16 līdz 0.3.21</span>
+      <h2>Kas jauns</h2>
+      <ul class="whatsnew-list">
+        <li>Pogas „Izlaist ievadu” un „Izlaist titrus” video atskaņotājā un attēls ar vietu, uz kuru pārtinat, virs joslas un pavelkot uz sāniem. Abus veido Jellyfin: attēlus, ja bibliotēkai ir ieslēgts „trickplay”, ievadu un titrus ar spraudni, piemēram, Intro Skipper.</li>
+        <li>Sakārtojiet bibliotēkas servera sākumlapā: velciet tās savā secībā un paslēpiet tās, kuras neizmantojat (⋮ → Kārtot bibliotēkas).</li>
+        <li>Nosaukumi, kurus sabojāja veci MP3 tagi („Êèíî” vietā „Кино”), tiek rādīti pareizi, un izlase bez albuma izpildītāja paliek viens albums.</li>
+        <li>Albumu vāciņi atkal redzami (0.3.19 tos pazaudēja) un saglabājas tālrunī no vienas palaišanas līdz nākamajai.</li>
+        <li>Skatīties un klausīties vienmēr ir bez maksas. OwnMedia Pro pievieno dalīšanos ar draugiem, fotoattēlu dublēšanu, Android Auto un atskaņošanu televizorā: mēnesi bez maksas no dienas, kad to var nopirkt lietotnē, pēc tam viens pirkums Google Play, nevis abonements. Draugi, kurus uzaicināt, saņem Pro, ja tas ir jums.</li>
+        <li>Lielas mūzikas bibliotēkas atveras ātri: saraksts tiek glabāts tālrunī un parādās uzreiz, arī pēc lietotnes aizvēršanas.</li>
+        <li>Lidojuma režīmā Lejupielādes atveras uzreiz, un vāciņi tiek glabāti tālrunī.</li>
+        <li>Ziņot par problēmu iestatījumos: e-pasts mums ar lietotnes versiju, ko redzat pirms nosūtīšanas.</li>
+        <li>Uzaicinājumi ar vienu pieskārienu: draugs iegūst lietotni no ownmedia.app, un tā pati atver jūsu uzaicinājumu.</li>
+        <li>Kopīgot ar draugiem: jauns uzaicinājums uzreiz parāda savu saiti, gatavu nosūtīšanai.</li>
+        <li>Google Play versija instalējas virs šīs vietnes versijas; jūsu serveri un iestatījumi saglabājas.</li>
+        <li>Agrāk, versijās 0.3.14 un 0.3.15: mūzikas sākuma cilne, tūlītējais mikss, sinhronizēti dziesmu vārdi, albumi bez pauzēm, iepriekš saglabātas dziesmas vietām bez signāla un datu taupīšana mobilajos datos.</li>
+      </ul>
+      <div class="btn-row"><a class="btn" href="https://play.google.com/store/apps/details?id=dev.homeplay.homeplay" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg> Pieejams Google Play</a></div>
+    </div>
+    <div class="whatsnew-shots"></div>
+  </div>
+</section>
+
+<section id="share" class="share">
+  <div class="wrap share-grid">
+    <div class="share-text">
+      <h2>Dalieties ar savu serveri ar ģimeni un draugiem</h2>
+      <p class="lead">Vecāki citā pilsētā, draugs pilsētas otrā galā: nosūtiet viņiem saiti, un jūsu filmas un mūzika būs viņu tālrunī. Nav jāveido konti, nav jāskaidro paroles.</p>
+      <ol class="share-steps">
+        <li><b>Izvēlieties, ar ko dalīties.</b> Izvēlieties bibliotēkas. Jūsu fotoattēli paliek privāti, ja vien tos nepievienojat.</li>
+        <li><b>Nosūtiet saiti</b> jebkurā ziņapmaiņas lietotnē. Tā darbojas vienu reizi, vienam cilvēkam, 7 dienas.</li>
+        <li><b>Viņi pieskaras „Pievienot OwnMedia”.</b> Bez vārda, bez paroles. Viņi var skatīties un klausīties, bet nevar neko izdzēst vai nodot piekļuvi tālāk.</li>
+      </ol>
+      <div class="share-control">
+        <h3>Kontrole paliek jums</h3>
+        <p>„Kam ir piekļuve” rāda katra cilvēka tālruni, kad viņš pēdējo reizi skatījās un kas tagad skan. „Pārtraukt piekļuvi” to aizver uzreiz, un viņa lietotne par to paziņo.</p>
+      </div>
+      <p class="muted share-note">Draugi sasniedz jūsu serveri caur internetu: Windows instalētājs to iestata jūsu vietā. <a href="../guides/remote-access/#friends">Kā darbojas dalīšanās</a>.</p>
+    </div>
+    <div class="share-shots">
+      <figure class="shot share-shot-owner"><div class="phone"><img src="../img/screens/share.webp?v=8e21f995" width="600" height="1300" alt="Kopīgot ar draugiem: bibliotēkas dalīšanai un saraksts ar tiem, kam ir piekļuve" loading="lazy"></div>
+        <figcaption>Jūs<span>Izvēlieties bibliotēkas, redziet, kam ir piekļuve</span></figcaption></figure>
+      <figure class="shot share-shot-friend"><div class="phone"><img src="../img/screens/invite.webp?v=1fffdc40" width="600" height="1300" alt="Uzaicinājums drauga tālrunī ar pogu Pievienot OwnMedia" loading="lazy"></div>
+        <figcaption>Jūsu draugs<span>Viens pieskāriens, lai pievienotu jūsu serveri</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Sāciet trīs soļos</h2>
+      <p>Dažas minūtes Windows, apmēram pusstunda NAS ierīcē. Vienreiz.</p>
+    </div>
+    <div class="grid grid-3 steps">
+      <div class="step glass">
+        <div class="step-num">1</div>
+        <h3>Iestatiet serveri</h3>
+        <p class="muted">Windows datorā visu izdara viens instalētājs: Jellyfin, jūsu mapes, piekļuve no interneta. NAS vai Docker gadījumā — īsa pamācība.</p>
+        <div class="links"><a href="../guides/windows/">Windows</a><a href="../guides/synology/">Synology</a><a href="../guides/docker/">Docker</a></div>
+      </div>
+      <div class="step glass">
+        <div class="step-num">2</div>
+        <h3>Pievienojiet to lietotnē</h3>
+        <p class="muted">Mājās OwnMedia pati atrod serveri jūsu Wi-Fi tīklā. Piesakieties ar vārdu un paroli, ko izvēlējāties iestatīšanas laikā.</p>
+        <div class="links"><a href="../lv/download/#android">Iegūt lietotni</a></div>
+      </div>
+      <div class="step glass">
+        <div class="step-num">3</div>
+        <h3>Uzaiciniet savējos</h3>
+        <p class="muted">Izvēlieties, ar ko dalīties, un nosūtiet saiti. Draugi skatās no jebkuras vietas; viņi nevar neko izdzēst vai nodot piekļuvi tālāk.</p>
+        <div class="links"><a href="../guides/remote-access/">Kā darbojas dalīšanās</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="different">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Kas ir citādi</h2>
+      <p>Ir labas bezmaksas Jellyfin lietotnes. Lūk, ko OwnMedia dara savā veidā un kur tā vēl nav nonākusi.</p>
+    </div>
+    <div class="diff">
+      <div class="card glass">
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><div><b>Video un mūzika kopā</b><span>Filmas un seriāli no Jellyfin, mūzika no Jellyfin un Navidrome vai jebkura Subsonic servera, vienā lietotnē ar vienu atskaņotāju.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><div><b>Smago darbu dara tālrunis</b><span>mpv atskaņotājs atskaņo oriģinālo failu. Serverim bez jaudīgas videokartes nav jāpārveido HEVC vai DTS lidojumā.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><div><b>Ar servera daļu komplektā</b><span>Windows instalētājs, kas iestata Jellyfin un piekļuvi no interneta, spraudnis NAS un Docker vidē, fotoattēlu dublēšana un uzaicinājumi draugiem, veidoti darbam kopā.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><div><b>Veidots tiem, kas nav administratori</b><span>Nav jāatver porti, nav reverse proxy, draugiem nav jāveido konti.</span></div></li>
+        </ul>
+      </div>
+      <div class="card glass">
+        <h3>Vēl ne</h3>
+        <p>Nav lietotnes pašam televizoram: „Skatīties TV” tā vietā sūta video no tālruņa uz viedtelevizoru (<a href="../guides/tv/">kā</a>).</p>
+        <p>Plex un Emby serveri netiek atbalstīti; OwnMedia darbojas ar Jellyfin un Navidrome/Subsonic.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>Skatīties bez maksas. Pro papildiespējām.</h2>
+      <p>Skatīties un klausīties vienmēr ir bez maksas. OwnMedia Pro ar vienu pirkumu pievieno to, kas iet tālāk par jūsu tālruni.</p>
+    </div>
+    <div class="card glass compare-card">
+      <table class="compare">
+        <caption class="visually-hidden">Ko OwnMedia dara bez maksas un ko pievieno OwnMedia Pro</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Iespēja</span></th>
+            <th class="plan" scope="col"><span class="plan-name">Bez maksas</span><span class="plan-price">€0</span><span class="plan-note">uz visiem laikiem</span></th>
+            <th class="plan plan-pro" scope="col"><span class="plan-badge">30 dienas bez maksas</span><span class="plan-name">Pro</span><span class="plan-price">9,99 €</span><span class="plan-note">vienreiz, nevis abonements</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Filmas un seriāli<small>No Jellyfin, gandrīz jebkurš fails tāds, kāds tas ir</small></th><td><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Iekļauts</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Iekļauts</span></td></tr>
+          <tr><th scope="row">Mūzika<small>Jellyfin, Navidrome, Subsonic; dziesmu vārdi, tūlītējais mikss</small></th><td><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Iekļauts</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Iekļauts</span></td></tr>
+          <tr><th scope="row">Fotoattēli no jūsu servera</th><td><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Iekļauts</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Iekļauts</span></td></tr>
+          <tr><th scope="row">Lejupielādes bezsaistei</th><td><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Iekļauts</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Iekļauts</span></td></tr>
+          <tr><th scope="row">Ievada izlaišana, attēls pārtīšanas laikā</th><td><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Iekļauts</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Iekļauts</span></td></tr>
+          <tr><th scope="row">Mājās un ārpus tām</th><td><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Iekļauts</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Iekļauts</span></td></tr>
+          <tr><th scope="row">Kopīgot ar draugiem<small>Uzaicinājuma saites, redziet, kam ir piekļuve</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Nav iekļauts</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Iekļauts</span></td></tr>
+          <tr><th scope="row">Fotoattēlu dublēšana<small>Jauni fotoattēli paši nonāk jūsu serverī</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Nav iekļauts</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Iekļauts</span></td></tr>
+          <tr><th scope="row">Android Auto<small>Jūsu mūzika automašīnas ekrānā</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Nav iekļauts</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Iekļauts</span></td></tr>
+          <tr><th scope="row">Skatīties TV<small>Nosūtiet filmu uz viedtelevizoru jūsu Wi-Fi tīklā</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Nav iekļauts</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Iekļauts</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="compare-foot">
+      <div class="btn-row"><a class="btn" href="https://play.google.com/store/apps/details?id=dev.homeplay.homeplay" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg> Pieejams Google Play</a></div>
+      <p class="muted">Pro ir bez maksas 30 dienas no dienas, kad to var nopirkt lietotnē, pēc tam viens pirkums Google Play, kas rāda cenu jūsu valūtā. Draugi, kurus uzaicināt, saņem Pro, ja tas ir jums.</p>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="section-head center center">
+      <h2>Ieskats iekšā</h2>
+      <p>„Šķidrā stikla” izskats: matēta stikla kartītes virs jūsu krāsām, gaišas vai tumšas.</p>
+    </div>
+    <div class="gallery">
+      <div class="gallery-track" tabindex="0" aria-label="Ekrānuzņēmumi, ritiniet uz sāniem">
+        <figure class="shot"><div class="phone"><img src="../img/screens/home.webp?v=8f043a1c" width="600" height="1300" alt="Servera bibliotēkas kā stikla flīzes" loading="lazy"></div>
+          <figcaption>Jūsu serveris<span>Bibliotēkas kā lielas stikla flīzes, apakšā mini atskaņotājs</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="../img/screens/library.webp?v=28ce7e5e" width="600" height="1300" alt="Filmu bibliotēka kā plakātu režģis" loading="lazy"></div>
+          <figcaption>Bibliotēkas<span>Plakāti, kārtošana un „Turpināt skatīties”</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="../img/screens/movie.webp?v=6c5e7ebb" width="600" height="1300" alt="Filmas Sintel lapa ar pogām Atskaņot un Skatīties TV" loading="lazy"></div>
+          <figcaption>Filmas lapa<span>Atskaņojiet, turpiniet vai nosūtiet uz televizoru</span></figcaption></figure>
+        <figure class="shot shot-wide"><div class="phone landscape"><img src="../img/screens/player.webp?v=7af46a7c" width="1300" height="566" alt="Video atskaņotājs virs Sintel saulrieta ainas ar vadīklām un subtitriem" loading="lazy"></div>
+          <figcaption>Video atskaņotājs<span>Žesti, audio un subtitru celiņi, ātrums, attēls attēlā</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="../img/screens/music.webp?v=3c7d1fbf" width="600" height="1300" alt="Mūzikas atskaņotājs ar lielu albuma vāciņu" loading="lazy"></div>
+          <figcaption>Mūzikas atskaņotājs<span>Pavelciet vāciņu, rinda, ekvalaizers, miega taimeris</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="../img/screens/photos.webp?v=91a52bb9" width="600" height="1300" alt="Fotoattēli no servera režģī" loading="lazy"></div>
+          <figcaption>Fotoattēli<span>Jūsu servera fotoattēli režģī, pilnekrānā, ar tālummaiņu</span></figcaption></figure>
+      </div>
+      <div class="gallery-nav" hidden>
+        <button class="glass" type="button" data-dir="prev" aria-label="Rādīt iepriekšējos ekrānuzņēmumus" data-tip="Rādīt iepriekšējos ekrānuzņēmumus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="glass" type="button" data-dir="next" aria-label="Rādīt nākamos ekrānuzņēmumus" data-tip="Rādīt nākamos ekrānuzņēmumus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <p class="credits">Ekrānuzņēmumi no demo servera ar brīvu saturu: <i>Sintel</i>, <i>Big Buck Bunny</i>,
+        <i>Elephants Dream</i>, <i>Tears of Steel</i> un <i>Caminandes</i> © Blender Foundation (CC BY), mūzika no
+        <i>Tears of Steel</i> © Joram Letwory (CC BY-ND 3.0), fotoattēli NASA. <a href="../legal/#credits">Sīkāk</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>Jautājumi</h2>
+    </div>
+    <div class="faq">
+      <details class="glass">
+        <summary>Vai man vajag savu serveri?</summary>
+        <div class="answer">
+          <p>Jā. OwnMedia atskaņo to, kas ir jūsu Jellyfin vai Navidrome serverī; tā pati nepārdod un nestraumē saturu. Servera vēl nav? Der jebkurš Windows dators, kas paliek ieslēgts:
+            <a href="../guides/windows/">OwnMedia instalētājs</a> to iestata ar dažiem klikšķiem. Der arī NAS.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Kas ir Jellyfin?</summary>
+        <div class="answer">
+          <p>Bezmaksas atvērtā koda mediju serveris. Tas sakārto filmas, seriālus, mūziku un fotoattēlus jūsu mapēs, iegūst plakātus un aprakstus un pasniedz tos lietotnēm, piemēram, OwnMedia. Navidrome ir tā pati ideja, tikai mūzikai. OwnMedia nav veidojis neviens no šiem projektiem.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Vai man vajag Tailscale?</summary>
+        <div class="answer">
+          <p>Mājās ne: tur tālrunis sazinās ar serveri caur jūsu Wi-Fi. Lai skatītos ārpus mājām, Windows instalētājs var iestatīt Tailscale jūsu vietā (bezmaksas pakalpojums; jūs vienreiz piesakāties pārlūkā). Ja jau piekļūstat serverim citādi, ar VPN vai savu domēnu, OwnMedia izmanto to.
+            <a href="../guides/remote-access/">Vairāk par piekļuvi ārpus mājām</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Kas notiek ar maniem datiem?</summary>
+        <div class="answer">
+          <p>Tie paliek starp jūsu tālruni un serveri. OwnMedia konta nav, un lietotne mums neko par jums nesūta: ne statistiku, ne avāriju pārskatus, ne reklāmas. Šīs vietnes lietotne reizi dienā jautā ownmedia.app, vai ir jauna versija; to var izslēgt. Sīkāk:
+            <a href="../privacy/">privātuma politika</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Kā iegūt jaunas versijas?</summary>
+        <div class="answer">
+          <p>Lietotne paziņo, kad iznākusi jauna versija (Iestatījumi → Atjauninājumi). Pieskarieties, lai to lejupielādētu un instalētu virs vecās: jūsu serveri, lejupielādes un iestatījumi saglabājas. Jaunākā versija vienmēr ir
+            <a href="../lv/download/#android">ownmedia.app/download</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Vai varu skatīties televizorā?</summary>
+        <div class="answer">
+          <p>Jā. „Skatīties TV” nosūta filmu vai sēriju uz lielāko daļu viedtelevizoru jūsu Wi-Fi tīklā (tie pieņem video no tālruņiem caur UPnP/DLNA), un tālrunis kļūst par pulti. Atsevišķas lietotnes Android TV vai LG un Samsung televizoriem nav. <a href="../guides/tv/">Kā tas darbojas</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Kas vēl var redzēt manu serveri?</summary>
+        <div class="answer">
+          <p>Tikai tie, kurus uzaicināt. „Kopīgot ar draugiem” lietotnē izveido uzaicinājuma saiti uz jūsu izvēlētajām bibliotēkām; tā darbojas vienu reizi, 7 dienas. Draugs pievieno jūsu serveri ar vienu pieskārienu, bez paroles, un var tikai skatīties un klausīties. Sadaļā „Kam ir piekļuve” redzat katra drauga tālruni, kad viņš pēdējo reizi skatījās un ko skatās tagad, un „Pārtraukt piekļuvi” to aizver uzreiz.
+            <a href="../guides/remote-access/#friends">Kā darbojas uzaicinājumi</a>.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../lv/"><img src="../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="" loading="lazy">OwnMedia</a>
+        <p>Filmas, seriāli, mūzika un fotoattēli no jūsu servera jūsu Android tālrunī.</p>
+      </div>
+      <div>
+        <h2>Lietotne</h2>
+        <ul>
+          <li><a href="../lv/#features">Iespējas</a></li>
+          <li><a href="../lv/#whats-new">Jaunumi</a></li>
+          <li><a href="../lv/#share">Dalīšanās ar draugiem</a></li>
+          <li><a href="../lv/download/">Lejupielāde</a></li>
+          <li><a href="../lv/#screens">Ekrānuzņēmumi</a></li>
+          <li><a href="../lv/#faq">Biežāk uzdotie jautājumi</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Palīdzība</h2>
+        <ul>
+          <li><a href="../guides/windows/">Serveris uz Windows</a></li>
+          <li><a href="../guides/synology/">Synology NAS</a></li>
+          <li><a href="../guides/docker/">Docker</a></li>
+          <li><a href="../guides/remote-access/">Ārpus mājām un draugi</a></li>
+          <li><a href="../guides/tv/">Skatīties televizorā</a></li>
+          <li><a href="../lv/support/">Atbalsts</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Uzņēmums</h2>
+        <address>
+          MROYA SIA<br>
+          <a class="mail-link" data-u="troppus" data-d="ppa.aidemnwo">support (at) ownmedia.app</a>
+        </address>
+        <ul>
+          <li><a href="../legal/">Uzņēmuma rekvizīti (angliski)</a></li>
+          <li><a href="../privacy/">Privātuma politika (angliski)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 MROYA SIA. Bez sīkdatnēm, bez statistikas, bez izsekošanas.</span>
+      <span>OwnMedia ir neatkarīgs projekts, kas nav saistīts ar Jellyfin, Navidrome, Plex vai Tailscale.</span>
+    </div>
+    <nav class="footer-langs" aria-label="Valoda"><div class="footer-langs-list"><a href="../" hreflang="en" lang="en">English</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../it/" hreflang="it" lang="it">Italiano</a><a href="../pt/" hreflang="pt" lang="pt">Português</a><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a><a href="../da/" hreflang="da" lang="da">Dansk</a><a href="../sv/" hreflang="sv" lang="sv">Svenska</a><a href="../nb/" hreflang="nb" lang="nb">Norsk</a><a href="../fi/" hreflang="fi" lang="fi">Suomi</a><a href="../et/" hreflang="et" lang="et">Eesti</a><a href="../lv/" hreflang="lv" lang="lv" aria-current="true">Latviešu</a><a href="../lt/" hreflang="lt" lang="lt">Lietuvių</a><a href="../pl/" hreflang="pl" lang="pl">Polski</a><a href="../cs/" hreflang="cs" lang="cs">Čeština</a><a href="../el/" hreflang="el" lang="el">Ελληνικά</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a><a href="../be/" hreflang="be" lang="be">Беларуская</a></div></nav>
+  </div>
+</footer>
+</body>
+</html>

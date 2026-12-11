@@ -239,9 +239,13 @@ pre code { background: none; padding: 0; overflow-wrap: normal; }
   position: absolute;
   right: 0;
   top: 52px;
-  min-width: 180px;
+  /* 19 languages: two columns, and it scrolls rather than running off a low screen. */
+  width: 320px;
+  max-height: calc(100vh - 72px);
+  overflow-y: auto;
   padding: 8px;
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2px;
   background: var(--menu-bg);
   border: 1px solid var(--rim);

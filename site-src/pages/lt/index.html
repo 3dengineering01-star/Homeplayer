@@ -1,0 +1,336 @@
+title: OwnMedia — Jellyfin ir Navidrome grotuvas Android įrenginiams
+description: Android programėlė Jellyfin ir Navidrome serveriams. Leidžia beveik bet kurį failą tokį, koks jis yra, veikia ne namuose be maršrutizatoriaus nustatymų ir kuria jūsų nuotraukų atsargines kopijas jūsų serveryje. Jokios paskyros, jokių reklamų, jokio sekimo.
+path:
+---
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="eyebrow"><span class="dot"></span>Versija {{APP_VERSION}} Android įrenginiams</span>
+      <h1>Jūsų filmai ir muzika.<br>Jūsų serveris. Viena&nbsp;programėlė.</h1>
+      <p class="lead">OwnMedia leidžia filmus, serialus, muziką ir nuotraukas iš jūsų paties Jellyfin arba Navidrome serverio. Beveik bet kuris failas groja toks, koks yra, namie ir ne namuose, ir niekas nesiunčiama niekur kitur.</p>
+      <div class="btn-row">
+        {{APP_BUTTON}}
+        <a class="btn btn-glass" href="{{root}}guides/">{{icon:nas}} Nustatyti serverį</a>
+      </div>
+      {{APK_NOTE}}
+      <ul class="hero-points">
+        <li>{{icon:check-circle}} Jokios paskyros</li>
+        <li>{{icon:check-circle}} Jokių reklamų</li>
+        <li>{{icon:check-circle}} Jokio sekimo</li>
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <div class="float-chip glass chip-a"><span class="ic i-orange">{{icon:play}}</span><span>Leidžia bet kurį failą<small>MKV, HEVC, DTS, ASS</small></span></div>
+      <div class="phone">
+        <img src="{{root}}img/screens/home.webp" width="600" height="1300" alt="OwnMedia: namų serverio bibliotekos kaip stiklo plytelės ir mini grotuvas" fetchpriority="high">
+      </div>
+      <div class="float-chip glass chip-b"><span class="ic i-cyan">{{icon:music}}</span><span>Dainų žodžiai, greitas miksas<small>be pauzių, FLAC 24 bitų</small></span></div>
+      <div class="float-chip glass chip-c"><span class="ic i-violet">{{icon:users}}</span><span>Bendrinkite su šeima<small>viena nuoroda, be slaptažodžio</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Viskas iš jūsų serverio, kišenėje</h2>
+      <p>Filmai ir serialai iš Jellyfin, muzika iš Jellyfin arba Navidrome, nuotraukos abiem kryptimis. Viena programėlė vietoj dviejų ar trijų.</p>
+    </div>
+    <div class="grid grid-features">
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:music}}</div>
+        <h3>Muzika, kaip turi būti</h3>
+        <p>Muzikai – savas pradžios puslapis: neseniai pridėta, neseniai klausyta, dažniausiai klausoma ir mėgstamiausi. Greitas miksas groja dainas, panašias į jūsų mėgstamą. Žodžiai slenka kartu su daina, eilutė po eilutės. Albumai groja be pauzių, ir matote tikrąjį formatą: FLAC · 24 bitų · 96 kHz. Eilė išlieka ir po paleidimo iš naujo.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:film}}</div>
+        <h3>Leidžia bet kurį failą</h3>
+        <p>Sukurta su mpv: MKV, HEVC, AV1, DTS, Dolby, FLAC ir stilizuoti ASS subtitrai tokie, kokie yra, nelaukiant, kol serveris juos konvertuos.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:signal}}</div>
+        <h3>Groja ir esant silpnam ryšiui</h3>
+        <p>Kol klausotės, kitos dainos išsaugomos telefone, todėl muzika tęsiasi tuneliuose, liftuose ir traukinyje. Mobiliuoju internetu pasirinkite 320, 192 arba 128 kbps ir taupykite duomenis.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:users}}</div>
+        <h3><a class="card-anchor" href="#share">Bendrinti su draugais</a></h3>
+        <p>Nusiųskite nuorodą. Jūsų draugas įsidiegia programėlę ir prisijungia prie jūsų serverio vienu palietimu – be slaptažodžio, be nustatymų. Matote, kas ką žiūri, ir nutraukiate prieigą vienu mygtuku.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:photo}}</div>
+        <h3>Jūsų nuotraukos – jūsų serveryje</h3>
+        <p>Naujos nuotraukos ir vaizdo įrašai atsiduria jūsų paties serveryje praėjus kelioms sekundėms po fotografavimo. Jokio debesies, jokio mėnesinio mokesčio.</p>
+      </article>
+      <article class="card glass" id="car">
+        <div class="icon i-orange">{{icon:car}}</div>
+        <h3>Televizoriuje ir automobilyje</h3>
+        <p>Leiskite televizoriuje per namų „Wi-Fi“ (<a href="{{root}}guides/tv/">kaip</a>). „Android Auto“ su jūsų muzika ir paieška balsu.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:globe}}</div>
+        <h3>Ne namuose</h3>
+        <p>„Windows“ diegimo programa atveria jūsų serverį internetui per „Tailscale“, be maršrutizatoriaus nustatymų. Mieliau naudojate savo VPN? Tai irgi veikia.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:download}}</div>
+        <h3>Atsisiuntimai be interneto</h3>
+        <p>Filmas, visas sezonas ar albumas skrydžiui. Vieta, kurioje sustojote, pasiekia serverį, kai vėl būsite prisijungę.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange">{{icon:shield}}</div>
+        <h3>Be paslėptų sąlygų</h3>
+        <p>Jokios paskyros, jokių reklamų, jokios statistikos. Programėlė kalbasi su jūsų serveriais. Dvi mažos išimtys, abi lengva išjungti: dainų žodžiai iš LRCLIB ir kasdienis ownmedia.app patikrinimas, ar yra nauja versija.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="try" class="try">
+  <div class="wrap try-grid">
+    <div class="try-text">
+      <span class="eyebrow"><span class="dot"></span>Tiesioginė demonstracija</span>
+      <h2>Išbandykite čia pat</h2>
+      <p class="lead">Tai OwnMedia demonstraciniame serveryje su laisvais filmais. Palieskite ekraną: jis veikia kaip programėlė jūsų telefone.</p>
+      <ul class="try-list">
+        <li><button class="glass" type="button" data-demo-go="movies">{{icon:film}}<span>Atidarykite filmus<small>Plakatai iš Jellyfin bibliotekos</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="player">{{icon:play}}<span>Praleiskite įžangą<small>Sintel prasideda su mygtuku „Praleisti įžangą“ ekrane</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="seek">{{icon:sliders}}<span>Pamatykite, kur atsidursite<small>Vilkite juostą: vaizdas parodo akimirką</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="music">{{icon:music}}<span>Paleiskite albumą<small>Muzikos grotuvas, kaip telefone</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="photos">{{icon:photo}}<span>Peržiūrėkite nuotraukas<small>Jūsų serverio nuotraukos tinklelyje</small></span></button></li>
+      </ul>
+      <p class="muted try-note">Čia niekas negroja: tai programėlės ekranai su laisvais Blender Foundation filmais. <a href="{{root}}legal/#credits">Autoriai</a>.</p>
+    </div>
+    {{DEMO}}
+  </div>
+</section>
+
+<section id="whats-new">
+  <div class="wrap whatsnew">
+    <div class="card glass whatsnew-text">
+      <span class="eyebrow"><span class="dot"></span>Versijos nuo 0.3.16 iki 0.3.21</span>
+      <h2>Kas naujo</h2>
+      <ul class="whatsnew-list">
+        <li>Mygtukai „Praleisti įžangą“ ir „Praleisti titrus“ vaizdo grotuve bei vietos, į kurią persukate, vaizdas virš juostos ir braukiant į šoną. Abu dalykus kuria Jellyfin: vaizdus, kai bibliotekai įjungtas „trickplay“, įžangą ir titrus – su įskiepiu, pavyzdžiui, Intro Skipper.</li>
+        <li>Tvarkykite bibliotekas serverio pradžios puslapyje: vilkite jas savo tvarka ir paslėpkite tas, kurių nenaudojate (⋮ → Tvarkyti bibliotekas).</li>
+        <li>Seni MP3 žymenys sugadinti pavadinimai („Êèíî“ vietoj „Кино“) rodomi teisingai, o rinkinys be albumo atlikėjo lieka vienu albumu.</li>
+        <li>Albumų viršeliai vėl matomi (0.3.19 juos prarado) ir išlieka telefone nuo vieno paleidimo iki kito.</li>
+        <li>Žiūrėti ir klausytis visada nemokama. OwnMedia Pro prideda bendrinimą su draugais, nuotraukų atsargines kopijas, „Android Auto“ ir leidimą per TV: mėnesį nemokamai nuo dienos, kai jį galima įsigyti programėlėje, vėliau vienas pirkinys „Google Play“, ne prenumerata. Jūsų pakviesti draugai gauna Pro, kai jį turite jūs.</li>
+        <li>Didelės muzikos bibliotekos atsidaro greitai: sąrašas saugomas telefone ir parodomas iš karto, net ir po programėlės uždarymo.</li>
+        <li>Lėktuvo režimu Atsisiuntimai atsidaro iš karto, o viršeliai saugomi telefone.</li>
+        <li>Pranešti apie problemą nustatymuose: el. laiškas mums su programėlės versija, kurį matote prieš išsiųsdami.</li>
+        <li>Kvietimai vienu palietimu: draugas įsigyja programėlę iš ownmedia.app, ir ji pati atidaro jūsų kvietimą.</li>
+        <li>Bendrinti su draugais: naujas kvietimas iš karto parodo savo nuorodą, paruoštą siųsti.</li>
+        <li>„Google Play“ versija įsidiegia ant šios svetainės versijos; jūsų serveriai ir nustatymai išlieka.</li>
+        <li>Anksčiau, 0.3.14 ir 0.3.15 versijose: muzikos pradžios skirtukas, greitas miksas, sinchronizuoti dainų žodžiai, albumai be pauzių, iš anksto išsaugotos dainos vietoms be ryšio ir duomenų taupymas mobiliuoju internetu.</li>
+      </ul>
+      <div class="btn-row">{{APP_BUTTON}}</div>
+    </div>
+    <div class="whatsnew-shots">{{shot:music-home|The music Home tab with recently added, recently played and favorites|Music home|Recently added, played, favorites}}{{shot:lyrics|The music player with synced lyrics and FLAC 24-bit 96 kHz under the seek bar|Lyrics|Line by line, with the real format}}</div>
+  </div>
+</section>
+
+<section id="share" class="share">
+  <div class="wrap share-grid">
+    <div class="share-text">
+      <h2>Bendrinkite serverį su šeima ir draugais</h2>
+      <p class="lead">Tėvai kitame mieste, draugas kitame miesto gale: nusiųskite jiems nuorodą, ir jūsų filmai bei muzika bus jų telefone. Nereikia kurti paskyrų, nereikia aiškinti slaptažodžių.</p>
+      <ol class="share-steps">
+        <li><b>Pasirinkite, ką bendrinti.</b> Pasirinkite bibliotekas. Jūsų nuotraukos lieka privačios, nebent jas pridėsite.</li>
+        <li><b>Nusiųskite nuorodą</b> bet kuria žinučių programėle. Ji veikia vieną kartą, vienam žmogui, 7 dienas.</li>
+        <li><b>Jie paliečia „Pridėti į OwnMedia“.</b> Jokio vardo, jokio slaptažodžio. Jie gali žiūrėti ir klausytis, bet negali nieko ištrinti ar perduoti prieigos kitiems.</li>
+      </ol>
+      <div class="share-control">
+        <h3>Kontrolė lieka jums</h3>
+        <p>„Kas turi prieigą“ rodo kiekvieno žmogaus telefoną, kada jis paskutinį kartą žiūrėjo ir kas dabar groja. „Nutraukti prieigą“ ją uždaro iš karto, o jo programėlė apie tai praneša.</p>
+      </div>
+      <p class="muted share-note">Draugai pasiekia jūsų serverį per internetą: „Windows“ diegimo programa tai nustato už jus. <a href="{{root}}guides/remote-access/#friends">Kaip veikia bendrinimas</a>.</p>
+    </div>
+    <div class="share-shots">
+      <figure class="shot share-shot-owner"><div class="phone"><img src="{{root}}img/screens/share.webp" width="600" height="1300" alt="Bendrinti su draugais: bendrinamos bibliotekos ir sąrašas tų, kurie turi prieigą" loading="lazy"></div>
+        <figcaption>Jūs<span>Pasirinkite bibliotekas, matykite, kas turi prieigą</span></figcaption></figure>
+      <figure class="shot share-shot-friend"><div class="phone"><img src="{{root}}img/screens/invite.webp" width="600" height="1300" alt="Kvietimas draugo telefone su mygtuku Pridėti į OwnMedia" loading="lazy"></div>
+        <figcaption>Jūsų draugas<span>Vienas palietimas – ir jūsų serveris pridėtas</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Pradėkite trimis žingsniais</h2>
+      <p>Kelios minutės „Windows“, apie pusvalandį NAS įrenginyje. Vieną kartą.</p>
+    </div>
+    <div class="grid grid-3 steps">
+      <div class="step glass">
+        <div class="step-num">1</div>
+        <h3>Nustatykite serverį</h3>
+        <p class="muted">„Windows“ kompiuteryje viską atlieka viena diegimo programa: Jellyfin, jūsų aplankai, prieiga iš interneto. NAS arba „Docker“ – trumpas vadovas.</p>
+        <div class="links"><a href="{{root}}guides/windows/">Windows</a><a href="{{root}}guides/synology/">Synology</a><a href="{{root}}guides/docker/">Docker</a></div>
+      </div>
+      <div class="step glass">
+        <div class="step-num">2</div>
+        <h3>Pridėkite jį programėlėje</h3>
+        <p class="muted">Namuose OwnMedia pati randa serverį jūsų „Wi-Fi“ tinkle. Prisijunkite vardu ir slaptažodžiu, kuriuos pasirinkote nustatydami.</p>
+        <div class="links"><a href="{{root}}download/#android">Gauti programėlę</a></div>
+      </div>
+      <div class="step glass">
+        <div class="step-num">3</div>
+        <h3>Pakvieskite savus</h3>
+        <p class="muted">Pasirinkite, ką bendrinti, ir nusiųskite nuorodą. Draugai žiūri iš bet kur; jie negali nieko ištrinti ar perduoti prieigos kitiems.</p>
+        <div class="links"><a href="{{root}}guides/remote-access/">Kaip veikia bendrinimas</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="different">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Kuo skiriasi</h2>
+      <p>Yra gerų nemokamų Jellyfin programėlių. Štai ką OwnMedia daro savaip ir kur ji dar nenuėjo.</p>
+    </div>
+    <div class="diff">
+      <div class="card glass">
+        <ul>
+          <li>{{icon:check}}<div><b>Vaizdo įrašai ir muzika kartu</b><span>Filmai ir serialai iš Jellyfin, muzika iš Jellyfin ir Navidrome ar bet kurio Subsonic serverio, vienoje programėlėje su vienu grotuvu.</span></div></li>
+          <li>{{icon:check}}<div><b>Sunkų darbą atlieka telefonas</b><span>mpv grotuvas leidžia originalų failą. Serveriui be galingos vaizdo plokštės nereikia konvertuoti HEVC ar DTS realiuoju laiku.</span></div></li>
+          <li>{{icon:check}}<div><b>Su serverio dalimi</b><span>„Windows“ diegimo programa, kuri nustato Jellyfin ir prieigą iš interneto, įskiepis NAS ir „Docker“, nuotraukų atsarginės kopijos ir kvietimai draugams, sukurti veikti kartu.</span></div></li>
+          <li>{{icon:check}}<div><b>Sukurta tiems, kurie nėra administratoriai</b><span>Nereikia atverti prievadų, nereikia reverse proxy, draugams nereikia kurti paskyrų.</span></div></li>
+        </ul>
+      </div>
+      <div class="card glass">
+        <h3>Dar ne</h3>
+        <p>Nėra programėlės pačiam televizoriui: „Leisti per TV“ vietoj to siunčia vaizdo įrašą iš telefono į išmanųjį televizorių (<a href="{{root}}guides/tv/">kaip</a>).</p>
+        <p>Plex ir Emby serveriai nepalaikomi; OwnMedia veikia su Jellyfin ir Navidrome/Subsonic.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>Žiūrėti nemokama. Pro – papildomoms funkcijoms.</h2>
+      <p>Žiūrėti ir klausytis visada nemokama. OwnMedia Pro vienu pirkiniu prideda tai, kas išeina už jūsų telefono ribų.</p>
+    </div>
+    <div class="card glass compare-card">
+      <table class="compare">
+        <caption class="visually-hidden">Ką OwnMedia daro nemokamai ir ką prideda OwnMedia Pro</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Funkcija</span></th>
+            <th class="plan" scope="col"><span class="plan-name">Nemokama</span><span class="plan-price">€0</span><span class="plan-note">visam laikui</span></th>
+            <th class="plan plan-pro" scope="col"><span class="plan-badge">30 dienų nemokamai</span><span class="plan-name">Pro</span><span class="plan-price">{{PRO_PRICE}}</span><span class="plan-note">vieną kartą, ne prenumerata</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Filmai ir serialai<small>Iš Jellyfin, beveik bet kuris failas toks, koks yra</small></th><td>{{icon:check}}<span class="visually-hidden">Įtraukta</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Įtraukta</span></td></tr>
+          <tr><th scope="row">Muzika<small>Jellyfin, Navidrome, Subsonic; dainų žodžiai, greitas miksas</small></th><td>{{icon:check}}<span class="visually-hidden">Įtraukta</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Įtraukta</span></td></tr>
+          <tr><th scope="row">Nuotraukos iš jūsų serverio</th><td>{{icon:check}}<span class="visually-hidden">Įtraukta</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Įtraukta</span></td></tr>
+          <tr><th scope="row">Atsisiuntimai be interneto</th><td>{{icon:check}}<span class="visually-hidden">Įtraukta</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Įtraukta</span></td></tr>
+          <tr><th scope="row">Įžangos praleidimas, vaizdas persukant</th><td>{{icon:check}}<span class="visually-hidden">Įtraukta</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Įtraukta</span></td></tr>
+          <tr><th scope="row">Namie ir ne namuose</th><td>{{icon:check}}<span class="visually-hidden">Įtraukta</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Įtraukta</span></td></tr>
+          <tr><th scope="row">Bendrinti su draugais<small>Kvietimo nuorodos, matykite, kas turi prieigą</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Neįtraukta</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Įtraukta</span></td></tr>
+          <tr><th scope="row">Nuotraukų atsarginės kopijos<small>Naujos nuotraukos pačios keliauja į jūsų serverį</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Neįtraukta</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Įtraukta</span></td></tr>
+          <tr><th scope="row">Android Auto<small>Jūsų muzika automobilio ekrane</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Neįtraukta</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Įtraukta</span></td></tr>
+          <tr><th scope="row">Leisti per TV<small>Nusiųskite filmą į išmanųjį televizorių jūsų „Wi-Fi“ tinkle</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Neįtraukta</span></td><td class="plan-pro">{{icon:check}}<span class="visually-hidden">Įtraukta</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="compare-foot">
+      <div class="btn-row">{{APP_BUTTON}}</div>
+      <p class="muted">Pro nemokamas 30 dienų nuo dienos, kai jį galima įsigyti programėlėje, vėliau vienas pirkinys „Google Play“, kuri rodo kainą jūsų valiuta. Jūsų pakviesti draugai gauna Pro, kai jį turite jūs.</p>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="section-head center center">
+      <h2>Žvilgsnis vidun</h2>
+      <p>„Skysto stiklo“ išvaizda: matinio stiklo kortelės virš jūsų spalvų, šviesios arba tamsios.</p>
+    </div>
+    <div class="gallery">
+      <div class="gallery-track" tabindex="0" aria-label="Ekrano kopijos, slinkite į šoną">
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/home.webp" width="600" height="1300" alt="Serverio bibliotekos kaip stiklo plytelės" loading="lazy"></div>
+          <figcaption>Jūsų serveris<span>Bibliotekos kaip didelės stiklo plytelės, apačioje mini grotuvas</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/library.webp" width="600" height="1300" alt="Filmų biblioteka kaip plakatų tinklelis" loading="lazy"></div>
+          <figcaption>Bibliotekos<span>Plakatai, rikiavimas ir „Žiūrėti toliau“</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/movie.webp" width="600" height="1300" alt="Filmo Sintel puslapis su mygtukais Leisti ir Leisti per TV" loading="lazy"></div>
+          <figcaption>Filmo puslapis<span>Leiskite, tęskite arba nusiųskite į televizorių</span></figcaption></figure>
+        <figure class="shot shot-wide"><div class="phone landscape"><img src="{{root}}img/screens/player.webp" width="1300" height="566" alt="Vaizdo grotuvas virš Sintel saulėlydžio scenos su valdikliais ir subtitrais" loading="lazy"></div>
+          <figcaption>Vaizdo grotuvas<span>Gestai, garso ir subtitrų takeliai, greitis, vaizdas vaizde</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/music.webp" width="600" height="1300" alt="Muzikos grotuvas su dideliu albumo viršeliu" loading="lazy"></div>
+          <figcaption>Muzikos grotuvas<span>Braukite viršelį, eilė, glodintuvas, miego laikmatis</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="{{root}}img/screens/photos.webp" width="600" height="1300" alt="Nuotraukos iš serverio tinklelyje" loading="lazy"></div>
+          <figcaption>Nuotraukos<span>Jūsų serverio nuotraukos tinklelyje, per visą ekraną, su priartinimu</span></figcaption></figure>
+      </div>
+      <div class="gallery-nav" hidden>
+        <button class="glass" type="button" data-dir="prev" aria-label="Rodyti ankstesnes ekrano kopijas" data-tip="Rodyti ankstesnes ekrano kopijas">{{icon:left}}</button>
+        <button class="glass" type="button" data-dir="next" aria-label="Rodyti kitas ekrano kopijas" data-tip="Rodyti kitas ekrano kopijas">{{icon:right}}</button>
+      </div>
+      <p class="credits">Ekrano kopijos iš demonstracinio serverio su laisvu turiniu: <i>Sintel</i>, <i>Big Buck Bunny</i>,
+        <i>Elephants Dream</i>, <i>Tears of Steel</i> ir <i>Caminandes</i> © Blender Foundation (CC BY), muzika iš
+        <i>Tears of Steel</i> © Joram Letwory (CC BY-ND 3.0), nuotraukos NASA. <a href="{{root}}legal/#credits">Išsamiau</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>Klausimai</h2>
+    </div>
+    <div class="faq">
+      <details class="glass">
+        <summary>Ar man reikia savo serverio?</summary>
+        <div class="answer">
+          <p>Taip. OwnMedia leidžia tai, kas yra jūsų Jellyfin arba Navidrome serveryje; ji pati neparduoda ir netransliuoja turinio. Serverio dar nėra? Tinka bet kuris įjungtas paliekamas „Windows“ kompiuteris:
+            <a href="{{root}}guides/windows/">OwnMedia diegimo programa</a> jį nustato keliais paspaudimais. Tinka ir NAS.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Kas yra Jellyfin?</summary>
+        <div class="answer">
+          <p>Nemokamas atvirojo kodo medijos serveris. Jis sutvarko filmus, serialus, muziką ir nuotraukas jūsų aplankuose, parsiunčia plakatus ir aprašymus ir pateikia juos programėlėms, tokioms kaip OwnMedia. Navidrome – ta pati idėja, tik muzikai. OwnMedia nėra sukurta nė vieno iš šių projektų.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Ar man reikia Tailscale?</summary>
+        <div class="answer">
+          <p>Namuose ne: ten telefonas kalbasi su serveriu per jūsų „Wi-Fi“. Kad galėtumėte žiūrėti ne namuose, „Windows“ diegimo programa gali nustatyti „Tailscale“ už jus (nemokama paslauga; vieną kartą prisijungiate naršyklėje). Jei jau pasiekiate serverį kitaip, per VPN ar savo domeną, OwnMedia naudoja tai.
+            <a href="{{root}}guides/remote-access/">Daugiau apie prieigą ne namuose</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Kas nutinka mano duomenims?</summary>
+        <div class="answer">
+          <p>Jie lieka tarp jūsų telefono ir serverio. OwnMedia paskyros nėra, o programėlė mums apie jus nieko nesiunčia: jokios statistikos, jokių strigčių ataskaitų, jokių reklamų. Šios svetainės programėlė kartą per dieną klausia ownmedia.app, ar yra nauja versija; tai galima išjungti. Išsamiau:
+            <a href="{{root}}privacy/">privatumo politika</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Kaip gauti naujas versijas?</summary>
+        <div class="answer">
+          <p>Programėlė praneša, kai išleidžiama nauja versija (Nustatymai → Atnaujinimai). Palieskite, kad ją atsisiųstumėte ir įdiegtumėte ant senosios: jūsų serveriai, atsisiuntimai ir nustatymai išlieka. Naujausia versija visada yra
+            <a href="{{root}}download/#android">ownmedia.app/download</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Ar galiu žiūrėti per televizorių?</summary>
+        <div class="answer">
+          <p>Taip. „Leisti per TV“ nusiunčia filmą ar seriją į daugumą išmaniųjų televizorių jūsų „Wi-Fi“ tinkle (jie priima vaizdo įrašus iš telefonų per UPnP/DLNA), o telefonas tampa pulteliu. Atskiros programėlės „Android TV“ ar LG ir „Samsung“ televizoriams nėra. <a href="{{root}}guides/tv/">Kaip tai veikia</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Kas dar gali matyti mano serverį?</summary>
+        <div class="answer">
+          <p>Tik tie, kuriuos pakviečiate. „Bendrinti su draugais“ programėlėje sukuria kvietimo nuorodą į jūsų pasirinktas bibliotekas; ji veikia vieną kartą, 7 dienas. Draugas prideda jūsų serverį vienu palietimu, be slaptažodžio, ir gali tik žiūrėti ir klausytis. Skiltyje „Kas turi prieigą“ matote kiekvieno draugo telefoną, kada jis paskutinį kartą žiūrėjo ir ką žiūri dabar, o „Nutraukti prieigą“ ją uždaro iš karto.
+            <a href="{{root}}guides/remote-access/#friends">Kaip veikia kvietimai</a>.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+

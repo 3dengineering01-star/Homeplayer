@@ -1,0 +1,64 @@
+title: Stáhnout
+description: Stáhněte si OwnMedia pro Android, instalátor serveru OwnMedia pro Windows a katalog pluginů pro NAS a Docker.
+path: download/
+---
+<div class="page-hero">
+  <div class="wrap">
+    <h1>Stáhnout</h1>
+    <p class="lead">Aplikace pro váš telefon a serverová část pro váš počítač nebo NAS.</p>
+  </div>
+</div>
+
+<section class="dl">
+  <div class="wrap">
+    <div class="grid grid-3">
+      <article class="dl-card glass" id="android">
+        <div class="icon i-orange">{{icon:phone}}</div>
+        <h2 class="h3">Aplikace pro Android</h2>
+        <p class="muted">{{ANDROID_STATE}}</p>
+        <ul>
+          <li>Android 7 a novější</li>
+          <li>Jellyfin a Navidrome / Subsonic</li>
+          <li>{{PLAY_LINE}}</li>
+        </ul>
+        {{APK_META}}
+        <p class="dl-note">Android Auto zobrazí aplikaci nainstalovanou ze souboru až poté, co zapnete
+          <i>Neznámé zdroje</i> v nastavení pro vývojáře Android Auto.</p>
+        <div class="btn-row">{{APP_BUTTON}}<a class="btn btn-glass" href="{{root}}#whats-new">Co je nového</a></div>
+      </article>
+
+      <article class="dl-card glass" id="windows">
+        <div class="icon i-cyan">{{icon:windows}}</div>
+        <h2 class="h3">Server pro Windows</h2>
+        <p class="muted"><b>OwnMediaSetup.exe</b> nainstaluje Jellyfin, přidá vaše složky, doplní plugin OwnMedia a pokud chcete, zpřístupní server z internetu. Na konci ukáže QR kód pro váš telefon.</p>
+        <ul>
+          <li>Windows 10 nebo 11, 64bit</li>
+          <li>Práva správce, internet během instalace</li>
+          <li>Už máte Jellyfin? Přidá se jen plugin</li>
+        </ul>
+        {{INSTALLER_META}}
+        <div class="btn-row">{{INSTALLER_BUTTON}}<a class="btn btn-glass" href="{{root}}guides/windows/">Přečíst návod</a></div>
+      </article>
+
+      <article class="dl-card glass" id="nas">
+        <div class="icon i-violet">{{icon:nas}}</div>
+        <h2 class="h3">NAS a Docker</h2>
+        <p class="muted">Spusťte Jellyfin 12.1 nebo novější v kontejneru a pak v Jellyfin přidejte katalog pluginů OwnMedia: Dashboard → Plugins → Manage Repositories → +.</p>
+        <div class="copy">
+          <code id="catalog">{{CATALOG_URL}}</code>
+          <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Kopírovat</button>
+        </div>
+        <div class="btn-row"><a class="btn btn-glass" href="{{root}}guides/synology/">Přečíst návod pro Synology</a><a class="btn btn-glass" href="{{root}}guides/docker/">Přečíst návod pro Docker</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <div class="card glass">
+      <h2 class="h3">Co plugin dělá</h2>
+      <p>„Homeplay Backup“ je serverová část OwnMedia: přijímá zálohy fotek z telefonů, vytváří odkazy s pozvánkou pro přátele a zobrazuje stránku s QR kódem pro připojení telefonu. Jeho kód je otevřený, pod licencí GPL (<a href="{{SOURCE_URL}}" rel="noopener">zdrojový kód</a>). Nové verze se v Jellyfin objeví samy, v části Plugins.</p>
+    </div>
+  </div>
+</section>

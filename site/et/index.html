@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
+<title>OwnMedia — Jellyfini ja Navidrome&#x27;i mängija Androidile</title>
+<meta name="description" content="Androidi rakendus Jellyfinile ja Navidrome&#x27;ile. Esitab peaaegu iga faili sellisena, nagu see on, töötab kodust eemal ilma ruuteri seadeteta ja varundab sinu fotod sinu serverisse. Kontot pole, reklaame pole, jälgimist pole.">
+<link rel="canonical" href="https://ownmedia.app/et/">
+<link rel="alternate" hreflang="en" href="https://ownmedia.app/">
+<link rel="alternate" hreflang="de" href="https://ownmedia.app/de/">
+<link rel="alternate" hreflang="fr" href="https://ownmedia.app/fr/">
+<link rel="alternate" hreflang="es" href="https://ownmedia.app/es/">
+<link rel="alternate" hreflang="it" href="https://ownmedia.app/it/">
+<link rel="alternate" hreflang="pt" href="https://ownmedia.app/pt/">
+<link rel="alternate" hreflang="nl" href="https://ownmedia.app/nl/">
+<link rel="alternate" hreflang="da" href="https://ownmedia.app/da/">
+<link rel="alternate" hreflang="sv" href="https://ownmedia.app/sv/">
+<link rel="alternate" hreflang="nb" href="https://ownmedia.app/nb/">
+<link rel="alternate" hreflang="fi" href="https://ownmedia.app/fi/">
+<link rel="alternate" hreflang="et" href="https://ownmedia.app/et/">
+<link rel="alternate" hreflang="lv" href="https://ownmedia.app/lv/">
+<link rel="alternate" hreflang="lt" href="https://ownmedia.app/lt/">
+<link rel="alternate" hreflang="pl" href="https://ownmedia.app/pl/">
+<link rel="alternate" hreflang="cs" href="https://ownmedia.app/cs/">
+<link rel="alternate" hreflang="el" href="https://ownmedia.app/el/">
+<link rel="alternate" hreflang="ru" href="https://ownmedia.app/ru/">
+<link rel="alternate" hreflang="be" href="https://ownmedia.app/be/">
+<link rel="alternate" hreflang="x-default" href="https://ownmedia.app/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OwnMedia", "description": "Androidi rakendus Jellyfinile ja Navidrome'ile. Esitab peaaegu iga faili sellisena, nagu see on, töötab kodust eemal ilma ruuteri seadeteta ja varundab sinu fotod sinu serverisse. Kontot pole, reklaame pole, jälgimist pole.", "url": "https://ownmedia.app/et/", "inLanguage": "et", "operatingSystem": "Android", "applicationCategory": "MultimediaApplication", "image": "https://ownmedia.app/img/apple-touch-icon.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "MROYA SIA", "url": "https://ownmedia.app"}, "installUrl": "https://play.google.com/store/apps/details?id=dev.homeplay.homeplay", "downloadUrl": "https://play.google.com/store/apps/details?id=dev.homeplay.homeplay", "softwareVersion": "0.3.21"}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OwnMedia">
+<meta property="og:locale" content="et_EE">
+<meta property="og:title" content="OwnMedia — Jellyfini ja Navidrome&#x27;i mängija Androidile">
+<meta property="og:description" content="Androidi rakendus Jellyfinile ja Navidrome&#x27;ile. Esitab peaaegu iga faili sellisena, nagu see on, töötab kodust eemal ilma ruuteri seadeteta ja varundab sinu fotod sinu serverisse. Kontot pole, reklaame pole, jälgimist pole.">
+<meta property="og:url" content="https://ownmedia.app/et/">
+<meta property="og:image" content="https://ownmedia.app/img/og-image.jpg?v=bcb906ff">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OwnMedia: filmid, muusika ja fotod sinu enda serverist">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080a0f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../img/favicon-32.png?v=670ec50d" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=71be1fb5">
+<link rel="preload" href="../fonts/bricolage-grotesque-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css?v=3645ff86">
+<script src="../js/site.js?v=3645ff86" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Liigu sisu juurde</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../et/" aria-label="OwnMedia avaleht">
+      <img src="../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="">OwnMedia
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../et/download/">Laadi alla</a>
+      <a href="../et/guides/">Juhendid</a>
+      <a href="../privacy/">Privaatsus</a>
+      <a href="../et/support/">Tugi</a>
+      <details class="lang">
+        <summary aria-label="Keel: Eesti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>ET</span></summary>
+        <div class="lang-panel"><a href="../" hreflang="en" lang="en">English</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../it/" hreflang="it" lang="it">Italiano</a><a href="../pt/" hreflang="pt" lang="pt">Português</a><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a><a href="../da/" hreflang="da" lang="da">Dansk</a><a href="../sv/" hreflang="sv" lang="sv">Svenska</a><a href="../nb/" hreflang="nb" lang="nb">Norsk</a><a href="../fi/" hreflang="fi" lang="fi">Suomi</a><a href="../et/" hreflang="et" lang="et" aria-current="true">Eesti</a><a href="../lv/" hreflang="lv" lang="lv">Latviešu</a><a href="../lt/" hreflang="lt" lang="lt">Lietuvių</a><a href="../pl/" hreflang="pl" lang="pl">Polski</a><a href="../cs/" hreflang="cs" lang="cs">Čeština</a><a href="../el/" hreflang="el" lang="el">Ελληνικά</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a><a href="../be/" hreflang="be" lang="be">Беларуская</a></div>
+      </details>
+      <a class="btn btn-small" href="../et/download/#android">Hangi rakendus</a>
+    </nav>
+    <details class="menu">
+      <summary class="tip-below" aria-label="Ava menüü" data-tip="Ava menüü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav class="menu-panel" aria-label="Main">
+        <a href="../et/">Avaleht</a>
+        <a href="../et/download/">Laadi alla</a>
+      <a href="../et/guides/">Juhendid</a>
+      <a href="../privacy/">Privaatsus</a>
+      <a href="../et/support/">Tugi</a>
+        <a class="btn" href="../et/download/#android">Hangi rakendus</a>
+        <div class="menu-langs"><a href="../" hreflang="en" lang="en">English</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../it/" hreflang="it" lang="it">Italiano</a><a href="../pt/" hreflang="pt" lang="pt">Português</a><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a><a href="../da/" hreflang="da" lang="da">Dansk</a><a href="../sv/" hreflang="sv" lang="sv">Svenska</a><a href="../nb/" hreflang="nb" lang="nb">Norsk</a><a href="../fi/" hreflang="fi" lang="fi">Suomi</a><a href="../et/" hreflang="et" lang="et" aria-current="true">Eesti</a><a href="../lv/" hreflang="lv" lang="lv">Latviešu</a><a href="../lt/" hreflang="lt" lang="lt">Lietuvių</a><a href="../pl/" hreflang="pl" lang="pl">Polski</a><a href="../cs/" hreflang="cs" lang="cs">Čeština</a><a href="../el/" hreflang="el" lang="el">Ελληνικά</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a><a href="../be/" hreflang="be" lang="be">Беларуская</a></div>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="eyebrow"><span class="dot"></span>Versioon 0.3.21 Androidile</span>
+      <h1>Sinu filmid ja muusika.<br>Sinu server. Üks&nbsp;rakendus.</h1>
+      <p class="lead">OwnMedia esitab filme, sarju, muusikat ja fotosid sinu enda Jellyfini või Navidrome'i serverist. Peaaegu iga fail mängib nii, nagu see on, kodus ja mujal, ning midagi ei saadeta kuhugi mujale.</p>
+      <div class="btn-row">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=dev.homeplay.homeplay" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg> Hangi see Google Playst</a>
+        <a class="btn btn-glass" href="../et/guides/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 11h8"/><circle cx="12" cy="16.5" r="1.5"/></svg> Seadista oma server</a>
+      </div>
+      <p class="hero-note">Versioon 0.3.21. Telefonis pole Google Playd? <a href="../download/OwnMedia.apk" download type="application/vnd.android.package-archive">Laadi rakenduse fail alla</a>.</p>
+      <ul class="hero-points">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Kontot pole</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Reklaame pole</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Jälgimist pole</li>
+      </ul>
+    </div>
+    <div class="hero-visual">
+      <div class="float-chip glass chip-a"><span class="ic i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg></span><span>Esitab iga faili<small>MKV, HEVC, DTS, ASS</small></span></div>
+      <div class="phone">
+        <img src="../img/screens/home.webp?v=8f043a1c" width="600" height="1300" alt="OwnMedia: koduserveri kogud klaasplaatidena koos minimängijaga" fetchpriority="high">
+      </div>
+      <div class="float-chip glass chip-b"><span class="ic i-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span>Laulusõnad, kiirmiks<small>pausideta, FLAC 24-bit</small></span></div>
+      <div class="float-chip glass chip-c"><span class="ic i-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg></span><span>Jaga perega<small>üks link, parooli pole</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Kõik sinu serverist, taskus</h2>
+      <p>Filmid ja sarjad Jellyfinist, muusika Jellyfinist või Navidrome'ist, fotod mõlemas suunas. Üks rakendus kahe-kolme asemel.</p>
+    </div>
+    <div class="grid grid-features">
+      <article class="card glass">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div>
+        <h3>Muusika nii, nagu peab</h3>
+        <p>Muusikale oma avaleht: hiljuti lisatud, hiljuti mängitud, enim mängitud ja lemmikud. Kiirmiks mängib lugusid, mis sarnanevad sinu lemmikuga. Sõnad liiguvad looga kaasa, rida rea haaval. Albumid mängivad pausideta ja näed päris vormingut: FLAC · 24-bit · 96 kHz. Järjekord on alles ka pärast taaskäivitust.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></div>
+        <h3>Esitab iga faili</h3>
+        <p>Ehitatud mpv peale: MKV, HEVC, AV1, DTS, Dolby, FLAC ja kujundatud ASS-subtiitrid sellisena, nagu need on, ootamata, et server need ümber teisendaks.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20v-3M9 20v-7M14 20V9M19 20V4"/></svg></div>
+        <h3>Mängib ka nõrga leviga</h3>
+        <p>Kuulamise ajal salvestatakse järgmised lood telefoni, nii et muusika jätkub tunnelites, liftides ja rongis. Mobiilses andmesides vali 320, 192 või 128 kbit/s ja säästa andmemahtu.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg></div>
+        <h3><a class="card-anchor" href="#share">Jaga sõpradega</a></h3>
+        <p>Saada link. Su sõber hangib rakenduse ja liitub sinu serveriga ühe puudutusega — parooli ega seadistamist pole vaja. Näed, kes mida vaatab, ja lõpetad ligipääsu ühe nupuga.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></div>
+        <h3>Sinu fotod sinu serveris</h3>
+        <p>Uued fotod ja videod jõuavad sinu enda serverisse mõni sekund pärast pildistamist. Pilve pole, kuutasu pole.</p>
+      </article>
+      <article class="card glass" id="car">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3zM5 11h14"/><circle cx="7.5" cy="16" r="1"/><circle cx="16.5" cy="16" r="1"/></svg></div>
+        <h3>Teleris ja autos</h3>
+        <p>Esita teleris kodu Wi-Fi kaudu (<a href="../guides/tv/">kuidas</a>). Android Auto sinu muusika ja häälotsinguga.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+        <h3>Kodust eemal</h3>
+        <p>Windowsi paigaldusprogramm avab sinu serveri internetile Tailscale'i kaudu, ilma ruuteri seadeteta. Eelistad oma VPN-i? See töötab ka.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></div>
+        <h3>Allalaadimised võrguühenduseta kasutamiseks</h3>
+        <p>Film, terve hooaeg või album lennukisse. Koht, kus pooleli jäid, jõuab serverisse, kui oled jälle võrgus.</p>
+      </article>
+      <article class="card glass">
+        <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Ilma konksudeta</h3>
+        <p>Kontot pole, reklaame pole, statistikat pole. Rakendus suhtleb sinu serveritega. Kaks väikest erandit, mõlemad kergesti välja lülitatavad: laulusõnad LRCLIB-ist ja igapäevane pilk ownmedia.app lehele uue versiooni järele.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="try" class="try">
+  <div class="wrap try-grid">
+    <div class="try-text">
+      <span class="eyebrow"><span class="dot"></span>Otsedemo</span>
+      <h2>Proovi kohe siin</h2>
+      <p class="lead">See on OwnMedia demoserveris vabade filmidega. Puuduta ekraani: see töötab nagu rakendus sinu telefonis.</p>
+      <ul class="try-list">
+        <li><button class="glass" type="button" data-demo-go="movies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg><span>Ava filmid<small>Postrid Jellyfini kogust</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg><span>Jäta sissejuhatus vahele<small>Sintel algab ekraanil nupuga „Jäta sissejuhatus vahele“</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="seek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Vaata, kuhu jõuad<small>Lohista riba: pilt näitab hetke</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Mängi albumit<small>Muusikamängija, nagu telefonis</small></span></button></li>
+        <li><button class="glass" type="button" data-demo-go="photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span>Vaata fotosid<small>Sinu serveri fotod ruudustikus</small></span></button></li>
+      </ul>
+      <p class="muted try-note">Siin ei mängi midagi: need on rakenduse ekraanid Blender Foundationi vabade filmidega. <a href="../legal/#credits">Autorid</a>.</p>
+    </div>
+    <div class="phone demo" data-demo role="region" aria-label="OwnMedia demo">
+  <div class="demo-screen">
+
+    <div class="demo-view" data-view="home">
+      <div class="demo-bar"><h3 class="demo-title" tabindex="-1">Home</h3>
+        <span class="demo-bar-icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span></div>
+      <p class="demo-label">Libraries</p>
+      <div class="demo-tiles">
+        <button class="demo-tile t-movies" type="button" data-go="movies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg><b>Movies</b><span>5 movies</span></button>
+        <button class="demo-tile t-music" type="button" data-go="music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><b>Music</b><span>1 album</span></button>
+        <button class="demo-tile t-photos" type="button" data-go="photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><b>Photos</b><span>20 files</span></button>
+      </div>
+      <button class="demo-mini" type="button" data-go="music">
+        <img src="../img/demo/cover-dome.webp?v=0e39ee22" width="44" height="44" alt="" loading="lazy">
+        <span><b>The dome</b><small>Joram Letwory</small></span>
+        <span class="demo-round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg></span>
+      </button>
+    </div>
+
+    <div class="demo-view" data-view="movies" hidden>
+      <div class="demo-bar"><button class="demo-back" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+        <h3 class="demo-title" tabindex="-1">Movies</h3></div>
+      <div class="demo-posters">
+        <button type="button" data-movie data-title="Big Buck Bunny" data-year="2008" data-length="597"
+          data-poster="../img/demo/poster-bbb.webp"><img src="../img/demo/poster-bbb.webp?v=28cc3a0c" width="176" height="263" alt="" loading="lazy"><b>Big Buck Bunny</b><small>2008</small></button>
+        <button type="button" data-movie data-title="Caminandes: Gran Dillama" data-year="2013" data-length="146"
+          data-poster="../img/demo/poster-caminandes.webp"><img src="../img/demo/poster-caminandes.webp?v=b008c1b4" width="176" height="263" alt="" loading="lazy"><b>Caminandes: Gran Dillama</b><small>2013</small></button>
+        <button type="button" data-movie data-title="Elephants Dream" data-year="2006" data-length="654"
+          data-poster="../img/demo/poster-elephants.webp"><img src="../img/demo/poster-elephants.webp?v=17b43272" width="176" height="263" alt="" loading="lazy"><b>Elephants Dream</b><small>2006</small></button>
+        <button type="button" data-movie data-title="Sintel" data-year="2010" data-length="888"
+          data-poster="../img/demo/poster-sintel.webp" data-backdrop="../img/demo/sintel-backdrop.webp"
+          data-frames="../img/demo/frame-1.webp ../img/demo/frame-2.webp ../img/demo/sintel-backdrop.webp"><img src="../img/demo/poster-sintel.webp?v=417333ed" width="176" height="263" alt="" loading="lazy"><b>Sintel</b><small>2010</small></button>
+        <button type="button" data-movie data-title="Tears of Steel" data-year="2012" data-length="734"
+          data-poster="../img/demo/poster-tears.webp"><img src="../img/demo/poster-tears.webp?v=8280b541" width="176" height="263" alt="" loading="lazy"><b>Tears of Steel</b><small>2012</small></button>
+      </div>
+    </div>
+
+    <div class="demo-view demo-movie" data-view="movie" hidden>
+      <div class="demo-backdrop"><img data-slot="backdrop" src="../img/demo/sintel-backdrop.webp?v=b8b66909" width="600" height="288" alt="" loading="lazy"></div>
+      <div class="demo-bar demo-bar-over"><button class="demo-back" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button></div>
+      <div class="demo-movie-head">
+        <img data-slot="poster" src="../img/demo/poster-sintel.webp?v=417333ed" width="176" height="263" alt="" loading="lazy">
+        <div><h3 class="demo-title" tabindex="-1" data-slot="title">Sintel</h3>
+          <p class="demo-meta"><span data-slot="year">2010</span> · <span data-slot="minutes">15</span> min</p></div>
+      </div>
+      <div class="demo-actions">
+        <button class="demo-play" type="button" data-go="player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg> Play</button>
+        <button class="demo-round demo-cast" type="button" aria-label="Play on TV" data-toast="Play on TV sends the movie to a smart TV on your Wi-Fi."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+      </div>
+      <p class="demo-toast" data-slot="toast" role="status"></p>
+    </div>
+
+    <div class="demo-view demo-player" data-view="player" hidden>
+      <div class="demo-bar"><button class="demo-back" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+        <h3 class="demo-title" tabindex="-1" data-slot="title">Sintel</h3></div>
+      <div class="demo-video">
+        <img data-slot="frame" src="../img/demo/frame-1.webp?v=b99f67f8" width="480" height="270" alt="" loading="lazy">
+        <button class="demo-big" type="button" data-toggle aria-label="Play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 5v14M15.5 5v14"/></svg></button>
+        <button class="demo-skip" type="button" data-skip hidden>Skip intro</button>
+      </div>
+      <div class="demo-seek">
+        <div class="demo-preview" data-slot="preview" hidden><img alt="" width="160" height="90"><span></span></div>
+        <input type="range" min="0" max="888" value="0" step="1" aria-label="Position" data-slot="seek">
+        <p class="demo-times"><span data-slot="now">0:00</span><span data-slot="total">14:48</span></p>
+      </div>
+      <p class="demo-hint">Drag the seek bar: a picture shows where you land.</p>
+    </div>
+
+    <div class="demo-view demo-music" data-view="music" hidden>
+      <div class="demo-bar"><button class="demo-back" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+        <h3 class="demo-title" tabindex="-1">Now playing</h3></div>
+      <img class="demo-cover" src="../img/demo/cover-dome.webp?v=0e39ee22" width="360" height="360" alt="" loading="lazy">
+      <p class="demo-song"><b>The dome</b><span>Joram Letwory</span></p>
+      <div class="demo-seek">
+        <input type="range" min="0" max="310" value="134" step="1" aria-label="Position" data-slot="seek">
+        <p class="demo-times"><span data-slot="now">2:14</span><span data-slot="total">5:10</span></p>
+      </div>
+      <button class="demo-big demo-big-music" type="button" data-toggle aria-label="Play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 5v14M15.5 5v14"/></svg></button>
+    </div>
+
+    <div class="demo-view demo-photos" data-view="photos" hidden>
+      <div class="demo-bar"><button class="demo-back" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+        <h3 class="demo-title" tabindex="-1">Earth from orbit</h3></div>
+      <img src="../img/demo/photos.webp?v=48f2c6cc" width="600" height="754" alt="Twenty photos of the Earth from orbit in a grid" loading="lazy">
+    </div>
+
+  </div>
+</div>
+
+  </div>
+</section>
+
+<section id="whats-new">
+  <div class="wrap whatsnew">
+    <div class="card glass whatsnew-text">
+      <span class="eyebrow"><span class="dot"></span>Versioonid 0.3.16 kuni 0.3.21</span>
+      <h2>Mis on uut</h2>
+      <ul class="whatsnew-list">
+        <li>Nupud „Jäta sissejuhatus vahele“ ja „Jäta tiitrid vahele“ videomängijas ning pilt kohast, kuhu kerid, riba kohal ja külgsuunas pühkides. Mõlemad teeb Jellyfin: pildid, kui kogu jaoks on „trickplay“ sees, sissejuhatuse ja tiitrid lisamooduliga nagu Intro Skipper.</li>
+        <li>Korralda serveri avalehel kogud: lohista need oma järjekorda ja peida need, mida sa ei kasuta (⋮ → Korralda kogusid).</li>
+        <li>Vanade MP3-siltide rikutud nimed („Êèíî“ „Кино“ asemel) paistavad õigesti ning albumiesitajata kogumik jääb üheks albumiks.</li>
+        <li>Albumikaaned on jälle näha (0.3.19 kaotas need) ja jäävad telefoni ühest käivitusest teiseni.</li>
+        <li>Vaatamine ja kuulamine on alatiseks tasuta. OwnMedia Pro lisab jagamise sõpradega, fotode varunduse, Android Auto ja teleris esitamise: kuu aega tasuta alates päevast, mil seda saab rakenduses osta, seejärel üks ost Google Plays, mitte tellimus. Sõbrad, keda kutsud, saavad Pro, kui see on sinul olemas.</li>
+        <li>Suured muusikakogud avanevad kiiresti: loend hoitakse telefonis ja see on kohe näha, ka pärast rakenduse sulgemist.</li>
+        <li>Lennukirežiimis avanevad Allalaadimised kohe ja kaaned hoitakse telefonis.</li>
+        <li>Teata probleemist, seadetes: e-kiri meile rakenduse versiooniga, mida näed enne saatmist.</li>
+        <li>Kutsed ühe puudutusega: sõber hangib rakenduse ownmedia.app lehelt ja see avab sinu kutse ise.</li>
+        <li>Jaga sõpradega: uus kutse näitab kohe oma linki, saatmiseks valmis.</li>
+        <li>Google Play versioon paigaldub selle saidi versiooni peale; sinu serverid ja seaded jäävad alles.</li>
+        <li>Varem, versioonides 0.3.14 ja 0.3.15: muusika avaleht, kiirmiks, sünkroonitud laulusõnad, pausideta albumid, levita kohtade jaoks ette salvestatud lood ja andmesäästja mobiilse andmeside jaoks.</li>
+      </ul>
+      <div class="btn-row"><a class="btn" href="https://play.google.com/store/apps/details?id=dev.homeplay.homeplay" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg> Hangi see Google Playst</a></div>
+    </div>
+    <div class="whatsnew-shots"></div>
+  </div>
+</section>
+
+<section id="share" class="share">
+  <div class="wrap share-grid">
+    <div class="share-text">
+      <h2>Jaga oma serverit pere ja sõpradega</h2>
+      <p class="lead">Vanemad teises linnas, sõber teises linna otsas: saada neile link ning sinu filmid ja muusika on nende telefonis. Kontosid pole vaja luua ega paroole selgitada.</p>
+      <ol class="share-steps">
+        <li><b>Vali, mida jagada.</b> Vali kogud. Sinu fotod jäävad privaatseks, kui sa neid ei lisa.</li>
+        <li><b>Saada link</b> mis tahes sõnumirakendusega. See töötab ühe korra, ühele inimesele, 7 päeva.</li>
+        <li><b>Nad puudutavad nuppu „Lisa OwnMediasse“.</b> Nime pole, parooli pole. Nad saavad vaadata ja kuulata, kuid ei saa midagi kustutada ega ligipääsu edasi anda.</li>
+      </ol>
+      <div class="share-control">
+        <h3>Kontroll jääb sinule</h3>
+        <p>„Kellel on ligipääs“ näitab iga inimese telefoni, millal ta viimati vaatas ja mis praegu mängib. „Lõpeta ligipääs“ sulgeb selle kohe ja tema rakendus annab sellest teada.</p>
+      </div>
+      <p class="muted share-note">Sõbrad jõuavad sinu serverini interneti kaudu: Windowsi paigaldusprogramm seadistab selle sinu eest. <a href="../guides/remote-access/#friends">Kuidas jagamine töötab</a>.</p>
+    </div>
+    <div class="share-shots">
+      <figure class="shot share-shot-owner"><div class="phone"><img src="../img/screens/share.webp?v=8e21f995" width="600" height="1300" alt="Jaga sõpradega: jagatavad kogud ja nimekiri neist, kellel on ligipääs" loading="lazy"></div>
+        <figcaption>Sina<span>Vali kogud, vaata, kellel on ligipääs</span></figcaption></figure>
+      <figure class="shot share-shot-friend"><div class="phone"><img src="../img/screens/invite.webp?v=1fffdc40" width="600" height="1300" alt="Kutse sõbra telefonis nupuga Lisa OwnMediasse" loading="lazy"></div>
+        <figcaption>Sinu sõber<span>Üks puudutus sinu serveri lisamiseks</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Alusta kolme sammuga</h2>
+      <p>Paar minutit Windowsis, umbes pool tundi NAS-is. Üks kord.</p>
+    </div>
+    <div class="grid grid-3 steps">
+      <div class="step glass">
+        <div class="step-num">1</div>
+        <h3>Seadista server</h3>
+        <p class="muted">Windowsi arvutis teeb kõik üks paigaldusprogramm: Jellyfin, sinu kaustad, ligipääs internetist. NAS-is või Dockeriga lühike juhend.</p>
+        <div class="links"><a href="../guides/windows/">Windows</a><a href="../guides/synology/">Synology</a><a href="../guides/docker/">Docker</a></div>
+      </div>
+      <div class="step glass">
+        <div class="step-num">2</div>
+        <h3>Lisa see rakenduses</h3>
+        <p class="muted">Kodus leiab OwnMedia serveri sinu Wi-Fi-võrgust ise. Logi sisse nime ja parooliga, mille valisid paigaldamisel.</p>
+        <div class="links"><a href="../et/download/#android">Hangi rakendus</a></div>
+      </div>
+      <div class="step glass">
+        <div class="step-num">3</div>
+        <h3>Kutsu oma inimesed</h3>
+        <p class="muted">Vali, mida jagada, ja saada link. Sõbrad vaatavad kust tahes; nad ei saa midagi kustutada ega ligipääsu edasi anda.</p>
+        <div class="links"><a href="../guides/remote-access/">Kuidas jagamine töötab</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="different">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Mille poolest see erineb</h2>
+      <p>Häid tasuta Jellyfini rakendusi on olemas. Siin on see, mida OwnMedia teeb omamoodi, ja see, kuhu ta veel jõudnud pole.</p>
+    </div>
+    <div class="diff">
+      <div class="card glass">
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><div><b>Video ja muusika koos</b><span>Jellyfini filmid ja sarjad, Jellyfini muusika ja Navidrome või mis tahes Subsonicu server ühes rakenduses ühe mängijaga.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><div><b>Rasket tööd teeb telefon</b><span>mpv-mängija esitab originaalfaili. Võimsa graafikakaardita serverilt ei nõuta HEVC või DTS-i teisendamist lennult.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><div><b>Serveripool on kaasas</b><span>Windowsi paigaldusprogramm, mis seadistab Jellyfini ja ligipääsu internetist, lisamoodul NAS-ile ja Dockerile, fotode varundus ja kutsed sõpradele, tehtud koos töötama.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><div><b>Tehtud neile, kes pole administraatorid</b><span>Porte pole vaja avada, reverse proxyt pole vaja, sõbrad ei pea kontosid looma.</span></div></li>
+        </ul>
+      </div>
+      <div class="card glass">
+        <h3>Veel mitte</h3>
+        <p>Telerile endale rakendust pole: „Esita teleris“ saadab hoopis video telefonist nutitelerisse (<a href="../guides/tv/">kuidas</a>).</p>
+        <p>Plexi ja Emby servereid ei toetata; OwnMedia töötab Jellyfini ja Navidrome'i/Subsonicuga.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>Vaatamine tasuta. Pro lisade jaoks.</h2>
+      <p>Vaatamine ja kuulamine on alatiseks tasuta. OwnMedia Pro lisab ühe ostuga selle, mis läheb sinu telefonist kaugemale.</p>
+    </div>
+    <div class="card glass compare-card">
+      <table class="compare">
+        <caption class="visually-hidden">Mida OwnMedia teeb tasuta ja mida OwnMedia Pro lisab</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Võimalus</span></th>
+            <th class="plan" scope="col"><span class="plan-name">Tasuta</span><span class="plan-price">€0</span><span class="plan-note">alatiseks</span></th>
+            <th class="plan plan-pro" scope="col"><span class="plan-badge">30 päeva tasuta</span><span class="plan-name">Pro</span><span class="plan-price">9,99 €</span><span class="plan-note">üks kord, mitte tellimus</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Filmid ja sarjad<small>Jellyfinist, peaaegu iga fail sellisena, nagu see on</small></th><td><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Olemas</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Olemas</span></td></tr>
+          <tr><th scope="row">Muusika<small>Jellyfin, Navidrome, Subsonic; laulusõnad, kiirmiks</small></th><td><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Olemas</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Olemas</span></td></tr>
+          <tr><th scope="row">Fotod sinu serverist</th><td><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Olemas</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Olemas</span></td></tr>
+          <tr><th scope="row">Allalaadimised võrguühenduseta kasutamiseks</th><td><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Olemas</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Olemas</span></td></tr>
+          <tr><th scope="row">Sissejuhatuse vahelejätmine, pilt kerimisel</th><td><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Olemas</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Olemas</span></td></tr>
+          <tr><th scope="row">Kodus ja mujal</th><td><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Olemas</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Olemas</span></td></tr>
+          <tr><th scope="row">Jaga sõpradega<small>Kutselingid, näed, kellel on ligipääs</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Pole</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Olemas</span></td></tr>
+          <tr><th scope="row">Fotode varundus<small>Uued fotod lähevad ise sinu serverisse</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Pole</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Olemas</span></td></tr>
+          <tr><th scope="row">Android Auto<small>Sinu muusika auto ekraanil</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Pole</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Olemas</span></td></tr>
+          <tr><th scope="row">Esita teleris<small>Saada film oma Wi-Fi-võrgu nutitelerisse</small></th><td class="no"><span aria-hidden="true">—</span><span class="visually-hidden">Pole</span></td><td class="plan-pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg><span class="visually-hidden">Olemas</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="compare-foot">
+      <div class="btn-row"><a class="btn" href="https://play.google.com/store/apps/details?id=dev.homeplay.homeplay" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg> Hangi see Google Playst</a></div>
+      <p class="muted">Pro on tasuta 30 päeva alates päevast, mil seda saab rakenduses osta, seejärel üks ost Google Plays, mis näitab hinda sinu valuutas. Sõbrad, keda kutsud, saavad Pro, kui see on sinul olemas.</p>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="section-head center center">
+      <h2>Pilk sisse</h2>
+      <p>„Vedela klaasi“ välimus: mattklaasist kaardid sinu värvide kohal, hele või tume.</p>
+    </div>
+    <div class="gallery">
+      <div class="gallery-track" tabindex="0" aria-label="Ekraanipildid, keri külgsuunas">
+        <figure class="shot"><div class="phone"><img src="../img/screens/home.webp?v=8f043a1c" width="600" height="1300" alt="Serveri kogud klaasplaatidena" loading="lazy"></div>
+          <figcaption>Sinu server<span>Kogud suurte klaasplaatidena, all minimängija</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="../img/screens/library.webp?v=28ce7e5e" width="600" height="1300" alt="Filmikogu postrite ruudustikuna" loading="lazy"></div>
+          <figcaption>Kogud<span>Postrid, sortimine ja „Jätka vaatamist“</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="../img/screens/movie.webp?v=6c5e7ebb" width="600" height="1300" alt="Filmi Sintel leht nuppudega Esita ja Esita teleris" loading="lazy"></div>
+          <figcaption>Filmi leht<span>Esita, jätka või saada telerisse</span></figcaption></figure>
+        <figure class="shot shot-wide"><div class="phone landscape"><img src="../img/screens/player.webp?v=7af46a7c" width="1300" height="566" alt="Videomängija Sinteli päikeseloojangu stseeni kohal, nuppude ja subtiitritega" loading="lazy"></div>
+          <figcaption>Videomängija<span>Žestid, heli- ja subtiitrirajad, kiirus, pilt pildis</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="../img/screens/music.webp?v=3c7d1fbf" width="600" height="1300" alt="Muusikamängija suure albumikaanega" loading="lazy"></div>
+          <figcaption>Muusikamängija<span>Libista kaant, järjekord, ekvalaiser, unetaimer</span></figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="../img/screens/photos.webp?v=91a52bb9" width="600" height="1300" alt="Fotod serverist ruudustikus" loading="lazy"></div>
+          <figcaption>Fotod<span>Sinu serveri fotod ruudustikus, täisekraanil, suumiga</span></figcaption></figure>
+      </div>
+      <div class="gallery-nav" hidden>
+        <button class="glass" type="button" data-dir="prev" aria-label="Näita eelmisi ekraanipilte" data-tip="Näita eelmisi ekraanipilte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="glass" type="button" data-dir="next" aria-label="Näita järgmisi ekraanipilte" data-tip="Näita järgmisi ekraanipilte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <p class="credits">Ekraanipildid demoserverist vaba sisuga: <i>Sintel</i>, <i>Big Buck Bunny</i>,
+        <i>Elephants Dream</i>, <i>Tears of Steel</i> ja <i>Caminandes</i> © Blender Foundation (CC BY), muusika filmist
+        <i>Tears of Steel</i> © Joram Letwory (CC BY-ND 3.0), fotod NASA. <a href="../legal/#credits">Üksikasjad</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2>Küsimused</h2>
+    </div>
+    <div class="faq">
+      <details class="glass">
+        <summary>Kas mul on vaja oma serverit?</summary>
+        <div class="answer">
+          <p>Jah. OwnMedia esitab seda, mis on sinu Jellyfini või Navidrome'i serveris; see ei müü ega edasta oma sisu. Serverit veel pole? Selleks sobib iga Windowsi arvuti, mis jääb sisse:
+            <a href="../guides/windows/">OwnMedia paigaldusprogramm</a> seadistab selle paari klõpsuga. Sobib ka NAS.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Mis on Jellyfin?</summary>
+        <div class="answer">
+          <p>Tasuta avatud lähtekoodiga meediaserver. See sorteerib sinu kaustades olevad filmid, sarjad, muusika ja fotod, toob postrid ja kirjeldused ning pakub neid rakendustele nagu OwnMedia. Navidrome on sama mõte, ainult muusika jaoks. OwnMediat ei tee kumbki projekt.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Kas mul on vaja Tailscale'i?</summary>
+        <div class="answer">
+          <p>Kodus mitte: seal suhtleb telefon serveriga sinu Wi-Fi kaudu. Kodust eemal vaatamiseks saab Windowsi paigaldusprogramm Tailscale'i sinu eest seadistada (tasuta teenus; logid korra brauseris sisse). Kui jõuad oma serverini juba muul viisil, VPN-i või oma domeeniga, kasutab OwnMedia seda.
+            <a href="../guides/remote-access/">Lähemalt ligipääsust kodust eemal</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Mis juhtub minu andmetega?</summary>
+        <div class="answer">
+          <p>Need jäävad sinu telefoni ja serveri vahele. OwnMedia kontot pole ja rakendus ei saada meile sinu kohta midagi: ei statistikat, ei krahhiraporteid, ei reklaame. Selle saidi rakendus küsib ownmedia.app lehelt kord päevas, kas on uus versioon; selle saab välja lülitada. Üksikasjad:
+            <a href="../privacy/">privaatsuspoliitika</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Kuidas ma uued versioonid saan?</summary>
+        <div class="answer">
+          <p>Rakendus annab teada, kui uus versioon on väljas (Seaded → Uuendused). Puuduta, et see alla laadida ja vana peale paigaldada: sinu serverid, allalaadimised ja seaded jäävad alles. Uusim versioon on alati aadressil
+            <a href="../et/download/#android">ownmedia.app/download</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Kas saan teleris vaadata?</summary>
+        <div class="answer">
+          <p>Jah. „Esita teleris“ saadab filmi või osa enamikku sinu Wi-Fi-võrgu nutiteleritest (need võtavad telefonidest videot vastu UPnP/DLNA kaudu) ja telefon muutub puldiks. Eraldi rakendust Android TV-le ega LG ja Samsungi teleritele pole. <a href="../guides/tv/">Kuidas see töötab</a>.</p>
+        </div>
+      </details>
+      <details class="glass">
+        <summary>Kes veel minu serverit näeb?</summary>
+        <div class="answer">
+          <p>Ainult need, keda sa kutsud. „Jaga sõpradega“ rakenduses teeb kutselingi sinu valitud kogudele; see töötab ühe korra, 7 päeva. Sõber lisab sinu serveri ühe puudutusega, ilma paroolita, ning saab ainult vaadata ja kuulata. Jaotises „Kellel on ligipääs“ näed iga sõbra telefoni, millal ta viimati vaatas ja mida ta praegu vaatab, ning „Lõpeta ligipääs“ sulgeb tema ligipääsu kohe.
+            <a href="../guides/remote-access/#friends">Kuidas kutsed töötavad</a>.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../et/"><img src="../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="" loading="lazy">OwnMedia</a>
+        <p>Filmid, sarjad, muusika ja fotod sinu enda serverist, sinu Android-telefonis.</p>
+      </div>
+      <div>
+        <h2>Rakendus</h2>
+        <ul>
+          <li><a href="../et/#features">Võimalused</a></li>
+          <li><a href="../et/#whats-new">Mis on uut</a></li>
+          <li><a href="../et/#share">Jagamine sõpradega</a></li>
+          <li><a href="../et/download/">Laadi alla</a></li>
+          <li><a href="../et/#screens">Ekraanipildid</a></li>
+          <li><a href="../et/#faq">Korduma kippuvad küsimused</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Abi</h2>
+        <ul>
+          <li><a href="../guides/windows/">Server Windowsis</a></li>
+          <li><a href="../guides/synology/">Synology NAS</a></li>
+          <li><a href="../guides/docker/">Docker</a></li>
+          <li><a href="../guides/remote-access/">Kodust eemal ja sõbrad</a></li>
+          <li><a href="../guides/tv/">Vaata teleris</a></li>
+          <li><a href="../et/support/">Tugi</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Ettevõte</h2>
+        <address>
+          MROYA SIA<br>
+          <a class="mail-link" data-u="troppus" data-d="ppa.aidemnwo">support (at) ownmedia.app</a>
+        </address>
+        <ul>
+          <li><a href="../legal/">Ettevõtte andmed (inglise keeles)</a></li>
+          <li><a href="../privacy/">Privaatsuspoliitika (inglise keeles)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 MROYA SIA. Küpsiseid pole, statistikat pole, jälgimist pole.</span>
+      <span>OwnMedia on sõltumatu projekt ega ole seotud Jellyfini, Navidrome'i, Plexi ega Tailscale'iga.</span>
+    </div>
+    <nav class="footer-langs" aria-label="Keel"><div class="footer-langs-list"><a href="../" hreflang="en" lang="en">English</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../it/" hreflang="it" lang="it">Italiano</a><a href="../pt/" hreflang="pt" lang="pt">Português</a><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a><a href="../da/" hreflang="da" lang="da">Dansk</a><a href="../sv/" hreflang="sv" lang="sv">Svenska</a><a href="../nb/" hreflang="nb" lang="nb">Norsk</a><a href="../fi/" hreflang="fi" lang="fi">Suomi</a><a href="../et/" hreflang="et" lang="et" aria-current="true">Eesti</a><a href="../lv/" hreflang="lv" lang="lv">Latviešu</a><a href="../lt/" hreflang="lt" lang="lt">Lietuvių</a><a href="../pl/" hreflang="pl" lang="pl">Polski</a><a href="../cs/" hreflang="cs" lang="cs">Čeština</a><a href="../el/" hreflang="el" lang="el">Ελληνικά</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a><a href="../be/" hreflang="be" lang="be">Беларуская</a></div></nav>
+  </div>
+</footer>
+</body>
+</html>
