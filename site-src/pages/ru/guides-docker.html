@@ -1,5 +1,5 @@
 title: OwnMedia в Docker
-description: Jellyfin в Docker на Linux или любом NAS, плюс модуль OwnMedia из каталога модулей. Тот же файл compose, что и для Synology.
+description: Jellyfin в Docker на Linux или любом NAS, плюс плагин OwnMedia из каталога плагинов. Тот же файл compose, что и для Synology.
 path: guides/docker/
 ---
 <div class="page-hero">
@@ -34,7 +34,7 @@ path: guides/docker/
     <p><button class="btn btn-glass btn-small" type="button" data-copy="compose">Скопировать файл</button></p>
     <p>Запустите командой <code>docker compose up -d</code>. <code>:ro</code> оставляет фильмы и музыку только для
       чтения; папка с фото должна быть доступна для записи, туда приходят копии с телефона.</p>
-    <div class="note"><p>Модулю OwnMedia нужен Jellyfin 12.1 или новее. <code>network_mode: host</code> позволяет
+    <div class="note"><p>Плагину OwnMedia нужен Jellyfin 12.1 или новее. <code>network_mode: host</code> позволяет
       телефонам находить сервер в вашей Wi-Fi (порт UDP 7359). Если включён брандмауэр, разрешите TCP 8096 и
       UDP 7359.</p></div>
 
@@ -43,14 +43,14 @@ path: guides/docker/
       телефона) и добавьте медиатеки: Movies → <code>/media/video</code>, Music → <code>/media/music</code> и, если
       хотите, Photos → <code>/media/photos</code>.</p>
 
-    <h2>3. Модуль OwnMedia</h2>
+    <h2>3. Плагин OwnMedia</h2>
     <p>В Jellyfin: <b>Dashboard → Plugins → Manage Repositories → +</b>, имя <code>OwnMedia</code>, URL:</p>
     <div class="copy">
       <code id="catalog">{{CATALOG_URL}}</code>
       <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Скопировать</button>
     </div>
     <p>Затем <b>Plugins</b> → фильтр <b>All</b> → <b>Homeplay Backup</b> → Install и перезапустите Jellyfin с главной
-      страницы <b>Dashboard</b>. В настройках модуля укажите папку фото <code>/media/photos</code>.</p>
+      страницы <b>Dashboard</b>. В настройках плагина укажите папку фото <code>/media/photos</code>.</p>
 
     <h2>4. Телефон</h2>
     <p>В OwnMedia нажмите <b>Добавить свой сервер</b>; в той же Wi-Fi он найдётся сам, иначе введите
