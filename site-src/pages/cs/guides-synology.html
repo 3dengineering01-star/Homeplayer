@@ -1,0 +1,191 @@
+title: OwnMedia na Synology NAS
+description: Jellyfin v Container Manageru, plugin OwnMedia z katalogu, přístup z internetu přes Tailscale. Asi půl hodiny, jednou.
+path: guides/synology/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Návody</a> / Synology</div>
+    <h1>OwnMedia na Synology</h1>
+    <p class="lead">Jellyfin v Container Manageru a plugin OwnMedia z katalogu pluginů. Instalační program pro Windows
+      není potřeba. Asi půl hodiny, jednou.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p>Co získáte: filmy, seriály, hudbu a fotky z NAS v telefonu, zálohu fotek z telefonu na NAS, pozvánky pro přátele
+      a přístup z internetu.</p>
+    <p class="muted">Nabídky DSM a Jellyfinu uvádíme anglicky, tak jak se jmenují v anglickém rozhraní.</p>
+    <ul class="toc">
+      <li><a href="#check">1. Kontrola</a></li>
+      <li><a href="#folders">2. Složky</a></li>
+      <li><a href="#jellyfin">3. Jellyfin</a></li>
+      <li><a href="#setup">4. První nastavení</a></li>
+      <li><a href="#plugin">5. Plugin</a></li>
+      <li><a href="#phone">6. Telefon</a></li>
+      <li><a href="#internet">7. Internet</a></li>
+      <li><a href="#slow">Sekající se video</a></li>
+      <li><a href="#remove">Odebrání</a></li>
+    </ul>
+
+    <h2 id="check">1. Zvládne to tento NAS?</h2>
+    <p>Otevřete <b>Package Center</b> a hledejte <b>Container Manager</b>. Pokud tam je, postupujte podle tohoto
+      návodu.</p>
+    <p>Pokud tam není (menší modely), Jellyfin existuje jako balíček SynoCommunity, ale obvykle ve staré verzi, a plugin
+      OwnMedia potřebuje Jellyfin 12.1 nebo novější. V tom případě nám <a href="{{root}}support/">napište</a> a najdeme
+      jinou cestu.</p>
+
+    <h2 id="folders">2. Složky</h2>
+    <p>Sdílená složka <code>docker</code> se objeví po instalaci Container Manageru. Ve <b>File Station</b>
+      vytvořte:</p>
+    <ul>
+      <li><code>docker/jellyfin/config</code> a <code>docker/jellyfin/cache</code> pro samotný Jellyfin;</li>
+      <li>složku pro fotky zálohované z telefonů, například <code>photo/OwnMedia</code>.</li>
+    </ul>
+    <p>Filmy, seriály a hudbu nechte, kde jsou; níže budete potřebovat jen cesty k jejich složkám (například
+      <code>/volume1/video</code>, <code>/volume1/music</code>). File Station cestu ukáže: pravým tlačítkem na složku →
+      <b>Properties</b>.</p>
+    <div class="note"><p>Každá složka má své číslo svazku: na NAS s více svazky může být <code>docker</code> na
+      <code>/volume1</code>, zatímco filmy a fotky na <code>/volume4</code>. V kroku 3 zadejte cesty přesně tak, jak je
+      ukazuje Properties.</p></div>
+
+    <h2 id="jellyfin">3. Jellyfin v Container Manageru</h2>
+    <p><b>Container Manager → Project → Create</b>:</p>
+    <ul>
+      <li>Project name: <code>ownmedia</code></li>
+      <li>Path: <code>/volume1/docker/jellyfin</code></li>
+      <li>Source: <b>Create docker-compose.yml</b>, a vložte soubor níže. Cesty vlevo od dvojtečky nahraďte svými z kroku
+        2, včetně čísla svazku; pravé strany se nedotýkejte.</li>
+    </ul>
+<pre><code id="compose">services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.1
+    container_name: jellyfin
+    # Vlastní síť NAS: telefony na Wi-Fi najdou server samy ("Přidat svůj server").
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /volume1/docker/jellyfin/config:/config
+      - /volume1/docker/jellyfin/cache:/cache
+      - /volume1/video:/media/video:ro
+      - /volume1/music:/media/music:ro
+      - /volume1/photo/OwnMedia:/media/photos</code></pre>
+    <p><button class="btn btn-glass btn-small" type="button" data-copy="compose">Kopírovat soubor</button></p>
+    <p><b>Next → Done.</b> Container Manager stáhne Jellyfin (asi 300 MB) a spustí ho.</p>
+    <p><code>:ro</code> znamená jen pro čtení: Jellyfin nemůže ve vašich filmech a hudbě nic změnit. Složka s fotkami
+      <code>:ro</code> nemá, protože se do ní zapisují zálohy z telefonu.</p>
+
+    <h2 id="setup">4. První nastavení Jellyfinu</h2>
+    <p>V prohlížeči na počítači otevřete <code>http://&lt;adresa NAS&gt;:8096</code>, stejnou adresu, na které otevíráte
+      DSM, například <code>http://192.168.1.50:8096</code>:</p>
+    <ol>
+      <li>Jazyk → vytvořte uživatele: jméno a heslo (zadáte je v telefonu).</li>
+      <li>Knihovny: “Movies” → složka <code>/media/video</code>, “Music” → <code>/media/music</code> a, pokud chcete,
+        “Photos” → <code>/media/photos</code>.</li>
+      <li>Vzdálený přístup: nechte zapnutý. Hotovo.</li>
+    </ol>
+
+    <h2 id="plugin">5. Plugin OwnMedia</h2>
+    <p>V Jellyfinu: <b>Dashboard → Plugins → Manage Repositories → +</b>:</p>
+    <ul>
+      <li>Name: <code>OwnMedia</code></li>
+      <li>URL:</li>
+    </ul>
+    <div class="copy">
+      <code id="catalog">{{CATALOG_URL}}</code>
+      <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Kopírovat</button>
+    </div>
+    <p>Uložte → vraťte se do <b>Plugins</b>, zvolte filtr <b>All</b> (nebo hledejte) → <b>Homeplay Backup</b> → Install.
+      Pak restartujte Jellyfin tlačítkem <b>Restart</b> na hlavní stránce <b>Dashboard</b> (ne v Plugins). Po restartu
+      je plugin pod filtrem <b>Installed</b>, označený jako Active.</p>
+    <p>V nastavení <b>Homeplay Backup</b> nastavte složku pro zálohy fotek: <code>/media/photos</code>.</p>
+    <p>Nové verze pluginu Jellyfin ukazuje sám, v Plugins.</p>
+
+    <h2 id="phone">6. Telefon</h2>
+    <p>V OwnMedia klepněte na <b>Přidat svůj server</b>: NAS se najde sám, pokud je telefon na stejné Wi-Fi. Pokud ne,
+      zadejte <code>&lt;adresa NAS&gt;:8096</code>. Použijte jméno a heslo z kroku 4.</p>
+    <p>Stránka s QR kódem pro telefony: <code>http://&lt;adresa NAS&gt;:8096/Homeplay/Phone</code>.</p>
+    <div class="note"><p>Pokud se <code>http://&lt;adresa NAS&gt;:8096</code> v prohlížeči neotevře nebo telefon NAS
+      nenajde a firewall DSM je zapnutý (<b>Control Panel → Security → Firewall</b>), přidejte do jeho profilu pravidlo
+      <b>Allow</b> pro porty 8096 (TCP) a 7359 (UDP; přes něj telefony hledají server na Wi-Fi).</p></div>
+
+    <h2 id="internet">7. Přístup z internetu a pozvánky pro přátele (Tailscale)</h2>
+    <p>Do internetu se otevře jen Jellyfin (port 8096); DSM zůstane zavřené a na routeru se nic nemění.</p>
+    <ol class="ol-steps">
+      <li><b>Package Center → Tailscale</b> → nainstalujte → otevřete → přihlaste se svým účtem Tailscale. Pokud už byl
+        Tailscale na tomto NAS dříve, uvidíte místo toho <i>“Your device’s key has expired → Reauthenticate”</i>: to je
+        v pořádku, stiskněte to a přihlaste se.</li>
+      <li>Složka pro výsledky úloh (potřeba v kroku 4): ve <b>File Station</b> vytvořte například
+        <code>docker/tasklogs</code>. Pak <b>Control Panel → Task Scheduler → Settings</b> → <b>Save output results</b>
+        → tato složka.</li>
+      <li><b>Task Scheduler → Create → Triggered Task → User-defined script</b>:
+        <ul>
+          <li>karta <b>General</b>: název <code>OwnMedia Funnel</code>, uživatel <code>root</code>, událost
+            <b>Boot-up</b>, <b>Enabled</b>;</li>
+          <li>karta <b>Task Settings</b>, skript:</li>
+        </ul>
+<pre><code id="funnel">/var/packages/Tailscale/target/bin/tailscale funnel --bg 8096</code></pre>
+        <p>Při ukládání DSM upozorní na úlohu spouštěnou jako <code>root</code> a požádá o <b>heslo vašeho účtu DSM</b>
+          (toho, kterým jste přihlášeni do DSM). Mějte ho po ruce.</p></li>
+      <li>Vyberte úlohu → <b>Run</b>. Výsledek je ve složce z kroku 2:
+        <code>&lt;složka&gt;/OwnMedia Funnel/&lt;čas&gt;/output.log</code>. Má tam být:
+<pre><code>Available on the internet:
+https://&lt;název NAS&gt;.&lt;váš tailnet&gt;.ts.net/
+|-- proxy http://127.0.0.1:8096</code></pre>
+        <p>Pokud tam je místo toho odkaz na zapnutí Funnelu, otevřete ho, stiskněte <b>Enable Funnel</b> a spusťte úlohu
+          znovu. Nastavení se uloží; úloha při spuštění je pojistka po restartu NAS.</p></li>
+      <li>Ověřte: otevřete <code>https://&lt;název NAS&gt;.&lt;váš tailnet&gt;.ts.net/Homeplay/Phone</code> v telefonu
+        <b>s vypnutou Wi-Fi</b>. V prvních minutách se adresa někdy neotevře (chyba zabezpečeného připojení): počkejte
+        2–3 minuty.</li>
+      <li>V OwnMedia: nabídka serveru ⋮ → <b>Sdílet s přáteli</b> → <i>Adresu už mám</i> → tato adresa.</li>
+    </ol>
+    <p class="muted">Vyzkoušeno na RS2423+ s DSM 7.3.2 a balíčkem Tailscale 1.58.2.</p>
+
+    <h2 id="slow">Když se video seká</h2>
+    <p>Nejdřív zjistěte, jestli server video převádí: během přehrávání otevřete Jellyfin v prohlížeči →
+      <b>Dashboard</b> → ikona „i“ u přehrávání. <i>Direct playing</i> znamená, že server posílá soubor tak, jak je, a
+      úzkým hrdlem je cesta do telefonu, ne NAS.</p>
+    <p>Jak rychlá ta cesta je:</p>
+    <ul>
+      <li><b>Doma</b> přidejte NAS do OwnMedia ještě jednou podle domácí adresy (<code>&lt;adresa NAS&gt;:8096</code>) a
+        sledujte přes ni: video jde přímo přes Wi-Fi plnou rychlostí.</li>
+      <li><b>Mimo domov</b> nainstalujte do telefonu aplikaci Tailscale a přihlaste se stejným účtem jako na NAS. Pak
+        adresa <code>https://….ts.net</code> vede přes Tailscale místo přes Funnel.</li>
+      <li>Tailscale spojí telefon s NAS přímo, nebo, když to router nedovolí, přes svůj přenosový server (relay). Přes
+        relay, stejně jako přes Funnel (pro přátele), máte asi 20 Mbit/s. To stačí na běžné filmy a seriály v 1080p
+        (5–10 Mbit/s), ale ne na těžké soubory 4K: 4K při 60 snímcích za sekundu potřebuje asi 40 Mbit/s a bude se
+        sekat („hraje 2 sekundy, čeká 2 sekundy“).</li>
+      <li>Jestli je spojení přímé, ukáže počítač ve stejném tailnetu: <code>tailscale ping &lt;název NAS&gt;</code>;
+        „via DERP“ znamená přes relay. Přímé spojení obvykle přinese čerstvý balíček Tailscale na NAS (v Package Center
+        může být starý; nový je na pkgs.tailscale.com) nebo otevřený port UDP 41641 na routeru NAS směrem k NAS
+        (prochází jím jen šifrovaný provoz Tailscale; DSM zůstává zavřené).</li>
+    </ul>
+    <p>Co dělat s těžkými soubory bez přímého spojení:</p>
+    <ul>
+      <li>stáhněte si je předem, dokud jste doma: dlouhé podržení → <b>Stáhnout</b>, pak sledujte ze
+        <b>Stažené</b>;</li>
+      <li>zvolte v přehrávači nižší kvalitu (1080p): server video převede. NAS bez grafické karty převádí procesorem a
+        na 4K nemusí stačit.</li>
+    </ul>
+
+    <h2 id="app-for-friends">Aplikace pro přátele</h2>
+    <p>Není co nastavovat: stránka s pozvánkou a QR kód pošlou přátele na
+      <a href="{{PLAY_URL}}" rel="noopener">Google Play</a>, kde je vždy nejnovější aplikace.</p>
+
+    <h2 id="remove">Odebrání OwnMedia z NAS</h2>
+    <ol>
+      <li><b>Container Manager → Project → <code>ownmedia</code> → Stop → Delete</b>, pak <b>Image →
+        <code>jellyfin/jellyfin</code> → Delete</b> (asi 1,7 GB).</li>
+      <li><b>Task Scheduler → <code>OwnMedia Funnel</code> → Delete.</b> Tím se přístup z internetu nevypne: Funnel
+        zůstává zapnutý v samotném Tailscale (adresa se otevře, s chybou). K vypnutí buď odeberte balíček Tailscale
+        (<b>Package Center → Tailscale → Uninstall</b>, pak odeberte NAS ze seznamu Machines na webu Tailscale), nebo,
+        pokud Tailscale potřebujete k něčemu jinému, spusťte jednorázově úlohu jako <code>root</code>:
+        <code>/var/packages/Tailscale/target/bin/tailscale funnel --https=443 off</code>.</li>
+      <li><b>File Station:</b> smažte <code>docker/jellyfin</code> a <code>docker/tasklogs</code>. Pokud je sdílená
+        složka <code>docker</code> teď prázdná, můžete ji smazat v <b>Control Panel → Shared Folder</b> (pro další
+        projekt ji budete muset vytvořit znovu).</li>
+      <li>Vašich filmů, hudby a záloh fotek se nic nedotkne: složku se zálohami smažte sami, pokud ji nepotřebujete.</li>
+      <li>V OwnMedia v telefonu: nabídka serveru ⋮ → <b>Odebrat server</b>.</li>
+    </ol>
+  </article>
+</div>

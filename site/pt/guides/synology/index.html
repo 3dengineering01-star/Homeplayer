@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
+<title>OwnMedia num NAS Synology — OwnMedia</title>
+<meta name="description" content="Jellyfin no Container Manager, o plugin OwnMedia do catálogo, acesso pela internet com Tailscale. Cerca de meia hora, uma só vez.">
+<link rel="canonical" href="https://ownmedia.app/pt/guides/synology/">
+<link rel="alternate" hreflang="en" href="https://ownmedia.app/guides/synology/">
+<link rel="alternate" hreflang="de" href="https://ownmedia.app/de/guides/synology/">
+<link rel="alternate" hreflang="fr" href="https://ownmedia.app/fr/guides/synology/">
+<link rel="alternate" hreflang="es" href="https://ownmedia.app/es/guides/synology/">
+<link rel="alternate" hreflang="it" href="https://ownmedia.app/it/guides/synology/">
+<link rel="alternate" hreflang="pt" href="https://ownmedia.app/pt/guides/synology/">
+<link rel="alternate" hreflang="nl" href="https://ownmedia.app/nl/guides/synology/">
+<link rel="alternate" hreflang="da" href="https://ownmedia.app/da/guides/synology/">
+<link rel="alternate" hreflang="sv" href="https://ownmedia.app/sv/guides/synology/">
+<link rel="alternate" hreflang="nb" href="https://ownmedia.app/nb/guides/synology/">
+<link rel="alternate" hreflang="fi" href="https://ownmedia.app/fi/guides/synology/">
+<link rel="alternate" hreflang="et" href="https://ownmedia.app/et/guides/synology/">
+<link rel="alternate" hreflang="lv" href="https://ownmedia.app/lv/guides/synology/">
+<link rel="alternate" hreflang="lt" href="https://ownmedia.app/lt/guides/synology/">
+<link rel="alternate" hreflang="pl" href="https://ownmedia.app/pl/guides/synology/">
+<link rel="alternate" hreflang="cs" href="https://ownmedia.app/cs/guides/synology/">
+<link rel="alternate" hreflang="el" href="https://ownmedia.app/el/guides/synology/">
+<link rel="alternate" hreflang="ru" href="https://ownmedia.app/ru/guides/synology/">
+<link rel="alternate" hreflang="be" href="https://ownmedia.app/be/guides/synology/">
+<link rel="alternate" hreflang="x-default" href="https://ownmedia.app/guides/synology/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OwnMedia">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="OwnMedia num NAS Synology — OwnMedia">
+<meta property="og:description" content="Jellyfin no Container Manager, o plugin OwnMedia do catálogo, acesso pela internet com Tailscale. Cerca de meia hora, uma só vez.">
+<meta property="og:url" content="https://ownmedia.app/pt/guides/synology/">
+<meta property="og:image" content="https://ownmedia.app/img/og-image.jpg?v=bcb906ff">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OwnMedia: filmes, música e fotos do seu próprio servidor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080a0f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="icon" href="../../../img/favicon-32.png?v=670ec50d" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../img/apple-touch-icon.png?v=71be1fb5">
+<link rel="preload" href="../../../fonts/bricolage-grotesque-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../css/site.css?v=3645ff86">
+<script src="../../../js/site.js?v=3645ff86" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../pt/" aria-label="Início do OwnMedia">
+      <img src="../../../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="">OwnMedia
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../pt/download/">Transferir</a>
+      <a href="../../../pt/guides/" aria-current="page">Guias</a>
+      <a href="../../../privacy/">Privacidade</a>
+      <a href="../../../pt/support/">Apoio</a>
+      <details class="lang">
+        <summary aria-label="Idioma: Português"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>PT</span></summary>
+        <div class="lang-panel"><a href="../../../guides/synology/" hreflang="en" lang="en">English</a><a href="../../../de/guides/synology/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/synology/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/synology/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/synology/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/synology/" hreflang="pt" lang="pt" aria-current="true">Português</a><a href="../../../nl/guides/synology/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/synology/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/synology/" hreflang="sv" lang="sv">Svenska</a><a href="../../../nb/guides/synology/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/synology/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/synology/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/synology/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/synology/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/synology/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/synology/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/synology/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/synology/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/synology/" hreflang="be" lang="be">Беларуская</a></div>
+      </details>
+      <a class="btn btn-small" href="../../../pt/download/#android">Obter a app</a>
+    </nav>
+    <details class="menu">
+      <summary class="tip-below" aria-label="Abrir o menu" data-tip="Abrir o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav class="menu-panel" aria-label="Main">
+        <a href="../../../pt/">Início</a>
+        <a href="../../../pt/download/">Transferir</a>
+      <a href="../../../pt/guides/" aria-current="page">Guias</a>
+      <a href="../../../privacy/">Privacidade</a>
+      <a href="../../../pt/support/">Apoio</a>
+        <a class="btn" href="../../../pt/download/#android">Obter a app</a>
+        <div class="menu-langs"><a href="../../../guides/synology/" hreflang="en" lang="en">English</a><a href="../../../de/guides/synology/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/synology/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/synology/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/synology/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/synology/" hreflang="pt" lang="pt" aria-current="true">Português</a><a href="../../../nl/guides/synology/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/synology/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/synology/" hreflang="sv" lang="sv">Svenska</a><a href="../../../nb/guides/synology/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/synology/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/synology/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/synology/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/synology/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/synology/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/synology/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/synology/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/synology/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/synology/" hreflang="be" lang="be">Беларуская</a></div>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="../../../pt/guides/">Guias</a> / Synology</div>
+    <h1>OwnMedia no Synology</h1>
+    <p class="lead">Jellyfin no Container Manager e o plugin OwnMedia do catálogo de plugins. Não precisa do
+      programa de instalação para Windows. Cerca de meia hora, uma só vez.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p>O que obtém: filmes, séries, música e fotos do NAS no seu telemóvel, cópia de segurança das fotos do
+      telemóvel para o NAS, convites para amigos e acesso pela internet.</p>
+    <p class="muted">Os menus do DSM e do Jellyfin aparecem em inglês, tal como se chamam na interface em
+      inglês.</p>
+    <ul class="toc">
+      <li><a href="#check">1. Verificar</a></li>
+      <li><a href="#folders">2. Pastas</a></li>
+      <li><a href="#jellyfin">3. Jellyfin</a></li>
+      <li><a href="#setup">4. Primeira configuração</a></li>
+      <li><a href="#plugin">5. Plugin</a></li>
+      <li><a href="#phone">6. Telemóvel</a></li>
+      <li><a href="#internet">7. Internet</a></li>
+      <li><a href="#slow">Vídeo lento</a></li>
+      <li><a href="#remove">Remover</a></li>
+    </ul>
+
+    <h2 id="check">1. Este NAS consegue?</h2>
+    <p>Abra o <b>Package Center</b> e procure o <b>Container Manager</b>. Se estiver lá, siga este guia.</p>
+    <p>Se não estiver (modelos mais pequenos), o Jellyfin existe como pacote da SynoCommunity, mas normalmente numa
+      versão antiga, e o plugin OwnMedia precisa do Jellyfin 12.1 ou mais recente. Nesse caso
+      <a href="../../../pt/support/">escreva-nos</a> e encontraremos outra solução.</p>
+
+    <h2 id="folders">2. Pastas</h2>
+    <p>A pasta partilhada <code>docker</code> aparece quando o Container Manager está instalado. No
+      <b>File Station</b>, crie:</p>
+    <ul>
+      <li><code>docker/jellyfin/config</code> e <code>docker/jellyfin/cache</code> para o próprio Jellyfin;</li>
+      <li>uma pasta para as fotos copiadas dos telemóveis, por exemplo <code>photo/OwnMedia</code>.</li>
+    </ul>
+    <p>Deixe os seus filmes, séries e música onde estão; mais abaixo só precisa dos caminhos das suas pastas (por
+      exemplo <code>/volume1/video</code>, <code>/volume1/music</code>). O File Station mostra o caminho: clique
+      com o botão direito numa pasta → <b>Properties</b>.</p>
+    <div class="note"><p>Cada pasta tem o seu número de volume: num NAS com vários volumes, <code>docker</code>
+      pode estar em <code>/volume1</code> e os filmes e fotos em <code>/volume4</code>. No passo 3, escreva os
+      caminhos exatamente como Properties os mostra.</p></div>
+
+    <h2 id="jellyfin">3. Jellyfin no Container Manager</h2>
+    <p><b>Container Manager → Project → Create</b>:</p>
+    <ul>
+      <li>Project name: <code>ownmedia</code></li>
+      <li>Path: <code>/volume1/docker/jellyfin</code></li>
+      <li>Source: <b>Create docker-compose.yml</b>, e cole o ficheiro abaixo. Substitua os caminhos à esquerda dos
+        dois pontos pelos seus do passo 2, incluindo o número de volume; não mexa no lado direito.</li>
+    </ul>
+<pre><code id="compose">services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.1
+    container_name: jellyfin
+    # A rede do próprio NAS: os telemóveis no Wi-Fi encontram o servidor sozinhos ("Adicionar o seu servidor").
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /volume1/docker/jellyfin/config:/config
+      - /volume1/docker/jellyfin/cache:/cache
+      - /volume1/video:/media/video:ro
+      - /volume1/music:/media/music:ro
+      - /volume1/photo/OwnMedia:/media/photos</code></pre>
+    <p><button class="btn btn-glass btn-small" type="button" data-copy="compose">Copiar o ficheiro</button></p>
+    <p><b>Next → Done.</b> O Container Manager transfere o Jellyfin (cerca de 300 MB) e inicia-o.</p>
+    <p><code>:ro</code> significa só leitura: o Jellyfin não pode alterar nada nos seus filmes e música. A pasta das
+      fotos não tem <code>:ro</code>, porque é lá que as cópias de segurança do telemóvel são gravadas.</p>
+
+    <h2 id="setup">4. Primeira configuração do Jellyfin</h2>
+    <p>Num navegador no computador, abra <code>http://&lt;endereço do NAS&gt;:8096</code>, o mesmo endereço onde
+      abre o DSM, por exemplo <code>http://192.168.1.50:8096</code>:</p>
+    <ol>
+      <li>Idioma → criar um utilizador: um nome e uma palavra-passe (vai escrevê-los no telemóvel).</li>
+      <li>Bibliotecas: “Movies” → pasta <code>/media/video</code>, “Music” → <code>/media/music</code> e, se
+        quiser, “Photos” → <code>/media/photos</code>.</li>
+      <li>Acesso remoto: deixe-o ligado. Concluído.</li>
+    </ol>
+
+    <h2 id="plugin">5. O plugin OwnMedia</h2>
+    <p>No Jellyfin: <b>Dashboard → Plugins → Manage Repositories → +</b>:</p>
+    <ul>
+      <li>Name: <code>OwnMedia</code></li>
+      <li>URL:</li>
+    </ul>
+    <div class="copy">
+      <code id="catalog">https://raw.githubusercontent.com/3dengineering01-star/Homeplayer/main/jellyfin-repo/manifest.json</code>
+      <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Copiar</button>
+    </div>
+    <p>Guarde → volte a <b>Plugins</b>, escolha o filtro <b>All</b> (ou pesquise) → <b>Homeplay Backup</b> →
+      Install. Depois reinicie o Jellyfin com o botão <b>Restart</b> na página principal do <b>Dashboard</b> (não em
+      Plugins). Após o reinício, o plugin está no filtro <b>Installed</b>, marcado como Active.</p>
+    <p>Nas definições do <b>Homeplay Backup</b>, indique a pasta para as cópias das fotos:
+      <code>/media/photos</code>.</p>
+    <p>O Jellyfin mostra sozinho as novas versões do plugin, em Plugins.</p>
+
+    <h2 id="phone">6. O telemóvel</h2>
+    <p>No OwnMedia, toque em <b>Adicionar o seu servidor</b>: o NAS é encontrado sozinho se o telemóvel estiver na
+      mesma rede Wi-Fi. Se não, escreva <code>&lt;endereço do NAS&gt;:8096</code>. Use o nome e a palavra-passe do
+      passo 4.</p>
+    <p>Uma página com um código QR para telemóveis: <code>http://&lt;endereço do NAS&gt;:8096/Homeplay/Phone</code>.</p>
+    <div class="note"><p>Se <code>http://&lt;endereço do NAS&gt;:8096</code> não abrir no navegador, ou o telemóvel
+      não encontrar o NAS, e a firewall do DSM estiver ligada (<b>Control Panel → Security → Firewall</b>),
+      acrescente ao seu perfil uma regra <b>Allow</b> para as portas 8096 (TCP) e 7359 (UDP; os telemóveis usam-na
+      para encontrar o servidor no Wi-Fi).</p></div>
+
+    <h2 id="internet">7. Acesso pela internet e convites para amigos (Tailscale)</h2>
+    <p>Só o Jellyfin (porta 8096) fica aberto à internet; o DSM continua fechado, e nada muda no router.</p>
+    <ol class="ol-steps">
+      <li><b>Package Center → Tailscale</b> → instalar → abrir → iniciar sessão com a sua conta Tailscale. Se o
+        Tailscale já esteve neste NAS, verá em vez disso <i>“Your device’s key has expired → Reauthenticate”</i>: não
+        faz mal, prima e inicie sessão.</li>
+      <li>Uma pasta para os resultados das tarefas (necessária no passo 4): no <b>File Station</b> crie, por
+        exemplo, <code>docker/tasklogs</code>. Depois <b>Control Panel → Task Scheduler → Settings</b> → <b>Save
+        output results</b> → esta pasta.</li>
+      <li><b>Task Scheduler → Create → Triggered Task → User-defined script</b>:
+        <ul>
+          <li>separador <b>General</b>: nome <code>OwnMedia Funnel</code>, utilizador <code>root</code>, evento
+            <b>Boot-up</b>, <b>Enabled</b>;</li>
+          <li>separador <b>Task Settings</b>, script:</li>
+        </ul>
+<pre><code id="funnel">/var/packages/Tailscale/target/bin/tailscale funnel --bg 8096</code></pre>
+        <p>Ao guardar, o DSM avisa sobre uma tarefa executada como <code>root</code> e pede a <b>palavra-passe da sua
+          conta DSM</b> (aquela com que iniciou sessão no DSM). Tenha-a à mão.</p></li>
+      <li>Selecione a tarefa → <b>Run</b>. O resultado fica na pasta do passo 2:
+        <code>&lt;pasta&gt;/OwnMedia Funnel/&lt;hora&gt;/output.log</code>. Deve dizer:
+<pre><code>Available on the internet:
+https://&lt;nome do NAS&gt;.&lt;a sua tailnet&gt;.ts.net/
+|-- proxy http://127.0.0.1:8096</code></pre>
+        <p>Se em vez disso mostrar um link para ativar o Funnel, abra-o, prima <b>Enable Funnel</b> e execute a
+          tarefa de novo. A definição fica guardada; a tarefa no arranque é uma rede de segurança depois de o NAS
+          reiniciar.</p></li>
+      <li>Verifique: abra <code>https://&lt;nome do NAS&gt;.&lt;a sua tailnet&gt;.ts.net/Homeplay/Phone</code> num
+        telemóvel <b>com o Wi-Fi desligado</b>. Nos primeiros minutos o endereço pode por vezes não abrir (um erro
+        de ligação segura): espere 2–3 minutos.</li>
+      <li>No OwnMedia: o menu do servidor ⋮ → <b>Partilhar com amigos</b> → <i>Já tenho um endereço</i> → este
+        endereço.</li>
+    </ol>
+    <p class="muted">Testado num RS2423+ com o DSM 7.3.2 e o pacote Tailscale 1.58.2.</p>
+
+    <h2 id="slow">Se o vídeo encravar</h2>
+    <p>Primeiro descubra se o servidor converte o vídeo: enquanto ele reproduz, abra o Jellyfin num navegador →
+      <b>Dashboard</b> → o ícone “i” junto à reprodução. <i>Direct playing</i> significa que o servidor envia o
+      ficheiro tal como está, e o estrangulamento é o caminho até ao telemóvel, não o NAS.</p>
+    <p>Quão rápido é esse caminho:</p>
+    <ul>
+      <li><b>Em casa</b>, adicione o NAS ao OwnMedia mais uma vez pelo seu endereço de casa
+        (<code>&lt;endereço do NAS&gt;:8096</code>) e veja por aí: o vídeo vai diretamente pelo Wi-Fi, à velocidade
+        máxima.</li>
+      <li><b>Fora de casa</b>, instale a app Tailscale no telemóvel e inicie sessão na mesma conta do NAS. Então o
+        endereço <code>https://….ts.net</code> passa pelo Tailscale em vez do Funnel.</li>
+      <li>O Tailscale liga o telemóvel ao NAS diretamente ou, quando o router não o permite, através do seu servidor
+        de retransmissão (relay). Pelo relay, tal como pelo Funnel (para amigos), obtém cerca de 20 Mbit/s. Chega
+        para filmes e séries normais em 1080p (5–10 Mbit/s), mas não para ficheiros 4K pesados: 4K a 60 imagens
+        por segundo precisa de cerca de 40 Mbit/s e vai encravar (“reproduz 2 segundos, espera 2 segundos”).</li>
+      <li>Se a ligação é direta vê-se num computador na mesma tailnet:
+        <code>tailscale ping &lt;nome do NAS&gt;</code>; “via DERP” significa através do relay. Uma ligação direta
+        costuma vir com um pacote Tailscale recente no NAS (o Package Center pode ter um antigo; o novo está em
+        pkgs.tailscale.com), ou com a porta UDP 41641 aberta no router do NAS em direção ao NAS (só passa por ela
+        o tráfego cifrado do Tailscale; o DSM continua fechado).</li>
+    </ul>
+    <p>O que fazer com ficheiros pesados sem ligação direta:</p>
+    <ul>
+      <li>transfira-os antecipadamente enquanto está em casa: toque longo → <b>Transferir</b>, depois veja em
+        <b>Transferências</b>;</li>
+      <li>escolha uma qualidade mais baixa (1080p) no leitor: o servidor converte o vídeo. Um NAS sem placa gráfica
+        converte no processador e pode não aguentar o 4K.</li>
+    </ul>
+
+    <h2 id="app-for-friends">A app para amigos</h2>
+    <p>Nada a configurar: a página de convite e o código QR levam os amigos ao
+      <a href="https://play.google.com/store/apps/details?id=dev.homeplay.homeplay" rel="noopener">Google Play</a>, onde está sempre a app mais recente.</p>
+
+    <h2 id="remove">Remover o OwnMedia do NAS</h2>
+    <ol>
+      <li><b>Container Manager → Project → <code>ownmedia</code> → Stop → Delete</b>, depois <b>Image →
+        <code>jellyfin/jellyfin</code> → Delete</b> (cerca de 1,7 GB).</li>
+      <li><b>Task Scheduler → <code>OwnMedia Funnel</code> → Delete.</b> Isto não desliga o acesso pela internet: o
+        Funnel continua ligado no próprio Tailscale (o endereço abre, com um erro). Para o desligar, remova o pacote
+        Tailscale (<b>Package Center → Tailscale → Uninstall</b>, e depois retire o NAS da lista Machines no site do
+        Tailscale), ou, se precisar do Tailscale para outra coisa, execute uma vez uma tarefa como
+        <code>root</code>: <code>/var/packages/Tailscale/target/bin/tailscale funnel --https=443 off</code>.</li>
+      <li><b>File Station:</b> apague <code>docker/jellyfin</code> e <code>docker/tasklogs</code>. Se a pasta
+        partilhada <code>docker</code> ficar vazia, pode apagá-la em <b>Control Panel → Shared Folder</b> (no próximo
+        projeto terá de a criar de novo).</li>
+      <li>Os seus filmes, música e cópias das fotos não são tocados: apague a pasta das cópias por si, se não
+        precisar dela.</li>
+      <li>No OwnMedia no telemóvel: o menu do servidor ⋮ → <b>Remover servidor</b>.</li>
+    </ol>
+  </article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../../pt/"><img src="../../../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="" loading="lazy">OwnMedia</a>
+        <p>Filmes, séries, música e fotos do seu próprio servidor, no seu telemóvel Android.</p>
+      </div>
+      <div>
+        <h2>App</h2>
+        <ul>
+          <li><a href="../../../pt/#features">Funcionalidades</a></li>
+          <li><a href="../../../pt/#whats-new">Novidades</a></li>
+          <li><a href="../../../pt/#share">Partilhar com amigos</a></li>
+          <li><a href="../../../pt/download/">Transferir</a></li>
+          <li><a href="../../../pt/#screens">Capturas de ecrã</a></li>
+          <li><a href="../../../pt/#faq">Perguntas frequentes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Ajuda</h2>
+        <ul>
+          <li><a href="../../../pt/guides/windows/">Servidor em Windows</a></li>
+          <li><a href="../../../pt/guides/synology/">NAS Synology</a></li>
+          <li><a href="../../../pt/guides/docker/">Docker</a></li>
+          <li><a href="../../../pt/guides/remote-access/">Fora de casa e amigos</a></li>
+          <li><a href="../../../pt/guides/tv/">Ver na TV</a></li>
+          <li><a href="../../../pt/support/">Apoio</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Empresa</h2>
+        <address>
+          MROYA SIA<br>
+          <a class="mail-link" data-u="troppus" data-d="ppa.aidemnwo">support (at) ownmedia.app</a>
+        </address>
+        <ul>
+          <li><a href="../../../legal/">Dados da empresa (em inglês)</a></li>
+          <li><a href="../../../privacy/">Política de privacidade (em inglês)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 MROYA SIA. Sem cookies, sem estatísticas, sem rastreio.</span>
+      <span>O OwnMedia é um projeto independente, sem ligação ao Jellyfin, Navidrome, Plex ou Tailscale.</span>
+    </div>
+    <nav class="footer-langs" aria-label="Idioma"><div class="footer-langs-list"><a href="../../../guides/synology/" hreflang="en" lang="en">English</a><a href="../../../de/guides/synology/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/synology/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/synology/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/synology/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/synology/" hreflang="pt" lang="pt" aria-current="true">Português</a><a href="../../../nl/guides/synology/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/synology/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/synology/" hreflang="sv" lang="sv">Svenska</a><a href="../../../nb/guides/synology/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/synology/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/synology/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/synology/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/synology/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/synology/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/synology/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/synology/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/synology/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/synology/" hreflang="be" lang="be">Беларуская</a></div></nav>
+  </div>
+</footer>
+</body>
+</html>

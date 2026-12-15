@@ -1,0 +1,195 @@
+title: OwnMedia Synology NAS:ssa
+description: Jellyfin Container Managerissa, OwnMedia-laajennus luettelosta, pääsy internetistä Tailscalella. Noin puoli tuntia, kerran.
+path: guides/synology/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Ohjeet</a> / Synology</div>
+    <h1>OwnMedia Synologyssa</h1>
+    <p class="lead">Jellyfin Container Managerissa ja OwnMedia-laajennus laajennusluettelosta. Windowsin
+      asennusohjelmaa ei tarvita. Noin puoli tuntia, kerran.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p>Mitä saat: NAS:n elokuvat, sarjat, musiikin ja kuvat puhelimeesi, kuvien varmuuskopioinnin puhelimesta
+      NAS:iin, kutsut ystäville ja pääsyn internetistä.</p>
+    <p class="muted">DSM:n ja Jellyfinin valikot on kirjoitettu tähän englanniksi, niin kuin ne on nimetty
+      englanninkielisessä käyttöliittymässä.</p>
+    <ul class="toc">
+      <li><a href="#check">1. Tarkistus</a></li>
+      <li><a href="#folders">2. Kansiot</a></li>
+      <li><a href="#jellyfin">3. Jellyfin</a></li>
+      <li><a href="#setup">4. Ensiasetukset</a></li>
+      <li><a href="#plugin">5. Laajennus</a></li>
+      <li><a href="#phone">6. Puhelin</a></li>
+      <li><a href="#internet">7. Internet</a></li>
+      <li><a href="#slow">Nykivä video</a></li>
+      <li><a href="#remove">Poistaminen</a></li>
+    </ul>
+
+    <h2 id="check">1. Pystyykö tämä NAS siihen?</h2>
+    <p>Avaa <b>Package Center</b> ja etsi <b>Container Manager</b>. Jos se löytyy, seuraa tätä ohjetta.</p>
+    <p>Jos ei löydy (pienemmät mallit), Jellyfin on saatavilla SynoCommunity-pakettina, mutta yleensä vanhana
+      versiona, ja OwnMedia-laajennus vaatii Jellyfinin 12.1 tai uudemman. Siinä tapauksessa
+      <a href="{{root}}support/">kirjoita meille</a>, niin keksimme toisen tavan.</p>
+
+    <h2 id="folders">2. Kansiot</h2>
+    <p>Jaettu kansio <code>docker</code> ilmestyy, kun Container Manager on asennettu. Luo
+      <b>File Stationissa</b>:</p>
+    <ul>
+      <li><code>docker/jellyfin/config</code> ja <code>docker/jellyfin/cache</code> Jellyfinille itselleen;</li>
+      <li>kansio puhelimista varmuuskopioiduille kuville, esimerkiksi <code>photo/OwnMedia</code>.</li>
+    </ul>
+    <p>Jätä elokuvat, sarjat ja musiikki paikoilleen; alempana tarvitset vain niiden kansioiden polut (esimerkiksi
+      <code>/volume1/video</code>, <code>/volume1/music</code>). File Station näyttää polun: napsauta kansiota
+      hiiren kakkospainikkeella → <b>Properties</b>.</p>
+    <div class="note"><p>Jokaisella kansiolla on oma taltionumeronsa: NAS:ssa, jossa on useita taltioita,
+      <code>docker</code> voi olla taltiolla <code>/volume1</code> ja elokuvat ja kuvat taltiolla
+      <code>/volume4</code>. Kirjoita polut vaiheessa 3 täsmälleen niin kuin Properties ne näyttää.</p></div>
+
+    <h2 id="jellyfin">3. Jellyfin Container Managerissa</h2>
+    <p><b>Container Manager → Project → Create</b>:</p>
+    <ul>
+      <li>Project name: <code>ownmedia</code></li>
+      <li>Path: <code>/volume1/docker/jellyfin</code></li>
+      <li>Source: <b>Create docker-compose.yml</b>, ja liitä alla oleva tiedosto. Korvaa kaksoispisteen vasemmalla
+        puolella olevat polut omillasi vaiheesta 2, taltionumero mukaan lukien; älä koske oikeaan puoleen.</li>
+    </ul>
+<pre><code id="compose">services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.1
+    container_name: jellyfin
+    # NAS:n oma verkko: Wi-Fissä olevat puhelimet löytävät palvelimen itse ("Lisää palvelimesi").
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /volume1/docker/jellyfin/config:/config
+      - /volume1/docker/jellyfin/cache:/cache
+      - /volume1/video:/media/video:ro
+      - /volume1/music:/media/music:ro
+      - /volume1/photo/OwnMedia:/media/photos</code></pre>
+    <p><button class="btn btn-glass btn-small" type="button" data-copy="compose">Kopioi tiedosto</button></p>
+    <p><b>Next → Done.</b> Container Manager lataa Jellyfinin (noin 300 Mt) ja käynnistää sen.</p>
+    <p><code>:ro</code> tarkoittaa vain luku -tilaa: Jellyfin ei voi muuttaa mitään elokuvissasi ja musiikissasi.
+      Kuvakansiossa ei ole <code>:ro</code>-merkintää, koska puhelimen varmuuskopiot kirjoitetaan sinne.</p>
+
+    <h2 id="setup">4. Jellyfinin ensiasetukset</h2>
+    <p>Avaa tietokoneen selaimessa <code>http://&lt;NAS:n osoite&gt;:8096</code>, sama osoite, jolla avaat DSM:n,
+      esimerkiksi <code>http://192.168.1.50:8096</code>:</p>
+    <ol>
+      <li>Kieli → luo käyttäjä: nimi ja salasana (kirjoitat ne puhelimeen).</li>
+      <li>Kirjastot: “Movies” → kansio <code>/media/video</code>, “Music” → <code>/media/music</code> ja halutessasi
+        “Photos” → <code>/media/photos</code>.</li>
+      <li>Etäkäyttö: jätä päälle. Valmis.</li>
+    </ol>
+
+    <h2 id="plugin">5. OwnMedia-laajennus</h2>
+    <p>Jellyfinissä: <b>Dashboard → Plugins → Manage Repositories → +</b>:</p>
+    <ul>
+      <li>Name: <code>OwnMedia</code></li>
+      <li>URL:</li>
+    </ul>
+    <div class="copy">
+      <code id="catalog">{{CATALOG_URL}}</code>
+      <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Kopioi</button>
+    </div>
+    <p>Tallenna → palaa kohtaan <b>Plugins</b>, valitse suodatin <b>All</b> (tai hae) → <b>Homeplay Backup</b> →
+      Install. Käynnistä sitten Jellyfin uudelleen <b>Restart</b>-painikkeella <b>Dashboardin</b> pääsivulla (ei
+      Pluginsissa). Uudelleenkäynnistyksen jälkeen laajennus näkyy suodattimen <b>Installed</b> alla merkinnällä
+      Active.</p>
+    <p>Aseta <b>Homeplay Backupin</b> asetuksissa kuvien varmuuskopiokansio: <code>/media/photos</code>.</p>
+    <p>Jellyfin näyttää laajennuksen uudet versiot itse, Pluginsissa.</p>
+
+    <h2 id="phone">6. Puhelin</h2>
+    <p>Napauta OwnMediassa <b>Lisää palvelimesi</b>: NAS löytyy itse, jos puhelin on samassa Wi-Fissä. Jos ei, kirjoita
+      <code>&lt;NAS:n osoite&gt;:8096</code>. Käytä vaiheen 4 nimeä ja salasanaa.</p>
+    <p>Sivu, jossa on QR-koodi puhelimille: <code>http://&lt;NAS:n osoite&gt;:8096/Homeplay/Phone</code>.</p>
+    <div class="note"><p>Jos <code>http://&lt;NAS:n osoite&gt;:8096</code> ei aukea selaimessa tai puhelin ei löydä
+      NAS:ia, ja DSM:n palomuuri on päällä (<b>Control Panel → Security → Firewall</b>), lisää sen profiiliin
+      <b>Allow</b>-sääntö porteille 8096 (TCP) ja 7359 (UDP; puhelimet etsivät sen kautta palvelimen
+      Wi-Fistä).</p></div>
+
+    <h2 id="internet">7. Pääsy internetistä ja kutsut ystäville (Tailscale)</h2>
+    <p>Vain Jellyfin (portti 8096) avataan internetiin; DSM pysyy suljettuna, eikä reitittimessä muutu mitään.</p>
+    <ol class="ol-steps">
+      <li><b>Package Center → Tailscale</b> → asenna → avaa → kirjaudu Tailscale-tililläsi. Jos Tailscale on ollut
+        tässä NAS:ssa aiemmin, näet sen sijaan <i>“Your device’s key has expired → Reauthenticate”</i>: se on kunnossa,
+        paina sitä ja kirjaudu.</li>
+      <li>Kansio tehtävien tuloksille (tarvitaan vaiheessa 4): luo <b>File Stationissa</b> esimerkiksi
+        <code>docker/tasklogs</code>. Sitten <b>Control Panel → Task Scheduler → Settings</b> → <b>Save output
+        results</b> → tämä kansio.</li>
+      <li><b>Task Scheduler → Create → Triggered Task → User-defined script</b>:
+        <ul>
+          <li>välilehti <b>General</b>: nimi <code>OwnMedia Funnel</code>, käyttäjä <code>root</code>, tapahtuma
+            <b>Boot-up</b>, <b>Enabled</b>;</li>
+          <li>välilehti <b>Task Settings</b>, komentosarja:</li>
+        </ul>
+<pre><code id="funnel">/var/packages/Tailscale/target/bin/tailscale funnel --bg 8096</code></pre>
+        <p>Kun tallennat, DSM varoittaa <code>root</code>-käyttäjänä ajettavasta tehtävästä ja kysyy <b>DSM-tilisi
+          salasanaa</b> (sen tilin, jolla olet kirjautunut DSM:ään). Pidä se valmiina.</p></li>
+      <li>Valitse tehtävä → <b>Run</b>. Tulos on vaiheen 2 kansiossa:
+        <code>&lt;kansio&gt;/OwnMedia Funnel/&lt;aika&gt;/output.log</code>. Siinä pitäisi lukea:
+<pre><code>Available on the internet:
+https://&lt;NAS:n nimi&gt;.&lt;tailnetisi&gt;.ts.net/
+|-- proxy http://127.0.0.1:8096</code></pre>
+        <p>Jos siinä on sen sijaan linkki Funnelin käyttöönottoon, avaa se, paina <b>Enable Funnel</b> ja aja tehtävä
+          uudelleen. Asetus säilyy; käynnistyksen yhteydessä ajettava tehtävä on turvaverkko NAS:n
+          uudelleenkäynnistyksen jälkeen.</p></li>
+      <li>Tarkista: avaa <code>https://&lt;NAS:n nimi&gt;.&lt;tailnetisi&gt;.ts.net/Homeplay/Phone</code> puhelimella,
+        <b>jonka Wi-Fi on pois päältä</b>. Ensimmäisinä minuutteina osoite ei joskus aukea (suojatun yhteyden virhe):
+        odota 2–3 minuuttia.</li>
+      <li>OwnMediassa: palvelimen valikko ⋮ → <b>Jaa ystäville</b> → <i>Minulla on jo osoite</i> → tämä osoite.</li>
+    </ol>
+    <p class="muted">Testattu laitteella RS2423+, DSM 7.3.2 ja Tailscale-paketti 1.58.2.</p>
+
+    <h2 id="slow">Jos video nykii</h2>
+    <p>Selvitä ensin, muuntaako palvelin videota: toiston aikana avaa Jellyfin selaimessa → <b>Dashboard</b> →
+      ”i”-kuvake toiston vieressä. <i>Direct playing</i> tarkoittaa, että palvelin lähettää tiedoston sellaisenaan,
+      ja pullonkaula on matka puhelimeen, ei NAS.</p>
+    <p>Kuinka nopea se matka on:</p>
+    <ul>
+      <li><b>Kotona</b> lisää NAS OwnMediaan vielä kerran sen kotiosoitteella (<code>&lt;NAS:n osoite&gt;:8096</code>)
+        ja katso sen kautta: video kulkee suoraan Wi-Fin kautta täydellä nopeudella.</li>
+      <li><b>Kodin ulkopuolella</b> asenna puhelimeen Tailscale-sovellus ja kirjaudu samalla tilillä kuin NAS:ssa.
+        Silloin osoite <code>https://….ts.net</code> kulkee Tailscalen kautta Funnelin sijaan.</li>
+      <li>Tailscale yhdistää puhelimen NAS:iin suoraan tai, jos reititin ei sitä salli, välityspalvelimensa (relay)
+        kautta. Välityspalvelimen kautta, kuten Funnelin kautta (ystäville), saat noin 20 Mbit/s. Se riittää
+        tavallisiin 1080p-elokuviin ja -sarjoihin (5–10 Mbit/s), mutta ei raskaisiin 4K-tiedostoihin: 4K 60 kuvalla
+        sekunnissa vaatii noin 40 Mbit/s ja nykii (”toistaa 2 sekuntia, odottaa 2 sekuntia”).</li>
+      <li>Onko yhteys suora, näkyy samassa tailnetissä olevalla tietokoneella:
+        <code>tailscale ping &lt;NAS:n nimi&gt;</code>; ”via DERP” tarkoittaa välityspalvelimen kautta. Suora yhteys
+        tulee yleensä tuoreella Tailscale-paketilla NAS:ssa (Package Centerissa voi olla vanha; uusi on osoitteessa
+        pkgs.tailscale.com) tai avaamalla UDP-portti 41641 NAS:n reitittimessä NAS:ia kohti (sen kautta kulkee vain
+        Tailscalen salattu liikenne; DSM pysyy suljettuna).</li>
+    </ul>
+    <p>Mitä tehdä raskaille tiedostoille ilman suoraa yhteyttä:</p>
+    <ul>
+      <li>lataa ne etukäteen kotona: pitkä painallus → <b>Lataa</b>, ja katso sitten kohdasta <b>Lataukset</b>;</li>
+      <li>valitse soittimessa pienempi laatu (1080p): palvelin muuntaa videon. NAS ilman näytönohjainta muuntaa
+        suorittimella eikä välttämättä pysy 4K:n tahdissa.</li>
+    </ul>
+
+    <h2 id="app-for-friends">Sovellus ystäville</h2>
+    <p>Ei mitään määritettävää: kutsusivu ja QR-koodi ohjaavat ystävät
+      <a href="{{PLAY_URL}}" rel="noopener">Google Play</a> -kauppaan, jossa on aina uusin sovellus.</p>
+
+    <h2 id="remove">OwnMedian poistaminen NAS:sta</h2>
+    <ol>
+      <li><b>Container Manager → Project → <code>ownmedia</code> → Stop → Delete</b>, sitten <b>Image →
+        <code>jellyfin/jellyfin</code> → Delete</b> (noin 1,7 Gt).</li>
+      <li><b>Task Scheduler → <code>OwnMedia Funnel</code> → Delete.</b> Tämä ei sulje pääsyä internetistä: Funnel
+        pysyy päällä itse Tailscalessa (osoite aukeaa, virheen kanssa). Sulje se joko poistamalla Tailscale-paketti
+        (<b>Package Center → Tailscale → Uninstall</b>, ja poista sitten NAS Tailscalen verkkosivuston
+        Machines-luettelosta), tai, jos tarvitset Tailscalea muuhun, aja kertaalleen tehtävä <code>root</code>-käyttäjänä:
+        <code>/var/packages/Tailscale/target/bin/tailscale funnel --https=443 off</code>.</li>
+      <li><b>File Station:</b> poista <code>docker/jellyfin</code> ja <code>docker/tasklogs</code>. Jos jaettu kansio
+        <code>docker</code> on nyt tyhjä, voit poistaa sen kohdassa <b>Control Panel → Shared Folder</b> (seuraavaa
+        projektia varten se on luotava uudelleen).</li>
+      <li>Elokuviisi, musiikkiisi ja kuvien varmuuskopioihin ei kosketa: poista varmuuskopiokansio itse, jos et
+        tarvitse sitä.</li>
+      <li>Puhelimen OwnMediassa: palvelimen valikko ⋮ → <b>Poista palvelin</b>.</li>
+    </ol>
+  </article>
+</div>

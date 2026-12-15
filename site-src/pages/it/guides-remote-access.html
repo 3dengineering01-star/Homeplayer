@@ -1,0 +1,90 @@
+title: Fuori casa e inviti per gli amici
+description: Come OwnMedia raggiunge il tuo server via internet con Tailscale, come renderlo più veloce e come funzionano i link di invito per gli amici.
+path: guides/remote-access/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Guide</a> / Accesso remoto</div>
+    <h1>Fuori casa e amici</h1>
+    <p class="lead">Guarda il tuo server da ovunque e condividilo con le persone che scegli, senza aprire porte
+      sul router.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <ul class="toc">
+      <li><a href="#how">Come funziona</a></li>
+      <li><a href="#you">Tu, fuori casa</a></li>
+      <li><a href="#friends">Invitare amici</a></li>
+      <li><a href="#access">Chi ha accesso</a></li>
+      <li><a href="#speed">Velocità</a></li>
+    </ul>
+
+    <h2 id="how">Come funziona</h2>
+    <p>A casa il telefono parla con il server attraverso il tuo Wi-Fi. Per internet OwnMedia usa
+      <b>Tailscale Funnel</b>: Tailscale, un servizio gratuito, dà al tuo server un indirizzo sicuro come
+      <code>https://my-pc.tail1234.ts.net</code>. Lì è raggiungibile solo Jellyfin; nient'altro sul computer o sul
+      NAS viene aperto, e sul router non cambi nulla.</p>
+    <ul>
+      <li><b>Windows:</b> lascia spuntato <i>“Let friends watch from anywhere”</i> nel programma di installazione.
+        Installa Tailscale, accedi una volta nel browser, e attiva Funnel. Non l'hai spuntato la prima volta?
+        Avvia di nuovo OwnMediaSetup. <a href="{{root}}guides/windows/">Guida per Windows</a>.</li>
+      <li><b>Synology:</b> <a href="{{root}}guides/synology/#internet">passaggio 7 della guida per Synology</a>.</li>
+      <li><b>Docker:</b> <a href="{{root}}guides/docker/">un comando</a> sull'host.</li>
+    </ul>
+    <p>Hai già un tuo sistema, una VPN o un tuo dominio? OwnMedia funziona con qualsiasi indirizzo che il telefono
+      riesce a raggiungere.</p>
+
+    <h2 id="you">Tu, fuori casa</h2>
+    <p>Aggiungi il server in OwnMedia con il suo indirizzo <code>https://….ts.net</code>, oppure tieni l'indirizzo
+      di casa e accendi l'app Tailscale sul telefono, con lo stesso account del server. Con l'app Tailscale la
+      connessione di solito è più veloce (vedi <a href="#speed">Velocità</a>).</p>
+    <p>Con i dati mobili OwnMedia può risparmiare traffico: imposta una qualità per il Wi-Fi e una per i dati
+      mobili (<i>Qualità video con Wi-Fi</i> e <i>Qualità video con dati mobili</i>, icona dell'ingranaggio
+      nell'elenco dei server). “Auto” misura la connessione prima di un video, e il server converte solo quello che
+      non ci starebbe.</p>
+
+    <h2 id="friends">Invitare amici</h2>
+    <ol class="ol-steps">
+      <li>In OwnMedia apri il menu del server ⋮ → <b>Condividi con amici</b>.</li>
+      <li>Scrivi il nome dell'amico e scegli le librerie da condividere. Le foto non sono incluse, a meno che tu
+        non le aggiunga.</li>
+      <li>Manda il link con qualsiasi messenger o per email.</li>
+      <li>L'amico apre il link sul suo telefono Android, installa OwnMedia se non ce l'ha, e aggiunge il tuo server
+        con un tocco: nessun nome o password da scrivere.</li>
+    </ol>
+    <div class="note">
+      <p>Il link funziona <b>una volta</b>, per <b>7 giorni</b>: la prima persona che lo usa riceve l'accesso.
+        Mandalo solo all'amico a cui è destinato.</p>
+    </div>
+    <p>Un amico può solo guardare e ascoltare: non può eliminare nulla, salvare foto sul tuo server o condividerlo
+      con altri. Condividi solo ciò che hai il diritto di condividere.</p>
+    <p>Hai già un link di invito? In OwnMedia: <b>Aggiungi il tuo server</b> → <i>Hai un link di invito?</i> e
+      incollalo.</p>
+
+    <h3>Un server tutto loro</h3>
+    <p>Gli amici a cui piace possono farsi il proprio server: la pagina di invito e l'app mostrano tre passaggi, e
+      <i>Invia il link al mio computer</i> manda loro il programma di installazione per Windows dal tuo
+      server.</p>
+
+    <h2 id="access">Chi ha accesso</h2>
+    <p>In <b>Condividi con amici</b>, l'elenco <b>Chi ha accesso</b> mostra ogni amico: il telefono da cui si è
+      unito, quando ha usato il server l'ultima volta e cosa sta guardando adesso. <b>Togli accesso</b> rimuove
+      subito il suo accesso dal tuo server, e la sua app gli dice che il proprietario ha chiuso l'accesso. (Serve
+      il plugin 1.7 o più recente.)</p>
+
+    <h2 id="speed">Velocità</h2>
+    <ul>
+      <li>Attraverso Funnel (il modo in cui si collegano gli amici), e attraverso il relay di Tailscale quando una
+        connessione diretta non è possibile, hai circa 20 Mbit/s. È più che sufficiente per film e serie normali in
+        1080p (5–10 Mbit/s), ma non per file 4K pesanti: il 4K a 60 fotogrammi al secondo vuole circa
+        40 Mbit/s.</li>
+      <li>Con l'app Tailscale sul telefono la connessione spesso è diretta, e veloce quanto lo permette internet ai
+        due capi.</li>
+      <li>Per i file pesanti in viaggio: scaricali a casa (tieni premuto → <b>Scarica</b>), oppure scegli una
+        qualità più bassa nel player e il server converte il video.</li>
+    </ul>
+    <p>Più dettagli per chi ha un NAS: <a href="{{root}}guides/synology/#slow">se il video scatta</a>.</p>
+  </article>
+</div>

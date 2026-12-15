@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
+<title>Palvelimen käyttöönotto Windowsissa — OwnMedia</title>
+<meta name="description" content="OwnMediaSetup.exe vaihe vaiheelta: Jellyfin, kansiosi, pääsy internetistä Tailscalella ja QR-koodi puhelimeesi.">
+<link rel="canonical" href="https://ownmedia.app/fi/guides/windows/">
+<link rel="alternate" hreflang="en" href="https://ownmedia.app/guides/windows/">
+<link rel="alternate" hreflang="de" href="https://ownmedia.app/de/guides/windows/">
+<link rel="alternate" hreflang="fr" href="https://ownmedia.app/fr/guides/windows/">
+<link rel="alternate" hreflang="es" href="https://ownmedia.app/es/guides/windows/">
+<link rel="alternate" hreflang="it" href="https://ownmedia.app/it/guides/windows/">
+<link rel="alternate" hreflang="pt" href="https://ownmedia.app/pt/guides/windows/">
+<link rel="alternate" hreflang="nl" href="https://ownmedia.app/nl/guides/windows/">
+<link rel="alternate" hreflang="da" href="https://ownmedia.app/da/guides/windows/">
+<link rel="alternate" hreflang="sv" href="https://ownmedia.app/sv/guides/windows/">
+<link rel="alternate" hreflang="nb" href="https://ownmedia.app/nb/guides/windows/">
+<link rel="alternate" hreflang="fi" href="https://ownmedia.app/fi/guides/windows/">
+<link rel="alternate" hreflang="et" href="https://ownmedia.app/et/guides/windows/">
+<link rel="alternate" hreflang="lv" href="https://ownmedia.app/lv/guides/windows/">
+<link rel="alternate" hreflang="lt" href="https://ownmedia.app/lt/guides/windows/">
+<link rel="alternate" hreflang="pl" href="https://ownmedia.app/pl/guides/windows/">
+<link rel="alternate" hreflang="cs" href="https://ownmedia.app/cs/guides/windows/">
+<link rel="alternate" hreflang="el" href="https://ownmedia.app/el/guides/windows/">
+<link rel="alternate" hreflang="ru" href="https://ownmedia.app/ru/guides/windows/">
+<link rel="alternate" hreflang="be" href="https://ownmedia.app/be/guides/windows/">
+<link rel="alternate" hreflang="x-default" href="https://ownmedia.app/guides/windows/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OwnMedia">
+<meta property="og:locale" content="fi_FI">
+<meta property="og:title" content="Palvelimen käyttöönotto Windowsissa — OwnMedia">
+<meta property="og:description" content="OwnMediaSetup.exe vaihe vaiheelta: Jellyfin, kansiosi, pääsy internetistä Tailscalella ja QR-koodi puhelimeesi.">
+<meta property="og:url" content="https://ownmedia.app/fi/guides/windows/">
+<meta property="og:image" content="https://ownmedia.app/img/og-image.jpg?v=bcb906ff">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OwnMedia: elokuvat, musiikki ja kuvat omalta palvelimeltasi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080a0f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="icon" href="../../../img/favicon-32.png?v=670ec50d" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../img/apple-touch-icon.png?v=71be1fb5">
+<link rel="preload" href="../../../fonts/bricolage-grotesque-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../css/site.css?v=3645ff86">
+<script src="../../../js/site.js?v=3645ff86" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Siirry sisältöön</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../fi/" aria-label="OwnMedia etusivu">
+      <img src="../../../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="">OwnMedia
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../fi/download/">Lataa</a>
+      <a href="../../../fi/guides/" aria-current="page">Ohjeet</a>
+      <a href="../../../privacy/">Tietosuoja</a>
+      <a href="../../../fi/support/">Tuki</a>
+      <details class="lang">
+        <summary aria-label="Kieli: Suomi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>FI</span></summary>
+        <div class="lang-panel"><a href="../../../guides/windows/" hreflang="en" lang="en">English</a><a href="../../../de/guides/windows/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/windows/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/windows/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/windows/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/windows/" hreflang="pt" lang="pt">Português</a><a href="../../../nl/guides/windows/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/windows/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/windows/" hreflang="sv" lang="sv">Svenska</a><a href="../../../nb/guides/windows/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/windows/" hreflang="fi" lang="fi" aria-current="true">Suomi</a><a href="../../../et/guides/windows/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/windows/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/windows/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/windows/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/windows/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/windows/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/windows/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/windows/" hreflang="be" lang="be">Беларуская</a></div>
+      </details>
+      <a class="btn btn-small" href="../../../fi/download/#android">Hanki sovellus</a>
+    </nav>
+    <details class="menu">
+      <summary class="tip-below" aria-label="Avaa valikko" data-tip="Avaa valikko"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav class="menu-panel" aria-label="Main">
+        <a href="../../../fi/">Etusivu</a>
+        <a href="../../../fi/download/">Lataa</a>
+      <a href="../../../fi/guides/" aria-current="page">Ohjeet</a>
+      <a href="../../../privacy/">Tietosuoja</a>
+      <a href="../../../fi/support/">Tuki</a>
+        <a class="btn" href="../../../fi/download/#android">Hanki sovellus</a>
+        <div class="menu-langs"><a href="../../../guides/windows/" hreflang="en" lang="en">English</a><a href="../../../de/guides/windows/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/windows/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/windows/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/windows/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/windows/" hreflang="pt" lang="pt">Português</a><a href="../../../nl/guides/windows/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/windows/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/windows/" hreflang="sv" lang="sv">Svenska</a><a href="../../../nb/guides/windows/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/windows/" hreflang="fi" lang="fi" aria-current="true">Suomi</a><a href="../../../et/guides/windows/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/windows/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/windows/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/windows/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/windows/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/windows/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/windows/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/windows/" hreflang="be" lang="be">Беларуская</a></div>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="../../../fi/guides/">Ohjeet</a> / Windows</div>
+    <h1>Palvelin Windowsissa</h1>
+    <p class="lead">Yksi ohjelma tekee Windows-tietokoneesta OwnMedian palvelimen. Muutama minuutti, kerran.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p class="muted">Asennusohjelma on englanninkielinen; sen painikkeet ja viestit on kirjoitettu tähän niin kuin
+      näet ne.</p>
+
+    <h2 id="before">Ennen kuin aloitat</h2>
+    <ul>
+      <li>Tietokone, jossa on Windows 10 tai 11 (64-bittinen) ja joka on päällä, kun katsot. Elokuvasi, sarjasi ja
+        musiikkisi ovat siinä tai siihen liitetyllä levyllä.</li>
+      <li>Järjestelmänvalvojan oikeudet ja internetyhteys: asennus lataa Jellyfinin, noin 200 Mt.</li>
+      <li>Onko Jellyfin jo tässä tietokoneessa? Hyvä: asennus vain lisää siihen OwnMedian. Käyttäjät ja kirjastot
+        pysyvät ennallaan, ja kansio- ja salasanavaiheet ohitetaan.</li>
+    </ul>
+    <div class="btn-row"><a class="btn" href="../../../download/OwnMediaSetup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg> Lataa OwnMediaSetup.exe</a></div>
+    <p class="dl-meta">Versio 0.3.13, 26 Mt. SHA-256: <code class="sha">bd54e4d5ef11a54a8e6793ba451914f8c728282d1a8a18dbfedd86e2522d3d50</code></p><p class="dl-note">Asennusohjelmaa ei ole vielä allekirjoitettu digitaalisesti, joten Windows voi näyttää <i>”Windows suojasi tietokonettasi”</i>. Valitse <i>Lisätietoja</i> ja sitten <i>Suorita silti</i>.</p>
+
+    <h2 id="steps">Vaihe vaiheelta</h2>
+    <ol class="ol-steps">
+      <li><b>Käynnistä OwnMediaSetup.exe</b> ja salli sen tehdä muutoksia. Jos Windows sanoo <i>”Windows suojasi
+        tietokonettasi”</i>, valitse <i>Lisätietoja</i> → <i>Suorita silti</i>: asennusohjelmalla ei vielä ole
+        digitaalista allekirjoitusta.</li>
+      <li><b>Elokuvasi, sarjasi, musiikkisi ja kuvasi.</b> Osoita jokaiselle riville kansio. Sarjat haluavat oman
+        kansion kullekin sarjalle. Jätä rivi tyhjäksi ohittaaksesi sen. Uudet tiedostot, jotka myöhemmin lisäät näihin
+        kansioihin, ilmestyvät itsestään. Puhelimesta varmuuskopioidut kuvat menevät viimeiseen kansioon.</li>
+      <li><b>Nimesi ja salasanasi.</b> Niillä kirjaudut sovellukseen; salasanassa on oltava vähintään 4 merkkiä.
+        Pidä <i>“This computer is at home: let phones on this Wi-Fi connect to it”</i> valittuna, jotta kotona olevat
+        puhelimet löytävät palvelimen.</li>
+      <li><b>Katso mistä tahansa.</b> Pidä <i>“Let friends watch from anywhere”</i> valittuna, jos haluat katsoa
+        kodin ulkopuolella tai kutsua ystäviä. Asennus asentaa Tailscalen, ilmaisen palvelun, joka antaa
+        palvelimelle turvallisen internetosoitteen ilman reititinasetuksia.</li>
+      <li><b>Asenna.</b> Asennus lataa, asentaa ja määrittää Jellyfinin; se kestää minuutin tai kaksi.</li>
+      <li><b>Kirjaudu Tailscaleen</b> (vain jos valitsit ”katso mistä tahansa”). Selainikkuna avautuu: kirjaudu
+        (Google-, Microsoft- tai Apple-painike on nopein) ja paina <i>Connect</i>. Jos Tailscale kysyy, paina
+        <i>Enable Funnel</i>. Sitten asennus odottaa, kunnes osoite toimii internetissä, enintään 10 minuuttia.</li>
+      <li><b>Valmis.</b> Sivu <i>“Your server is ready”</i> avautuu selaimeen, ja siinä on QR-koodi ja palvelimen
+        osoite. Se jää Käynnistä-valikkoon nimellä <i>OwnMedia – connect a phone</i> seuraavaa puhelinta varten.</li>
+    </ol>
+
+    <h2 id="phone">Puhelimessa</h2>
+    <ol class="ol-steps">
+      <li>Yhdistä puhelin samaan Wi-Fi-verkkoon kuin tietokone.</li>
+      <li>Hae sovellus: osoita puhelimen kameralla QR-koodia ja avaa linkki, tai etsi OwnMedia
+        <a href="https://play.google.com/store/apps/details?id=dev.homeplay.homeplay" rel="noopener">Google Play</a> -kaupasta. Napauta <i>Asenna</i>.</li>
+      <li>Avaa OwnMedia ja napauta <i>Lisää palvelimesi</i>. Sovellus löytää tietokoneesi itse. Jos ei löydä, kirjoita
+        sivulla näkyvä osoite, esimerkiksi <code>http://192.168.1.10:8096</code>.</li>
+      <li>Syötä vaiheen 3 nimi ja salasana ja napauta <i>Yhdistä</i>.</li>
+    </ol>
+    <p>Seuraavaksi: <a href="../../../fi/guides/remote-access/#friends">kutsu ystäviä</a>.</p>
+
+    <h2 id="if-something-goes-wrong">Jos jokin menee pieleen</h2>
+    <ul>
+      <li><b>“Jellyfin could not be downloaded.”</b> Tarkista internetyhteys ja käynnistä asennus uudelleen.</li>
+      <li><b>Avaaminen internetiin ei onnistunut</b> (kukaan ei kirjautunut Tailscaleen ajoissa, tai Funnelia ei
+        sallittu). Kotona palvelin toimii kuten ennenkin. Käynnistä OwnMediaSetup uudelleen yrittääksesi vielä
+        kerran: jo tehdyt vaiheet ohitetaan.</li>
+      <li><b>“Its address is still new.”</b> Palvelin on internetissä, mutta kutsulinkit eivät ehkä aukea vielä
+        muutamaan minuuttiin. Odota hetki ennen kuin lähetät niitä.</li>
+      <li><b>Puhelin ei löydä palvelinta.</b> Varmista, että se on samassa Wi-Fi-verkossa, tai kirjoita osoite
+        käsin.</li>
+      <li>Asennuksen tapahtumat on kirjoitettu tiedostoon <code>C:\ProgramData\Homeplay\setup.log</code> (siinä ei
+        koskaan ole salasanaasi). Lähetä se <a href="../../../fi/support/">tukeen</a>, jos jäät jumiin.</li>
+    </ul>
+
+    <h2 id="updates">Päivitykset ja poistaminen</h2>
+    <p>OwnMediaSetupin uusi versio asentuu vanhan päälle; asetuksesi, käyttäjäsi ja kirjastosi säilyvät. Poista se
+      Windowsin kohdasta <i>Asetukset → Sovellukset</i>: <i>OwnMedia Server</i>, sekä Jellyfin ja Tailscale erikseen,
+      jos et enää tarvitse niitä. Elokuviisi, musiikkiisi ja kuviisi ei koskaan kosketa.</p>
+  </article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../../fi/"><img src="../../../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="" loading="lazy">OwnMedia</a>
+        <p>Elokuvat, sarjat, musiikki ja kuvat omalta palvelimeltasi Android-puhelimeesi.</p>
+      </div>
+      <div>
+        <h2>Sovellus</h2>
+        <ul>
+          <li><a href="../../../fi/#features">Ominaisuudet</a></li>
+          <li><a href="../../../fi/#whats-new">Uutta</a></li>
+          <li><a href="../../../fi/#share">Jakaminen ystäville</a></li>
+          <li><a href="../../../fi/download/">Lataa</a></li>
+          <li><a href="../../../fi/#screens">Kuvakaappaukset</a></li>
+          <li><a href="../../../fi/#faq">Usein kysyttyä</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Ohjeet</h2>
+        <ul>
+          <li><a href="../../../fi/guides/windows/">Palvelin Windowsissa</a></li>
+          <li><a href="../../../fi/guides/synology/">Synology NAS</a></li>
+          <li><a href="../../../fi/guides/docker/">Docker</a></li>
+          <li><a href="../../../fi/guides/remote-access/">Kodin ulkopuolella ja ystävät</a></li>
+          <li><a href="../../../fi/guides/tv/">Katso televisiosta</a></li>
+          <li><a href="../../../fi/support/">Tuki</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Yritys</h2>
+        <address>
+          MROYA SIA<br>
+          <a class="mail-link" data-u="troppus" data-d="ppa.aidemnwo">support (at) ownmedia.app</a>
+        </address>
+        <ul>
+          <li><a href="../../../legal/">Yrityksen tiedot (englanniksi)</a></li>
+          <li><a href="../../../privacy/">Tietosuojaseloste (englanniksi)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 MROYA SIA. Ei evästeitä, ei tilastointia, ei seurantaa.</span>
+      <span>OwnMedia on itsenäinen projekti, eikä se liity Jellyfiniin, Navidromeen, Plexiin tai Tailscaleen.</span>
+    </div>
+    <nav class="footer-langs" aria-label="Kieli"><div class="footer-langs-list"><a href="../../../guides/windows/" hreflang="en" lang="en">English</a><a href="../../../de/guides/windows/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/windows/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/windows/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/windows/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/windows/" hreflang="pt" lang="pt">Português</a><a href="../../../nl/guides/windows/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/windows/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/windows/" hreflang="sv" lang="sv">Svenska</a><a href="../../../nb/guides/windows/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/windows/" hreflang="fi" lang="fi" aria-current="true">Suomi</a><a href="../../../et/guides/windows/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/windows/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/windows/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/windows/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/windows/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/windows/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/windows/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/windows/" hreflang="be" lang="be">Беларуская</a></div></nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,82 @@
+title: Serverio nustatymas „Windows“ kompiuteryje
+description: OwnMediaSetup.exe žingsnis po žingsnio: Jellyfin, jūsų aplankai, prieiga iš interneto su Tailscale ir QR kodas telefonui.
+path: guides/windows/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Vadovai</a> / Windows</div>
+    <h1>Serveris „Windows“ kompiuteryje</h1>
+    <p class="lead">Viena programa paverčia „Windows“ kompiuterį OwnMedia serveriu. Kelios minutės, vieną kartą.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p class="muted">Diegimo programa yra anglų kalba; jos mygtukai ir pranešimai čia nurodyti taip, kaip juos
+      matote.</p>
+
+    <h2 id="before">Prieš pradėdami</h2>
+    <ul>
+      <li>Kompiuteris su „Windows 10“ arba „11“ (64 bitų), kuris lieka įjungtas, kol žiūrite. Jūsų filmai, serialai ir
+        muzika yra jame arba prie jo prijungtame diske.</li>
+      <li>Administratoriaus teisės ir interneto ryšys: diegimas atsisiunčia Jellyfin, apie 200 MB.</li>
+      <li>Jellyfin šiame kompiuteryje jau yra? Gerai: diegimas tik prideda OwnMedia. Naudotojai ir bibliotekos lieka
+        kaip buvę, o aplankų ir slaptažodžio žingsniai praleidžiami.</li>
+    </ul>
+    <div class="btn-row">{{INSTALLER_BUTTON}}</div>
+    {{INSTALLER_META}}
+
+    <h2 id="steps">Žingsnis po žingsnio</h2>
+    <ol class="ol-steps">
+      <li><b>Paleiskite OwnMediaSetup.exe</b> ir leiskite jai atlikti pakeitimus. Jei „Windows“ sako <i>„„Windows“
+        apsaugojo jūsų kompiuterį“</i>, spustelėkite <i>Daugiau informacijos</i> → <i>Vis tiek vykdyti</i>: diegimo
+        programa dar neturi skaitmeninio parašo.</li>
+      <li><b>Jūsų filmai, serialai, muzika ir nuotraukos.</b> Kiekvienai eilutei nurodykite aplanką. Serialams reikia
+        atskiro aplanko kiekvienam serialui. Palikite eilutę tuščią, kad ją praleistumėte. Nauji failai, kuriuos vėliau
+        įdėsite į šiuos aplankus, atsiras patys. Iš telefono kopijuojamos nuotraukos patenka į paskutinį aplanką.</li>
+      <li><b>Jūsų vardas ir slaptažodis.</b> Su jais prisijungsite programėlėje; slaptažodyje turi būti bent 4 simboliai.
+        Palikite pažymėtą <i>“This computer is at home: let phones on this Wi-Fi connect to it”</i>, kad namų telefonai
+        rastų serverį.</li>
+      <li><b>Žiūrėti iš bet kur.</b> Palikite pažymėtą <i>“Let friends watch from anywhere”</i>, jei norite žiūrėti ne
+        namuose arba pakviesti draugų. Diegimas įdiegia Tailscale – nemokamą paslaugą, kuri suteikia serveriui saugų
+        interneto adresą be maršrutizatoriaus nustatymų.</li>
+      <li><b>Diegimas.</b> Diegimas atsisiunčia, įdiegia ir nustato Jellyfin; tai trunka minutę ar dvi.</li>
+      <li><b>Prisijunkite prie Tailscale</b> (tik pasirinkus „žiūrėti iš bet kur“). Atsidaro naršyklės langas:
+        prisijunkite (greičiausia su „Google“, „Microsoft“ arba „Apple“ mygtuku) ir paspauskite <i>Connect</i>. Jei
+        Tailscale klausia, paspauskite <i>Enable Funnel</i>. Tada diegimas laukia, kol adresas ims veikti internete,
+        iki 10 minučių.</li>
+      <li><b>Pabaiga.</b> Naršyklėje atsidaro puslapis <i>“Your server is ready”</i> su QR kodu ir serverio adresu. Jis
+        lieka meniu Pradžia kaip <i>OwnMedia – connect a phone</i>, kitam telefonui.</li>
+    </ol>
+
+    <h2 id="phone">Telefone</h2>
+    <ol class="ol-steps">
+      <li>Prijunkite telefoną prie to paties „Wi-Fi“ tinklo kaip kompiuteris.</li>
+      <li>Gaukite programėlę: nukreipkite telefono kamerą į QR kodą ir atidarykite nuorodą arba susiraskite OwnMedia
+        parduotuvėje <a href="{{PLAY_URL}}" rel="noopener">Google Play</a>. Palieskite <i>Įdiegti</i>.</li>
+      <li>Atidarykite OwnMedia ir palieskite <i>Pridėti savo serverį</i>. Programėlė kompiuterį randa pati. Jei ne,
+        įveskite puslapyje rodomą adresą, pavyzdžiui, <code>http://192.168.1.10:8096</code>.</li>
+      <li>Įveskite 3 žingsnio vardą ir slaptažodį ir palieskite <i>Prisijungti</i>.</li>
+    </ol>
+    <p>Toliau: <a href="{{root}}guides/remote-access/#friends">pakvieskite draugų</a>.</p>
+
+    <h2 id="if-something-goes-wrong">Jei kas nors nepavyksta</h2>
+    <ul>
+      <li><b>“Jellyfin could not be downloaded.”</b> Patikrinkite interneto ryšį ir paleiskite diegimą dar kartą.</li>
+      <li><b>Atverti internetui nepavyko</b> (niekas laiku neprisijungė prie Tailscale arba Funnel nebuvo leistas).
+        Namuose serveris veikia kaip anksčiau. Paleiskite OwnMediaSetup dar kartą ir bandykite iš naujo: jau atlikti
+        žingsniai praleidžiami.</li>
+      <li><b>“Its address is still new.”</b> Serveris jau internete, bet kvietimo nuorodos dar kelias minutes gali
+        neatsidaryti. Šiek tiek palaukite, prieš jas siųsdami.</li>
+      <li><b>Telefonas neranda serverio.</b> Įsitikinkite, kad jis tame pačiame „Wi-Fi“ tinkle, arba įveskite adresą
+        ranka.</li>
+      <li>Kas vyko diegiant, įrašyta faile <code>C:\ProgramData\Homeplay\setup.log</code> (jame niekada nėra jūsų
+        slaptažodžio). Jei įstrigote, nusiųskite jį <a href="{{root}}support/">pagalbos tarnybai</a>.</li>
+    </ul>
+
+    <h2 id="updates">Atnaujinimai ir pašalinimas</h2>
+    <p>Nauja OwnMediaSetup versija įsidiegia ant senosios; jūsų nustatymai, naudotojai ir bibliotekos lieka. Norėdami
+      pašalinti, naudokite „Windows“ <i>Parametrai → Programos</i>: <i>OwnMedia Server</i>, o Jellyfin ir Tailscale
+      atskirai, jei jų nebereikia. Jūsų filmai, muzika ir nuotraukos niekada neliečiami.</p>
+  </article>
+</div>

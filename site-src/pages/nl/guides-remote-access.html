@@ -1,0 +1,89 @@
+title: Buitenshuis en vrienden uitnodigen
+description: Hoe OwnMedia je server via internet bereikt met Tailscale, hoe je het sneller maakt en hoe uitnodigingslinks voor vrienden werken.
+path: guides/remote-access/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Handleidingen</a> / Toegang op afstand</div>
+    <h1>Buitenshuis en vrienden</h1>
+    <p class="lead">Kijk overal naar je server en deel hem met de mensen die jij kiest, zonder poorten op je router
+      open te zetten.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <ul class="toc">
+      <li><a href="#how">Hoe het werkt</a></li>
+      <li><a href="#you">Jij, buitenshuis</a></li>
+      <li><a href="#friends">Vrienden uitnodigen</a></li>
+      <li><a href="#access">Wie heeft toegang</a></li>
+      <li><a href="#speed">Snelheid</a></li>
+    </ul>
+
+    <h2 id="how">Hoe het werkt</h2>
+    <p>Thuis praat de telefoon met de server via je wifi. Voor internet gebruikt OwnMedia <b>Tailscale Funnel</b>:
+      Tailscale, een gratis dienst, geeft je server een veilig adres zoals
+      <code>https://my-pc.tail1234.ts.net</code>. Alleen Jellyfin is daarop bereikbaar; verder wordt niets op de
+      computer of NAS opengezet, en je verandert niets aan je router.</p>
+    <ul>
+      <li><b>Windows:</b> laat <i>“Let friends watch from anywhere”</i> aangevinkt in het installatieprogramma. Dat
+        installeert Tailscale, je logt één keer in de browser in, en het zet Funnel aan. De eerste keer niet
+        aangevinkt? Start OwnMediaSetup opnieuw. <a href="{{root}}guides/windows/">Windows-handleiding</a>.</li>
+      <li><b>Synology:</b> <a href="{{root}}guides/synology/#internet">stap 7 van de Synology-handleiding</a>.</li>
+      <li><b>Docker:</b> <a href="{{root}}guides/docker/">één opdracht</a> op de host.</li>
+    </ul>
+    <p>Heb je al een eigen manier, een VPN of je eigen domein? OwnMedia werkt met elk adres dat je telefoon kan
+      bereiken.</p>
+
+    <h2 id="you">Jij, buitenshuis</h2>
+    <p>Voeg de server in OwnMedia toe met zijn adres <code>https://….ts.net</code>, of houd het thuisadres en zet de
+      Tailscale-app op je telefoon aan, ingelogd met hetzelfde account als de server. Met de Tailscale-app is de
+      verbinding meestal sneller (zie <a href="#speed">Snelheid</a>).</p>
+    <p>Op mobiele data kan OwnMedia verkeer besparen: kies een kwaliteit voor wifi en een voor mobiele data
+      (<i>Videokwaliteit via wifi</i> en <i>Videokwaliteit via mobiele data</i>, tandwielpictogram in de lijst met
+      servers). “Auto” meet de verbinding vóór een video, en de server zet alleen om wat er niet door zou
+      passen.</p>
+
+    <h2 id="friends">Vrienden uitnodigen</h2>
+    <ol class="ol-steps">
+      <li>Open in OwnMedia het menu van de server ⋮ → <b>Delen met vrienden</b>.</li>
+      <li>Typ de naam van je vriend en kies de bibliotheken die je deelt. Foto’s zitten er niet bij, tenzij je ze
+        toevoegt.</li>
+      <li>Stuur de link via een messenger of per e-mail.</li>
+      <li>Je vriend opent de link op zijn Android-telefoon, installeert OwnMedia als hij het niet heeft, en voegt je
+        server toe met één tik: geen naam of wachtwoord te typen.</li>
+    </ol>
+    <div class="note">
+      <p>De link werkt <b>één keer</b>, <b>7 dagen</b> lang: de eerste die hem gebruikt, krijgt de toegang. Stuur
+        hem alleen naar de vriend voor wie hij bedoeld is.</p>
+    </div>
+    <p>Een vriend kan alleen kijken en luisteren: hij kan niets verwijderen, geen foto’s naar je server back-uppen
+      en hem niet verder delen. Deel alleen wat je mag delen.</p>
+    <p>Heb je al een uitnodigingslink? In OwnMedia: <b>Je server toevoegen</b> → <i>Heb je een
+      uitnodigingslink?</i> en plak hem.</p>
+
+    <h3>Een eigen server</h3>
+    <p>Vrienden die het leuk vinden, kunnen hun eigen server maken: de uitnodigingspagina en de app tonen drie
+      stappen, en <i>De link naar mijn computer sturen</i> stuurt ze het Windows-installatieprogramma van jouw
+      server.</p>
+
+    <h2 id="access">Wie heeft toegang</h2>
+    <p>In <b>Delen met vrienden</b> toont de lijst <b>Wie heeft toegang</b> elke vriend: de telefoon waarmee hij
+      binnenkwam, wanneer hij de server het laatst gebruikte en wat hij nu kijkt. <b>Toegang beëindigen</b>
+      verwijdert zijn aanmelding meteen van je server, en zijn app vertelt hem dat de eigenaar de toegang heeft
+      gesloten. (Vereist plug-in 1.7 of nieuwer.)</p>
+
+    <h2 id="speed">Snelheid</h2>
+    <ul>
+      <li>Via Funnel (zo verbinden vrienden) en via de relay van Tailscale als een directe verbinding niet kan,
+        krijg je zo’n 20 Mbit/s. Ruim genoeg voor gewone films en series in 1080p (5–10 Mbit/s), maar niet voor
+        zware 4K-bestanden: 4K met 60 beelden per seconde heeft ongeveer 40 Mbit/s nodig.</li>
+      <li>Met de Tailscale-app op de telefoon is de verbinding vaak direct en zo snel als het internet aan beide
+        kanten toelaat.</li>
+      <li>Voor zware bestanden onderweg: download ze thuis (lang drukken → <b>Downloaden</b>), of kies een lagere
+        kwaliteit in de speler en de server zet de video om.</li>
+    </ul>
+    <p>Meer details voor NAS-bezitters: <a href="{{root}}guides/synology/#slow">als de video hapert</a>.</p>
+  </article>
+</div>

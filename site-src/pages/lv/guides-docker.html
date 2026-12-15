@@ -1,0 +1,85 @@
+title: OwnMedia ar Docker
+description: Jellyfin Docker vidē uz Linux vai jebkura NAS, kā arī OwnMedia spraudnis no spraudņu kataloga. Tas pats compose fails kā Synology.
+path: guides/docker/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Pamācības</a> / Docker</div>
+    <h1>OwnMedia ar Docker</h1>
+    <p class="lead">Linux datoram vai jebkuram NAS, kurā darbojas Docker Compose. Uz Synology tā vietā sekojiet
+      <a href="{{root}}guides/synology/">Synology pamācībai soli pa solim</a>.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p class="muted">Jellyfin izvēlnes šeit ir norādītas angļu valodā, kā tās sauc angļu saskarnē.</p>
+
+    <h2>1. Jellyfin</h2>
+    <p>Izveidojiet mapes Jellyfin iestatījumiem un kešatmiņai un vienu no tālruņiem dublētajiem fotoattēliem. Pēc tam
+      <code>docker-compose.yml</code>; aizstājiet ceļus pa kreisi no kola ar saviem:</p>
+<pre><code id="compose">services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.1
+    container_name: jellyfin
+    # Paša resursdatora tīkls: tālruņi Wi-Fi tīklā atrod serveri paši ("Pievienot savu serveri").
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /srv/jellyfin/config:/config
+      - /srv/jellyfin/cache:/cache
+      - /srv/media/video:/media/video:ro
+      - /srv/media/music:/media/music:ro
+      - /srv/media/photos/OwnMedia:/media/photos</code></pre>
+    <p><button class="btn btn-glass btn-small" type="button" data-copy="compose">Kopēt failu</button></p>
+    <p>Palaidiet ar <code>docker compose up -d</code>. <code>:ro</code> uztur filmas un mūziku tikai lasīšanai;
+      fotoattēlu mapei jābūt rakstāmai, jo tajā nonāk tālruņa dublējumkopijas.</p>
+    <div class="note"><p>OwnMedia spraudnim vajag Jellyfin 12.1 vai jaunāku. <code>network_mode: host</code> ļauj
+      tālruņiem atrast serveri jūsu Wi-Fi tīklā (UDP ports 7359). Ja ieslēgts ugunsmūris, atļaujiet TCP 8096 un
+      UDP 7359.</p></div>
+
+    <h2>2. Pirmā iestatīšana</h2>
+    <p>Pārlūkā atveriet <code>http://&lt;servera adrese&gt;:8096</code>, izveidojiet lietotāju (vārdu un paroli
+      tālrunim) un pievienojiet bibliotēkas: Movies → <code>/media/video</code>, Music → <code>/media/music</code> un,
+      ja vēlaties, Photos → <code>/media/photos</code>.</p>
+
+    <h2>3. OwnMedia spraudnis</h2>
+    <p>Programmā Jellyfin: <b>Dashboard → Plugins → Manage Repositories → +</b>, nosaukums <code>OwnMedia</code>,
+      URL:</p>
+    <div class="copy">
+      <code id="catalog">{{CATALOG_URL}}</code>
+      <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Kopēt</button>
+    </div>
+    <p>Pēc tam <b>Plugins</b> → filtrs <b>All</b> → <b>Homeplay Backup</b> → Install, un restartējiet Jellyfin no
+      <b>Dashboard</b> galvenās lapas. Spraudņa iestatījumos norādiet fotoattēlu mapi <code>/media/photos</code>.</p>
+
+    <h2>4. Tālrunis</h2>
+    <p>Programmā OwnMedia pieskarieties <b>Pievienot savu serveri</b>; tajā pašā Wi-Fi tīklā tas tiek atrasts pats,
+      citādi ierakstiet <code>&lt;servera adrese&gt;:8096</code>. Lapa ar QR kodu tālruņiem:
+      <code>http://&lt;servera adrese&gt;:8096/Homeplay/Phone</code>.</p>
+
+    <h2>5. Piekļuve no interneta</h2>
+    <p>Instalējiet Tailscale resursdatorā, pierakstieties un atveriet Jellyfin portu ar Funnel:</p>
+<pre><code>sudo tailscale funnel --bg 8096</code></pre>
+    <p>Tas parāda adresi <code>https://&lt;dators&gt;.&lt;jūsu tailnet&gt;.ts.net/</code>. Pirmajā reizē Tailscale var
+      lūgt ieslēgt Funnel pārlūkā. Tiek atvērts tikai ports 8096; maršrutētājā nekas nemainās. Pēc tam programmā
+      OwnMedia: servera izvēlne ⋮ → <b>Kopīgot ar draugiem</b> → <i>Man jau ir adrese</i> → šī adrese.</p>
+    <p>Jūs jau piekļūstat serverim citā veidā, ar savu domēnu un reverso starpniekserveri vai VPN? Tad izmantojiet to
+      adresi. Vairāk sadaļā <a href="{{root}}guides/remote-access/">Ārpus mājām un draugi</a>.</p>
+
+    <h2>Lietotne draugiem</h2>
+    <p>Nekas nav jāiestata: uzaicinājuma lapa un QR kods aizved draugus uz
+      <a href="{{PLAY_URL}}" rel="noopener">Google Play</a>, kur vienmēr ir jaunākā lietotne.</p>
+
+    <h2 id="remove">OwnMedia noņemšana</h2>
+    <ol>
+      <li><code>docker compose down</code> mapē ar compose failu, pēc tam
+        <code>docker image rm jellyfin/jellyfin:12.1</code>.</li>
+      <li>Izslēdziet piekļuvi no interneta: <code>sudo tailscale funnel --https=443 off</code>. Ar Jellyfin apturēšanu
+        nepietiek: Funnel paliek ieslēgts pašā Tailscale (adrese atveras, ar kļūdu), līdz to izslēdzat vai noņemat
+        Tailscale un datoru no saraksta Machines Tailscale vietnē.</li>
+      <li>Izdzēsiet Jellyfin config un cache mapes. Jūsu filmas, mūzika un fotoattēlu dublējumi netiek aizskarti.</li>
+      <li>Tālruņa OwnMedia: servera izvēlne ⋮ → <b>Noņemt serveri</b>.</li>
+    </ol>
+  </article>
+</div>

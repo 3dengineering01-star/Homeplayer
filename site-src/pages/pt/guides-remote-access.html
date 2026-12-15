@@ -1,0 +1,90 @@
+title: Fora de casa e convidar amigos
+description: Como o OwnMedia chega ao seu servidor pela internet com o Tailscale, como o tornar mais rápido e como funcionam os links de convite para amigos.
+path: guides/remote-access/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Guias</a> / Acesso remoto</div>
+    <h1>Fora de casa e amigos</h1>
+    <p class="lead">Veja o seu servidor em qualquer lado e partilhe-o com as pessoas que escolher, sem abrir portas
+      no router.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <ul class="toc">
+      <li><a href="#how">Como funciona</a></li>
+      <li><a href="#you">Para si, fora de casa</a></li>
+      <li><a href="#friends">Convidar amigos</a></li>
+      <li><a href="#access">Quem tem acesso</a></li>
+      <li><a href="#speed">Velocidade</a></li>
+    </ul>
+
+    <h2 id="how">Como funciona</h2>
+    <p>Em casa, o telemóvel fala com o servidor pelo seu Wi-Fi. Para a internet, o OwnMedia usa o
+      <b>Tailscale Funnel</b>: o Tailscale, um serviço gratuito, dá ao seu servidor um endereço seguro como
+      <code>https://my-pc.tail1234.ts.net</code>. Só o Jellyfin fica acessível nesse endereço; nada mais no
+      computador ou no NAS é aberto, e não muda nada no router.</p>
+    <ul>
+      <li><b>Windows:</b> deixe marcado <i>“Let friends watch from anywhere”</i> no programa de instalação. Este
+        instala o Tailscale, o senhor inicia sessão uma vez no navegador e o Funnel fica ativo. Não marcou da primeira vez?
+        Execute o OwnMediaSetup de novo. <a href="{{root}}guides/windows/">Guia para Windows</a>.</li>
+      <li><b>Synology:</b> <a href="{{root}}guides/synology/#internet">passo 7 do guia para Synology</a>.</li>
+      <li><b>Docker:</b> <a href="{{root}}guides/docker/">um comando</a> no anfitrião.</li>
+    </ul>
+    <p>Já tem a sua própria solução, uma VPN ou o seu próprio domínio? O OwnMedia funciona com qualquer endereço a
+      que o telemóvel consiga chegar.</p>
+
+    <h2 id="you">Para si, fora de casa</h2>
+    <p>Adicione o servidor no OwnMedia pelo seu endereço <code>https://….ts.net</code>, ou mantenha o endereço de
+      casa e ligue a app Tailscale no telemóvel, com sessão iniciada na mesma conta do servidor. Com a app Tailscale
+      a ligação costuma ser mais rápida (ver <a href="#speed">Velocidade</a>).</p>
+    <p>Com dados móveis, o OwnMedia pode poupar tráfego: escolha uma qualidade para o Wi-Fi e outra para os dados
+      móveis (<i>Qualidade de vídeo com Wi-Fi</i> e <i>Qualidade de vídeo com dados móveis</i>, ícone da roda
+      dentada na lista de servidores). “Auto” mede a ligação antes de cada vídeo, e o servidor converte apenas o que
+      não caberia.</p>
+
+    <h2 id="friends">Convidar amigos</h2>
+    <ol class="ol-steps">
+      <li>No OwnMedia, abra o menu do servidor ⋮ → <b>Partilhar com amigos</b>.</li>
+      <li>Escreva o nome do amigo e escolha as bibliotecas a partilhar. As fotos não são incluídas, a menos que as
+        acrescente.</li>
+      <li>Envie o link por qualquer mensageiro ou por email.</li>
+      <li>O amigo abre o link no seu telemóvel Android, instala o OwnMedia se não o tiver, e adiciona o seu servidor
+        com um toque: sem nome nem palavra-passe para escrever.</li>
+    </ol>
+    <div class="note">
+      <p>O link funciona <b>uma vez</b>, durante <b>7 dias</b>: a primeira pessoa que o usar recebe o acesso.
+        Envie-o apenas ao amigo a quem se destina.</p>
+    </div>
+    <p>Um amigo só pode ver e ouvir: não pode apagar nada, guardar fotos no seu servidor nem partilhá-lo com outros.
+      Partilhe apenas o que tem direito de partilhar.</p>
+    <p>Já tem um link de convite? No OwnMedia: <b>Adicionar o seu servidor</b> → <i>Tem um link de convite?</i> e
+      cole-o.</p>
+
+    <h3>Um servidor só deles</h3>
+    <p>Os amigos que gostarem podem criar o seu próprio servidor: a página de convite e a app mostram três passos,
+      e <i>Enviar o link para o meu computador</i> envia-lhes o programa de instalação para Windows a partir do seu
+      servidor.</p>
+
+    <h2 id="access">Quem tem acesso</h2>
+    <p>Em <b>Partilhar com amigos</b>, a lista <b>Quem tem acesso</b> mostra cada amigo: o telemóvel com que entrou,
+      quando usou o servidor pela última vez e o que está a ver agora. <b>Retirar acesso</b> remove de imediato a
+      sessão dele do seu servidor, e a app dele informa-o de que o dono fechou o acesso. (Precisa do plugin 1.7 ou
+      mais recente.)</p>
+
+    <h2 id="speed">Velocidade</h2>
+    <ul>
+      <li>Pelo Funnel (a forma como os amigos se ligam), e pelo relay do Tailscale quando não é possível uma ligação
+        direta, obtém cerca de 20 Mbit/s. É mais do que suficiente para filmes e séries normais em 1080p
+        (5–10 Mbit/s), mas não para ficheiros 4K pesados: 4K a 60 imagens por segundo precisa de cerca de
+        40 Mbit/s.</li>
+      <li>Com a app Tailscale no telemóvel, a ligação é muitas vezes direta e tão rápida quanto a internet nas duas
+        pontas permitir.</li>
+      <li>Para ficheiros pesados em viagem: transfira-os em casa (toque longo → <b>Transferir</b>), ou escolha uma
+        qualidade mais baixa no leitor e o servidor converte o vídeo.</li>
+    </ul>
+    <p>Mais detalhes para quem tem um NAS: <a href="{{root}}guides/synology/#slow">se o vídeo encravar</a>.</p>
+  </article>
+</div>

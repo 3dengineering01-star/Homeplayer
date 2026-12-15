@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
+<title>Borta hemifrån och bjuda in vänner — OwnMedia</title>
+<meta name="description" content="Hur OwnMedia når din server över internet med Tailscale, hur du gör det snabbare och hur inbjudningslänkar för vänner fungerar.">
+<link rel="canonical" href="https://ownmedia.app/sv/guides/remote-access/">
+<link rel="alternate" hreflang="en" href="https://ownmedia.app/guides/remote-access/">
+<link rel="alternate" hreflang="de" href="https://ownmedia.app/de/guides/remote-access/">
+<link rel="alternate" hreflang="fr" href="https://ownmedia.app/fr/guides/remote-access/">
+<link rel="alternate" hreflang="es" href="https://ownmedia.app/es/guides/remote-access/">
+<link rel="alternate" hreflang="it" href="https://ownmedia.app/it/guides/remote-access/">
+<link rel="alternate" hreflang="pt" href="https://ownmedia.app/pt/guides/remote-access/">
+<link rel="alternate" hreflang="nl" href="https://ownmedia.app/nl/guides/remote-access/">
+<link rel="alternate" hreflang="da" href="https://ownmedia.app/da/guides/remote-access/">
+<link rel="alternate" hreflang="sv" href="https://ownmedia.app/sv/guides/remote-access/">
+<link rel="alternate" hreflang="nb" href="https://ownmedia.app/nb/guides/remote-access/">
+<link rel="alternate" hreflang="fi" href="https://ownmedia.app/fi/guides/remote-access/">
+<link rel="alternate" hreflang="et" href="https://ownmedia.app/et/guides/remote-access/">
+<link rel="alternate" hreflang="lv" href="https://ownmedia.app/lv/guides/remote-access/">
+<link rel="alternate" hreflang="lt" href="https://ownmedia.app/lt/guides/remote-access/">
+<link rel="alternate" hreflang="pl" href="https://ownmedia.app/pl/guides/remote-access/">
+<link rel="alternate" hreflang="cs" href="https://ownmedia.app/cs/guides/remote-access/">
+<link rel="alternate" hreflang="el" href="https://ownmedia.app/el/guides/remote-access/">
+<link rel="alternate" hreflang="ru" href="https://ownmedia.app/ru/guides/remote-access/">
+<link rel="alternate" hreflang="be" href="https://ownmedia.app/be/guides/remote-access/">
+<link rel="alternate" hreflang="x-default" href="https://ownmedia.app/guides/remote-access/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OwnMedia">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:title" content="Borta hemifrån och bjuda in vänner — OwnMedia">
+<meta property="og:description" content="Hur OwnMedia når din server över internet med Tailscale, hur du gör det snabbare och hur inbjudningslänkar för vänner fungerar.">
+<meta property="og:url" content="https://ownmedia.app/sv/guides/remote-access/">
+<meta property="og:image" content="https://ownmedia.app/img/og-image.jpg?v=bcb906ff">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OwnMedia: filmer, musik och foton från din egen server">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080a0f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="icon" href="../../../img/favicon-32.png?v=670ec50d" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../img/apple-touch-icon.png?v=71be1fb5">
+<link rel="preload" href="../../../fonts/bricolage-grotesque-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../css/site.css?v=3645ff86">
+<script src="../../../js/site.js?v=3645ff86" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../sv/" aria-label="OwnMedia startsida">
+      <img src="../../../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="">OwnMedia
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../sv/download/">Ladda ner</a>
+      <a href="../../../sv/guides/" aria-current="page">Guider</a>
+      <a href="../../../privacy/">Integritet</a>
+      <a href="../../../sv/support/">Support</a>
+      <details class="lang">
+        <summary aria-label="Språk: Svenska"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>SV</span></summary>
+        <div class="lang-panel"><a href="../../../guides/remote-access/" hreflang="en" lang="en">English</a><a href="../../../de/guides/remote-access/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/remote-access/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/remote-access/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/remote-access/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/remote-access/" hreflang="pt" lang="pt">Português</a><a href="../../../nl/guides/remote-access/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/remote-access/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/remote-access/" hreflang="sv" lang="sv" aria-current="true">Svenska</a><a href="../../../nb/guides/remote-access/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/remote-access/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/remote-access/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/remote-access/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/remote-access/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/remote-access/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/remote-access/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/remote-access/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/remote-access/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/remote-access/" hreflang="be" lang="be">Беларуская</a></div>
+      </details>
+      <a class="btn btn-small" href="../../../sv/download/#android">Skaffa appen</a>
+    </nav>
+    <details class="menu">
+      <summary class="tip-below" aria-label="Öppna menyn" data-tip="Öppna menyn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav class="menu-panel" aria-label="Main">
+        <a href="../../../sv/">Start</a>
+        <a href="../../../sv/download/">Ladda ner</a>
+      <a href="../../../sv/guides/" aria-current="page">Guider</a>
+      <a href="../../../privacy/">Integritet</a>
+      <a href="../../../sv/support/">Support</a>
+        <a class="btn" href="../../../sv/download/#android">Skaffa appen</a>
+        <div class="menu-langs"><a href="../../../guides/remote-access/" hreflang="en" lang="en">English</a><a href="../../../de/guides/remote-access/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/remote-access/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/remote-access/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/remote-access/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/remote-access/" hreflang="pt" lang="pt">Português</a><a href="../../../nl/guides/remote-access/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/remote-access/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/remote-access/" hreflang="sv" lang="sv" aria-current="true">Svenska</a><a href="../../../nb/guides/remote-access/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/remote-access/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/remote-access/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/remote-access/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/remote-access/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/remote-access/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/remote-access/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/remote-access/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/remote-access/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/remote-access/" hreflang="be" lang="be">Беларуская</a></div>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="../../../sv/guides/">Guider</a> / Fjärråtkomst</div>
+    <h1>Borta och vänner</h1>
+    <p class="lead">Titta på din server var som helst och dela den med de personer du väljer, utan att öppna portar i
+      routern.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <ul class="toc">
+      <li><a href="#how">Så fungerar det</a></li>
+      <li><a href="#you">Du, borta hemifrån</a></li>
+      <li><a href="#friends">Bjuda in vänner</a></li>
+      <li><a href="#access">Vem har åtkomst</a></li>
+      <li><a href="#speed">Hastighet</a></li>
+    </ul>
+
+    <h2 id="how">Så fungerar det</h2>
+    <p>Hemma pratar mobilen med servern över ditt wifi. För internet använder OwnMedia <b>Tailscale Funnel</b>:
+      Tailscale, en gratistjänst, ger din server en säker adress som <code>https://my-pc.tail1234.ts.net</code>. Bara
+      Jellyfin går att nå där; inget annat på datorn eller NAS:en öppnas, och du ändrar inget i routern.</p>
+    <ul>
+      <li><b>Windows:</b> låt <i>“Let friends watch from anywhere”</i> vara ikryssad i installationsprogrammet. Det
+        installerar Tailscale, du loggar in en gång i webbläsaren, och det slår på Funnel. Kryssade du inte i den
+        första gången? Kör OwnMediaSetup igen. <a href="../../../sv/guides/windows/">Guide för Windows</a>.</li>
+      <li><b>Synology:</b> <a href="../../../sv/guides/synology/#internet">steg 7 i guiden för Synology</a>.</li>
+      <li><b>Docker:</b> <a href="../../../sv/guides/docker/">ett kommando</a> på värden.</li>
+    </ul>
+    <p>Har du redan ett eget sätt, ett VPN eller en egen domän? OwnMedia fungerar med vilken adress som helst som din
+      mobil kan nå.</p>
+
+    <h2 id="you">Du, borta hemifrån</h2>
+    <p>Lägg till servern i OwnMedia med dess adress <code>https://….ts.net</code>, eller behåll hemadressen och slå på
+      Tailscale-appen i mobilen, inloggad på samma konto som servern. Med Tailscale-appen går anslutningen oftast
+      snabbare (se <a href="#speed">Hastighet</a>).</p>
+    <p>På mobildata kan OwnMedia spara trafik: välj en kvalitet för wifi och en för mobildata (<i>Videokvalitet på
+      wifi</i> och <i>Videokvalitet på mobildata</i>, kugghjulsikonen i serverlistan). ”Auto” mäter anslutningen före
+      en video, och servern konverterar bara det som inte skulle få plats.</p>
+
+    <h2 id="friends">Bjuda in vänner</h2>
+    <ol class="ol-steps">
+      <li>Öppna serverns meny ⋮ i OwnMedia → <b>Dela med vänner</b>.</li>
+      <li>Skriv vännens namn och välj de bibliotek du vill dela. Foton ingår inte om du inte lägger till dem.</li>
+      <li>Skicka länken i valfri meddelandeapp eller via e-post.</li>
+      <li>Vännen öppnar länken i sin Android-mobil, installerar OwnMedia om hen inte har den, och lägger till din server
+        med ett tryck: inget namn eller lösenord att skriva.</li>
+    </ol>
+    <div class="note">
+      <p>Länken fungerar <b>en gång</b>, i <b>7 dagar</b>: den första som använder den får åtkomsten. Skicka den bara
+        till vännen den är till.</p>
+    </div>
+    <p>En vän kan bara titta och lyssna: hen kan inte radera något, säkerhetskopiera foton till din server eller dela
+      den vidare. Dela bara det du har rätt att dela.</p>
+    <p>Har du redan en inbjudningslänk? I OwnMedia: <b>Lägg till din server</b> → <i>Har du en inbjudningslänk?</i> och
+      klistra in den.</p>
+
+    <h3>En egen server</h3>
+    <p>Vänner som gillar det kan skaffa en egen server: inbjudningssidan och appen visar tre steg, och <i>Skicka länken
+      till min dator</i> skickar Windows-installationsprogrammet till dem från din server.</p>
+
+    <h2 id="access">Vem har åtkomst</h2>
+    <p>I <b>Dela med vänner</b> visar listan <b>Vem har åtkomst</b> varje vän: mobilen hen gick med från, när hen senast
+      använde servern och vad hen tittar på just nu. <b>Avsluta åtkomst</b> tar genast bort vännens inloggning från din
+      server, och vännens app berättar att ägaren har stängt åtkomsten. (Kräver plugin 1.7 eller nyare.)</p>
+
+    <h2 id="speed">Hastighet</h2>
+    <ul>
+      <li>Via Funnel (så ansluter vänner), och via Tailscales relä när en direkt anslutning inte går, får du runt
+        20 Mbit/s. Det räcker gott för vanliga filmer och serier i 1080p (5–10 Mbit/s), men inte för tunga 4K-filer:
+        4K med 60 bilder per sekund behöver ungefär 40 Mbit/s.</li>
+      <li>Med Tailscale-appen i mobilen är anslutningen ofta direkt och så snabb som internet i båda ändar
+        tillåter.</li>
+      <li>För tunga filer på resande fot: ladda ner dem hemma (långt tryck → <b>Ladda ner</b>), eller välj en lägre
+        kvalitet i spelaren så konverterar servern videon.</li>
+    </ul>
+    <p>Mer för dig med NAS: <a href="../../../sv/guides/synology/#slow">om videon hackar</a>.</p>
+  </article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../../sv/"><img src="../../../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="" loading="lazy">OwnMedia</a>
+        <p>Filmer, serier, musik och foton från din egen server, i din Android-mobil.</p>
+      </div>
+      <div>
+        <h2>App</h2>
+        <ul>
+          <li><a href="../../../sv/#features">Funktioner</a></li>
+          <li><a href="../../../sv/#whats-new">Nyheter</a></li>
+          <li><a href="../../../sv/#share">Dela med vänner</a></li>
+          <li><a href="../../../sv/download/">Ladda ner</a></li>
+          <li><a href="../../../sv/#screens">Skärmbilder</a></li>
+          <li><a href="../../../sv/#faq">Vanliga frågor</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Hjälp</h2>
+        <ul>
+          <li><a href="../../../sv/guides/windows/">Server på Windows</a></li>
+          <li><a href="../../../sv/guides/synology/">Synology NAS</a></li>
+          <li><a href="../../../sv/guides/docker/">Docker</a></li>
+          <li><a href="../../../sv/guides/remote-access/">Borta och vänner</a></li>
+          <li><a href="../../../sv/guides/tv/">Titta på tv</a></li>
+          <li><a href="../../../sv/support/">Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Företag</h2>
+        <address>
+          MROYA SIA<br>
+          <a class="mail-link" data-u="troppus" data-d="ppa.aidemnwo">support (at) ownmedia.app</a>
+        </address>
+        <ul>
+          <li><a href="../../../legal/">Företagsuppgifter (engelska)</a></li>
+          <li><a href="../../../privacy/">Integritetspolicy (engelska)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 MROYA SIA. Inga cookies, ingen statistik, ingen spårning.</span>
+      <span>OwnMedia är ett oberoende projekt utan koppling till Jellyfin, Navidrome, Plex eller Tailscale.</span>
+    </div>
+    <nav class="footer-langs" aria-label="Språk"><div class="footer-langs-list"><a href="../../../guides/remote-access/" hreflang="en" lang="en">English</a><a href="../../../de/guides/remote-access/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/remote-access/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/remote-access/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/remote-access/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/remote-access/" hreflang="pt" lang="pt">Português</a><a href="../../../nl/guides/remote-access/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/remote-access/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/remote-access/" hreflang="sv" lang="sv" aria-current="true">Svenska</a><a href="../../../nb/guides/remote-access/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/remote-access/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/remote-access/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/remote-access/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/remote-access/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/remote-access/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/remote-access/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/remote-access/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/remote-access/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/remote-access/" hreflang="be" lang="be">Беларуская</a></div></nav>
+  </div>
+</footer>
+</body>
+</html>

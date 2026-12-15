@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
+<title>Kodust eemal ja sõprade kutsumine — OwnMedia</title>
+<meta name="description" content="Kuidas OwnMedia jõuab sinu serverini interneti kaudu Tailscale’iga, kuidas seda kiiremaks teha ja kuidas töötavad kutselingid sõpradele.">
+<link rel="canonical" href="https://ownmedia.app/et/guides/remote-access/">
+<link rel="alternate" hreflang="en" href="https://ownmedia.app/guides/remote-access/">
+<link rel="alternate" hreflang="de" href="https://ownmedia.app/de/guides/remote-access/">
+<link rel="alternate" hreflang="fr" href="https://ownmedia.app/fr/guides/remote-access/">
+<link rel="alternate" hreflang="es" href="https://ownmedia.app/es/guides/remote-access/">
+<link rel="alternate" hreflang="it" href="https://ownmedia.app/it/guides/remote-access/">
+<link rel="alternate" hreflang="pt" href="https://ownmedia.app/pt/guides/remote-access/">
+<link rel="alternate" hreflang="nl" href="https://ownmedia.app/nl/guides/remote-access/">
+<link rel="alternate" hreflang="da" href="https://ownmedia.app/da/guides/remote-access/">
+<link rel="alternate" hreflang="sv" href="https://ownmedia.app/sv/guides/remote-access/">
+<link rel="alternate" hreflang="nb" href="https://ownmedia.app/nb/guides/remote-access/">
+<link rel="alternate" hreflang="fi" href="https://ownmedia.app/fi/guides/remote-access/">
+<link rel="alternate" hreflang="et" href="https://ownmedia.app/et/guides/remote-access/">
+<link rel="alternate" hreflang="lv" href="https://ownmedia.app/lv/guides/remote-access/">
+<link rel="alternate" hreflang="lt" href="https://ownmedia.app/lt/guides/remote-access/">
+<link rel="alternate" hreflang="pl" href="https://ownmedia.app/pl/guides/remote-access/">
+<link rel="alternate" hreflang="cs" href="https://ownmedia.app/cs/guides/remote-access/">
+<link rel="alternate" hreflang="el" href="https://ownmedia.app/el/guides/remote-access/">
+<link rel="alternate" hreflang="ru" href="https://ownmedia.app/ru/guides/remote-access/">
+<link rel="alternate" hreflang="be" href="https://ownmedia.app/be/guides/remote-access/">
+<link rel="alternate" hreflang="x-default" href="https://ownmedia.app/guides/remote-access/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OwnMedia">
+<meta property="og:locale" content="et_EE">
+<meta property="og:title" content="Kodust eemal ja sõprade kutsumine — OwnMedia">
+<meta property="og:description" content="Kuidas OwnMedia jõuab sinu serverini interneti kaudu Tailscale’iga, kuidas seda kiiremaks teha ja kuidas töötavad kutselingid sõpradele.">
+<meta property="og:url" content="https://ownmedia.app/et/guides/remote-access/">
+<meta property="og:image" content="https://ownmedia.app/img/og-image.jpg?v=bcb906ff">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OwnMedia: filmid, muusika ja fotod sinu enda serverist">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080a0f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="icon" href="../../../img/favicon-32.png?v=670ec50d" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../img/apple-touch-icon.png?v=71be1fb5">
+<link rel="preload" href="../../../fonts/bricolage-grotesque-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../css/site.css?v=3645ff86">
+<script src="../../../js/site.js?v=3645ff86" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Liigu sisu juurde</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../et/" aria-label="OwnMedia avaleht">
+      <img src="../../../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="">OwnMedia
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../et/download/">Laadi alla</a>
+      <a href="../../../et/guides/" aria-current="page">Juhendid</a>
+      <a href="../../../privacy/">Privaatsus</a>
+      <a href="../../../et/support/">Tugi</a>
+      <details class="lang">
+        <summary aria-label="Keel: Eesti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>ET</span></summary>
+        <div class="lang-panel"><a href="../../../guides/remote-access/" hreflang="en" lang="en">English</a><a href="../../../de/guides/remote-access/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/remote-access/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/remote-access/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/remote-access/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/remote-access/" hreflang="pt" lang="pt">Português</a><a href="../../../nl/guides/remote-access/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/remote-access/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/remote-access/" hreflang="sv" lang="sv">Svenska</a><a href="../../../nb/guides/remote-access/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/remote-access/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/remote-access/" hreflang="et" lang="et" aria-current="true">Eesti</a><a href="../../../lv/guides/remote-access/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/remote-access/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/remote-access/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/remote-access/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/remote-access/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/remote-access/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/remote-access/" hreflang="be" lang="be">Беларуская</a></div>
+      </details>
+      <a class="btn btn-small" href="../../../et/download/#android">Hangi rakendus</a>
+    </nav>
+    <details class="menu">
+      <summary class="tip-below" aria-label="Ava menüü" data-tip="Ava menüü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav class="menu-panel" aria-label="Main">
+        <a href="../../../et/">Avaleht</a>
+        <a href="../../../et/download/">Laadi alla</a>
+      <a href="../../../et/guides/" aria-current="page">Juhendid</a>
+      <a href="../../../privacy/">Privaatsus</a>
+      <a href="../../../et/support/">Tugi</a>
+        <a class="btn" href="../../../et/download/#android">Hangi rakendus</a>
+        <div class="menu-langs"><a href="../../../guides/remote-access/" hreflang="en" lang="en">English</a><a href="../../../de/guides/remote-access/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/remote-access/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/remote-access/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/remote-access/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/remote-access/" hreflang="pt" lang="pt">Português</a><a href="../../../nl/guides/remote-access/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/remote-access/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/remote-access/" hreflang="sv" lang="sv">Svenska</a><a href="../../../nb/guides/remote-access/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/remote-access/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/remote-access/" hreflang="et" lang="et" aria-current="true">Eesti</a><a href="../../../lv/guides/remote-access/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/remote-access/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/remote-access/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/remote-access/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/remote-access/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/remote-access/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/remote-access/" hreflang="be" lang="be">Беларуская</a></div>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="../../../et/guides/">Juhendid</a> / Kaugjuurdepääs</div>
+    <h1>Kodust eemal ja sõbrad</h1>
+    <p class="lead">Vaata oma serverit kõikjal ja jaga seda inimestega, keda ise valid, ilma ruuteris porte
+      avamata.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <ul class="toc">
+      <li><a href="#how">Kuidas see töötab</a></li>
+      <li><a href="#you">Sina, kodust eemal</a></li>
+      <li><a href="#friends">Sõprade kutsumine</a></li>
+      <li><a href="#access">Kellel on ligipääs</a></li>
+      <li><a href="#speed">Kiirus</a></li>
+    </ul>
+
+    <h2 id="how">Kuidas see töötab</h2>
+    <p>Kodus suhtleb telefon serveriga sinu Wi-Fi kaudu. Interneti jaoks kasutab OwnMedia <b>Tailscale Funnelit</b>:
+      Tailscale, tasuta teenus, annab sinu serverile turvalise aadressi, näiteks
+      <code>https://my-pc.tail1234.ts.net</code>. Selle kaudu on kättesaadav ainult Jellyfin; arvutis või NAS-is ei
+      avata midagi muud ja ruuteris sa midagi ei muuda.</p>
+    <ul>
+      <li><b>Windows:</b> jäta installiprogrammis <i>“Let friends watch from anywhere”</i> märgituks. See paigaldab
+        Tailscale’i, sina logid korra brauseris sisse ja see lülitab Funneli sisse. Esimesel korral jäi märkimata?
+        Käivita OwnMediaSetup uuesti. <a href="../../../et/guides/windows/">Windowsi juhend</a>.</li>
+      <li><b>Synology:</b> <a href="../../../et/guides/synology/#internet">Synology juhendi 7. samm</a>.</li>
+      <li><b>Docker:</b> <a href="../../../et/guides/docker/">üks käsk</a> hostis.</li>
+    </ul>
+    <p>Sul on juba oma lahendus, VPN või oma domeen? OwnMedia töötab mis tahes aadressiga, milleni su telefon
+      jõuab.</p>
+
+    <h2 id="you">Sina, kodust eemal</h2>
+    <p>Lisa server OwnMediasse tema <code>https://….ts.net</code>-aadressiga või jäta kodune aadress ja lülita
+      telefonis sisse Tailscale’i rakendus, mis on sisse logitud sama kontoga kui server. Tailscale’i rakendusega on
+      ühendus tavaliselt kiirem (vt <a href="#speed">Kiirus</a>).</p>
+    <p>Mobiilse andmesidega saab OwnMedia liiklust säästa: vali üks kvaliteet Wi-Fi ja teine mobiilse andmeside jaoks
+      (<i>Video kvaliteet Wi-Fi kaudu</i> ja <i>Video kvaliteet mobiilse andmeside kaudu</i>, hammasratta ikoon
+      serverite nimekirjas). „Automaatne“ mõõdab enne videot ühendust ja server teisendab ainult selle, mis muidu ära ei
+      mahuks.</p>
+
+    <h2 id="friends">Sõprade kutsumine</h2>
+    <ol class="ol-steps">
+      <li>Ava OwnMedias serveri menüü ⋮ → <b>Jaga sõpradega</b>.</li>
+      <li>Kirjuta sõbra nimi ja vali teegid, mida jagada. Fotod pole kaasas, kui sa neid ise ei lisa.</li>
+      <li>Saada link mis tahes sõnumirakenduse või e-postiga.</li>
+      <li>Sõber avab lingi oma Android-telefonis, paigaldab OwnMedia, kui tal seda pole, ja lisab sinu serveri ühe
+        puudutusega: nime ega parooli pole vaja sisestada.</li>
+    </ol>
+    <div class="note">
+      <p>Link töötab <b>üks kord</b>, <b>7 päeva</b> jooksul: ligipääsu saab esimene, kes seda kasutab. Saada see ainult
+        sõbrale, kellele see on mõeldud.</p>
+    </div>
+    <p>Sõber saab ainult vaadata ja kuulata: ta ei saa midagi kustutada, sinu serverisse fotosid varundada ega seda
+      edasi jagada. Jaga ainult seda, mida sul on õigus jagada.</p>
+    <p>Sul on juba kutse link? OwnMedias: <b>Lisa oma server</b> → <i>Kas sul on kutse link?</i> ja kleebi see.</p>
+
+    <h3>Neile oma server</h3>
+    <p>Sõbrad, kellele see meeldib, saavad teha oma serveri: kutseleht ja rakendus näitavad kolme sammu ning <i>Saada
+      link mu arvutisse</i> saadab neile sinu serverist Windowsi installiprogrammi.</p>
+
+    <h2 id="access">Kellel on ligipääs</h2>
+    <p>Jaotises <b>Jaga sõpradega</b> näitab nimekiri <b>Kellel on ligipääs</b> iga sõpra: telefoni, millega ta liitus,
+      millal ta serverit viimati kasutas ja mida ta praegu vaatab. <b>Lõpeta ligipääs</b> eemaldab tema sisselogimise
+      sinu serverist kohe ja tema rakendus ütleb talle, et omanik sulges ligipääsu. (Vajab pistikprogrammi 1.7 või
+      uuemat.)</p>
+
+    <h2 id="speed">Kiirus</h2>
+    <ul>
+      <li>Funneli kaudu (nii ühenduvad sõbrad) ja Tailscale’i vahendusserveri kaudu, kui otseühendus pole võimalik, saad
+        umbes 20 Mbit/s. Sellest piisab tavalistele 1080p filmidele ja sarjadele (5–10 Mbit/s), kuid mitte rasketele
+        4K failidele: 4K 60 kaadriga sekundis vajab umbes 40 Mbit/s.</li>
+      <li>Tailscale’i rakendusega telefonis on ühendus sageli otsene ja nii kiire, kui internet mõlemas otsas
+        lubab.</li>
+      <li>Raskete failide jaoks reisil: laadi need kodus alla (pikk vajutus → <b>Laadi alla</b>) või vali mängijas
+        madalam kvaliteet ja server teisendab video.</li>
+    </ul>
+    <p>Rohkem üksikasju NAS-i omanikele: <a href="../../../et/guides/synology/#slow">kui video hakib</a>.</p>
+  </article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../../et/"><img src="../../../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="" loading="lazy">OwnMedia</a>
+        <p>Filmid, sarjad, muusika ja fotod sinu enda serverist, sinu Android-telefonis.</p>
+      </div>
+      <div>
+        <h2>Rakendus</h2>
+        <ul>
+          <li><a href="../../../et/#features">Võimalused</a></li>
+          <li><a href="../../../et/#whats-new">Mis on uut</a></li>
+          <li><a href="../../../et/#share">Jagamine sõpradega</a></li>
+          <li><a href="../../../et/download/">Laadi alla</a></li>
+          <li><a href="../../../et/#screens">Ekraanipildid</a></li>
+          <li><a href="../../../et/#faq">Korduma kippuvad küsimused</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Abi</h2>
+        <ul>
+          <li><a href="../../../et/guides/windows/">Server Windowsis</a></li>
+          <li><a href="../../../et/guides/synology/">Synology NAS</a></li>
+          <li><a href="../../../et/guides/docker/">Docker</a></li>
+          <li><a href="../../../et/guides/remote-access/">Kodust eemal ja sõbrad</a></li>
+          <li><a href="../../../et/guides/tv/">Vaata teleris</a></li>
+          <li><a href="../../../et/support/">Tugi</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Ettevõte</h2>
+        <address>
+          MROYA SIA<br>
+          <a class="mail-link" data-u="troppus" data-d="ppa.aidemnwo">support (at) ownmedia.app</a>
+        </address>
+        <ul>
+          <li><a href="../../../legal/">Ettevõtte andmed (inglise keeles)</a></li>
+          <li><a href="../../../privacy/">Privaatsuspoliitika (inglise keeles)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 MROYA SIA. Küpsiseid pole, statistikat pole, jälgimist pole.</span>
+      <span>OwnMedia on sõltumatu projekt ega ole seotud Jellyfini, Navidrome'i, Plexi ega Tailscale'iga.</span>
+    </div>
+    <nav class="footer-langs" aria-label="Keel"><div class="footer-langs-list"><a href="../../../guides/remote-access/" hreflang="en" lang="en">English</a><a href="../../../de/guides/remote-access/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/remote-access/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/remote-access/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/remote-access/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/remote-access/" hreflang="pt" lang="pt">Português</a><a href="../../../nl/guides/remote-access/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/remote-access/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/remote-access/" hreflang="sv" lang="sv">Svenska</a><a href="../../../nb/guides/remote-access/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/remote-access/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/remote-access/" hreflang="et" lang="et" aria-current="true">Eesti</a><a href="../../../lv/guides/remote-access/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/remote-access/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/remote-access/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/remote-access/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/remote-access/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/remote-access/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/remote-access/" hreflang="be" lang="be">Беларуская</a></div></nav>
+  </div>
+</footer>
+</body>
+</html>
