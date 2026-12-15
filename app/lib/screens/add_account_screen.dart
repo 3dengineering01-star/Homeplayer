@@ -5,6 +5,7 @@ import '../api/common.dart';
 import '../api/discovery.dart';
 import '../api/jellyfin.dart';
 import '../api/subsonic.dart';
+import '../l10n/l10n.dart';
 import '../models/account.dart';
 import '../services/account_store.dart';
 import '../services/invite_link.dart';
@@ -91,7 +92,7 @@ class _AddAccountScreenState extends State<AddAccountScreen> {
     final text = await showDialog<String>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Invite link'),
+        title: Text(l10n.inviteLink),
         content: TextField(
           controller: field,
           autofocus: true,
@@ -100,8 +101,8 @@ class _AddAccountScreenState extends State<AddAccountScreen> {
           decoration: const InputDecoration(hintText: 'https://…/Homeplay/Join/…'),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(c, field.text), child: const Text('Continue')),
+          TextButton(onPressed: () => Navigator.pop(c), child: Text(l10n.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(c, field.text), child: Text(l10n.continueLabel)),
         ],
       ),
     );
@@ -110,7 +111,7 @@ class _AddAccountScreenState extends State<AddAccountScreen> {
     final invite = parseInvite(text);
     if (invite == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('That is not an invite link. It looks like https://…/Homeplay/Join/…')),
+        SnackBar(content: Text(l10n.notInviteLink)),
       );
       return;
     }
@@ -128,12 +129,12 @@ class _AddAccountScreenState extends State<AddAccountScreen> {
 
   Widget _discoveryRow(BuildContext context) {
     if (_searching) {
-      return const Padding(
-        padding: EdgeInsets.only(bottom: 8),
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 8),
         child: Row(children: [
-          SizedBox(height: 16, width: 16, child: CircularProgressIndicator(strokeWidth: 2)),
-          SizedBox(width: 12),
-          Text('Looking for Jellyfin on your network…'),
+          const SizedBox(height: 16, width: 16, child: CircularProgressIndicator(strokeWidth: 2)),
+          const SizedBox(width: 12),
+          Text(l10n.lookingForJellyfin),
         ]),
       );
     }
@@ -149,7 +150,7 @@ class _AddAccountScreenState extends State<AddAccountScreen> {
         TextButton.icon(
           onPressed: _discover,
           icon: const Icon(Icons.refresh, size: 18),
-          label: Text(_found.isEmpty ? 'No server found on this network. Search again' : 'Search again'),
+          label: Text(_found.isEmpty ? l10n.noServerFoundSearchAgain : l10n.searchAgain),
         ),
       ]),
     );
@@ -159,14 +160,14 @@ class _AddAccountScreenState extends State<AddAccountScreen> {
   Widget build(BuildContext context) {
     final port = _kind == ServerKind.jellyfin ? 8096 : 4533;
     return Scaffold(
-      appBar: AppBar(title: const Text('Add server')),
+      appBar: AppBar(title: Text(l10n.addServerTitle)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           OutlinedButton.icon(
             onPressed: _invite,
             icon: const Icon(Icons.link),
-            label: const Text('Have an invite link? Paste it'),
+            label: Text(l10n.pasteInviteLink),
           ),
           const SizedBox(height: 16),
           SegmentedButton<ServerKind>(
@@ -184,8 +185,8 @@ class _AddAccountScreenState extends State<AddAccountScreen> {
             keyboardType: TextInputType.url,
             autocorrect: false,
             decoration: InputDecoration(
-              labelText: 'Server address',
-              helperText: 'For example 192.168.1.10:$port.\nAway from home: the Tailscale address, 100.x.y.z:$port',
+              labelText: l10n.serverAddress,
+              helperText: l10n.serverAddressHelp('$port'),
               helperMaxLines: 2,
             ),
           ),
@@ -193,13 +194,13 @@ class _AddAccountScreenState extends State<AddAccountScreen> {
           TextField(
             controller: _user,
             autocorrect: false,
-            decoration: const InputDecoration(labelText: 'Username'),
+            decoration: InputDecoration(labelText: l10n.username),
           ),
           const SizedBox(height: 12),
           TextField(
             controller: _pass,
             obscureText: true,
-            decoration: const InputDecoration(labelText: 'Password'),
+            decoration: InputDecoration(labelText: l10n.password),
             onSubmitted: (_) => _busy ? null : _connect(),
           ),
           const SizedBox(height: 24),
@@ -207,7 +208,7 @@ class _AddAccountScreenState extends State<AddAccountScreen> {
             onPressed: _busy ? null : _connect,
             child: _busy
                 ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                : const Text('Connect'),
+                : Text(l10n.connect),
           ),
           if (_error != null) ...[
             const SizedBox(height: 16),
@@ -217,7 +218,7 @@ class _AddAccountScreenState extends State<AddAccountScreen> {
           TextButton.icon(
             onPressed: _ownServer,
             icon: const Icon(Icons.computer_outlined),
-            label: const Text('No server yet? Make your own on your computer'),
+            label: Text(l10n.makeYourOwnOnComputer),
           ),
         ],
       ),

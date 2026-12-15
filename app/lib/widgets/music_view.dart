@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../api/common.dart';
+import '../l10n/l10n.dart';
 import '../screens/equalizer_screen.dart';
 import '../services/appearance.dart';
 import '../services/playback.dart';
@@ -104,29 +105,29 @@ class _TopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(children: [
         IconButton(
-          tooltip: 'Close',
+          tooltip: l10n.close,
           iconSize: 32,
           onPressed: () => Navigator.of(context).maybePop(),
           icon: const Icon(Icons.keyboard_arrow_down),
         ),
         Expanded(
           child: Column(children: [
-            Text('Now playing', style: Theme.of(context).textTheme.labelMedium),
-            Text('${index + 1} of $count', style: Theme.of(context).textTheme.bodySmall),
+            Text(l10n.nowPlaying, style: Theme.of(context).textTheme.labelMedium),
+            Text(l10n.indexOf(index + 1, count), style: Theme.of(context).textTheme.bodySmall),
           ]),
         ),
         IconButton(
-          tooltip: 'Instant mix: songs like this one',
+          tooltip: l10n.instantMixTooltip,
           onPressed: pb.currentItem?.ref == null ? null : () => playInstantMixOf(context, pb.currentItem!),
           icon: const Icon(Icons.radio_outlined),
         ),
         IconButton(
-          tooltip: 'Appearance',
+          tooltip: l10n.appearance,
           onPressed: () => showAppearanceSheet(context),
           icon: const Icon(Icons.palette_outlined),
         ),
         IconButton(
-          tooltip: 'Queue',
+          tooltip: l10n.queue,
           onPressed: () => showQueueSheet(context, pb),
           icon: const Icon(Icons.queue_music),
         ),
@@ -216,13 +217,13 @@ class _Controls extends StatelessWidget {
           listenable: Listenable.merge([pb.shuffle, pb.repeat]),
           builder: (context, _) => Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
             IconButton(
-              tooltip: pb.shuffle.value ? 'Shuffle on' : 'Shuffle off',
+              tooltip: pb.shuffle.value ? l10n.shuffleOn : l10n.shuffleOff,
               color: pb.shuffle.value ? on : null,
               onPressed: () => pb.setShuffle(!pb.shuffle.value),
               icon: const Icon(Icons.shuffle),
             ),
             IconButton(
-              tooltip: 'Previous',
+              tooltip: l10n.previous,
               iconSize: 40,
               onPressed: hasPrev ? pb.skipToPrevious : null,
               icon: const Icon(Icons.skip_previous),
@@ -231,23 +232,23 @@ class _Controls extends StatelessWidget {
               stream: pb.player.stream.playing,
               initialData: pb.player.state.playing,
               builder: (context, s) => IconButton.filled(
-                tooltip: s.data! ? 'Pause' : 'Play',
+                tooltip: s.data! ? l10n.pause : l10n.play,
                 iconSize: 56,
                 onPressed: s.data! ? pb.pause : pb.play,
                 icon: Icon(s.data! ? Icons.pause : Icons.play_arrow),
               ),
             ),
             IconButton(
-              tooltip: 'Next',
+              tooltip: l10n.next,
               iconSize: 40,
               onPressed: hasNext ? pb.skipToNext : null,
               icon: const Icon(Icons.skip_next),
             ),
             IconButton(
               tooltip: switch (pb.repeat.value) {
-                Repeat.off => 'Repeat off',
-                Repeat.all => 'Repeat all',
-                Repeat.one => 'Repeat this track',
+                Repeat.off => l10n.repeatOff,
+                Repeat.all => l10n.repeatAll,
+                Repeat.one => l10n.repeatOne,
               },
               color: pb.repeat.value == Repeat.off ? null : on,
               onPressed: () => pb.setRepeat(pb.repeat.value.next),
@@ -261,7 +262,7 @@ class _Controls extends StatelessWidget {
           ValueListenableBuilder(
             valueListenable: pb.sound,
             builder: (context, s, _) => IconButton(
-              tooltip: 'Equalizer',
+              tooltip: l10n.equalizer,
               color: s.enabled ? on : null,
               onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const EqualizerScreen())),
               icon: const Icon(Icons.equalizer),
@@ -271,7 +272,7 @@ class _Controls extends StatelessWidget {
             stream: pb.player.stream.rate,
             initialData: pb.player.state.rate,
             builder: (context, rate) => PopupMenuButton<double>(
-              tooltip: 'Speed',
+              tooltip: l10n.speed,
               initialValue: rate.data,
               onSelected: pb.setSpeed,
               itemBuilder: (_) => [for (final s in playbackSpeeds) PopupMenuItem(value: s, child: Text(speedLabel(s)))],
@@ -285,7 +286,7 @@ class _Controls extends StatelessWidget {
           _SleepButton(pb: pb),
           // The queue has its button at the top.
           IconButton(
-            tooltip: 'Lyrics',
+            tooltip: l10n.lyrics,
             onPressed: item.ref == null ? null : () => showLyricsSheet(context, pb),
             icon: const Icon(Icons.lyrics_outlined),
           ),
@@ -308,7 +309,7 @@ class _SleepButton extends StatelessWidget {
         final at = pb.sleepAt.value;
         final active = at != null || pb.sleepAfterTrack.value;
         final button = IconButton(
-          tooltip: 'Sleep timer',
+          tooltip: l10n.sleepTimer,
           color: active ? on : null,
           onPressed: () => showSleepSheet(context, pb),
           icon: const Icon(Icons.bedtime_outlined),
@@ -338,11 +339,11 @@ void showSleepSheet(BuildContext context, Playback pb) {
     builder: (context) => SafeArea(
       child: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const ListTile(title: Text('Sleep timer'), subtitle: Text('The music pauses by itself')),
+          ListTile(title: Text(l10n.sleepTimer), subtitle: Text(l10n.sleepTimerText)),
           if (pb.sleepAt.value != null || pb.sleepAfterTrack.value)
             ListTile(
               leading: const Icon(Icons.timer_off_outlined),
-              title: const Text('Turn off'),
+              title: Text(l10n.turnOff),
               onTap: () {
                 pb.setSleepTimer(null);
                 Navigator.pop(context);
@@ -351,7 +352,7 @@ void showSleepSheet(BuildContext context, Playback pb) {
           for (final m in choices)
             ListTile(
               leading: const Icon(Icons.bedtime_outlined),
-              title: Text(m < 60 ? 'In $m minutes' : 'In ${m ~/ 60} h${m % 60 == 0 ? '' : ' ${m % 60} min'}'),
+              title: Text(m < 60 ? l10n.inMinutes(m) : m % 60 == 0 ? l10n.inHours(m ~/ 60) : l10n.inHoursMinutes(m ~/ 60, m % 60)),
               onTap: () {
                 pb.setSleepTimer(Duration(minutes: m));
                 Navigator.pop(context);
@@ -359,7 +360,7 @@ void showSleepSheet(BuildContext context, Playback pb) {
             ),
           ListTile(
             leading: const Icon(Icons.music_off_outlined),
-            title: const Text('When this track ends'),
+            title: Text(l10n.whenTrackEnds),
             onTap: () {
               pb.setSleepTimer(null, endOfTrack: true);
               Navigator.pop(context);
@@ -433,7 +434,7 @@ class FavoriteButton extends StatelessWidget {
   Widget build(BuildContext context) => ValueListenableBuilder<bool>(
     valueListenable: favorite.marked,
     builder: (context, on, _) => IconButton(
-      tooltip: on ? 'Remove from favorites' : 'Add to favorites',
+      tooltip: on ? l10n.removeFromFavorites : l10n.addToFavorites,
       color: on ? color : null,
       icon: Icon(on ? Icons.favorite : Icons.favorite_border),
       onPressed: () async {

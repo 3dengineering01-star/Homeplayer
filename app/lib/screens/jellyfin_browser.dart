@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../api/jellyfin.dart';
+import '../l10n/l10n.dart';
 import '../widgets/async_list.dart';
 import '../widgets/track_tile.dart';
 import 'jellyfin_actions.dart';
@@ -112,7 +113,7 @@ class _JellyfinBrowserState extends State<JellyfinBrowser> with JellyfinActions 
             trailing: !item.isPlayable
                 ? null
                 : item.played
-                    ? Icon(Icons.check_circle, color: Theme.of(context).colorScheme.primary, semanticLabel: 'Watched')
+                    ? Icon(Icons.check_circle, color: Theme.of(context).colorScheme.primary, semanticLabel: l10n.watched)
                     : const Icon(Icons.play_arrow),
             onTap: () => openItem(items, item),
             onLongPress: item.isPlayable || item.isFolder ? () => itemActions(items, item) : null,

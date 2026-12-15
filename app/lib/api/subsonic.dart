@@ -4,6 +4,7 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import '../l10n/l10n.dart';
 import '../models/account.dart';
 import '../services/mojibake.dart';
 import 'lyrics.dart';
@@ -81,12 +82,12 @@ class SubsonicClient {
 
   Future<Map<String, dynamic>> _call(String method, [Map<String, String>? query]) async {
     final res = await _http.get(_uri(method, query)).timeout(_timeout);
-    if (res.statusCode != 200) throw ApiException('Server answered ${res.statusCode}. Is this a Subsonic server?');
+    if (res.statusCode != 200) throw ApiException(l10n.notSubsonic(res.statusCode));
     final Map<String, dynamic> r;
     try {
       r = (jsonDecode(res.body) as Map<String, dynamic>)['subsonic-response'] as Map<String, dynamic>;
     } catch (_) {
-      throw ApiException('Not a Subsonic server');
+      throw ApiException(l10n.notSubsonicServer);
     }
     if (r['status'] != 'ok') {
       final err = r['error'] as Map?;

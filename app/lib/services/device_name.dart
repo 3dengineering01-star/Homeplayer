@@ -2,6 +2,8 @@ import 'dart:io' show Platform;
 
 import 'package:device_info_plus/device_info_plus.dart';
 
+import '../l10n/l10n.dart';
+
 /// What the server calls this kind of client in its list of devices.
 String get platformName => Platform.isIOS ? 'iPhone' : 'Android';
 
@@ -17,7 +19,7 @@ Future<String> deviceName() async {
     final android = await info.androidInfo;
     return modelWithMaker(android.manufacturer, android.model);
   } catch (_) {
-    return 'Phone';
+    return l10n.phone;
   }
 }
 

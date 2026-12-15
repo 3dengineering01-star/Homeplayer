@@ -10,7 +10,7 @@
 # The file holds the password: the installer deletes it as soon as this script ends. The log
 # (C:\ProgramData\Homeplay\setup.log) never has it.
 #
-# -Plugin is a folder with Jellyfin.Plugin.HomeplayBackup.dll, QRCoder.dll and OwnMedia.apk.
+# -Plugin is a folder with Jellyfin.Plugin.HomeplayBackup.dll and QRCoder.dll.
 #
 # Exit codes: 0 done, 1 the server did not start, 2 setting it up failed (see the log).
 

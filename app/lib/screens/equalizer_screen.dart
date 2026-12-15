@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
 import '../services/audio_effects.dart';
 import '../services/playback.dart';
 
@@ -11,7 +12,7 @@ class EqualizerScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final pb = Playback.instance;
     return Scaffold(
-      appBar: AppBar(title: const Text('Equalizer')),
+      appBar: AppBar(title: Text(l10n.equalizer)),
       body: ListenableBuilder(
         listenable: Listenable.merge([pb.sound, pb.equalizerWorks]),
         builder: (context, _) {
@@ -20,26 +21,26 @@ class EqualizerScreen extends StatelessWidget {
           final preset = s.preset;
           return ListView(padding: const EdgeInsets.only(bottom: 24), children: [
             SwitchListTile(
-              title: const Text('Equalizer'),
-              subtitle: const Text('For music; videos play as they are'),
+              title: Text(l10n.equalizer),
+              subtitle: Text(l10n.equalizerText),
               value: s.enabled,
               onChanged: (on) => pb.setSound(s.copyWith(enabled: on)),
             ),
             if (!pb.equalizerWorks.value)
               ListTile(
                 leading: Icon(Icons.warning_amber, color: theme.colorScheme.error),
-                title: const Text('The player on this phone could not turn the equalizer on'),
+                title: Text(l10n.equalizerFailed),
               ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Wrap(spacing: 8, runSpacing: 4, children: [
                 for (final e in eqPresets.entries)
                   ChoiceChip(
-                    label: Text(e.key),
+                    label: Text(eqPresetLabel(e.key)),
                     selected: preset == e.key,
                     onSelected: (_) => pb.setSound(s.copyWith(enabled: true, gains: e.value)),
                   ),
-                if (preset == null) const ChoiceChip(label: Text('Custom'), selected: true),
+                if (preset == null) ChoiceChip(label: Text(l10n.eqCustom), selected: true),
               ]),
             ),
             const SizedBox(height: 8),
@@ -78,8 +79,8 @@ class EqualizerScreen extends StatelessWidget {
             ),
             const Divider(height: 32),
             ListTile(
-              title: const Text('Volume levelling'),
-              subtitle: const Text('Evens out loud and quiet tracks using their ReplayGain tags'),
+              title: Text(l10n.volumeLevelling),
+              subtitle: Text(l10n.volumeLevellingText),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),

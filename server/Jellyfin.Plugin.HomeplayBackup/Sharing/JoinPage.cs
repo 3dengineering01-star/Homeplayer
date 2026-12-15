@@ -6,7 +6,7 @@ namespace Jellyfin.Plugin.HomeplayBackup.Sharing;
 
 /// <summary>
 /// The page a friend's invite link opens on their phone: one button that opens Homeplay with the
-/// invite, or downloads the app first when it is not there.
+/// invite, or leads to Google Play first when the app is not there.
 /// </summary>
 public static class JoinPage
 {
@@ -21,23 +21,15 @@ public static class JoinPage
 
     /// <summary>
     /// The same for Chrome on Android: it opens Homeplay, or without it goes to <paramref name="appUrl"/>
-    /// to download the app.
+    /// to get the app.
     /// </summary>
     /// <param name="server">The server's internet address.</param>
     /// <param name="code">The invite's code.</param>
-    /// <param name="appUrl">Where the app downloads from.</param>
+    /// <param name="appUrl">Where the app comes from: Google Play.</param>
     /// <returns>An intent:// link.</returns>
     public static string IntentLink(string server, string code, string appUrl) =>
         $"intent://join?server={Uri.EscapeDataString(server)}&code={Uri.EscapeDataString(code)}" +
         $"#Intent;scheme=homeplay;package=dev.homeplay.homeplay;S.browser_fallback_url={Uri.EscapeDataString(appUrl)};end";
-
-    /// <summary>
-    /// What to tap when Google Play Protect warns about an app from outside Google Play: the
-    /// button that stands out cancels the install.
-    /// </summary>
-    public const string PlayProtectHint =
-        "<p class=\"small\">If the phone warns about an app from an unknown developer (Google Play Protect), " +
-        "tap <b>More details</b>, then <b>Install anyway</b>. The button that stands out cancels the install.</p>";
 
     /// <summary>
     /// How to make a server of one's own: three steps, with the installer from this server when
@@ -71,22 +63,20 @@ public static class JoinPage
     /// <param name="libraries">The names of the libraries the invite opens.</param>
     /// <param name="server">The server's internet address.</param>
     /// <param name="code">The invite's code.</param>
-    /// <param name="appUrl">Where the app comes from: the OwnMedia website, or Google Play.</param>
+    /// <param name="appUrl">Where the app comes from: Google Play.</param>
     /// <param name="setupUrl">Where the server installer downloads from; null when this server has none.</param>
     /// <returns>The HTML page.</returns>
     public static string Html(InviteState state, string serverName, IReadOnlyList<string> libraries, string server, string code, string appUrl, string? setupUrl = null)
     {
         var name = WebUtility.HtmlEncode(serverName);
-        var store = appUrl.Contains("play.google.com", StringComparison.Ordinal);
         var body = state switch
         {
             InviteState.Waiting => $"""
                 <h1>{name}</h1>
                 <p class="lead">You are invited to watch and listen: {WebUtility.HtmlEncode(string.Join(", ", libraries))}.</p>
                 <a class="button" href="{WebUtility.HtmlEncode(IntentLink(server, code, appUrl))}">Open in OwnMedia</a>
-                <p class="small">No OwnMedia on this phone yet? The button {(store ? "opens it in Google Play" : "downloads it")}. Install it, then come back to this page and tap the button again.</p>
-                {(store ? string.Empty : PlayProtectHint)}
-                <p class="small"><a href="{WebUtility.HtmlEncode(AppLink(server, code))}">Open in OwnMedia</a> (if the button does nothing) · <a href="{WebUtility.HtmlEncode(appUrl)}">{(store ? "Get OwnMedia on Google Play" : "Download OwnMedia for Android")}</a></p>
+                <p class="small">No OwnMedia on this phone yet? The button opens it in Google Play. Install it, then come back to this page and tap the button again.</p>
+                <p class="small"><a href="{WebUtility.HtmlEncode(AppLink(server, code))}">Open in OwnMedia</a> (if the button does nothing) · <a href="{WebUtility.HtmlEncode(appUrl)}">Get OwnMedia on Google Play</a></p>
                 <p class="small">Or in OwnMedia: Add your server → Have an invite link? → paste this page's address.</p>
                 """,
             InviteState.Joined => $"""

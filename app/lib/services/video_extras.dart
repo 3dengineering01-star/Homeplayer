@@ -4,18 +4,24 @@
 /// made when the library has it turned on). Pure rules here; the requests are in jellyfin.dart.
 library;
 
+import '../l10n/l10n.dart';
+
 /// A kind of part the viewer may want to skip.
 enum SegmentKind {
-  intro('Skip intro'),
-  recap('Skip recap'),
-  outro('Skip credits'),
-  preview('Skip preview'),
-  commercial('Skip ad');
-
-  const SegmentKind(this.label);
+  intro,
+  recap,
+  outro,
+  preview,
+  commercial;
 
   /// The button's text.
-  final String label;
+  String get label => switch (this) {
+        intro => l10n.skipIntro,
+        recap => l10n.skipRecap,
+        outro => l10n.skipCredits,
+        preview => l10n.skipPreview,
+        commercial => l10n.skipAd,
+      };
 
   /// The kind for Jellyfin's segment type; null for those not worth a button ("Unknown").
   static SegmentKind? fromServer(Object? type) => switch (type) {

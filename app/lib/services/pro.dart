@@ -8,6 +8,7 @@ import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../api/jellyfin.dart';
+import '../l10n/l10n.dart';
 import '../models/account.dart';
 import 'account_store.dart';
 import 'licence.dart';
@@ -145,11 +146,11 @@ class Pro {
         case PurchaseStatus.purchased:
         case PurchaseStatus.restored:
           await _take(p);
-          if (p.status == PurchaseStatus.purchased) _messages.add('Thank you! OwnMedia Pro is yours.');
+          if (p.status == PurchaseStatus.purchased) _messages.add(l10n.proMsgThanks);
         case PurchaseStatus.pending:
-          _messages.add('Waiting for the payment. OwnMedia Pro opens once Google Play confirms it.');
+          _messages.add(l10n.proMsgPending);
         case PurchaseStatus.error:
-          _messages.add('The purchase did not go through: ${p.error?.message ?? 'unknown error'}');
+          _messages.add(l10n.proMsgFailed(p.error?.message ?? l10n.unknownError));
         case PurchaseStatus.canceled:
           break;
       }
@@ -204,13 +205,13 @@ class Pro {
   Future<void> buy() async {
     final product = _product;
     if (product == null) {
-      _messages.add('Google Play is not available on this phone.');
+      _messages.add(l10n.proMsgNoPlay);
       return;
     }
     try {
       await InAppPurchase.instance.buyNonConsumable(purchaseParam: PurchaseParam(productDetails: product));
     } catch (e) {
-      _messages.add('Google Play could not start the purchase. Try again in a moment.');
+      _messages.add(l10n.proMsgCannotStart);
       debugPrint('homeplay pro: $e');
     }
   }
@@ -221,10 +222,10 @@ class Pro {
       final before = _bought;
       await _refresh();
       _messages.add(_bought
-          ? (before ? 'OwnMedia Pro is yours.' : 'Found it: OwnMedia Pro is yours again.')
-          : 'No purchase of OwnMedia Pro on this Google account.');
+          ? (before ? l10n.proMsgYours : l10n.proMsgFound)
+          : l10n.proMsgNone);
     } catch (e) {
-      _messages.add('Could not reach Google Play. Check the connection.');
+      _messages.add(l10n.proMsgNoReach);
     }
   }
 

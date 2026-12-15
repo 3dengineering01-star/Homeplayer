@@ -1,5 +1,6 @@
 import 'package:http/http.dart' as http;
 
+import '../l10n/l10n.dart';
 import '../models/account.dart';
 
 /// Whether a server answers at all, asked without signing in: Jellyfin's public info, or a
@@ -24,8 +25,8 @@ Future<bool> serverAnswers(Account a, {http.Client? client, Duration timeout = c
 
 /// "Good morning" and so on, for the top of the server list.
 String greeting(DateTime now) => switch (now.hour) {
-      >= 5 && < 12 => 'Good morning',
-      >= 12 && < 18 => 'Good afternoon',
-      >= 18 && < 23 => 'Good evening',
-      _ => 'Good night',
+      >= 5 && < 12 => l10n.greetingMorning,
+      >= 12 && < 18 => l10n.greetingAfternoon,
+      >= 18 && < 23 => l10n.greetingEvening,
+      _ => l10n.greetingNight,
     };

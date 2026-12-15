@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
 import '../services/playback.dart';
 import '../services/video_tuning.dart';
 
@@ -24,7 +25,7 @@ void showVideoTuneSheet(BuildContext context, Playback pb) {
           return ListView(
             controller: scroll,
             children: [
-              header('Speed'),
+              header(l10n.speed),
               StreamBuilder<double>(
                 stream: pb.player.stream.rate,
                 initialData: pb.player.state.rate,
@@ -40,9 +41,9 @@ void showVideoTuneSheet(BuildContext context, Playback pb) {
                   ]),
                 ),
               ),
-              header('Subtitles'),
+              header(l10n.subtitles),
               _SliderTile(
-                title: 'Size',
+                title: l10n.size,
                 value: a.subtitleScale,
                 min: VideoAdjust.minScale,
                 max: VideoAdjust.maxScale,
@@ -51,38 +52,38 @@ void showVideoTuneSheet(BuildContext context, Playback pb) {
                 onChanged: (v) => pb.setAdjust(a.copyWith(subtitleScale: (v * 10).round() / 10)),
               ),
               _SliderTile(
-                title: 'Height',
+                title: l10n.height,
                 // Up the slider is up the screen.
                 value: (100 - a.subtitlePosition).toDouble(),
                 min: 0,
                 max: (100 - VideoAdjust.minPosition).toDouble(),
                 divisions: 10,
-                label: a.subtitlePosition == 100 ? 'Bottom' : '+${100 - a.subtitlePosition}%',
+                label: a.subtitlePosition == 100 ? l10n.bottom : '+${100 - a.subtitlePosition}%',
                 onChanged: (v) => pb.setAdjust(a.copyWith(subtitlePosition: 100 - v.round())),
               ),
               ListTile(
-                title: const Text('Colour'),
-                subtitle: const Text('Plain subtitles; styled ones keep their own'),
+                title: Text(l10n.colour),
+                subtitle: Text(l10n.colourText),
                 trailing: SegmentedButton<bool>(
                   showSelectedIcon: false,
-                  segments: const [
-                    ButtonSegment(value: false, label: Text('White')),
-                    ButtonSegment(value: true, label: Text('Yellow')),
+                  segments: [
+                    ButtonSegment(value: false, label: Text(l10n.white)),
+                    ButtonSegment(value: true, label: Text(l10n.yellow)),
                   ],
                   selected: {a.subtitleYellow},
                   onSelectionChanged: (s) => pb.setAdjust(a.copyWith(subtitleYellow: s.first)),
                 ),
               ),
               _DelayTile(
-                title: 'Subtitle delay',
-                hint: 'Plus: subtitles appear later',
+                title: l10n.subtitleDelay,
+                hint: l10n.subtitleDelayHint,
                 seconds: a.subtitleDelay,
                 onChanged: (v) => pb.setAdjust(a.copyWith(subtitleDelay: v)),
               ),
-              header('Sound'),
+              header(l10n.sound),
               _DelayTile(
-                title: 'Sound delay',
-                hint: 'Plus: sound plays later',
+                title: l10n.soundDelay,
+                hint: l10n.soundDelayHint,
                 seconds: a.audioDelay,
                 onChanged: (v) => pb.setAdjust(a.copyWith(audioDelay: v)),
               ),
@@ -93,7 +94,7 @@ void showVideoTuneSheet(BuildContext context, Playback pb) {
                     pb.player.setRate(1.0);
                     pb.setAdjust(const VideoAdjust());
                   },
-                  child: const Text('Reset all'),
+                  child: Text(l10n.resetAll),
                 ),
               ),
             ],
@@ -156,7 +157,7 @@ class _DelayTile extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Expanded(child: Text(title)),
-          if (seconds != 0) TextButton(onPressed: () => onChanged(0), child: const Text('Reset')),
+          if (seconds != 0) TextButton(onPressed: () => onChanged(0), child: Text(l10n.reset)),
         ]),
         Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           step('−1', -1),

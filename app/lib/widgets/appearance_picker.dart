@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
 import '../services/appearance.dart';
 import 'backdrop.dart';
 
@@ -35,7 +36,7 @@ class AppearancePicker extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.only(top: 6),
-                child: Text('Black saves battery on OLED screens.', style: theme.textTheme.bodySmall),
+                child: Text(l10n.blackSaves, style: theme.textTheme.bodySmall),
               ),
               const SizedBox(height: 16),
               Wrap(spacing: 12, runSpacing: 12, children: [
@@ -51,18 +52,18 @@ class AppearancePicker extends StatelessWidget {
               if (look.palette == Palette.wallpaper && defaultTargetPlatform == TargetPlatform.android)
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
-                  child: Text('Colours follow your wallpaper (Android 12 and newer).', style: theme.textTheme.bodySmall),
+                  child: Text(l10n.coloursFollowWallpaper, style: theme.textTheme.bodySmall),
                 ),
               const SizedBox(height: 8),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Liquid glass'),
-                subtitle: const Text('Cards and panels as frosted glass over a colourful background'),
+                title: Text(l10n.liquidGlass),
+                subtitle: Text(l10n.liquidGlassText),
                 value: look.glass,
                 onChanged: (v) => AppearanceStore.set(look.copyWith(glass: v)),
               ),
               const SizedBox(height: 12),
-              Text('Libraries on the home screen', style: theme.textTheme.titleSmall),
+              Text(l10n.librariesOnHome, style: theme.textTheme.titleSmall),
               const SizedBox(height: 10),
               SizedBox(
                 width: double.infinity,
@@ -81,7 +82,7 @@ class AppearancePicker extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 20),
-              Text('Background', style: theme.textTheme.titleSmall),
+              Text(l10n.background, style: theme.textTheme.titleSmall),
               const SizedBox(height: 10),
               Wrap(spacing: 10, runSpacing: 12, children: [
                 // Glass needs something behind it: no plain background with glass.
@@ -99,18 +100,19 @@ class AppearancePicker extends StatelessWidget {
                   child: TextButton.icon(
                     onPressed: () => _pick(context),
                     icon: const Icon(Icons.photo_library_outlined),
-                    label: const Text('Another picture'),
+                    label: Text(l10n.anotherPicture),
                   ),
                 ),
               if (look.backdrop == Backdrop.wallpaper)
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
-                  child: Text('Your home screen wallpaper shows through the app.', style: theme.textTheme.bodySmall),
+                  child: Text(l10n.wallpaperShowsThrough, style: theme.textTheme.bodySmall),
                 ),
               if (look.seeThrough) ...[
                 const SizedBox(height: 12),
                 Row(children: [
-                  Text('Background strength', style: theme.textTheme.bodyMedium),
+                  // Long in some languages: wraps rather than pushing the slider off the screen.
+                  Flexible(child: Text(l10n.backgroundStrength, style: theme.textTheme.bodyMedium)),
                   Expanded(
                     child: Slider(
                       value: look.show,
@@ -124,8 +126,8 @@ class AppearancePicker extends StatelessWidget {
                 if (look.backdrop == Backdrop.picture)
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: const Text('Soften the picture'),
-                    subtitle: const Text('Blurred, so text over it reads easier'),
+                    title: Text(l10n.softenPicture),
+                    subtitle: Text(l10n.softenPictureText),
                     value: look.blur,
                     onChanged: (v) => AppearanceStore.set(look.copyWith(blur: v)),
                   ),
@@ -148,7 +150,7 @@ Future<void> _pick(BuildContext context) async {
     await AppearanceStore.pickPicture();
   } catch (e) {
     debugPrint('homeplay background picture failed: $e');
-    messenger?.showSnackBar(const SnackBar(content: Text('Could not use that picture')));
+    messenger?.showSnackBar(SnackBar(content: Text(l10n.pictureFailed)));
   }
 }
 
@@ -200,7 +202,7 @@ class _BackdropChoice extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 4),
-            Text(backdrop.label, style: theme.textTheme.labelSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+            TileLabel(backdrop.label, style: theme.textTheme.labelSmall),
           ]),
         ),
       ),
@@ -258,8 +260,7 @@ class _Swatch extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 4),
-            Text(palette.label,
-                style: Theme.of(context).textTheme.labelSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+            TileLabel(palette.label, style: Theme.of(context).textTheme.labelSmall),
           ]),
         ),
       ),
@@ -278,11 +279,25 @@ void showAppearanceSheet(BuildContext context) {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-            child: Text('Appearance', style: Theme.of(context).textTheme.titleMedium),
+            child: Text(l10n.appearance, style: Theme.of(context).textTheme.titleMedium),
           ),
           const AppearancePicker(),
         ]),
       ),
     ),
   );
+}
+
+/// The name under a colour or background tile, which is narrow: words go on two lines, and a single
+/// long word (German, Finnish...) shrinks a little to fit rather than being cut off.
+class TileLabel extends StatelessWidget {
+  const TileLabel(this.text, {super.key, this.style});
+
+  final String text;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) => text.contains(' ')
+      ? Text(text, style: style, maxLines: 2, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis)
+      : FittedBox(fit: BoxFit.scaleDown, child: Text(text, style: style, maxLines: 1));
 }

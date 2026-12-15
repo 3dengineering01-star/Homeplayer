@@ -2,8 +2,11 @@ import 'dart:async';
 
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:media_kit/media_kit.dart';
 
+import 'l10n/l10n.dart';
 import 'screens/accounts_screen.dart';
 import 'screens/join_screen.dart';
 import 'screens/player_screen.dart';
@@ -35,6 +38,11 @@ Future<void> main() async {
   // Airplane mode is told apart from a server that does not answer.
   Connection.start();
   MediaKit.ensureInitialized();
+  // Dates in the phone's language (shortDate) also outside the screens.
+  await initializeDateFormatting();
+  // The texts follow a language changed in the phone's settings while the app is open: screens
+  // and services read [l10n] as they build, so everything is built again.
+  WidgetsBinding.instance.addObserver(_LanguageWatch());
   await AppearanceStore.load();
   await Playback.init();
   // Music on mobile data may come converted to a smaller size (Settings).
@@ -67,6 +75,11 @@ Future<void> _offerUpdate() async {
   final update = await AppUpdate.check();
   final context = navigatorKey.currentContext;
   if (update != null && context != null && context.mounted) await offerUpdate(context, update);
+}
+
+class _LanguageWatch with WidgetsBindingObserver {
+  @override
+  void didChangeLocales(List<Locale>? locales) => unawaited(WidgetsBinding.instance.reassembleApplication());
 }
 
 void _openLink(String link) {
@@ -105,6 +118,15 @@ class HomeplayApp extends StatelessWidget {
             theme: look.theme(dark: false, wallpaper: wallpaper),
             darkTheme: look.theme(dark: true, wallpaper: wallpaper),
             themeMode: look.brightness.mode,
+            // The phone's language when OwnMedia has it, English otherwise (see appLocale).
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
+            localeListResolutionCallback: (phone, _) => appLocale(phone ?? const []),
             // The background goes under the mini player too: the window's own showed black there in
             // the light theme.
             builder: (context, child) => AppBackdrop(

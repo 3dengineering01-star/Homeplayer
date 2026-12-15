@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../api/common.dart';
 import '../api/jellyfin.dart';
+import '../l10n/l10n.dart';
 import '../services/library_cache.dart';
 import '../services/music_folders.dart';
 import '../services/alphabet.dart';
@@ -61,7 +62,9 @@ Future<_Music?> _readKeptMusic(String path) => Isolate.run(() {
       return tracks == null ? null : _buildMusic(tracks);
     });
 
+// Kept in the settings in English; shown by [_tabLabels].
 const _tabNames = ['Home', 'Artists', 'Albums', 'Tracks', 'Folders', 'Playlists'];
+List<String> get _tabLabels => [l10n.tabHome, l10n.artists, l10n.albums, l10n.tracks, l10n.folders, l10n.playlists];
 const _homeTab = 0;
 const _playlistsTab = 5;
 // By name: the tabs were numbered differently before Home came first.
@@ -173,8 +176,8 @@ class _MusicLibraryScreenState extends State<MusicLibraryScreen> with JellyfinAc
     } catch (e) {
       debugPrint('homeplay music update failed: $e');
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text('The server did not answer: this is the library as it was last time.')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text(l10n.serverNoAnswerCached)));
       }
     } finally {
       if (mounted) setState(() => _update = null);
@@ -255,7 +258,7 @@ class _MusicLibraryScreenState extends State<MusicLibraryScreen> with JellyfinAc
   Widget _sortButton() {
     PopupMenuButton<T> menu<T>(List<T> values, T current, String Function(T) label, void Function(T) pick) =>
         PopupMenuButton<T>(
-          tooltip: 'Sort',
+          tooltip: l10n.sort,
           icon: const Icon(Icons.sort),
           initialValue: current,
           onSelected: (v) => setState(() => pick(v)),
@@ -277,13 +280,13 @@ class _MusicLibraryScreenState extends State<MusicLibraryScreen> with JellyfinAc
             ? TextField(
                 controller: _query,
                 autofocus: true,
-                decoration: const InputDecoration(hintText: 'Artist, album or track', border: InputBorder.none),
+                decoration: InputDecoration(hintText: l10n.musicSearchHint, border: InputBorder.none),
                 onChanged: (_) => _typed(),
               )
             : Text(widget.library.name),
         actions: [
           IconButton(
-            tooltip: _searching ? 'Close search' : 'Search',
+            tooltip: _searching ? l10n.closeSearch : l10n.search,
             icon: Icon(_searching ? Icons.close : Icons.search),
             onPressed: () => setState(() {
               _searching = !_searching;
@@ -299,9 +302,9 @@ class _MusicLibraryScreenState extends State<MusicLibraryScreen> with JellyfinAc
           isScrollable: true,
           tabAlignment: TabAlignment.start,
           tabs: [
-            for (final (i, name) in _tabNames.indexed)
+            for (final (i, name) in _tabLabels.indexed)
               Tab(text: switch (_tabCounts) {
-                final counts? when i < counts.length && i != _homeTab => '$name · ${counts[i]}',
+                final counts? when i < counts.length && i != _homeTab => l10n.tabWithCount(name, counts[i]),
                 _ => name,
               }),
           ],
@@ -376,8 +379,8 @@ class _MusicLibraryScreenState extends State<MusicLibraryScreen> with JellyfinAc
           subtitle: _has(artists[i].inside, q) ??
               Text(
                 [
-                  if (albums > 0) '$albums ${albums == 1 ? 'album' : 'albums'}',
-                  '${a.trackCount} ${a.trackCount == 1 ? 'track' : 'tracks'}',
+                  if (albums > 0) l10n.albumsCount(albums),
+                  l10n.tracksCount(a.trackCount),
                 ].join(' · '),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -386,7 +389,7 @@ class _MusicLibraryScreenState extends State<MusicLibraryScreen> with JellyfinAc
             TrackListScreen(
               client: client,
               title: a.name,
-              subtitle: 'Artist',
+              subtitle: l10n.artist,
               load: () async => a.tracks,
               cover: a.cover,
               byAlbum: true,
@@ -513,25 +516,25 @@ class _MusicLibraryScreenState extends State<MusicLibraryScreen> with JellyfinAc
         child: FilledButton.tonalIcon(
           onPressed: m.tracks.isEmpty ? null : () => playAll(m.tracks, shuffle: true),
           icon: const Icon(Icons.shuffle),
-          label: Text('Shuffle all ${m.tracks.length}'),
+          label: Text(l10n.shuffleAll(m.tracks.length)),
         ),
       ),
-      if (home.added.isNotEmpty) albums('Recently added', home.added),
-      if (home.played.isNotEmpty) albums('Recently played', home.played),
+      if (home.added.isNotEmpty) albums(l10n.recentlyAdded, home.added),
+      if (home.played.isNotEmpty) albums(l10n.recentlyPlayed, home.played),
       if (home.mostPlayed.isNotEmpty)
-        tracks('Most played', home.mostPlayed,
+        tracks(l10n.mostPlayed, home.mostPlayed,
             onMore: () => _open(TrackListScreen(
                   client: client,
-                  title: 'Most played',
+                  title: l10n.mostPlayed,
                   subtitle: widget.library.name,
                   load: () async => home.mostPlayed,
                 ))),
       if (home.favorites.isNotEmpty)
-        tracks('Favorites', home.favorites, onMore: () => _open(TrackListScreen.favorites(client: client))),
+        tracks(l10n.favorites, home.favorites, onMore: () => _open(TrackListScreen.favorites(client: client))),
       if (home.played.isEmpty && home.mostPlayed.isEmpty)
         Padding(
           padding: const EdgeInsets.all(24),
-          child: Text('Play some music: what you listen to most shows up here.',
+          child: Text(l10n.musicHomeEmpty,
               style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
         ),
     ]);
@@ -554,7 +557,7 @@ class _MusicLibraryScreenState extends State<MusicLibraryScreen> with JellyfinAc
                   child: FilledButton.icon(
                     onPressed: () => playAll(tracks),
                     icon: const Icon(Icons.play_arrow),
-                    label: Text('Play ${tracks.length}'),
+                    label: Text(l10n.playCount(tracks.length)),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -562,7 +565,7 @@ class _MusicLibraryScreenState extends State<MusicLibraryScreen> with JellyfinAc
                   child: FilledButton.tonalIcon(
                     onPressed: () => playAll(tracks, shuffle: true),
                     icon: const Icon(Icons.shuffle),
-                    label: const Text('Shuffle'),
+                    label: Text(l10n.shuffle),
                   ),
                 ),
               ],
@@ -600,7 +603,7 @@ class _MusicLibraryScreenState extends State<MusicLibraryScreen> with JellyfinAc
   Widget? _has(List<JellyfinItem> inside, String q) => inside.isEmpty
       ? null
       : HighlightedText(
-          'Has: ${inside.take(3).map((t) => t.name).join(', ')}${inside.length > 3 ? ' and ${inside.length - 3} more' : ''}',
+          hasText(inside.map((t) => t.name).toList()),
           query: q,
         );
 
@@ -640,7 +643,7 @@ class PlaylistList extends StatelessWidget {
     try {
       await client.createPlaylist(name, const []);
       onChanged();
-      messenger.showSnackBar(SnackBar(content: Text('"$name" made. Long-press tracks or albums to add them.')));
+      messenger.showSnackBar(SnackBar(content: Text(l10n.playlistMade(name))));
     } catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(describeError(e))));
     }
@@ -669,7 +672,7 @@ class PlaylistList extends StatelessWidget {
                   backgroundColor: Theme.of(context).colorScheme.primaryContainer,
                   child: Icon(Icons.add, color: Theme.of(context).colorScheme.onPrimaryContainer),
                 ),
-                title: const Text('New playlist'),
+                title: Text(l10n.newPlaylist),
                 onTap: () => _create(context),
               ),
             if (query.isEmpty)
@@ -678,8 +681,8 @@ class PlaylistList extends StatelessWidget {
                   backgroundColor: Theme.of(context).colorScheme.tertiaryContainer,
                   child: Icon(Icons.favorite, color: Theme.of(context).colorScheme.onTertiaryContainer),
                 ),
-                title: const Text('Favorites'),
-                subtitle: const Text('Tracks you marked with ♥, gathered here by themselves'),
+                title: Text(l10n.favorites),
+                subtitle: Text(l10n.favoritesText),
                 onTap: () async {
                   await Navigator.of(context).push(
                     MaterialPageRoute(builder: (_) => TrackListScreen.favorites(client: client)),
@@ -705,12 +708,12 @@ class PlaylistList extends StatelessWidget {
                 title: HighlightedText(p.name, query: query),
                 subtitle: (has[p.id] ?? const []).isNotEmpty
                     ? HighlightedText(
-                        'Has: ${has[p.id]!.take(3).map((t) => t.name).join(', ')}',
+                        hasText(has[p.id]!.map((t) => t.name).toList()),
                         query: query,
                       )
                     : p.childCount == null
                     ? null
-                    : Text(countLabelOf(p.childCount!, 'item')),
+                    : Text(l10n.itemsCount(p.childCount!)),
                 onTap: () async {
                   await Navigator.of(context).push(
                     MaterialPageRoute(
@@ -725,9 +728,8 @@ class PlaylistList extends StatelessWidget {
                 padding: const EdgeInsets.all(24),
                 child: Text(
                   query.isNotEmpty
-                      ? 'No playlist named so or holding "$query".'
-                      : 'No playlists yet. Make one here, or long-press a track or an album and choose '
-                            '"Add to playlist".',
+                      ? l10n.noPlaylistFound(query)
+                      : l10n.noPlaylistsYet,
                 ),
               ),
           ],
@@ -826,7 +828,7 @@ class _AlbumCard extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 2),
             child: HighlightedText(
-              inside.isEmpty ? album.artist : 'Has: ${inside.map((t) => t.name).join(', ')}',
+              inside.isEmpty ? album.artist : hasText(inside.map((t) => t.name).toList(), max: inside.length),
               query: query,
               style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
@@ -849,7 +851,7 @@ class _Empty extends StatelessWidget {
         padding: const EdgeInsets.all(32),
         child: Center(
           child: Text(
-            query.isEmpty ? 'Nothing here' : 'Nothing here for "$query". The other tabs may have it.',
+            query.isEmpty ? l10n.nothingHere : l10n.nothingHereFor(query),
             textAlign: TextAlign.center,
           ),
         ),
@@ -875,9 +877,9 @@ class _Loading extends StatelessWidget {
           CircularProgressIndicator(value: part),
           if (p != null && p.total > 0) ...[
             const SizedBox(height: 16),
-            Text('Loading tracks: ${p.loaded} of ${p.total}', textAlign: TextAlign.center),
+            Text(l10n.loadingTracks(p.loaded, p.total), textAlign: TextAlign.center),
             const SizedBox(height: 4),
-            Text('Only this once: next time the library opens at once.',
+            Text(l10n.loadingTracksOnce,
                 textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
           ],
         ]),

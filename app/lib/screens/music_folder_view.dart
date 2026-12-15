@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../api/jellyfin.dart';
+import '../l10n/l10n.dart';
 import '../services/music_folders.dart';
 import '../services/search_index.dart';
 import '../services/save_to_phone.dart';
@@ -41,11 +42,11 @@ class _MusicFolderViewState extends State<MusicFolderView> with JellyfinActions 
   Future<void> _folderActions(MusicFolder folder) async {
     final tracks = folder.allTracks;
     final actions = <SheetAction>[
-      (icon: Icons.play_arrow, label: 'Play', run: () => playAll(tracks)),
-      (icon: Icons.shuffle, label: 'Shuffle', run: () => playAll(tracks, shuffle: true)),
-      (icon: Icons.playlist_add, label: 'Add to playlist', run: () => addToPlaylist(context, client, items: tracks)),
+      (icon: Icons.play_arrow, label: l10n.play, run: () => playAll(tracks)),
+      (icon: Icons.shuffle, label: l10n.shuffle, run: () => playAll(tracks, shuffle: true)),
+      (icon: Icons.playlist_add, label: l10n.addToPlaylist, run: () => addToPlaylist(context, client, items: tracks)),
       if (SaveToPhone.available)
-        (icon: Icons.save_alt, label: "Save to phone's Music", run: () => saveToPhone(tracks)),
+        (icon: Icons.save_alt, label: l10n.saveToPhoneMusic, run: () => saveToPhone(tracks)),
     ];
     final picked = await showModalBottomSheet<SheetAction>(
       context: context,
@@ -68,7 +69,7 @@ class _MusicFolderViewState extends State<MusicFolderView> with JellyfinActions 
   Widget build(BuildContext context) {
     final folder = widget.folder;
     final all = folder.allTracks;
-    if (all.isEmpty) return const Center(child: Text('Nothing here'));
+    if (all.isEmpty) return Center(child: Text(l10n.nothingHere));
     return ListView(
       padding: const EdgeInsets.only(bottom: 24),
       children: [
@@ -80,7 +81,7 @@ class _MusicFolderViewState extends State<MusicFolderView> with JellyfinActions 
                 child: FilledButton.icon(
                   onPressed: () => playAll(all),
                   icon: const Icon(Icons.play_arrow),
-                  label: Text('Play ${all.length}'),
+                  label: Text(l10n.playCount(all.length)),
                 ),
               ),
               const SizedBox(width: 8),
@@ -88,7 +89,7 @@ class _MusicFolderViewState extends State<MusicFolderView> with JellyfinActions 
                 child: FilledButton.tonalIcon(
                   onPressed: () => playAll(all, shuffle: true),
                   icon: const Icon(Icons.shuffle),
-                  label: const Text('Shuffle'),
+                  label: Text(l10n.shuffle),
                 ),
               ),
             ],
@@ -119,8 +120,8 @@ class _MusicFolderViewState extends State<MusicFolderView> with JellyfinActions 
 String _count(MusicFolder f) {
   final n = f.trackCount;
   return [
-    if (f.folders.isNotEmpty) '${f.folders.length} ${f.folders.length == 1 ? 'folder' : 'folders'}',
-    '$n ${n == 1 ? 'track' : 'tracks'}',
+    if (f.folders.isNotEmpty) l10n.foldersCount(f.folders.length),
+    l10n.tracksCount(n),
   ].join(' · ');
 }
 
@@ -188,8 +189,7 @@ class MusicFolderHits extends StatelessWidget {
           subtitle: HighlightedText(
             h.inside.isEmpty
                 ? h.group.path
-                : 'Has: ${h.inside.take(3).map((t) => t.name).join(', ')}'
-                      '${h.inside.length > 3 ? ' and ${h.inside.length - 3} more' : ''}',
+                : hasText(h.inside.map((t) => t.name).toList()),
             query: query,
           ),
           trailing: const Icon(Icons.chevron_right),

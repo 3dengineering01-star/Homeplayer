@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:media_kit/media_kit.dart';
 
 import '../api/common.dart';
+import '../l10n/l10n.dart';
 import '../services/playback.dart';
 import '../services/quality.dart';
 import '../services/track_choice.dart';
@@ -10,7 +11,7 @@ import '../services/track_choice.dart';
 Future<void> _switchQuality(BuildContext context, Playback pb, VideoQuality q) async {
   final messenger = ScaffoldMessenger.of(context);
   Navigator.pop(context);
-  messenger.showSnackBar(SnackBar(content: Text(q.isAuto ? 'Measuring the connection...' : 'Switching to ${q.label}...')));
+  messenger.showSnackBar(SnackBar(content: Text(q.isAuto ? l10n.measuringConnection : l10n.switchingTo(q.label))));
   try {
     await pb.changeQuality(q);
   } catch (e) {
@@ -56,20 +57,20 @@ void showTrackSheet(BuildContext context, Playback pb) {
             return ListView(
               controller: scroll,
               children: [
-                header('Audio'),
-                if (audio.isEmpty) const ListTile(title: Text('No audio')),
+                header(l10n.audio),
+                if (audio.isEmpty) ListTile(title: Text(l10n.noAudio)),
                 for (final (i, t) in audio.indexed)
                   ListTile(
                     leading: check(audioId == t.id),
                     title: Text(audioLabels[i]),
-                    subtitle: canDecodeAudio(t.codec) ? null : const Text('Not supported on this phone'),
+                    subtitle: canDecodeAudio(t.codec) ? null : Text(l10n.notSupportedPhone),
                     enabled: canDecodeAudio(t.codec),
                     onTap: () => pb.selectAudio(t),
                   ),
-                header('Subtitles'),
+                header(l10n.subtitles),
                 ListTile(
                   leading: check(subtitleId == 'no'),
-                  title: const Text('Off'),
+                  title: Text(l10n.off),
                   onTap: () => pb.selectSubtitle(SubtitleTrack.no()),
                 ),
                 for (final (i, t) in subs.indexed)
@@ -80,18 +81,18 @@ void showTrackSheet(BuildContext context, Playback pb) {
                   ),
                 // Last: tracks are picked far more often than quality.
                 if (item?.withQuality != null) ...[
-                  header('Quality'),
+                  header(l10n.quality),
                   ListTile(
                     dense: true,
                     title: Text(item!.convertedTo == null
-                        ? 'Now: the original file'
-                        : 'Now: converted to ${bitrateLabel(item.convertedTo!)}'),
+                        ? l10n.nowOriginal
+                        : l10n.nowConverted(bitrateLabel(item.convertedTo!))),
                   ),
                   for (final q in VideoQuality.choices)
                     ListTile(
                       leading: check(item.convertedTo == null ? q.isOriginal : q.cap == item.convertedTo),
                       title: Text(q.label),
-                      subtitle: q.isAuto ? const Text('Measure the connection now') : null,
+                      subtitle: q.isAuto ? Text(l10n.measureNow) : null,
                       onTap: () => _switchQuality(context, pb, q),
                     ),
                 ],

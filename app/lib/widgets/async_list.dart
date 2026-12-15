@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
 import 'error_view.dart';
 import 'artwork.dart';
 
@@ -9,14 +10,15 @@ class AsyncList<T> extends StatefulWidget {
     super.key,
     required this.load,
     required this.itemBuilder,
-    this.emptyText = 'Nothing here',
+    this.emptyText,
     this.gridItemBuilder,
     this.useGrid,
   });
 
   final Future<List<T>> Function() load;
   final Widget Function(BuildContext context, List<T> items, int index) itemBuilder;
-  final String emptyText;
+  /// "Nothing here" when null.
+  final String? emptyText;
 
   /// Square tiles instead of rows, for lists [useGrid] picks (e.g. a folder of photos).
   final Widget Function(BuildContext context, List<T> items, int index)? gridItemBuilder;
@@ -51,7 +53,7 @@ class _AsyncListState<T> extends State<AsyncList<T>> {
           onRefresh: _reload,
           child: items.isEmpty
               ? ListView(children: [
-                  Padding(padding: const EdgeInsets.all(32), child: Center(child: Text(widget.emptyText))),
+                  Padding(padding: const EdgeInsets.all(32), child: Center(child: Text(widget.emptyText ?? l10n.nothingHere))),
                 ])
               : widget.gridItemBuilder != null && (widget.useGrid?.call(items) ?? false)
                   ? GridView.builder(

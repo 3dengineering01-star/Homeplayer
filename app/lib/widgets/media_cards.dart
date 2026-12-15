@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../api/jellyfin.dart';
+import '../l10n/l10n.dart';
 import 'artwork.dart';
 
 /// A picture from the server that fades in, with an icon while loading or without a picture.
@@ -45,7 +46,7 @@ class _Badge extends StatelessWidget {
       return CircleAvatar(
         radius: 12,
         backgroundColor: scheme.primary,
-        child: Icon(Icons.check, size: 16, color: scheme.onPrimary, semanticLabel: 'Watched'),
+        child: Icon(Icons.check, size: 16, color: scheme.onPrimary, semanticLabel: l10n.watched),
       );
     }
     if (left != null && left > 0) {
@@ -234,7 +235,7 @@ class SectionTitle extends StatelessWidget {
             child: Text(title,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
           ),
-          if (onMore != null) TextButton(onPressed: onMore, child: const Text('All')),
+          if (onMore != null) TextButton(onPressed: onMore, child: Text(l10n.allShort)),
           ?trailing,
         ]),
       );

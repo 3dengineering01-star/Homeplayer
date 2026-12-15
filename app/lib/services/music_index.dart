@@ -1,9 +1,10 @@
 import '../api/jellyfin.dart';
+import '../l10n/l10n.dart';
 
 /// A music library's tracks grouped into artists and albums and sorted, from the tracks alone:
 /// that works the same whether the server made albums for them or not.
 
-const unknownArtist = 'Unknown artist';
+String get unknownArtist => l10n.unknownArtist;
 
 /// The artist a track is filed under: its album's artist, else its first performer.
 String artistOf(JellyfinItem t) => t.albumArtist ?? t.artists.firstOrNull ?? unknownArtist;
@@ -76,7 +77,7 @@ List<AlbumGroup> groupByAlbum(List<JellyfinItem> tracks) {
     for (final MapEntry(:key, value: list) in groups.entries)
       AlbumGroup(
         key: key,
-        name: key.startsWith('none:') ? 'Other tracks' : (list.first.album ?? 'Unknown album'),
+        name: key.startsWith('none:') ? l10n.otherTracks : (list.first.album ?? l10n.unknownAlbum),
         artist: _albumArtist(list),
         tracks: list..sort(albumOrder),
       ),
@@ -103,7 +104,7 @@ String _albumArtist(List<JellyfinItem> tracks) {
   final named = tracks.map((t) => t.albumArtist).whereType<String>().firstOrNull;
   if (named != null) return named;
   final all = tracks.map(artistOf).toSet();
-  return all.length == 1 ? all.first : 'Various artists';
+  return all.length == 1 ? all.first : l10n.variousArtists;
 }
 
 /// Tracks into artists, each with their albums.
@@ -129,32 +130,43 @@ List<ArtistGroup> groupByArtist(List<JellyfinItem> tracks) {
 }
 
 enum TrackSort {
-  title('Title'),
-  artist('Artist'),
-  album('Album'),
-  added('Recently added'),
-  length('Length');
+  title,
+  artist,
+  album,
+  added,
+  length;
 
-  const TrackSort(this.label);
-  final String label;
+  String get label => switch (this) {
+        title => l10n.sortTitle,
+        artist => l10n.artist,
+        album => l10n.album,
+        added => l10n.recentlyAdded,
+        length => l10n.sortLength,
+      };
 }
 
 enum AlbumSort {
-  name('Name'),
-  artist('Artist'),
-  year('Year'),
-  added('Recently added');
+  name,
+  artist,
+  year,
+  added;
 
-  const AlbumSort(this.label);
-  final String label;
+  String get label => switch (this) {
+        name => l10n.sortName,
+        artist => l10n.artist,
+        year => l10n.sortYear,
+        added => l10n.recentlyAdded,
+      };
 }
 
 enum ArtistSort {
-  name('Name'),
-  tracks('Most tracks');
+  name,
+  tracks;
 
-  const ArtistSort(this.label);
-  final String label;
+  String get label => switch (this) {
+        name => l10n.sortName,
+        tracks => l10n.sortMostTracks,
+      };
 }
 
 List<JellyfinItem> sortTracks(List<JellyfinItem> tracks, TrackSort by) {

@@ -48,7 +48,7 @@ public class PhoneController : ControllerBase
         }
 
         var server = PhoneLink.ServerUrl(host, Request.Host.Port ?? HttpContext.Connection.LocalPort);
-        var appUrl = PhoneLink.AppUrl;
+        var appUrl = PhoneLink.PlayStoreUrl;
         var png = PngByteQRCodeHelper.GetQRCode(appUrl, QRCodeGenerator.ECCLevel.M, 10);
         return Content(PhoneLink.Page(_host.FriendlyName, server, png), "text/html; charset=utf-8");
     }
@@ -69,19 +69,13 @@ public class PhoneController : ControllerBase
     }
 
     /// <summary>
-    /// The Homeplay app for Android.
+    /// The app for Android: links and QR codes made when the app file was next to the plugin lead
+    /// to Google Play.
     /// </summary>
-    /// <returns>The APK file.</returns>
+    /// <returns>A redirect to Google Play.</returns>
     [HttpGet("App")]
-    [ProducesResponseType(StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public ActionResult App()
-    {
-        var apk = PhoneLink.FindApk(PluginFolder);
-        return apk is null
-            ? NotFound("The OwnMedia app is not on this server.")
-            : PhysicalFile(apk, "application/vnd.android.package-archive", PhoneLink.ApkName);
-    }
+    [ProducesResponseType(StatusCodes.Status302Found)]
+    public ActionResult App() => Redirect(PhoneLink.PlayStoreUrl);
 
     private static System.Collections.Generic.IEnumerable<(System.Net.IPAddress, bool)> LocalAddresses() =>
         NetworkInterface.GetAllNetworkInterfaces()

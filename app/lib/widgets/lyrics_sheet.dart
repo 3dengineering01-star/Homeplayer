@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../api/common.dart';
 import '../api/lyrics.dart';
+import '../l10n/l10n.dart';
 import '../services/playback.dart';
 import '../services/track_lookup.dart';
 
@@ -105,12 +106,10 @@ class _LyricsViewState extends State<_LyricsView> {
       future: _lyrics,
       builder: (context, s) {
         if (s.connectionState != ConnectionState.done) return const Center(child: CircularProgressIndicator());
-        if (s.hasError) return _message(context, 'Lyrics could not be loaded', describeError(s.error!));
+        if (s.hasError) return _message(context, l10n.lyricsFailed, describeError(s.error!));
         final l = _shown ?? s.data;
         if (l == null) {
-          return _message(context, 'No lyrics for this song',
-              'Neither your server nor LRCLIB has them. The server shows lyrics from an .lrc or .txt file '
-                  'next to the song, or from its tags.');
+          return _message(context, l10n.noLyrics, l10n.noLyricsText);
         }
         final muted = theme.colorScheme.onSurface.withValues(alpha: l.synced ? 0.55 : 0.9);
         return SingleChildScrollView(
@@ -140,7 +139,7 @@ class _LyricsViewState extends State<_LyricsView> {
             if (l.source != null)
               Padding(
                 padding: const EdgeInsets.only(top: 24),
-                child: Text('Lyrics from ${l.source}', style: theme.textTheme.bodySmall),
+                child: Text(l10n.lyricsFrom(l.source!), style: theme.textTheme.bodySmall),
               ),
           ]),
         );

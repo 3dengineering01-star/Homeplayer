@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../l10n/l10n.dart';
 import '../services/connection.dart';
 import '../services/quality.dart';
 import '../services/video_extras.dart';
@@ -234,21 +235,21 @@ String codecLabel(String? codec) => switch (codec?.toLowerCase()) {
       'aac' => 'AAC',
       'flac' => 'FLAC',
       'opus' => 'Opus',
-      null => 'this audio format',
+      null => l10n.thisAudioFormat,
       final c => c.toUpperCase(),
     };
 
 /// Accepts "192.168.1.10:8096", "http://host/jellyfin/" and the like.
 String normalizeBaseUrl(String input) {
   var s = input.trim();
-  if (s.isEmpty) throw ApiException('Enter the server address');
+  if (s.isEmpty) throw ApiException(l10n.enterServerAddress);
   if (!s.contains('://')) s = 'http://$s';
   while (s.endsWith('/')) {
     s = s.substring(0, s.length - 1);
   }
   final uri = Uri.tryParse(s);
   if (uri == null || uri.host.isEmpty || !(uri.scheme == 'http' || uri.scheme == 'https')) {
-    throw ApiException('Invalid server address');
+    throw ApiException(l10n.invalidServerAddress);
   }
   return s;
 }
@@ -282,10 +283,9 @@ NetProblem? netProblem(Object e, {bool offline = false}) {
 
 /// The message for [e] shown to people. Pure: [offline] comes from the caller.
 String errorMessage(Object e, {bool offline = false}) => switch (netProblem(e, offline: offline)) {
-      NetProblem.offline => 'No connection. Downloaded movies and music still play: open Downloads.',
-      NetProblem.unreachable =>
-        'Cannot reach the server. Check the address, and that the phone is on the same network or Tailscale.',
-      NetProblem.timeout => 'The server did not answer in time. Check the connection and try again.',
+      NetProblem.offline => l10n.errOffline,
+      NetProblem.unreachable => l10n.errUnreachable,
+      NetProblem.timeout => l10n.errTimeout,
       // Anything else as it is, without tokens or links that carry them.
       null => redactSecrets(e.toString()),
     };

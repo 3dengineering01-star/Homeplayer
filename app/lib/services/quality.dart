@@ -4,6 +4,8 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../l10n/l10n.dart';
+
 /// How video reaches the phone: the original file, a cap the app measures before playing,
 /// or a fixed cap in bit/s. Above the cap the server converts the video.
 class VideoQuality {
@@ -35,16 +37,16 @@ class VideoQuality {
   int? get cap => _value > 0 ? _value : null;
 
   String get label => isOriginal
-      ? 'Original'
+      ? l10n.original
       : isAuto
-          ? 'Auto'
+          ? l10n.auto
           : bitrateLabel(_value);
 
   String get description => isOriginal
-      ? 'The file as it is, best picture'
+      ? l10n.bestPicture
       : isAuto
-          ? 'Measures the connection and converts only when the file would not fit'
-          : 'The server converts larger files to this';
+          ? l10n.autoQualityText
+          : l10n.cappedQualityText;
 
   int toPref() => _value;
 
@@ -62,10 +64,7 @@ class VideoQuality {
 }
 
 /// "4 Mbit/s", "1.5 Mbit/s".
-String bitrateLabel(int bitsPerSecond) {
-  final m = bitsPerSecond / 1e6;
-  return '${m == m.roundToDouble() ? m.round() : m.toStringAsFixed(1)} Mbit/s';
-}
+String bitrateLabel(int bitsPerSecond) => l10n.mbits((bitsPerSecond / 1e5).round() / 10);
 
 /// Taken when [VideoQuality.auto] cannot measure the connection.
 const fallbackCap = 4000000;
@@ -141,7 +140,7 @@ class MusicQuality {
   /// The cap in kbit/s for music started now; null for the original file.
   static int? get capKbps => _onMobile && _mobileKbps > 0 ? _mobileKbps : null;
 
-  static String label(int kbps) => kbps == 0 ? 'Original' : '$kbps kbps';
+  static String label(int kbps) => kbps == 0 ? l10n.original : l10n.kbps(kbps);
 
   /// Reads the choice and starts following the network.
   static Future<void> init() async {

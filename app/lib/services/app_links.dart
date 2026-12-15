@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import '../l10n/l10n.dart';
+
 /// Links that open the app (a friend's invite) and Android's share sheet.
 class AppLinks {
   AppLinks._();
@@ -46,6 +48,6 @@ class AppLinks {
   }
 
   /// Shares [text] through Android's share sheet.
-  static Future<void> share(String text, {String title = 'Share'}) =>
-      _channel.invokeMethod('share', {'text': text, 'title': title});
+  static Future<void> share(String text, {String? title}) =>
+      _channel.invokeMethod('share', {'text': text, 'title': title ?? l10n.share});
 }

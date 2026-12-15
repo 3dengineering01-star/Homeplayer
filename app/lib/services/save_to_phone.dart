@@ -6,6 +6,7 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
 
 import '../api/jellyfin.dart';
+import '../l10n/l10n.dart';
 import 'downloads.dart';
 import 'music_index.dart';
 
@@ -41,9 +42,9 @@ class SaveToPhone {
     // some stayed stuck at a percentage after their file was down.
     FileDownloader().configureNotificationForGroup(
       group,
-      running: const TaskNotification('Saving to Music', '{numFinished} of {numTotal}'),
-      complete: const TaskNotification('Saved to Music', '{numTotal} in Music/Homeplay'),
-      error: const TaskNotification('Not all saved', '{numFailed} of {numTotal} failed'),
+      running: TaskNotification(l10n.notifSavingToMusic, l10n.notifProgressOf('{numFinished}', '{numTotal}')),
+      complete: TaskNotification(l10n.notifSavedToMusic, l10n.notifSavedIn('{numTotal}')),
+      error: TaskNotification(l10n.notifNotAllSaved, l10n.notifFailedOf('{numFailed}', '{numTotal}')),
       progressBar: true,
       groupNotificationId: group,
     );
