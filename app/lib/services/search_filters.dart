@@ -2,22 +2,36 @@
 /// and the order. Turned into the server's query here, apart from the screen, so it is tested.
 library;
 
+import '../l10n/l10n.dart';
+
 /// The kinds of items the search can be narrowed to.
 enum SearchKind {
-  all('All', 'Movie,Series,Episode,Audio,MusicVideo,Video,Photo,Playlist,BoxSet'),
-  movies('Movies', 'Movie'),
-  shows('Shows', 'Series'),
-  episodes('Episodes', 'Episode'),
-  artists('Artists', null),
-  albums('Albums', null),
-  tracks('Tracks', 'Audio'),
-  videos('Videos', 'Video,MusicVideo'),
-  photos('Photos', 'Photo'),
-  playlists('Playlists', 'Playlist'),
-  folders('Folders', null);
+  all('Movie,Series,Episode,Audio,MusicVideo,Video,Photo,Playlist,BoxSet'),
+  movies('Movie'),
+  shows('Series'),
+  episodes('Episode'),
+  artists(null),
+  albums(null),
+  tracks('Audio'),
+  videos('Video,MusicVideo'),
+  photos('Photo'),
+  playlists('Playlist'),
+  folders(null);
 
-  const SearchKind(this.label, this.types);
-  final String label;
+  const SearchKind(this.types);
+  String get label => switch (this) {
+        all => l10n.all,
+        movies => l10n.movies,
+        shows => l10n.shows,
+        episodes => l10n.episodes,
+        artists => l10n.artists,
+        albums => l10n.albums,
+        tracks => l10n.tracks,
+        videos => l10n.videos,
+        photos => l10n.photos,
+        playlists => l10n.playlists,
+        folders => l10n.folders,
+      };
 
   /// Jellyfin item types for /Items; null for artists, which have a list of their own, for
   /// albums, which the app makes from the tracks as the music screen does (the server may have
@@ -27,24 +41,33 @@ enum SearchKind {
 
 /// Watched or not, for movies and episodes.
 enum Watched {
-  any('Any'),
-  unwatched('Not watched'),
-  watched('Watched');
+  any,
+  unwatched,
+  watched;
 
-  const Watched(this.label);
-  final String label;
+  String get label => switch (this) {
+        any => l10n.any,
+        unwatched => l10n.notWatched,
+        watched => l10n.watched,
+      };
 }
 
 /// The order of the results.
 enum SearchSort {
-  relevance('Best match', null, false),
-  name('Name', 'SortName', false),
-  newest('Newest', 'ProductionYear,PremiereDate,SortName', true),
-  added('Recently added', 'DateCreated,SortName', true),
-  rating('Rating', 'CommunityRating,SortName', true);
+  relevance(null, false),
+  name('SortName', false),
+  newest('ProductionYear,PremiereDate,SortName', true),
+  added('DateCreated,SortName', true),
+  rating('CommunityRating,SortName', true);
 
-  const SearchSort(this.label, this.sortBy, this.descending);
-  final String label;
+  const SearchSort(this.sortBy, this.descending);
+  String get label => switch (this) {
+        relevance => l10n.bestMatch,
+        name => l10n.sortName,
+        newest => l10n.newest,
+        added => l10n.recentlyAdded,
+        rating => l10n.sortRating,
+      };
   final String? sortBy;
   final bool descending;
 }

@@ -1,9 +1,10 @@
 import '../api/jellyfin.dart';
+import '../l10n/l10n.dart';
 
 /// A music library's tracks grouped into artists and albums and sorted, from the tracks alone:
 /// that works the same whether the server made albums for them or not.
 
-const unknownArtist = 'Unknown artist';
+String get unknownArtist => l10n.unknownArtist;
 
 /// The artist a track is filed under: its album's artist, else its first performer.
 String artistOf(JellyfinItem t) => t.albumArtist ?? t.artists.firstOrNull ?? unknownArtist;
@@ -69,18 +70,33 @@ class ArtistGroup {
 List<AlbumGroup> groupByAlbum(List<JellyfinItem> tracks) {
   final groups = <String, List<JellyfinItem>>{};
   for (final t in tracks) {
-    final key = t.albumId ?? (t.album != null ? 'name:${t.album}|${artistOf(t)}' : 'none:${artistOf(t)}');
+    final key = t.albumId ?? (t.album != null ? 'name:${t.album}|${_albumOwner(t)}' : 'none:${artistOf(t)}');
     (groups[key] ??= []).add(t);
   }
   return [
     for (final MapEntry(:key, value: list) in groups.entries)
       AlbumGroup(
         key: key,
-        name: key.startsWith('none:') ? 'Other tracks' : (list.first.album ?? 'Unknown album'),
+        name: key.startsWith('none:') ? l10n.otherTracks : (list.first.album ?? l10n.unknownAlbum),
         artist: _albumArtist(list),
         tracks: list..sort(albumOrder),
       ),
   ]..sort((a, b) => _byName(a.name, b.name));
+}
+
+/// What keeps an album without a server album together: its album artist, else the folder it
+/// lies in, else its performer. A compilation with no album artist tag has a different performer
+/// on every track, and by performer it fell apart into an album per track.
+String _albumOwner(JellyfinItem t) => t.albumArtist ?? albumFolder(t.path) ?? artistOf(t);
+
+/// The folder of an album's file at [path]; a disc folder ("CD1", "Disc 2") counts as its album's.
+String? albumFolder(String? path) {
+  if (path == null) return null;
+  final parts = path.split(RegExp(r'[/\\]'))..removeLast();
+  if (parts.length > 1 && RegExp(r'^(cd|dis[ck])\s*\d+$', caseSensitive: false).hasMatch(parts.last.trim())) {
+    parts.removeLast();
+  }
+  return parts.isEmpty || parts.join().isEmpty ? null : parts.join('/');
 }
 
 /// The album's artist; "Various artists" for a compilation without one.
@@ -88,7 +104,7 @@ String _albumArtist(List<JellyfinItem> tracks) {
   final named = tracks.map((t) => t.albumArtist).whereType<String>().firstOrNull;
   if (named != null) return named;
   final all = tracks.map(artistOf).toSet();
-  return all.length == 1 ? all.first : 'Various artists';
+  return all.length == 1 ? all.first : l10n.variousArtists;
 }
 
 /// Tracks into artists, each with their albums.
@@ -114,32 +130,43 @@ List<ArtistGroup> groupByArtist(List<JellyfinItem> tracks) {
 }
 
 enum TrackSort {
-  title('Title'),
-  artist('Artist'),
-  album('Album'),
-  added('Recently added'),
-  length('Length');
+  title,
+  artist,
+  album,
+  added,
+  length;
 
-  const TrackSort(this.label);
-  final String label;
+  String get label => switch (this) {
+        title => l10n.sortTitle,
+        artist => l10n.artist,
+        album => l10n.album,
+        added => l10n.recentlyAdded,
+        length => l10n.sortLength,
+      };
 }
 
 enum AlbumSort {
-  name('Name'),
-  artist('Artist'),
-  year('Year'),
-  added('Recently added');
+  name,
+  artist,
+  year,
+  added;
 
-  const AlbumSort(this.label);
-  final String label;
+  String get label => switch (this) {
+        name => l10n.sortName,
+        artist => l10n.artist,
+        year => l10n.sortYear,
+        added => l10n.recentlyAdded,
+      };
 }
 
 enum ArtistSort {
-  name('Name'),
-  tracks('Most tracks');
+  name,
+  tracks;
 
-  const ArtistSort(this.label);
-  final String label;
+  String get label => switch (this) {
+        name => l10n.sortName,
+        tracks => l10n.sortMostTracks,
+      };
 }
 
 List<JellyfinItem> sortTracks(List<JellyfinItem> tracks, TrackSort by) {

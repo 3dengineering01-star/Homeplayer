@@ -1,0 +1,194 @@
+title: OwnMedia på en Synology NAS
+description: Jellyfin i Container Manager, OwnMedia-utvidelsen fra katalogen, tilgang fra internett med Tailscale. Omtrent en halvtime, én gang.
+path: guides/synology/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Veiledninger</a> / Synology</div>
+    <h1>OwnMedia på Synology</h1>
+    <p class="lead">Jellyfin i Container Manager og OwnMedia-utvidelsen fra utvidelseskatalogen. Ikke noe
+      Windows-installasjonsprogram. Omtrent en halvtime, én gang.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p>Dette får du: filmer, serier, musikk og bilder fra NAS-en på mobilen, sikkerhetskopi av bilder fra mobilen til
+      NAS-en, invitasjoner til venner og tilgang fra internett.</p>
+    <p class="muted">Menyer i DSM og Jellyfin står her på engelsk, slik de heter i det engelske grensesnittet.</p>
+    <ul class="toc">
+      <li><a href="#check">1. Sjekk</a></li>
+      <li><a href="#folders">2. Mapper</a></li>
+      <li><a href="#jellyfin">3. Jellyfin</a></li>
+      <li><a href="#setup">4. Første oppsett</a></li>
+      <li><a href="#plugin">5. Utvidelse</a></li>
+      <li><a href="#phone">6. Mobil</a></li>
+      <li><a href="#internet">7. Internett</a></li>
+      <li><a href="#slow">Hakkete video</a></li>
+      <li><a href="#remove">Fjerning</a></li>
+    </ul>
+
+    <h2 id="check">1. Klarer denne NAS-en det?</h2>
+    <p>Åpne <b>Package Center</b> og se etter <b>Container Manager</b>. Er den der, følg denne veiledningen.</p>
+    <p>Er den ikke der (mindre modeller), finnes Jellyfin som en SynoCommunity-pakke, men som regel i en gammel versjon,
+      og OwnMedia-utvidelsen trenger Jellyfin 12.1 eller nyere. I så fall <a href="{{root}}support/">skriv til
+      oss</a>, så finner vi en annen vei.</p>
+
+    <h2 id="folders">2. Mapper</h2>
+    <p>Den delte mappen <code>docker</code> dukker opp når Container Manager er installert. Opprett i
+      <b>File Station</b>:</p>
+    <ul>
+      <li><code>docker/jellyfin/config</code> og <code>docker/jellyfin/cache</code> for Jellyfin selv;</li>
+      <li>en mappe for bilder som sikkerhetskopieres fra mobiler, for eksempel <code>photo/OwnMedia</code>.</li>
+    </ul>
+    <p>La filmene, seriene og musikken ligge der de er; lenger ned trenger du bare stiene til mappene deres (for
+      eksempel <code>/volume1/video</code>, <code>/volume1/music</code>). File Station viser stien: høyreklikk på en
+      mappe → <b>Properties</b>.</p>
+    <div class="note"><p>Hver mappe har sitt eget volumnummer: på en NAS med flere volumer kan <code>docker</code> ligge
+      på <code>/volume1</code> mens filmer og bilder ligger på <code>/volume4</code>. Skriv stiene i trinn 3 nøyaktig
+      slik Properties viser dem.</p></div>
+
+    <h2 id="jellyfin">3. Jellyfin i Container Manager</h2>
+    <p><b>Container Manager → Project → Create</b>:</p>
+    <ul>
+      <li>Project name: <code>ownmedia</code></li>
+      <li>Path: <code>/volume1/docker/jellyfin</code></li>
+      <li>Source: <b>Create docker-compose.yml</b>, og lim inn filen nedenfor. Bytt ut stiene til venstre for kolonet
+        med dine fra trinn 2, med volumnummer; ikke rør høyre side.</li>
+    </ul>
+<pre><code id="compose">services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.1
+    container_name: jellyfin
+    # NAS-ens eget nettverk: mobiler på Wi-Fi finner serveren av seg selv ("Legg til serveren din").
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /volume1/docker/jellyfin/config:/config
+      - /volume1/docker/jellyfin/cache:/cache
+      - /volume1/video:/media/video:ro
+      - /volume1/music:/media/music:ro
+      - /volume1/photo/OwnMedia:/media/photos</code></pre>
+    <p><button class="btn btn-glass btn-small" type="button" data-copy="compose">Kopier filen</button></p>
+    <p><b>Next → Done.</b> Container Manager laster ned Jellyfin (omtrent 300 MB) og starter det.</p>
+    <p><code>:ro</code> betyr skrivebeskyttet: Jellyfin kan ikke endre noe i filmene og musikken din. Bildemappen har
+      ikke <code>:ro</code>, fordi sikkerhetskopier fra mobilen skrives dit.</p>
+
+    <h2 id="setup">4. Første oppsett av Jellyfin</h2>
+    <p>Åpne <code>http://&lt;NAS-adresse&gt;:8096</code> i en nettleser på datamaskinen, samme adresse som du åpner DSM
+      på, for eksempel <code>http://192.168.1.50:8096</code>:</p>
+    <ol>
+      <li>Språk → opprett en bruker: et navn og et passord (dem skriver du på mobilen).</li>
+      <li>Biblioteker: “Movies” → mappen <code>/media/video</code>, “Music” → <code>/media/music</code> og, hvis du
+        vil, “Photos” → <code>/media/photos</code>.</li>
+      <li>Fjerntilgang: la den være på. Ferdig.</li>
+    </ol>
+
+    <h2 id="plugin">5. OwnMedia-utvidelsen</h2>
+    <p>I Jellyfin: <b>Dashboard → Plugins → Manage Repositories → +</b>:</p>
+    <ul>
+      <li>Name: <code>OwnMedia</code></li>
+      <li>URL:</li>
+    </ul>
+    <div class="copy">
+      <code id="catalog">{{CATALOG_URL}}</code>
+      <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Kopier</button>
+    </div>
+    <p>Lagre → gå tilbake til <b>Plugins</b>, velg filteret <b>All</b> (eller søk) → <b>Homeplay Backup</b> → Install.
+      Start så Jellyfin på nytt med knappen <b>Restart</b> på hovedsiden i <b>Dashboard</b> (ikke under Plugins). Etter
+      omstarten ligger utvidelsen under filteret <b>Installed</b>, merket Active.</p>
+    <p>I innstillingene for <b>Homeplay Backup</b> setter du mappen for bildekopier: <code>/media/photos</code>.</p>
+    <p>Jellyfin viser selv nye versjoner av utvidelsen, under Plugins.</p>
+
+    <h2 id="phone">6. Mobilen</h2>
+    <p>Trykk på <b>Legg til serveren din</b> i OwnMedia: NAS-en blir funnet av seg selv hvis mobilen er på samme
+      Wi-Fi. Hvis ikke, skriv <code>&lt;NAS-adresse&gt;:8096</code>. Bruk navnet og passordet fra trinn 4.</p>
+    <p>En side med QR-kode for mobiler: <code>http://&lt;NAS-adresse&gt;:8096/Homeplay/Phone</code>.</p>
+    <div class="note"><p>Hvis <code>http://&lt;NAS-adresse&gt;:8096</code> ikke åpnes i nettleseren, eller mobilen ikke
+      finner NAS-en, og DSM-brannmuren er på (<b>Control Panel → Security → Firewall</b>), legg til en
+      <b>Allow</b>-regel i profilen for portene 8096 (TCP) og 7359 (UDP; mobiler bruker den til å finne serveren på
+      Wi-Fi).</p></div>
+
+    <h2 id="internet">7. Tilgang fra internett og invitasjoner til venner (Tailscale)</h2>
+    <p>Bare Jellyfin (port 8096) åpnes mot internett; DSM forblir stengt, og ingenting endres på ruteren.</p>
+    <ol class="ol-steps">
+      <li><b>Package Center → Tailscale</b> → installer → åpne → logg inn med Tailscale-kontoen din. Hvis Tailscale har
+        vært på denne NAS-en før, ser du i stedet <i>“Your device’s key has expired → Reauthenticate”</i>: det går fint,
+        trykk på den og logg inn.</li>
+      <li>En mappe for oppgaveresultater (trengs i trinn 4): opprett for eksempel <code>docker/tasklogs</code> i
+        <b>File Station</b>. Deretter <b>Control Panel → Task Scheduler → Settings</b> → <b>Save output results</b> →
+        denne mappen.</li>
+      <li><b>Task Scheduler → Create → Triggered Task → User-defined script</b>:
+        <ul>
+          <li>fanen <b>General</b>: navn <code>OwnMedia Funnel</code>, bruker <code>root</code>, hendelse
+            <b>Boot-up</b>, <b>Enabled</b>;</li>
+          <li>fanen <b>Task Settings</b>, skript:</li>
+        </ul>
+<pre><code id="funnel">/var/packages/Tailscale/target/bin/tailscale funnel --bg 8096</code></pre>
+        <p>Når du lagrer, advarer DSM om en oppgave som kjører som <code>root</code> og ber om <b>passordet til
+          DSM-kontoen din</b> (den du er logget inn i DSM med). Ha det klart.</p></li>
+      <li>Velg oppgaven → <b>Run</b>. Resultatet ligger i mappen fra trinn 2:
+        <code>&lt;mappe&gt;/OwnMedia Funnel/&lt;tidspunkt&gt;/output.log</code>. Der skal det stå:
+<pre><code>Available on the internet:
+https://&lt;NAS-navn&gt;.&lt;ditt tailnet&gt;.ts.net/
+|-- proxy http://127.0.0.1:8096</code></pre>
+        <p>Viser den i stedet en lenke for å slå på Funnel, åpne den, trykk på <b>Enable Funnel</b> og kjør oppgaven
+          igjen. Innstillingen blir lagret; oppgaven ved oppstart er et sikkerhetsnett etter at NAS-en har startet på
+          nytt.</p></li>
+      <li>Sjekk: åpne <code>https://&lt;NAS-navn&gt;.&lt;ditt tailnet&gt;.ts.net/Homeplay/Phone</code> på en mobil
+        <b>med Wi-Fi slått av</b>. De første minuttene åpnes adressen noen ganger ikke (en feil i den sikre
+        tilkoblingen): vent 2–3 minutter.</li>
+      <li>I OwnMedia: serverens meny ⋮ → <b>Del med venner</b> → <i>Jeg har allerede en adresse</i> → denne
+        adressen.</li>
+    </ol>
+    <p class="muted">Testet på en RS2423+ med DSM 7.3.2 og Tailscale-pakken 1.58.2.</p>
+
+    <h2 id="slow">Hvis videoen hakker</h2>
+    <p>Finn først ut om serveren konverterer videoen: mens den spilles, åpne Jellyfin i en nettleser →
+      <b>Dashboard</b> → «i»-ikonet ved avspillingen. <i>Direct playing</i> betyr at serveren sender filen som den er,
+      og flaskehalsen er veien til mobilen, ikke NAS-en.</p>
+    <p>Hvor rask den veien er:</p>
+    <ul>
+      <li><b>Hjemme</b> legger du til NAS-en i OwnMedia én gang til med hjemmeadressen
+        (<code>&lt;NAS-adresse&gt;:8096</code>) og ser gjennom den: videoen går rett over Wi-Fi, i full fart.</li>
+      <li><b>Borte</b> installerer du Tailscale-appen på mobilen og logger inn med samme konto som på NAS-en. Da går
+        adressen <code>https://….ts.net</code> gjennom Tailscale i stedet for Funnel.</li>
+      <li>Tailscale kobler mobilen direkte til NAS-en eller, når ruteren ikke tillater det, gjennom relé-serveren sin.
+        Gjennom reléet, som gjennom Funnel (for venner), får du rundt 20 Mbit/s. Det holder til vanlige filmer og
+        serier i 1080p (5–10 Mbit/s), men ikke til tunge 4K-filer: 4K med 60 bilder i sekundet trenger omtrent
+        40 Mbit/s og vil hakke («spiller 2 sekunder, venter 2 sekunder»).</li>
+      <li>Om tilkoblingen er direkte, ser du på en datamaskin i samme tailnet:
+        <code>tailscale ping &lt;NAS-navn&gt;</code>; «via DERP» betyr gjennom reléet. En direkte tilkobling kommer som
+        regel med en fersk Tailscale-pakke på NAS-en (i Package Center kan det ligge en gammel; den nye finnes på
+        pkgs.tailscale.com), eller med UDP-port 41641 åpnet i NAS-ens ruter mot NAS-en (bare Tailscales krypterte
+        trafikk går gjennom den; DSM forblir stengt).</li>
+    </ul>
+    <p>Hva du kan gjøre med tunge filer uten direkte tilkobling:</p>
+    <ul>
+      <li>last dem ned på forhånd mens du er hjemme: langt trykk → <b>Last ned</b>, og se dem så fra
+        <b>Nedlastinger</b>;</li>
+      <li>velg en lavere kvalitet (1080p) i spilleren: serveren konverterer videoen. En NAS uten grafikkort konverterer
+        med prosessoren og henger kanskje ikke med på 4K.</li>
+    </ul>
+
+    <h2 id="app-for-friends">Appen for venner</h2>
+    <p>Ingenting å sette opp: invitasjonssiden og QR-koden sender venner til
+      <a href="{{PLAY_URL}}" rel="noopener">Google Play</a>, der den nyeste appen alltid ligger.</p>
+
+    <h2 id="remove">Fjerne OwnMedia fra NAS-en</h2>
+    <ol>
+      <li><b>Container Manager → Project → <code>ownmedia</code> → Stop → Delete</b>, deretter <b>Image →
+        <code>jellyfin/jellyfin</code> → Delete</b> (omtrent 1,7 GB).</li>
+      <li><b>Task Scheduler → <code>OwnMedia Funnel</code> → Delete.</b> Dette slår ikke av tilgangen fra internett:
+        Funnel er fortsatt på i selve Tailscale (adressen åpnes, med en feil). For å slå den av fjerner du enten
+        Tailscale-pakken (<b>Package Center → Tailscale → Uninstall</b>, og fjerner så NAS-en fra listen Machines på
+        Tailscales nettsted), eller, hvis du trenger Tailscale til noe annet, kjører en engangsoppgave som
+        <code>root</code>: <code>/var/packages/Tailscale/target/bin/tailscale funnel --https=443 off</code>.</li>
+      <li><b>File Station:</b> slett <code>docker/jellyfin</code> og <code>docker/tasklogs</code>. Er den delte mappen
+        <code>docker</code> nå tom, kan du slette den under <b>Control Panel → Shared Folder</b> (neste gang du lager et
+        prosjekt, må du opprette den igjen).</li>
+      <li>Filmene, musikken og bildekopiene dine blir ikke rørt: slett kopimappen selv hvis du ikke trenger den.</li>
+      <li>I OwnMedia på mobilen: serverens meny ⋮ → <b>Fjern server</b>.</li>
+    </ol>
+  </article>
+</div>

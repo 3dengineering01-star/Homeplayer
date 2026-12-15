@@ -1,0 +1,86 @@
+title: Ārpus mājām un draugu uzaicināšana
+description: Kā OwnMedia sasniedz jūsu serveri caur internetu ar Tailscale, kā to paātrināt un kā darbojas uzaicinājuma saites draugiem.
+path: guides/remote-access/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Pamācības</a> / Attālā piekļuve</div>
+    <h1>Ārpus mājām un draugi</h1>
+    <p class="lead">Skatieties savu serveri no jebkurienes un kopīgojiet to ar cilvēkiem, kurus izvēlaties, neatverot
+      portus maršrutētājā.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <ul class="toc">
+      <li><a href="#how">Kā tas darbojas</a></li>
+      <li><a href="#you">Jūs ārpus mājām</a></li>
+      <li><a href="#friends">Draugu uzaicināšana</a></li>
+      <li><a href="#access">Kam ir piekļuve</a></li>
+      <li><a href="#speed">Ātrums</a></li>
+    </ul>
+
+    <h2 id="how">Kā tas darbojas</h2>
+    <p>Mājās tālrunis sazinās ar serveri caur jūsu Wi-Fi. Internetam OwnMedia izmanto <b>Tailscale Funnel</b>:
+      Tailscale, bezmaksas pakalpojums, piešķir jūsu serverim drošu adresi, piemēram,
+      <code>https://my-pc.tail1234.ts.net</code>. Tajā ir pieejams tikai Jellyfin; nekas cits datorā vai NAS netiek
+      atvērts, un maršrutētājā jūs neko nemaināt.</p>
+    <ul>
+      <li><b>Windows:</b> instalēšanas programmā atstājiet atzīmētu <i>“Let friends watch from anywhere”</i>. Tā
+        instalē Tailscale, jūs vienreiz pierakstāties pārlūkā, un tā ieslēdz Funnel. Pirmajā reizē neatzīmējāt?
+        Palaidiet OwnMediaSetup vēlreiz. <a href="{{root}}guides/windows/">Windows pamācība</a>.</li>
+      <li><b>Synology:</b> <a href="{{root}}guides/synology/#internet">Synology pamācības 7. solis</a>.</li>
+      <li><b>Docker:</b> <a href="{{root}}guides/docker/">viena komanda</a> resursdatorā.</li>
+    </ul>
+    <p>Jums jau ir savs risinājums, VPN vai savs domēns? OwnMedia darbojas ar jebkuru adresi, ko jūsu tālrunis var
+      sasniegt.</p>
+
+    <h2 id="you">Jūs ārpus mājām</h2>
+    <p>Pievienojiet serveri programmā OwnMedia ar tā <code>https://….ts.net</code> adresi vai paturiet mājas adresi un
+      ieslēdziet tālrunī lietotni Tailscale, pierakstoties tajā pašā kontā, kurā ir serveris. Ar lietotni Tailscale
+      savienojums parasti ir ātrāks (sk. <a href="#speed">Ātrums</a>).</p>
+    <p>Ar mobilajiem datiem OwnMedia var taupīt datplūsmu: izvēlieties vienu kvalitāti Wi-Fi un otru mobilajiem datiem
+      (<i>Video kvalitāte ar Wi-Fi</i> un <i>Video kvalitāte ar mobilajiem datiem</i>, zobrata ikona serveru sarakstā).
+      “Automātiski” pirms video izmēra savienojumu, un serveris pārveido tikai to, kas nesaietu.</p>
+
+    <h2 id="friends">Draugu uzaicināšana</h2>
+    <ol class="ol-steps">
+      <li>Programmā OwnMedia atveriet servera izvēlni ⋮ → <b>Kopīgot ar draugiem</b>.</li>
+      <li>Ierakstiet drauga vārdu un izvēlieties kopīgojamās bibliotēkas. Fotoattēli nav iekļauti, ja vien tos
+        nepievienojat.</li>
+      <li>Nosūtiet saiti jebkurā ziņojumapmaiņas lietotnē vai e-pastā.</li>
+      <li>Draugs atver saiti savā Android tālrunī, instalē OwnMedia, ja tās nav, un pievieno jūsu serveri ar vienu
+        pieskārienu: nav jāraksta ne vārds, ne parole.</li>
+    </ol>
+    <div class="note">
+      <p>Saite darbojas <b>vienreiz</b>, <b>7 dienas</b>: piekļuvi saņem pirmais, kas to izmanto. Sūtiet to tikai
+        draugam, kuram tā domāta.</p>
+    </div>
+    <p>Draugs var tikai skatīties un klausīties: viņš nevar neko izdzēst, dublēt fotoattēlus jūsu serverī vai kopīgot
+      to tālāk. Kopīgojiet tikai to, ko jums ir tiesības kopīgot.</p>
+    <p>Jums jau ir uzaicinājuma saite? Programmā OwnMedia: <b>Pievienot savu serveri</b> → <i>Ir uzaicinājuma
+      saite?</i> un ielīmējiet to.</p>
+
+    <h3>Savs serveris draugiem</h3>
+    <p>Draugi, kuriem patīk, var izveidot paši savu serveri: uzaicinājuma lapa un lietotne rāda trīs soļus, un
+      <i>Sūtīt saiti uz manu datoru</i> nosūta viņiem Windows instalēšanas programmu no jūsu servera.</p>
+
+    <h2 id="access">Kam ir piekļuve</h2>
+    <p>Sadaļā <b>Kopīgot ar draugiem</b> saraksts <b>Kam ir piekļuve</b> rāda katru draugu: tālruni, no kura viņš
+      pievienojās, kad viņš pēdējo reizi izmantoja serveri un ko viņš skatās tagad. <b>Pārtraukt piekļuvi</b> uzreiz
+      noņem viņa pierakstīšanos no jūsu servera, un viņa lietotne paziņo, ka īpašnieks slēdza piekļuvi. (Vajag spraudni
+      1.7 vai jaunāku.)</p>
+
+    <h2 id="speed">Ātrums</h2>
+    <ul>
+      <li>Caur Funnel (tā pieslēdzas draugi) un caur Tailscale starpniekserveri, ja tiešs savienojums nav iespējams, jūs
+        iegūstat ap 20 Mbit/s. Ar to pilnīgi pietiek parastām 1080p filmām un seriāliem (5–10 Mbit/s), bet ne smagiem
+        4K failiem: 4K ar 60 kadriem sekundē vajag apmēram 40 Mbit/s.</li>
+      <li>Ar lietotni Tailscale tālrunī savienojums bieži ir tiešs un tik ātrs, cik ļauj internets abos galos.</li>
+      <li>Smagiem failiem ceļā: lejupielādējiet tos mājās (ilgs pieskāriens → <b>Lejupielādēt</b>) vai atskaņotājā
+        izvēlieties zemāku kvalitāti, un serveris pārveidos video.</li>
+    </ul>
+    <p>Sīkāk NAS īpašniekiem: <a href="{{root}}guides/synology/#slow">ja video raustās</a>.</p>
+  </article>
+</div>

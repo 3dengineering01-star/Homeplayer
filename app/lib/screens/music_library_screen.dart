@@ -1,8 +1,13 @@
+import 'dart:async';
+import 'dart:isolate';
+
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../api/common.dart';
 import '../api/jellyfin.dart';
+import '../l10n/l10n.dart';
+import '../services/library_cache.dart';
 import '../services/music_folders.dart';
 import '../services/alphabet.dart';
 import '../services/music_index.dart';
@@ -16,6 +21,7 @@ import 'jellyfin_actions.dart';
 import 'music_folder_view.dart';
 import 'playlist_picker.dart';
 import 'track_list_screen.dart';
+import '../widgets/error_view.dart';
 
 /// The order picked on each tab, kept while the app runs.
 ArtistSort _artistSort = ArtistSort.name;
@@ -42,7 +48,23 @@ typedef _Music = ({
   MusicFolder folders,
 });
 
+_Music _buildMusic(List<JellyfinItem> tracks) => (
+  tracks: tracks,
+  artists: groupByArtist(tracks),
+  albums: groupByAlbum(tracks),
+  folders: buildMusicFolders(tracks),
+);
+
+/// The library file at [path], read and sorted in a background isolate. Top-level, so the
+/// isolate gets only the path and none of the screen.
+Future<_Music?> _readKeptMusic(String path) => Isolate.run(() {
+      final tracks = LibraryCache.readFile(path);
+      return tracks == null ? null : _buildMusic(tracks);
+    });
+
+// Kept in the settings in English; shown by [_tabLabels].
 const _tabNames = ['Home', 'Artists', 'Albums', 'Tracks', 'Folders', 'Playlists'];
+List<String> get _tabLabels => [l10n.tabHome, l10n.artists, l10n.albums, l10n.tracks, l10n.folders, l10n.playlists];
 const _homeTab = 0;
 const _playlistsTab = 5;
 // By name: the tabs were numbered differently before Home came first.
@@ -90,16 +112,76 @@ class _MusicLibraryScreenState extends State<MusicLibraryScreen> with JellyfinAc
   /// The same once it is there, for the count on the Playlists tab.
   List<PlaylistContents>? _contentsData;
 
+  /// The library's file on the phone (see [LibraryCache]).
+  late final String _cacheKey = LibraryCache.key(
+      baseUrl: client.account.baseUrl, userId: client.account.userId ?? '', libraryId: widget.library.id);
+
+  /// While the first load runs: how many tracks of how many are in.
+  ({int loaded, int total})? _progress;
+
+  /// A fresh list from the server, while the kept one shows; null when none is on its way.
+  Future<void>? _update;
+
+  _Music _build(List<JellyfinItem> tracks) => _buildMusic(tracks);
+
+  /// The library kept on the phone: from this run's memory, or read and sorted into artists,
+  /// albums and folders in the background (tens of thousands of tracks would stall the screen).
+  Future<_Music?> _kept() async {
+    final known = LibraryCache.inMemory(_cacheKey);
+    if (known != null) return _build(known);
+    final path = await LibraryCache.pathOf(_cacheKey);
+    if (path == null) return null;
+    try {
+      final m = await _readKeptMusic(path);
+      if (m != null) LibraryCache.remember(_cacheKey, m.tracks);
+      return m;
+    } catch (e) {
+      debugPrint('homeplay music cache: $e');
+      return null;
+    }
+  }
+
+  /// The tracks kept on the phone at once, then the server's in the background; the server's
+  /// right away when nothing is kept yet (the first time), with a count while they come.
   Future<_Music> _load() async {
-    final tracks = await client.musicTracks(widget.library.id);
-    final m = (
-      tracks: tracks,
-      artists: groupByArtist(tracks),
-      albums: groupByAlbum(tracks),
-      folders: buildMusicFolders(tracks),
-    );
+    final kept = await _kept();
+    if (kept != null) {
+      final m = kept;
+      if (mounted) setState(() => _data = m);
+      _update ??= _fetchFresh();
+      return m;
+    }
+    final tracks = await client.musicTracks(widget.library.id, progress: (loaded, total) {
+      if (mounted) setState(() => _progress = (loaded: loaded, total: total));
+    });
+    unawaited(LibraryCache.write(_cacheKey, tracks));
+    final m = _build(tracks);
     if (mounted) setState(() => _data = m);
     return m;
+  }
+
+  /// The server's tracks in place of the kept ones. Without a connection the kept ones stay, with
+  /// a word about it.
+  Future<void> _fetchFresh() async {
+    try {
+      final tracks = await client.musicTracks(widget.library.id);
+      unawaited(LibraryCache.write(_cacheKey, tracks));
+      final m = _build(tracks);
+      if (mounted) {
+        setState(() {
+          _data = m;
+          _music = Future.value(m);
+        });
+      }
+    } catch (e) {
+      debugPrint('homeplay music update failed: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text(l10n.serverNoAnswerCached)));
+      }
+    } finally {
+      if (mounted) setState(() => _update = null);
+    }
   }
 
   Future<List<PlaylistContents>> _loadContents() async {
@@ -139,9 +221,15 @@ class _MusicLibraryScreenState extends State<MusicLibraryScreen> with JellyfinAc
     if (first >= 0) _tabs.animateTo(first);
   }
 
+  /// After a change (a pull, a long-press action): the list on screen stays while a fresh one
+  /// comes; only a library never loaded shows the wait.
   @override
   void refresh() => setState(() {
-    _music = _load();
+    if (_data == null) {
+      _music = _load();
+    } else {
+      _update ??= _fetchFresh();
+    }
     _playlists = client.playlists();
   });
 
@@ -170,7 +258,7 @@ class _MusicLibraryScreenState extends State<MusicLibraryScreen> with JellyfinAc
   Widget _sortButton() {
     PopupMenuButton<T> menu<T>(List<T> values, T current, String Function(T) label, void Function(T) pick) =>
         PopupMenuButton<T>(
-          tooltip: 'Sort',
+          tooltip: l10n.sort,
           icon: const Icon(Icons.sort),
           initialValue: current,
           onSelected: (v) => setState(() => pick(v)),
@@ -192,13 +280,13 @@ class _MusicLibraryScreenState extends State<MusicLibraryScreen> with JellyfinAc
             ? TextField(
                 controller: _query,
                 autofocus: true,
-                decoration: const InputDecoration(hintText: 'Artist, album or track', border: InputBorder.none),
+                decoration: InputDecoration(hintText: l10n.musicSearchHint, border: InputBorder.none),
                 onChanged: (_) => _typed(),
               )
             : Text(widget.library.name),
         actions: [
           IconButton(
-            tooltip: _searching ? 'Close search' : 'Search',
+            tooltip: _searching ? l10n.closeSearch : l10n.search,
             icon: Icon(_searching ? Icons.close : Icons.search),
             onPressed: () => setState(() {
               _searching = !_searching;
@@ -209,13 +297,14 @@ class _MusicLibraryScreenState extends State<MusicLibraryScreen> with JellyfinAc
         ],
         bottom: TabBar(
           controller: _tabs,
-          // With big letters the four names do not fit side by side: they scroll instead.
-          isScrollable: MediaQuery.textScalerOf(context).scale(1) > 1.2,
-          tabAlignment: MediaQuery.textScalerOf(context).scale(1) > 1.2 ? TabAlignment.start : null,
+          // Six names with their counts ("Albums · 120") do not fit side by side on a phone: fixed
+          // tabs cut them to "Albun", so the tabs scroll instead.
+          isScrollable: true,
+          tabAlignment: TabAlignment.start,
           tabs: [
-            for (final (i, name) in _tabNames.indexed)
+            for (final (i, name) in _tabLabels.indexed)
               Tab(text: switch (_tabCounts) {
-                final counts? when i < counts.length && i != _homeTab => '$name · ${counts[i]}',
+                final counts? when i < counts.length && i != _homeTab => l10n.tabWithCount(name, counts[i]),
                 _ => name,
               }),
           ],
@@ -254,14 +343,18 @@ class _MusicLibraryScreenState extends State<MusicLibraryScreen> with JellyfinAc
   Widget _withMusic(Widget Function(_Music) build) => FutureBuilder<_Music>(
     future: _music,
     builder: (context, snap) {
-      if (snap.connectionState != ConnectionState.done) return const Center(child: CircularProgressIndicator());
+      if (snap.connectionState != ConnectionState.done) return _Loading(progress: _progress);
       if (snap.hasError) return _Failed(error: snap.error!, onRetry: refresh);
       return RefreshIndicator(
         onRefresh: () async {
           refresh();
-          await _music.then((_) {}, onError: (_) {});
+          await (_update ?? _music.then((_) {})).catchError((_) {});
         },
-        child: build(snap.data!),
+        child: Stack(children: [
+          build(snap.data!),
+          // A fresh list on its way from the server.
+          if (_update != null) const Positioned(top: 0, left: 0, right: 0, child: LinearProgressIndicator(minHeight: 2)),
+        ]),
       );
     },
   );
@@ -286,8 +379,8 @@ class _MusicLibraryScreenState extends State<MusicLibraryScreen> with JellyfinAc
           subtitle: _has(artists[i].inside, q) ??
               Text(
                 [
-                  if (albums > 0) '$albums ${albums == 1 ? 'album' : 'albums'}',
-                  '${a.trackCount} ${a.trackCount == 1 ? 'track' : 'tracks'}',
+                  if (albums > 0) l10n.albumsCount(albums),
+                  l10n.tracksCount(a.trackCount),
                 ].join(' · '),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -296,7 +389,7 @@ class _MusicLibraryScreenState extends State<MusicLibraryScreen> with JellyfinAc
             TrackListScreen(
               client: client,
               title: a.name,
-              subtitle: 'Artist',
+              subtitle: l10n.artist,
               load: () async => a.tracks,
               cover: a.cover,
               byAlbum: true,
@@ -423,25 +516,25 @@ class _MusicLibraryScreenState extends State<MusicLibraryScreen> with JellyfinAc
         child: FilledButton.tonalIcon(
           onPressed: m.tracks.isEmpty ? null : () => playAll(m.tracks, shuffle: true),
           icon: const Icon(Icons.shuffle),
-          label: Text('Shuffle all ${m.tracks.length}'),
+          label: Text(l10n.shuffleAll(m.tracks.length)),
         ),
       ),
-      if (home.added.isNotEmpty) albums('Recently added', home.added),
-      if (home.played.isNotEmpty) albums('Recently played', home.played),
+      if (home.added.isNotEmpty) albums(l10n.recentlyAdded, home.added),
+      if (home.played.isNotEmpty) albums(l10n.recentlyPlayed, home.played),
       if (home.mostPlayed.isNotEmpty)
-        tracks('Most played', home.mostPlayed,
+        tracks(l10n.mostPlayed, home.mostPlayed,
             onMore: () => _open(TrackListScreen(
                   client: client,
-                  title: 'Most played',
+                  title: l10n.mostPlayed,
                   subtitle: widget.library.name,
                   load: () async => home.mostPlayed,
                 ))),
       if (home.favorites.isNotEmpty)
-        tracks('Favorites', home.favorites, onMore: () => _open(TrackListScreen.favorites(client: client))),
+        tracks(l10n.favorites, home.favorites, onMore: () => _open(TrackListScreen.favorites(client: client))),
       if (home.played.isEmpty && home.mostPlayed.isEmpty)
         Padding(
           padding: const EdgeInsets.all(24),
-          child: Text('Play some music: what you listen to most shows up here.',
+          child: Text(l10n.musicHomeEmpty,
               style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
         ),
     ]);
@@ -464,7 +557,7 @@ class _MusicLibraryScreenState extends State<MusicLibraryScreen> with JellyfinAc
                   child: FilledButton.icon(
                     onPressed: () => playAll(tracks),
                     icon: const Icon(Icons.play_arrow),
-                    label: Text('Play ${tracks.length}'),
+                    label: Text(l10n.playCount(tracks.length)),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -472,7 +565,7 @@ class _MusicLibraryScreenState extends State<MusicLibraryScreen> with JellyfinAc
                   child: FilledButton.tonalIcon(
                     onPressed: () => playAll(tracks, shuffle: true),
                     icon: const Icon(Icons.shuffle),
-                    label: const Text('Shuffle'),
+                    label: Text(l10n.shuffle),
                   ),
                 ),
               ],
@@ -510,7 +603,7 @@ class _MusicLibraryScreenState extends State<MusicLibraryScreen> with JellyfinAc
   Widget? _has(List<JellyfinItem> inside, String q) => inside.isEmpty
       ? null
       : HighlightedText(
-          'Has: ${inside.take(3).map((t) => t.name).join(', ')}${inside.length > 3 ? ' and ${inside.length - 3} more' : ''}',
+          hasText(inside.map((t) => t.name).toList()),
           query: q,
         );
 
@@ -550,7 +643,7 @@ class PlaylistList extends StatelessWidget {
     try {
       await client.createPlaylist(name, const []);
       onChanged();
-      messenger.showSnackBar(SnackBar(content: Text('"$name" made. Long-press tracks or albums to add them.')));
+      messenger.showSnackBar(SnackBar(content: Text(l10n.playlistMade(name))));
     } catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(describeError(e))));
     }
@@ -579,7 +672,7 @@ class PlaylistList extends StatelessWidget {
                   backgroundColor: Theme.of(context).colorScheme.primaryContainer,
                   child: Icon(Icons.add, color: Theme.of(context).colorScheme.onPrimaryContainer),
                 ),
-                title: const Text('New playlist'),
+                title: Text(l10n.newPlaylist),
                 onTap: () => _create(context),
               ),
             if (query.isEmpty)
@@ -588,8 +681,8 @@ class PlaylistList extends StatelessWidget {
                   backgroundColor: Theme.of(context).colorScheme.tertiaryContainer,
                   child: Icon(Icons.favorite, color: Theme.of(context).colorScheme.onTertiaryContainer),
                 ),
-                title: const Text('Favorites'),
-                subtitle: const Text('Tracks you marked with ♥, gathered here by themselves'),
+                title: Text(l10n.favorites),
+                subtitle: Text(l10n.favoritesText),
                 onTap: () async {
                   await Navigator.of(context).push(
                     MaterialPageRoute(builder: (_) => TrackListScreen.favorites(client: client)),
@@ -615,12 +708,12 @@ class PlaylistList extends StatelessWidget {
                 title: HighlightedText(p.name, query: query),
                 subtitle: (has[p.id] ?? const []).isNotEmpty
                     ? HighlightedText(
-                        'Has: ${has[p.id]!.take(3).map((t) => t.name).join(', ')}',
+                        hasText(has[p.id]!.map((t) => t.name).toList()),
                         query: query,
                       )
                     : p.childCount == null
                     ? null
-                    : Text(countLabelOf(p.childCount!, 'item')),
+                    : Text(l10n.itemsCount(p.childCount!)),
                 onTap: () async {
                   await Navigator.of(context).push(
                     MaterialPageRoute(
@@ -635,9 +728,8 @@ class PlaylistList extends StatelessWidget {
                 padding: const EdgeInsets.all(24),
                 child: Text(
                   query.isNotEmpty
-                      ? 'No playlist named so or holding "$query".'
-                      : 'No playlists yet. Make one here, or long-press a track or an album and choose '
-                            '"Add to playlist".',
+                      ? l10n.noPlaylistFound(query)
+                      : l10n.noPlaylistsYet,
                 ),
               ),
           ],
@@ -736,7 +828,7 @@ class _AlbumCard extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 2),
             child: HighlightedText(
-              inside.isEmpty ? album.artist : 'Has: ${inside.map((t) => t.name).join(', ')}',
+              inside.isEmpty ? album.artist : hasText(inside.map((t) => t.name).toList(), max: inside.length),
               query: query,
               style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
@@ -759,13 +851,41 @@ class _Empty extends StatelessWidget {
         padding: const EdgeInsets.all(32),
         child: Center(
           child: Text(
-            query.isEmpty ? 'Nothing here' : 'Nothing here for "$query". The other tabs may have it.',
+            query.isEmpty ? l10n.nothingHere : l10n.nothingHereFor(query),
             textAlign: TextAlign.center,
           ),
         ),
       ),
     ],
   );
+}
+
+/// The first load of a library: how many tracks are in, once the server said how many there are.
+class _Loading extends StatelessWidget {
+  const _Loading({this.progress});
+
+  final ({int loaded, int total})? progress;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = progress;
+    final part = p == null || p.total == 0 ? null : p.loaded / p.total;
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          CircularProgressIndicator(value: part),
+          if (p != null && p.total > 0) ...[
+            const SizedBox(height: 16),
+            Text(l10n.loadingTracks(p.loaded, p.total), textAlign: TextAlign.center),
+            const SizedBox(height: 4),
+            Text(l10n.loadingTracksOnce,
+                textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
+          ],
+        ]),
+      ),
+    );
+  }
 }
 
 class _Failed extends StatelessWidget {
@@ -775,17 +895,5 @@ class _Failed extends StatelessWidget {
   final VoidCallback onRetry;
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: Padding(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(describeError(error), textAlign: TextAlign.center),
-          const SizedBox(height: 16),
-          FilledButton(onPressed: onRetry, child: const Text('Retry')),
-        ],
-      ),
-    ),
-  );
+  Widget build(BuildContext context) => ErrorView(error: error, onRetry: onRetry);
 }

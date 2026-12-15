@@ -1,0 +1,84 @@
+title: OwnMedia s Dockerem
+description: Jellyfin v Dockeru na Linuxu nebo jakémkoli NAS, plus plugin OwnMedia z katalogu pluginů. Stejný soubor compose jako pro Synology.
+path: guides/docker/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Návody</a> / Docker</div>
+    <h1>OwnMedia s Dockerem</h1>
+    <p class="lead">Pro počítač s Linuxem nebo jakýkoli NAS s Docker Compose. Na Synology postupujte raději podle
+      <a href="{{root}}guides/synology/">návodu krok za krokem pro Synology</a>.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p class="muted">Nabídky Jellyfinu uvádíme anglicky, tak jak se jmenují v anglickém rozhraní.</p>
+
+    <h2>1. Jellyfin</h2>
+    <p>Vytvořte složky pro nastavení a mezipaměť Jellyfinu a jednu pro fotky zálohované z telefonů. Pak
+      <code>docker-compose.yml</code>; cesty vlevo od dvojtečky nahraďte svými:</p>
+<pre><code id="compose">services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.1
+    container_name: jellyfin
+    # Vlastní síť hostitele: telefony na Wi-Fi najdou server samy ("Přidat svůj server").
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /srv/jellyfin/config:/config
+      - /srv/jellyfin/cache:/cache
+      - /srv/media/video:/media/video:ro
+      - /srv/media/music:/media/music:ro
+      - /srv/media/photos/OwnMedia:/media/photos</code></pre>
+    <p><button class="btn btn-glass btn-small" type="button" data-copy="compose">Kopírovat soubor</button></p>
+    <p>Spusťte příkazem <code>docker compose up -d</code>. <code>:ro</code> drží filmy a hudbu jen pro čtení; do složky
+      s fotkami se musí dát zapisovat, protože do ní chodí zálohy z telefonu.</p>
+    <div class="note"><p>Plugin OwnMedia potřebuje Jellyfin 12.1 nebo novější. <code>network_mode: host</code> umožní
+      telefonům najít server na vaší Wi-Fi (port UDP 7359). Pokud je zapnutý firewall, povolte TCP 8096 a
+      UDP 7359.</p></div>
+
+    <h2>2. První nastavení</h2>
+    <p>Otevřete <code>http://&lt;adresa serveru&gt;:8096</code> v prohlížeči, vytvořte uživatele (jméno a heslo pro
+      telefon) a přidejte knihovny: Movies → <code>/media/video</code>, Music → <code>/media/music</code> a, pokud
+      chcete, Photos → <code>/media/photos</code>.</p>
+
+    <h2>3. Plugin OwnMedia</h2>
+    <p>V Jellyfinu: <b>Dashboard → Plugins → Manage Repositories → +</b>, název <code>OwnMedia</code>, URL:</p>
+    <div class="copy">
+      <code id="catalog">{{CATALOG_URL}}</code>
+      <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Kopírovat</button>
+    </div>
+    <p>Pak <b>Plugins</b> → filtr <b>All</b> → <b>Homeplay Backup</b> → Install a restartujte Jellyfin z hlavní stránky
+      <b>Dashboard</b>. V nastavení pluginu nastavte složku fotek na <code>/media/photos</code>.</p>
+
+    <h2>4. Telefon</h2>
+    <p>V OwnMedia klepněte na <b>Přidat svůj server</b>; na stejné Wi-Fi se najde sám, jinak zadejte
+      <code>&lt;adresa serveru&gt;:8096</code>. Stránka s QR kódem pro telefony:
+      <code>http://&lt;adresa serveru&gt;:8096/Homeplay/Phone</code>.</p>
+
+    <h2>5. Přístup z internetu</h2>
+    <p>Nainstalujte Tailscale na hostitele, přihlaste se a otevřete port Jellyfinu přes Funnel:</p>
+<pre><code>sudo tailscale funnel --bg 8096</code></pre>
+    <p>Vypíše adresu <code>https://&lt;počítač&gt;.&lt;váš tailnet&gt;.ts.net/</code>. Poprvé vás Tailscale může požádat o
+      zapnutí Funnelu v prohlížeči. Otevře se jen port 8096; na routeru se nic nemění. Pak v OwnMedia: nabídka serveru ⋮
+      → <b>Sdílet s přáteli</b> → <i>Adresu už mám</i> → tato adresa.</p>
+    <p>Připojujete se k serveru už jinak, přes vlastní doménu a reverzní proxy nebo VPN? Použijte tuto adresu. Více v
+      <a href="{{root}}guides/remote-access/">Mimo domov a přátelé</a>.</p>
+
+    <h2>Aplikace pro přátele</h2>
+    <p>Není co nastavovat: stránka s pozvánkou a QR kód pošlou přátele na
+      <a href="{{PLAY_URL}}" rel="noopener">Google Play</a>, kde je vždy nejnovější aplikace.</p>
+
+    <h2 id="remove">Odebrání OwnMedia</h2>
+    <ol>
+      <li><code>docker compose down</code> ve složce se souborem compose, pak
+        <code>docker image rm jellyfin/jellyfin:12.1</code>.</li>
+      <li>Vypněte přístup z internetu: <code>sudo tailscale funnel --https=443 off</code>. Zastavení Jellyfinu nestačí:
+        Funnel zůstává zapnutý v samotném Tailscale (adresa se otevře, s chybou), dokud ho nevypnete nebo neodeberete
+        Tailscale a počítač ze seznamu Machines na webu Tailscale.</li>
+      <li>Smažte složky config a cache Jellyfinu. Vašich filmů, hudby a záloh fotek se nic nedotkne.</li>
+      <li>V OwnMedia v telefonu: nabídka serveru ⋮ → <b>Odebrat server</b>.</li>
+    </ol>
+  </article>
+</div>

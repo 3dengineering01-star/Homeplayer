@@ -65,6 +65,8 @@ void main() {
 
   testWidgets('with no server the list welcomes and offers to add one', (tester) async {
     FlutterSecureStorage.setMockInitialValues({});
+    // The introduction was seen on an earlier start.
+    SharedPreferences.setMockInitialValues({'onboarding.seen': true});
     await tester.pumpWidget(const MaterialApp(home: AccountsScreen()));
     await tester.pumpAndSettle();
     expect(find.text('Add your server'), findsOneWidget);
@@ -88,6 +90,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Add to OwnMedia'), findsOneWidget);
     expect(find.text('pc.ts.net'), findsWidgets);
+    // A friend with an invite does not go through the introduction.
+    expect(find.text('Skip'), findsNothing);
     // Back without adding: the same invite does not come up again.
     await tester.pageBack();
     await tester.pumpAndSettle();

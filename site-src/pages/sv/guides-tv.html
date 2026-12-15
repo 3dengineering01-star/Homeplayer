@@ -1,0 +1,59 @@
+title: Titta på tv:n
+description: Spela på TV skickar en film från OwnMedia till en smart-tv på ditt wifi (UPnP/DLNA: LG, Samsung, Sony, Philips med flera), och mobilen blir fjärrkontrollen.
+path: guides/tv/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Guider</a> / Tv</div>
+    <h1>Titta på tv:n</h1>
+    <p class="lead">”Spela på TV” skickar en film eller ett avsnitt till en smart-tv hemma, och mobilen blir
+      fjärrkontrollen. Ingen app behövs på tv:n.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <h2 id="needs">Det här behöver du</h2>
+    <ul>
+      <li>En smart-tv eller mottagare som tar emot video från mobiler via UPnP/DLNA: det gör de flesta modeller från
+        LG, Samsung, Sony, Philips och andra. Testat på LG webOS.</li>
+      <li>Tv:n är på och på samma wifi (eller trådbundna nätverk) som mobilen.</li>
+      <li>Tv:n kan nå din server hemma: den hämtar själv filen från servern.</li>
+    </ul>
+
+    <h2 id="how">Så börjar du</h2>
+    <ol class="ol-steps">
+      <li>Tryck på knappen <b>Spela på TV</b> (cast-ikonen) på filmens sida, i menyn vid långt tryck, eller i
+        videospelaren, där tv:n fortsätter från samma ställe.</li>
+      <li>Välj din tv i listan. OwnMedia hittar själv tv-apparater på ditt wifi.</li>
+      <li>Mobilen blir fjärrkontroll: paus, ±10 sekunder, spolning och stopp.</li>
+    </ol>
+    <p>Du kan lämna fjärrkontrollskärmen: filmen fortsätter spela, och ett fält <i>”På &lt;din tv&gt;”</i> längst ner på
+      varje skärm har paus och stopp; tryck på det för att få tillbaka fjärrkontrollen. Trycker du på Spela på TV för
+      samma film öppnas fjärrkontrollen i stället för att börja om. Var du slutade skickas till din server, precis som
+      vid vanlig uppspelning.</p>
+
+    <h2 id="not-found">Om tv:n inte hittas</h2>
+    <ul>
+      <li>Kontrollera att tv:n är på och att mobilen är på samma wifi (inte ett gästnätverk, inte mobildata).</li>
+      <li>På LG: tillåt anslutningar från mobiler. Leta efter <b>LG Connect Apps</b> eller en liknande inställning bland
+        tv:ns nätverks- eller anslutningsinställningar. Andra märken har en liknande brytare, ofta kallad
+        ”skärmdelning”, ”DLNA” eller ”media renderer”.</li>
+      <li>Om tv:n slutar svara säger fjärrkontrollen det.</li>
+    </ul>
+
+    <h2 id="limits">Bra att veta</h2>
+    <ul>
+      <li>Tv:ns egen spelare spelar filen. Format som tv:n inte känner till öppnas inte där; spela dem på mobilen i
+        stället.</li>
+      <li>Tung 4K över tv:ns wifi kan pausa för att ladda. En nätverkskabel eller 5 GHz-wifi till tv:n hjälper.</li>
+      <li>Nedladdningar och video som konverterats för en långsam anslutning skickas inte till tv:n: den får alltid
+        originalfilen från servern.</li>
+      <li>Har du lagt till din server med dess internetadress (<code>https://….ts.net</code>)? Hemma ger appen tv:n
+        serverns hemadress, så videon går över ditt hemnätverk.</li>
+      <li>Det finns ingen OwnMedia-app för Android TV eller för tv-apparater från LG eller Samsung, och ingen är
+        planerad just nu.</li>
+    </ul>
+    <p class="muted">Vad tv:n tar emot: se <a href="{{root}}privacy/#tv">Play on TV i integritetspolicyn</a>.</p>
+  </article>
+</div>

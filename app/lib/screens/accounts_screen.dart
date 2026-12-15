@@ -1,11 +1,18 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../api/jellyfin.dart';
 import '../api/subsonic.dart';
+import '../l10n/l10n.dart';
 import '../models/account.dart';
 import '../services/account_store.dart';
+import '../services/connection.dart';
 import '../services/invite_inbox.dart';
+import '../services/licence.dart';
+import '../services/onboarding.dart';
+import '../services/pro.dart';
 import '../services/own_server.dart';
 import '../services/server_status.dart';
 import '../services/appearance.dart';
@@ -19,6 +26,8 @@ import 'backup_screen.dart';
 import 'downloads_screen.dart';
 import 'join_screen.dart';
 import 'jellyfin_home.dart';
+import 'onboarding_screen.dart';
+import 'pro_screen.dart';
 import 'settings_screen.dart';
 import 'subsonic_browser.dart';
 
@@ -46,7 +55,15 @@ class _AccountsScreenState extends State<AccountsScreen> with WidgetsBindingObse
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    Connection.offline.addListener(_networkChanged);
     _load();
+  }
+
+  /// The phone lost or found its network: the dots on the cards are asked again.
+  void _networkChanged() {
+    if (!mounted) return;
+    setState(() {});
+    _recheck();
   }
 
   Future<void> _load() async {
@@ -54,9 +71,13 @@ class _AccountsScreenState extends State<AccountsScreen> with WidgetsBindingObse
     if (!_started) {
       _started = true;
       final last = await AccountStore.lastOpened();
-      final open = pickStartAccount(accounts, last);
+      // Without any network (airplane mode) the list stays, with Downloads on it, instead of a
+      // server page that can only fail.
+      final open = pickStartAccount(accounts, last, offline: await Connection.check());
       // Opened before the list shows, so the list does not flash by on start.
       if (open != null) await _open(open, instant: true);
+      // The same for the introduction on the first start.
+      await _firstStart(accounts);
     }
     final last = await AccountStore.lastOpened();
     if (!mounted) return;
@@ -69,17 +90,68 @@ class _AccountsScreenState extends State<AccountsScreen> with WidgetsBindingObse
   }
 
   /// No servers yet: a friend may have come from an invite on the website, which copied it.
-  Future<void> _inviteFromClipboard() async {
-    final accounts = _accounts;
-    if (_clipboardChecked || accounts == null || accounts.isNotEmpty) return;
+  /// True when its page opened.
+  Future<bool> _inviteFromClipboard([List<Account>? list]) async {
+    final accounts = list ?? _accounts;
+    if (_clipboardChecked || accounts == null || accounts.isNotEmpty) return false;
     // Android lets an app read the clipboard only while its window is in front.
     final state = WidgetsBinding.instance.lifecycleState;
-    if (state != null && state != AppLifecycleState.resumed) return;
+    if (state != null && state != AppLifecycleState.resumed) return false;
     _clipboardChecked = true;
     final invite = await InviteInbox.fromClipboard(accounts);
-    if (invite == null || !mounted) return;
+    if (invite == null || !mounted) return false;
+    // A friend with an invite goes straight to adding the server: no introduction, now or later.
+    await OnboardingStore.markSeen();
+    if (!mounted) return false;
     // Once added, the invite screen opens a fresh server list with the server in it.
-    await Navigator.push(context, MaterialPageRoute<void>(builder: (_) => JoinScreen(invite: invite)));
+    unawaited(Navigator.push(context, MaterialPageRoute<void>(builder: (_) => JoinScreen(invite: invite))));
+    return true;
+  }
+
+  /// The introduction, once, for someone new: not with servers on the phone already, nor for a
+  /// friend who came with an invite (its link, or copied by the website).
+  Future<void> _firstStart(List<Account> accounts) async {
+    // With servers on the phone (an update) the answer does not depend on it: not waited for.
+    final seen = accounts.isEmpty && await OnboardingStore.seen();
+    if (seen) return;
+    final invite = OnboardingStore.inviteOpened || await _inviteFromClipboard(accounts);
+    switch (onboardingStep(seen: seen, servers: accounts.length, invite: invite)) {
+      case OnboardingStep.show:
+        if (mounted) unawaited(_onboard());
+      case OnboardingStep.markSeen:
+        unawaited(OnboardingStore.markSeen());
+      case OnboardingStep.none:
+        break;
+    }
+  }
+
+  Future<void> _onboard() async {
+    final result = await Navigator.push<OnboardingResult>(context, _InstantRoute(builder: (_) => const OnboardingScreen()));
+    // Shown once, however it ended.
+    await OnboardingStore.markSeen();
+    if (result == null || !mounted) return;
+    switch (result.choice) {
+      case OnboardingChoice.addServer:
+        await _add();
+      case OnboardingChoice.ownServer:
+        await Navigator.push(
+          context,
+          MaterialPageRoute<void>(
+            builder: (_) => OwnServerScreen(
+              servers: const [],
+              onAdd: () {
+                Navigator.pop(context);
+                _add();
+              },
+            ),
+          ),
+        );
+      case OnboardingChoice.invite:
+        final invite = result.invite!;
+        // Pasted: not offered again from the clipboard.
+        await InviteInbox.markOffered(invite.code);
+        if (mounted) await Navigator.push(context, MaterialPageRoute<void>(builder: (_) => JoinScreen(invite: invite)));
+    }
   }
 
   Future<void> _add() async {
@@ -108,11 +180,11 @@ class _AccountsScreenState extends State<AccountsScreen> with WidgetsBindingObse
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Remove server?'),
+        title: Text(l10n.removeServerQ),
         content: Text('${a.serverName}\n${a.username} @ ${a.baseUrl}'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Remove')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l10n.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(l10n.remove)),
         ],
       ),
     );
@@ -127,6 +199,8 @@ class _AccountsScreenState extends State<AccountsScreen> with WidgetsBindingObse
     final accounts = _accounts;
     final theme = Theme.of(context);
     void push(Widget page) => Navigator.push(context, MaterialPageRoute(builder: (_) => page));
+    // Downloads are free for good (OwnMedia Pro is only sharing, photos, the car and the TV).
+    Future<void> openDownloads() async => push(const DownloadsScreen());
     return Scaffold(
       body: accounts == null
           ? const Center(child: CircularProgressIndicator())
@@ -138,7 +212,7 @@ class _AccountsScreenState extends State<AccountsScreen> with WidgetsBindingObse
                 actions: [
                   IconButton(
                     icon: const Icon(Icons.settings_outlined),
-                    tooltip: 'Settings',
+                    tooltip: l10n.settings,
                     onPressed: () => push(const SettingsScreen()),
                   ),
                 ],
@@ -153,22 +227,38 @@ class _AccountsScreenState extends State<AccountsScreen> with WidgetsBindingObse
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      accounts.isEmpty ? 'Your home media, everywhere' : '${greeting(DateTime.now())}. Where to?',
+                      accounts.isEmpty ? l10n.tagline : l10n.whereTo(greeting(DateTime.now())),
                       style: theme.textTheme.titleMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                     ),
                     const SizedBox(height: 12),
                     Wrap(spacing: 8, runSpacing: 8, children: [
                       ActionChip(
                         avatar: const Icon(Icons.download_for_offline_outlined),
-                        label: const Text('Downloads'),
-                        onPressed: () => push(const DownloadsScreen()),
+                        label: Text(l10n.downloads),
+                        onPressed: openDownloads,
                       ),
                       ActionChip(
                         avatar: const Icon(Icons.palette_outlined),
-                        label: const Text('Appearance'),
+                        label: Text(l10n.appearance),
                         onPressed: () => showAppearanceSheet(context),
                       ),
+                      // The last week of the free month of Pro; after it, nothing here (the app stays
+                      // free, Pro is in the settings).
+                      ValueListenableBuilder<ProStatus>(
+                        valueListenable: Pro.instance.status,
+                        builder: (context, s, _) => s.onTrial && s.trialLeft <= 7
+                            ? ActionChip(
+                                avatar: const Icon(Icons.workspace_premium_outlined),
+                                label: Text(l10n.proFreeDaysLeft(s.trialLeft)),
+                                onPressed: () => push(const ProScreen()),
+                              )
+                            : const SizedBox.shrink(),
+                      ),
                     ]),
+                    if (Connection.offline.value && accounts.isNotEmpty) ...[
+                      const SizedBox(height: 12),
+                      _OfflineNote(onDownloads: openDownloads),
+                    ],
                   ]),
                 ),
               ),
@@ -196,12 +286,15 @@ class _AccountsScreenState extends State<AccountsScreen> with WidgetsBindingObse
                           account: a,
                           index: i,
                           online: _online[a.id],
+                          phoneOffline: Connection.offline.value,
                           last: a.id == _lastId && accounts.length > 1,
                           onOpen: () {
                             HapticFeedback.selectionClick();
                             _open(a);
                           },
-                          onBackup: a.kind == ServerKind.jellyfin ? () => push(BackupScreen(account: a)) : null,
+                          onBackup: a.kind == ServerKind.jellyfin
+                              ? () => withPro(context, ProFeature.backup, () => push(BackupScreen(account: a)), account: a)
+                              : null,
                           onRemove: () => _remove(a),
                         ),
                       ),
@@ -229,6 +322,7 @@ class _AccountsScreenState extends State<AccountsScreen> with WidgetsBindingObse
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    Connection.offline.removeListener(_networkChanged);
     super.dispose();
   }
 
@@ -264,6 +358,7 @@ class _ServerCard extends StatelessWidget {
     required this.account,
     required this.index,
     required this.online,
+    required this.phoneOffline,
     required this.last,
     required this.onOpen,
     required this.onBackup,
@@ -275,6 +370,9 @@ class _ServerCard extends StatelessWidget {
 
   /// Null while asking.
   final bool? online;
+
+  /// The phone has no network at all, so no server can answer.
+  final bool phoneOffline;
 
   /// Opened last time.
   final bool last;
@@ -290,9 +388,9 @@ class _ServerCard extends StatelessWidget {
     final icon = jellyfin ? Icons.video_library_rounded : Icons.library_music_rounded;
     final host = Uri.tryParse(account.baseUrl)?.host ?? account.baseUrl;
     final (dot, status) = switch (online) {
-      null => (fg.withValues(alpha: 0.4), 'Checking…'),
-      true => (const Color(0xFF2EB872), 'Online'),
-      false => (const Color(0xFFE5484D), 'Not reachable'),
+      null => (fg.withValues(alpha: 0.4), l10n.checking),
+      true => (const Color(0xFF2EB872), l10n.online),
+      false => (const Color(0xFFE5484D), phoneOffline ? l10n.noConnection : l10n.notReachable),
     };
     final glass = GlassLook.from(context).on;
     final content = Stack(children: [
@@ -314,10 +412,10 @@ class _ServerCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(color: fg.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(20)),
-                child: Text('Last opened', style: theme.textTheme.labelSmall?.copyWith(color: fg)),
+                child: Text(l10n.lastOpened, style: theme.textTheme.labelSmall?.copyWith(color: fg)),
               ),
             IconButton(
-              tooltip: 'More',
+              tooltip: l10n.more,
               icon: Icon(Icons.more_vert, color: fg),
               onPressed: () => _menu(context),
             ),
@@ -400,7 +498,7 @@ class _ServerCard extends StatelessWidget {
             ListTile(title: Text(account.serverName, maxLines: 1, overflow: TextOverflow.ellipsis), subtitle: Text(account.baseUrl)),
             ListTile(
               leading: const Icon(Icons.play_circle_outline),
-              title: const Text('Open'),
+              title: Text(l10n.open),
               onTap: () {
                 Navigator.pop(sheet);
                 onOpen();
@@ -409,7 +507,7 @@ class _ServerCard extends StatelessWidget {
             if (onBackup != null)
               ListTile(
                 leading: const Icon(Icons.backup_outlined),
-                title: const Text('Photo backup'),
+                title: Text(l10n.proFeatureBackup),
                 onTap: () {
                   Navigator.pop(sheet);
                   onBackup!();
@@ -417,7 +515,7 @@ class _ServerCard extends StatelessWidget {
               ),
             ListTile(
               leading: const Icon(Icons.delete_outline),
-              title: const Text('Remove server'),
+              title: Text(l10n.removeServer),
               onTap: () {
                 Navigator.pop(sheet);
                 onRemove();
@@ -451,8 +549,8 @@ class _AddCard extends StatelessWidget {
         const SizedBox(width: 16),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Add a server', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
-            Text('Jellyfin or Navidrome', style: theme.textTheme.bodySmall),
+            Text(l10n.addServer, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+            Text(l10n.jellyfinOrNavidrome, style: theme.textTheme.bodySmall),
           ]),
         ),
       ]),
@@ -493,9 +591,9 @@ class _OwnServerCard extends StatelessWidget {
         const SizedBox(width: 16),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Your own OwnMedia',
+            Text(l10n.ownServerCardTitle,
                 style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600, color: scheme.onSecondaryContainer)),
-            Text('Your movies and music from your computer, in a few clicks',
+            Text(l10n.ownServerCardText,
                 style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSecondaryContainer)),
           ]),
         ),
@@ -509,6 +607,31 @@ class _OwnServerCard extends StatelessWidget {
         solid: scheme.secondaryContainer,
         onTap: onTap,
         child: body,
+      ),
+    );
+  }
+}
+
+/// The phone has no network: servers cannot answer, downloads still play.
+class _OfflineNote extends StatelessWidget {
+  const _OfflineNote({required this.onDownloads});
+
+  final VoidCallback onDownloads;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Material(
+      color: scheme.surfaceContainerHighest,
+      borderRadius: BorderRadius.circular(16),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+        child: Row(children: [
+          Icon(Icons.cloud_off_rounded, color: scheme.onSurfaceVariant),
+          const SizedBox(width: 12),
+          Expanded(child: Text(l10n.offlineDownloadsPlay)),
+          TextButton(onPressed: onDownloads, child: Text(l10n.open)),
+        ]),
       ),
     );
   }
@@ -544,23 +667,24 @@ class _Welcome extends StatelessWidget {
           child: Icon(Icons.home_rounded, size: 72, color: scheme.onPrimaryContainer),
         ),
         const SizedBox(height: 24),
-        Text('Movies, shows and music from your own server',
+        Text(l10n.emptyTitle,
             textAlign: TextAlign.center, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
         const SizedBox(height: 8),
-        Text('Add your Jellyfin or Navidrome server to start.',
+        Text(l10n.emptyText,
             textAlign: TextAlign.center, style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
         const SizedBox(height: 24),
-        FilledButton.icon(onPressed: onAdd, icon: const Icon(Icons.add), label: const Text('Add your server')),
+        FilledButton.icon(onPressed: onAdd, icon: const Icon(Icons.add), label: Text(l10n.addYourServer)),
         const SizedBox(height: 8),
-        TextButton(onPressed: onOwn, child: const Text('No server yet? Make your own')),
+        TextButton(onPressed: onOwn, child: Text(l10n.makeYourOwn)),
       ]),
     );
   }
 }
 
-/// The server to open on start: the one opened last, or the only one there is.
-Account? pickStartAccount(List<Account> accounts, String? lastId) =>
-    accounts.where((a) => a.id == lastId).firstOrNull ?? (accounts.length == 1 ? accounts.first : null);
+/// The server to open on start: the one opened last, or the only one there is. None when the
+/// phone is [offline]: the list with Downloads is more use then.
+Account? pickStartAccount(List<Account> accounts, String? lastId, {bool offline = false}) =>
+    offline ? null : accounts.where((a) => a.id == lastId).firstOrNull ?? (accounts.length == 1 ? accounts.first : null);
 
 /// Shows the page at once, without sliding in, and slides it out as usual on Back.
 class _InstantRoute<T> extends MaterialPageRoute<T> {

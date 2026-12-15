@@ -1,0 +1,82 @@
+title: Servera iestatīšana Windows datorā
+description: OwnMediaSetup.exe soli pa solim: Jellyfin, jūsu mapes, piekļuve no interneta ar Tailscale un QR kods jūsu tālrunim.
+path: guides/windows/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Pamācības</a> / Windows</div>
+    <h1>Serveris Windows datorā</h1>
+    <p class="lead">Viena programma pārvērš Windows datoru par OwnMedia serveri. Dažas minūtes, vienreiz.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p class="muted">Instalēšanas programma ir angļu valodā; tās pogas un ziņojumi šeit ir norādīti tā, kā jūs tos
+      redzat.</p>
+
+    <h2 id="before">Pirms sākat</h2>
+    <ul>
+      <li>Dators ar Windows 10 vai 11 (64 bitu), kas ir ieslēgts, kamēr skatāties. Jūsu filmas, seriāli un mūzika ir
+        tajā vai tam pievienotā diskā.</li>
+      <li>Administratora tiesības un interneta savienojums: iestatīšana lejupielādē Jellyfin, apmēram 200 MB.</li>
+      <li>Jellyfin šajā datorā jau ir? Labi: iestatīšana tikai pievieno tam OwnMedia. Lietotāji un bibliotēkas paliek
+        kā bija, un mapju un paroles soļi tiek izlaisti.</li>
+    </ul>
+    <div class="btn-row">{{INSTALLER_BUTTON}}</div>
+    {{INSTALLER_META}}
+
+    <h2 id="steps">Soli pa solim</h2>
+    <ol class="ol-steps">
+      <li><b>Palaidiet OwnMediaSetup.exe</b> un ļaujiet tai veikt izmaiņas. Ja Windows saka <i>“Sistēma Windows
+        aizsargāja jūsu datoru”</i>, noklikšķiniet uz <i>Papildinformācija</i> → <i>Tik un tā palaist</i>:
+        instalēšanas programmai vēl nav digitālā paraksta.</li>
+      <li><b>Jūsu filmas, seriāli, mūzika un fotoattēli.</b> Katrai rindai norādiet mapi. Seriāliem vajag atsevišķu
+        mapi katram seriālam. Atstājiet rindu tukšu, lai to izlaistu. Jauni faili, ko vēlāk ieliksiet šajās mapēs,
+        parādīsies paši. No tālruņa dublētie fotoattēli nonāk pēdējā mapē.</li>
+      <li><b>Jūsu vārds un parole.</b> Ar tiem pierakstīsieties lietotnē; parolē jābūt vismaz 4 rakstzīmēm. Atstājiet
+        atzīmētu <i>“This computer is at home: let phones on this Wi-Fi connect to it”</i>, lai mājas tālruņi atrastu
+        serveri.</li>
+      <li><b>Skatīties no jebkurienes.</b> Atstājiet atzīmētu <i>“Let friends watch from anywhere”</i>, ja vēlaties
+        skatīties ārpus mājām vai uzaicināt draugus. Iestatīšana instalē Tailscale — bezmaksas pakalpojumu, kas
+        serverim piešķir drošu interneta adresi bez maršrutētāja iestatījumiem.</li>
+      <li><b>Instalēšana.</b> Iestatīšana lejupielādē, instalē un iestata Jellyfin; tas aizņem minūti vai divas.</li>
+      <li><b>Pierakstieties Tailscale</b> (tikai ar “skatīties no jebkurienes”). Atveras pārlūka logs: pierakstieties
+        (ātrāk ar Google, Microsoft vai Apple pogu) un nospiediet <i>Connect</i>. Ja Tailscale jautā, nospiediet
+        <i>Enable Funnel</i>. Pēc tam iestatīšana gaida, līdz adrese sāk darboties internetā, līdz 10 minūtēm.</li>
+      <li><b>Pabeigšana.</b> Pārlūkā atveras lapa <i>“Your server is ready”</i> ar QR kodu un servera adresi. Tā paliek
+        izvēlnē Sākt kā <i>OwnMedia – connect a phone</i> nākamajam tālrunim.</li>
+    </ol>
+
+    <h2 id="phone">Tālrunī</h2>
+    <ol class="ol-steps">
+      <li>Pievienojiet tālruni tam pašam Wi-Fi tīklam, kurā ir dators.</li>
+      <li>Iegūstiet lietotni: pavērsiet tālruņa kameru pret QR kodu un atveriet saiti vai atrodiet OwnMedia
+        pakalpojumā <a href="{{PLAY_URL}}" rel="noopener">Google Play</a>. Pieskarieties <i>Instalēt</i>.</li>
+      <li>Atveriet OwnMedia un pieskarieties <i>Pievienot savu serveri</i>. Lietotne atrod datoru pati. Ja ne, ierakstiet
+        lapā redzamo adresi, piemēram, <code>http://192.168.1.10:8096</code>.</li>
+      <li>Ievadiet 3. soļa vārdu un paroli un pieskarieties <i>Savienot</i>.</li>
+    </ol>
+    <p>Tālāk: <a href="{{root}}guides/remote-access/#friends">uzaiciniet draugus</a>.</p>
+
+    <h2 id="if-something-goes-wrong">Ja kaut kas noiet greizi</h2>
+    <ul>
+      <li><b>“Jellyfin could not be downloaded.”</b> Pārbaudiet interneta savienojumu un palaidiet iestatīšanu
+        vēlreiz.</li>
+      <li><b>Atvēršana internetam neizdevās</b> (neviens laikus nepierakstījās Tailscale vai Funnel netika atļauts).
+        Mājās serveris darbojas kā iepriekš. Palaidiet OwnMediaSetup vēlreiz, lai mēģinātu vēlreiz: jau paveiktie soļi
+        tiek izlaisti.</li>
+      <li><b>“Its address is still new.”</b> Serveris ir internetā, bet uzaicinājuma saites vēl dažas minūtes var
+        neatvērties. Pagaidiet mazliet, pirms tās sūtāt.</li>
+      <li><b>Tālrunis neatrod serveri.</b> Pārliecinieties, ka tas ir tajā pašā Wi-Fi tīklā, vai ierakstiet adresi
+        ar roku.</li>
+      <li>Iestatīšanas gaita ir ierakstīta failā <code>C:\ProgramData\Homeplay\setup.log</code> (tajā nekad nav jūsu
+        paroles). Nosūtiet to <a href="{{root}}support/">atbalstam</a>, ja netiekat tālāk.</li>
+    </ul>
+
+    <h2 id="updates">Atjauninājumi un noņemšana</h2>
+    <p>Jauna OwnMediaSetup versija instalējas virs vecās; jūsu iestatījumi, lietotāji un bibliotēkas paliek. Lai to
+      noņemtu, izmantojiet Windows <i>Iestatījumi → Programmas</i>: <i>OwnMedia Server</i>, kā arī Jellyfin un
+      Tailscale atsevišķi, ja tie jums vairs nav vajadzīgi. Jūsu filmas, mūzika un fotoattēli netiek aizskarti.</p>
+  </article>
+</div>

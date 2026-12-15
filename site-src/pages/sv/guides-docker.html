@@ -1,0 +1,84 @@
+title: OwnMedia med Docker
+description: Jellyfin i Docker på Linux eller vilken NAS som helst, plus OwnMedia-pluginet från pluginkatalogen. Samma compose-fil som för Synology.
+path: guides/docker/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Guider</a> / Docker</div>
+    <h1>OwnMedia med Docker</h1>
+    <p class="lead">För en Linux-maskin eller vilken NAS som helst som kör Docker Compose. På Synology följer du i
+      stället <a href="{{root}}guides/synology/">steg-för-steg-guiden för Synology</a>.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p class="muted">Menyer i Jellyfin står här på engelska, så som de heter i det engelska gränssnittet.</p>
+
+    <h2>1. Jellyfin</h2>
+    <p>Skapa mappar för Jellyfins inställningar och cache, och en för foton som säkerhetskopieras från mobiler. Sedan
+      en <code>docker-compose.yml</code>; byt sökvägarna till vänster om kolonet mot dina:</p>
+<pre><code id="compose">services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.1
+    container_name: jellyfin
+    # Värdens eget nätverk: mobiler på wifi hittar servern av sig själva ("Lägg till din server").
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /srv/jellyfin/config:/config
+      - /srv/jellyfin/cache:/cache
+      - /srv/media/video:/media/video:ro
+      - /srv/media/music:/media/music:ro
+      - /srv/media/photos/OwnMedia:/media/photos</code></pre>
+    <p><button class="btn btn-glass btn-small" type="button" data-copy="compose">Kopiera filen</button></p>
+    <p>Starta med <code>docker compose up -d</code>. <code>:ro</code> håller dina filmer och din musik skrivskyddade;
+      fotomappen måste gå att skriva till, eftersom säkerhetskopior från mobilen hamnar där.</p>
+    <div class="note"><p>OwnMedias plugin behöver Jellyfin 12.1 eller nyare. <code>network_mode: host</code> låter
+      mobiler hitta servern på ditt wifi (UDP-port 7359). Om en brandvägg är på, tillåt TCP 8096 och UDP 7359.</p></div>
+
+    <h2>2. Första inställningen</h2>
+    <p>Öppna <code>http://&lt;serveradress&gt;:8096</code> i en webbläsare, skapa en användare (namn och lösenord för
+      mobilen) och lägg till bibliotek: Movies → <code>/media/video</code>, Music → <code>/media/music</code> och, om
+      du vill, Photos → <code>/media/photos</code>.</p>
+
+    <h2>3. OwnMedia-pluginet</h2>
+    <p>I Jellyfin: <b>Dashboard → Plugins → Manage Repositories → +</b>, namn <code>OwnMedia</code>, URL:</p>
+    <div class="copy">
+      <code id="catalog">{{CATALOG_URL}}</code>
+      <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Kopiera</button>
+    </div>
+    <p>Sedan <b>Plugins</b> → filtret <b>All</b> → <b>Homeplay Backup</b> → Install, och starta om Jellyfin från
+      huvudsidan i <b>Dashboard</b>. Ställ in fotomappen <code>/media/photos</code> i pluginets inställningar.</p>
+
+    <h2>4. Mobilen</h2>
+    <p>Tryck på <b>Lägg till din server</b> i OwnMedia; på samma wifi hittas den av sig själv, annars skriver du
+      <code>&lt;serveradress&gt;:8096</code>. En sida med en QR-kod för mobiler:
+      <code>http://&lt;serveradress&gt;:8096/Homeplay/Phone</code>.</p>
+
+    <h2>5. Åtkomst från internet</h2>
+    <p>Installera Tailscale på värden, logga in och öppna Jellyfins port med Funnel:</p>
+<pre><code>sudo tailscale funnel --bg 8096</code></pre>
+    <p>Den skriver ut adressen, <code>https://&lt;maskin&gt;.&lt;ditt tailnet&gt;.ts.net/</code>. Första gången kan
+      Tailscale be dig slå på Funnel i webbläsaren. Bara port 8096 öppnas; inget ändras i routern. Sedan i OwnMedia:
+      serverns meny ⋮ → <b>Dela med vänner</b> → <i>Jag har redan en adress</i> → den här adressen.</p>
+    <p>Når du redan servern på ett annat sätt, med en egen domän och omvänd proxy eller ett VPN? Använd den adressen i
+      stället. Mer i <a href="{{root}}guides/remote-access/">Borta och vänner</a>.</p>
+
+    <h2>Appen för vänner</h2>
+    <p>Inget att ställa in: inbjudningssidan och QR-koden skickar vänner till
+      <a href="{{PLAY_URL}}" rel="noopener">Google Play</a>, där den senaste appen alltid finns.</p>
+
+    <h2 id="remove">Ta bort OwnMedia</h2>
+    <ol>
+      <li><code>docker compose down</code> i mappen med compose-filen, sedan
+        <code>docker image rm jellyfin/jellyfin:12.1</code>.</li>
+      <li>Stäng av åtkomsten från internet: <code>sudo tailscale funnel --https=443 off</code>. Det räcker inte att
+        stoppa Jellyfin: Funnel är fortfarande på i själva Tailscale (adressen öppnas, med ett fel) tills du stänger
+        av den eller tar bort Tailscale och maskinen från listan Machines på Tailscales webbplats.</li>
+      <li>Radera Jellyfins config- och cache-mappar. Dina filmer, din musik och dina fotosäkerhetskopior rörs
+        inte.</li>
+      <li>I OwnMedia på mobilen: serverns meny ⋮ → <b>Ta bort server</b>.</li>
+    </ol>
+  </article>
+</div>

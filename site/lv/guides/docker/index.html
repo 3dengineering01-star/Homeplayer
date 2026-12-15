@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
+<title>OwnMedia ar Docker — OwnMedia</title>
+<meta name="description" content="Jellyfin Docker vidē uz Linux vai jebkura NAS, kā arī OwnMedia spraudnis no spraudņu kataloga. Tas pats compose fails kā Synology.">
+<link rel="canonical" href="https://ownmedia.app/lv/guides/docker/">
+<link rel="alternate" hreflang="en" href="https://ownmedia.app/guides/docker/">
+<link rel="alternate" hreflang="de" href="https://ownmedia.app/de/guides/docker/">
+<link rel="alternate" hreflang="fr" href="https://ownmedia.app/fr/guides/docker/">
+<link rel="alternate" hreflang="es" href="https://ownmedia.app/es/guides/docker/">
+<link rel="alternate" hreflang="it" href="https://ownmedia.app/it/guides/docker/">
+<link rel="alternate" hreflang="pt" href="https://ownmedia.app/pt/guides/docker/">
+<link rel="alternate" hreflang="nl" href="https://ownmedia.app/nl/guides/docker/">
+<link rel="alternate" hreflang="da" href="https://ownmedia.app/da/guides/docker/">
+<link rel="alternate" hreflang="sv" href="https://ownmedia.app/sv/guides/docker/">
+<link rel="alternate" hreflang="nb" href="https://ownmedia.app/nb/guides/docker/">
+<link rel="alternate" hreflang="fi" href="https://ownmedia.app/fi/guides/docker/">
+<link rel="alternate" hreflang="et" href="https://ownmedia.app/et/guides/docker/">
+<link rel="alternate" hreflang="lv" href="https://ownmedia.app/lv/guides/docker/">
+<link rel="alternate" hreflang="lt" href="https://ownmedia.app/lt/guides/docker/">
+<link rel="alternate" hreflang="pl" href="https://ownmedia.app/pl/guides/docker/">
+<link rel="alternate" hreflang="cs" href="https://ownmedia.app/cs/guides/docker/">
+<link rel="alternate" hreflang="el" href="https://ownmedia.app/el/guides/docker/">
+<link rel="alternate" hreflang="ru" href="https://ownmedia.app/ru/guides/docker/">
+<link rel="alternate" hreflang="be" href="https://ownmedia.app/be/guides/docker/">
+<link rel="alternate" hreflang="x-default" href="https://ownmedia.app/guides/docker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OwnMedia">
+<meta property="og:locale" content="lv_LV">
+<meta property="og:title" content="OwnMedia ar Docker — OwnMedia">
+<meta property="og:description" content="Jellyfin Docker vidē uz Linux vai jebkura NAS, kā arī OwnMedia spraudnis no spraudņu kataloga. Tas pats compose fails kā Synology.">
+<meta property="og:url" content="https://ownmedia.app/lv/guides/docker/">
+<meta property="og:image" content="https://ownmedia.app/img/og-image.jpg?v=bcb906ff">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OwnMedia: filmas, mūzika un fotoattēli no jūsu servera">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080a0f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="icon" href="../../../img/favicon-32.png?v=670ec50d" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../img/apple-touch-icon.png?v=71be1fb5">
+<link rel="preload" href="../../../fonts/bricolage-grotesque-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../css/site.css?v=3645ff86">
+<script src="../../../js/site.js?v=3645ff86" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Pāriet uz saturu</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../lv/" aria-label="OwnMedia sākumlapa">
+      <img src="../../../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="">OwnMedia
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../lv/download/">Lejupielāde</a>
+      <a href="../../../lv/guides/" aria-current="page">Pamācības</a>
+      <a href="../../../privacy/">Privātums</a>
+      <a href="../../../lv/support/">Atbalsts</a>
+      <details class="lang">
+        <summary aria-label="Valoda: Latviešu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>LV</span></summary>
+        <div class="lang-panel"><a href="../../../guides/docker/" hreflang="en" lang="en">English</a><a href="../../../de/guides/docker/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/docker/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/docker/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/docker/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/docker/" hreflang="pt" lang="pt">Português</a><a href="../../../nl/guides/docker/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/docker/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/docker/" hreflang="sv" lang="sv">Svenska</a><a href="../../../nb/guides/docker/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/docker/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/docker/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/docker/" hreflang="lv" lang="lv" aria-current="true">Latviešu</a><a href="../../../lt/guides/docker/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/docker/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/docker/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/docker/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/docker/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/docker/" hreflang="be" lang="be">Беларуская</a></div>
+      </details>
+      <a class="btn btn-small" href="../../../lv/download/#android">Iegūt lietotni</a>
+    </nav>
+    <details class="menu">
+      <summary class="tip-below" aria-label="Atvērt izvēlni" data-tip="Atvērt izvēlni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav class="menu-panel" aria-label="Main">
+        <a href="../../../lv/">Sākums</a>
+        <a href="../../../lv/download/">Lejupielāde</a>
+      <a href="../../../lv/guides/" aria-current="page">Pamācības</a>
+      <a href="../../../privacy/">Privātums</a>
+      <a href="../../../lv/support/">Atbalsts</a>
+        <a class="btn" href="../../../lv/download/#android">Iegūt lietotni</a>
+        <div class="menu-langs"><a href="../../../guides/docker/" hreflang="en" lang="en">English</a><a href="../../../de/guides/docker/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/docker/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/docker/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/docker/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/docker/" hreflang="pt" lang="pt">Português</a><a href="../../../nl/guides/docker/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/docker/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/docker/" hreflang="sv" lang="sv">Svenska</a><a href="../../../nb/guides/docker/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/docker/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/docker/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/docker/" hreflang="lv" lang="lv" aria-current="true">Latviešu</a><a href="../../../lt/guides/docker/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/docker/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/docker/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/docker/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/docker/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/docker/" hreflang="be" lang="be">Беларуская</a></div>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="../../../lv/guides/">Pamācības</a> / Docker</div>
+    <h1>OwnMedia ar Docker</h1>
+    <p class="lead">Linux datoram vai jebkuram NAS, kurā darbojas Docker Compose. Uz Synology tā vietā sekojiet
+      <a href="../../../lv/guides/synology/">Synology pamācībai soli pa solim</a>.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p class="muted">Jellyfin izvēlnes šeit ir norādītas angļu valodā, kā tās sauc angļu saskarnē.</p>
+
+    <h2>1. Jellyfin</h2>
+    <p>Izveidojiet mapes Jellyfin iestatījumiem un kešatmiņai un vienu no tālruņiem dublētajiem fotoattēliem. Pēc tam
+      <code>docker-compose.yml</code>; aizstājiet ceļus pa kreisi no kola ar saviem:</p>
+<pre><code id="compose">services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.1
+    container_name: jellyfin
+    # Paša resursdatora tīkls: tālruņi Wi-Fi tīklā atrod serveri paši ("Pievienot savu serveri").
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /srv/jellyfin/config:/config
+      - /srv/jellyfin/cache:/cache
+      - /srv/media/video:/media/video:ro
+      - /srv/media/music:/media/music:ro
+      - /srv/media/photos/OwnMedia:/media/photos</code></pre>
+    <p><button class="btn btn-glass btn-small" type="button" data-copy="compose">Kopēt failu</button></p>
+    <p>Palaidiet ar <code>docker compose up -d</code>. <code>:ro</code> uztur filmas un mūziku tikai lasīšanai;
+      fotoattēlu mapei jābūt rakstāmai, jo tajā nonāk tālruņa dublējumkopijas.</p>
+    <div class="note"><p>OwnMedia spraudnim vajag Jellyfin 12.1 vai jaunāku. <code>network_mode: host</code> ļauj
+      tālruņiem atrast serveri jūsu Wi-Fi tīklā (UDP ports 7359). Ja ieslēgts ugunsmūris, atļaujiet TCP 8096 un
+      UDP 7359.</p></div>
+
+    <h2>2. Pirmā iestatīšana</h2>
+    <p>Pārlūkā atveriet <code>http://&lt;servera adrese&gt;:8096</code>, izveidojiet lietotāju (vārdu un paroli
+      tālrunim) un pievienojiet bibliotēkas: Movies → <code>/media/video</code>, Music → <code>/media/music</code> un,
+      ja vēlaties, Photos → <code>/media/photos</code>.</p>
+
+    <h2>3. OwnMedia spraudnis</h2>
+    <p>Programmā Jellyfin: <b>Dashboard → Plugins → Manage Repositories → +</b>, nosaukums <code>OwnMedia</code>,
+      URL:</p>
+    <div class="copy">
+      <code id="catalog">https://raw.githubusercontent.com/3dengineering01-star/Homeplayer/main/jellyfin-repo/manifest.json</code>
+      <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Kopēt</button>
+    </div>
+    <p>Pēc tam <b>Plugins</b> → filtrs <b>All</b> → <b>Homeplay Backup</b> → Install, un restartējiet Jellyfin no
+      <b>Dashboard</b> galvenās lapas. Spraudņa iestatījumos norādiet fotoattēlu mapi <code>/media/photos</code>.</p>
+
+    <h2>4. Tālrunis</h2>
+    <p>Programmā OwnMedia pieskarieties <b>Pievienot savu serveri</b>; tajā pašā Wi-Fi tīklā tas tiek atrasts pats,
+      citādi ierakstiet <code>&lt;servera adrese&gt;:8096</code>. Lapa ar QR kodu tālruņiem:
+      <code>http://&lt;servera adrese&gt;:8096/Homeplay/Phone</code>.</p>
+
+    <h2>5. Piekļuve no interneta</h2>
+    <p>Instalējiet Tailscale resursdatorā, pierakstieties un atveriet Jellyfin portu ar Funnel:</p>
+<pre><code>sudo tailscale funnel --bg 8096</code></pre>
+    <p>Tas parāda adresi <code>https://&lt;dators&gt;.&lt;jūsu tailnet&gt;.ts.net/</code>. Pirmajā reizē Tailscale var
+      lūgt ieslēgt Funnel pārlūkā. Tiek atvērts tikai ports 8096; maršrutētājā nekas nemainās. Pēc tam programmā
+      OwnMedia: servera izvēlne ⋮ → <b>Kopīgot ar draugiem</b> → <i>Man jau ir adrese</i> → šī adrese.</p>
+    <p>Jūs jau piekļūstat serverim citā veidā, ar savu domēnu un reverso starpniekserveri vai VPN? Tad izmantojiet to
+      adresi. Vairāk sadaļā <a href="../../../lv/guides/remote-access/">Ārpus mājām un draugi</a>.</p>
+
+    <h2>Lietotne draugiem</h2>
+    <p>Nekas nav jāiestata: uzaicinājuma lapa un QR kods aizved draugus uz
+      <a href="https://play.google.com/store/apps/details?id=dev.homeplay.homeplay" rel="noopener">Google Play</a>, kur vienmēr ir jaunākā lietotne.</p>
+
+    <h2 id="remove">OwnMedia noņemšana</h2>
+    <ol>
+      <li><code>docker compose down</code> mapē ar compose failu, pēc tam
+        <code>docker image rm jellyfin/jellyfin:12.1</code>.</li>
+      <li>Izslēdziet piekļuvi no interneta: <code>sudo tailscale funnel --https=443 off</code>. Ar Jellyfin apturēšanu
+        nepietiek: Funnel paliek ieslēgts pašā Tailscale (adrese atveras, ar kļūdu), līdz to izslēdzat vai noņemat
+        Tailscale un datoru no saraksta Machines Tailscale vietnē.</li>
+      <li>Izdzēsiet Jellyfin config un cache mapes. Jūsu filmas, mūzika un fotoattēlu dublējumi netiek aizskarti.</li>
+      <li>Tālruņa OwnMedia: servera izvēlne ⋮ → <b>Noņemt serveri</b>.</li>
+    </ol>
+  </article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../../lv/"><img src="../../../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="" loading="lazy">OwnMedia</a>
+        <p>Filmas, seriāli, mūzika un fotoattēli no jūsu servera jūsu Android tālrunī.</p>
+      </div>
+      <div>
+        <h2>Lietotne</h2>
+        <ul>
+          <li><a href="../../../lv/#features">Iespējas</a></li>
+          <li><a href="../../../lv/#whats-new">Jaunumi</a></li>
+          <li><a href="../../../lv/#share">Dalīšanās ar draugiem</a></li>
+          <li><a href="../../../lv/download/">Lejupielāde</a></li>
+          <li><a href="../../../lv/#screens">Ekrānuzņēmumi</a></li>
+          <li><a href="../../../lv/#faq">Biežāk uzdotie jautājumi</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Palīdzība</h2>
+        <ul>
+          <li><a href="../../../lv/guides/windows/">Serveris uz Windows</a></li>
+          <li><a href="../../../lv/guides/synology/">Synology NAS</a></li>
+          <li><a href="../../../lv/guides/docker/">Docker</a></li>
+          <li><a href="../../../lv/guides/remote-access/">Ārpus mājām un draugi</a></li>
+          <li><a href="../../../lv/guides/tv/">Skatīties televizorā</a></li>
+          <li><a href="../../../lv/support/">Atbalsts</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Uzņēmums</h2>
+        <address>
+          MROYA SIA<br>
+          <a class="mail-link" data-u="troppus" data-d="ppa.aidemnwo">support (at) ownmedia.app</a>
+        </address>
+        <ul>
+          <li><a href="../../../legal/">Uzņēmuma rekvizīti (angliski)</a></li>
+          <li><a href="../../../privacy/">Privātuma politika (angliski)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 MROYA SIA. Bez sīkdatnēm, bez statistikas, bez izsekošanas.</span>
+      <span>OwnMedia ir neatkarīgs projekts, kas nav saistīts ar Jellyfin, Navidrome, Plex vai Tailscale.</span>
+    </div>
+    <nav class="footer-langs" aria-label="Valoda"><div class="footer-langs-list"><a href="../../../guides/docker/" hreflang="en" lang="en">English</a><a href="../../../de/guides/docker/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/docker/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/docker/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/docker/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/docker/" hreflang="pt" lang="pt">Português</a><a href="../../../nl/guides/docker/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/docker/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/docker/" hreflang="sv" lang="sv">Svenska</a><a href="../../../nb/guides/docker/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/docker/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/docker/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/docker/" hreflang="lv" lang="lv" aria-current="true">Latviešu</a><a href="../../../lt/guides/docker/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/docker/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/docker/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/docker/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/docker/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/docker/" hreflang="be" lang="be">Беларуская</a></div></nav>
+  </div>
+</footer>
+</body>
+</html>

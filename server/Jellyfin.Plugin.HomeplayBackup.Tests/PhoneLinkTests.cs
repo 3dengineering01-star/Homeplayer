@@ -44,18 +44,6 @@ public sealed class PhoneLinkTests : IDisposable
     }
 
     [Fact]
-    public void TheAppFileIsFoundNextToThePlugin()
-    {
-        Assert.Null(PhoneLink.FindApk(_folder));
-        Directory.CreateDirectory(_folder);
-        Assert.Null(PhoneLink.FindApk(_folder));
-        File.WriteAllText(Path.Combine(_folder, "Homeplay-0.2.0.apk"), "x");
-        Assert.EndsWith("Homeplay-0.2.0.apk", PhoneLink.FindApk(_folder), StringComparison.Ordinal);
-        File.WriteAllText(Path.Combine(_folder, PhoneLink.ApkName), "x");
-        Assert.EndsWith(PhoneLink.ApkName, PhoneLink.FindApk(_folder), StringComparison.Ordinal);
-    }
-
-    [Fact]
     public void TheServerInstallerIsFoundNextToThePlugin()
     {
         Assert.Null(PhoneLink.FindSetup(_folder));
@@ -71,13 +59,15 @@ public sealed class PhoneLinkTests : IDisposable
     [Fact]
     public void ThePageShowsTheCodeTheServerAndNoMarkupFromTheName()
     {
-        var png = PngByteQRCodeHelper.GetQRCode("http://192.168.1.108:8096/Homeplay/App", QRCodeGenerator.ECCLevel.M, 10);
+        var png = PngByteQRCodeHelper.GetQRCode(PhoneLink.PlayStoreUrl, QRCodeGenerator.ECCLevel.M, 10);
         Assert.Equal(new byte[] { 0x89, 0x50, 0x4E, 0x47 }, png[..4]);
         var page = PhoneLink.Page("Anna's <PC>", "http://192.168.1.108:8096", png);
         Assert.Contains("data:image/png;base64,", page, StringComparison.Ordinal);
         Assert.Contains("Anna&#39;s &lt;PC&gt;", page, StringComparison.Ordinal);
         Assert.Contains("http://192.168.1.108:8096", page, StringComparison.Ordinal);
         Assert.DoesNotContain("<PC>", page, StringComparison.Ordinal);
+        Assert.Contains("Google Play", page, StringComparison.Ordinal);
+        Assert.DoesNotContain("Install anyway", page, StringComparison.Ordinal);
         Assert.Contains("ownmedia.app", PhoneLink.Page("PC", "http://x:8096", null), StringComparison.Ordinal);
     }
 }

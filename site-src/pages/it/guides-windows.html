@@ -1,0 +1,86 @@
+title: Preparare il server su Windows
+description: OwnMediaSetup.exe passo dopo passo: Jellyfin, le tue cartelle, l'accesso da internet con Tailscale e un codice QR per il telefono.
+path: guides/windows/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Guide</a> / Windows</div>
+    <h1>Server su Windows</h1>
+    <p class="lead">Un solo programma trasforma un PC Windows nel server per OwnMedia. Pochi minuti, una volta
+      sola.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p class="muted">Il programma di installazione è in inglese: i suoi pulsanti e messaggi sono riportati qui così
+      come li vedi.</p>
+
+    <h2 id="before">Prima di iniziare</h2>
+    <ul>
+      <li>Un PC con Windows 10 o 11 (64 bit) che resta acceso mentre guardi. I tuoi film, serie e musica sono
+        lì, o su un disco collegato.</li>
+      <li>Diritti di amministratore e una connessione a internet: l'installazione scarica Jellyfin, circa
+        200 MB.</li>
+      <li>Jellyfin è già su questo PC? Bene: l'installazione aggiunge solo OwnMedia. Utenti e librerie restano
+        come sono, e i passaggi per cartelle e password vengono saltati.</li>
+    </ul>
+    <div class="btn-row">{{INSTALLER_BUTTON}}</div>
+    {{INSTALLER_META}}
+
+    <h2 id="steps">Passo dopo passo</h2>
+    <ol class="ol-steps">
+      <li><b>Avvia OwnMediaSetup.exe</b> e consentigli di apportare modifiche. Se Windows dice <i>“PC protetto da
+        Windows”</i>, fai clic su <i>Ulteriori informazioni</i> → <i>Esegui comunque</i>: il programma di
+        installazione non ha ancora una firma digitale.</li>
+      <li><b>I tuoi film, serie, musica e foto.</b> Indica una cartella per ogni riga. Le serie vogliono una
+        cartella per ogni serie. Lascia vuota una riga per saltarla. I nuovi file che metti in queste cartelle
+        più avanti compaiono da soli. Le foto salvate dal telefono finiscono nell'ultima cartella.</li>
+      <li><b>Il tuo nome e la password.</b> Li userai per accedere nell'app; la password deve avere almeno
+        4 caratteri. Lascia spuntato <i>“This computer is at home: let phones on this Wi-Fi connect to it”</i>
+        perché i telefoni di casa trovino il server.</li>
+      <li><b>Guardare da ovunque.</b> Lascia spuntato <i>“Let friends watch from anywhere”</i> se vuoi guardare
+        fuori casa o invitare amici. L'installazione installa Tailscale, un servizio gratuito che dà al server un
+        indirizzo internet sicuro senza toccare il router.</li>
+      <li><b>Installa.</b> L'installazione scarica, installa e configura Jellyfin; ci vogliono un paio di
+        minuti.</li>
+      <li><b>Accedi a Tailscale</b> (solo con “guardare da ovunque”). Si apre una finestra del browser: accedi (il
+        pulsante Google, Microsoft o Apple è il più rapido) e premi <i>Connect</i>. Se Tailscale lo chiede, premi
+        <i>Enable Funnel</i>. Poi l'installazione aspetta che l'indirizzo funzioni su internet, fino a
+        10 minuti.</li>
+      <li><b>Fine.</b> Nel browser si apre la pagina <i>“Your server is ready”</i>, con un codice QR e l'indirizzo
+        del server. Resta nel menu Start come <i>OwnMedia – connect a phone</i>, per il prossimo telefono.</li>
+    </ol>
+
+    <h2 id="phone">Sul telefono</h2>
+    <ol class="ol-steps">
+      <li>Collega il telefono allo stesso Wi-Fi del PC.</li>
+      <li>Prendi l'app: inquadra il codice QR con la fotocamera del telefono e apri il link, oppure cerca OwnMedia su
+        <a href="{{PLAY_URL}}" rel="noopener">Google Play</a>. Tocca <i>Installa</i>.</li>
+      <li>Apri OwnMedia e tocca <i>Aggiungi il tuo server</i>. L'app trova il PC da sola. Se no, scrivi l'indirizzo
+        mostrato nella pagina, per esempio <code>http://192.168.1.10:8096</code>.</li>
+      <li>Inserisci il nome e la password del passaggio 3 e tocca <i>Connetti</i>.</li>
+    </ol>
+    <p>E poi: <a href="{{root}}guides/remote-access/#friends">invita gli amici</a>.</p>
+
+    <h2 id="if-something-goes-wrong">Se qualcosa va storto</h2>
+    <ul>
+      <li><b>“Jellyfin could not be downloaded.”</b> Controlla la connessione a internet e avvia di nuovo
+        l'installazione.</li>
+      <li><b>L'apertura verso internet non è riuscita</b> (nessuno ha fatto l'accesso a Tailscale in tempo, o
+        Funnel non è stato consentito). A casa il server funziona come prima. Avvia di nuovo OwnMediaSetup per
+        riprovare: i passaggi già fatti vengono saltati.</li>
+      <li><b>“Its address is still new.”</b> Il server è su internet, ma i link di invito potrebbero non aprirsi
+        ancora per qualche minuto. Aspetta un po' prima di mandarli.</li>
+      <li><b>Il telefono non trova il server.</b> Controlla che sia sullo stesso Wi-Fi, oppure scrivi l'indirizzo
+        a mano.</li>
+      <li>Cosa è successo durante l'installazione è scritto in <code>C:\ProgramData\Homeplay\setup.log</code> (non
+        contiene mai la tua password). Mandalo al <a href="{{root}}support/">supporto</a> se resti bloccato.</li>
+    </ul>
+
+    <h2 id="updates">Aggiornamenti e rimozione</h2>
+    <p>Una nuova versione di OwnMediaSetup si installa sopra quella vecchia; impostazioni, utenti e librerie
+      restano. Per rimuoverlo usa <i>Impostazioni → App</i> di Windows: <i>OwnMedia Server</i>, e Jellyfin e
+      Tailscale separatamente se non ti servono più. I tuoi film, la musica e le foto non vengono mai toccati.</p>
+  </article>
+</div>

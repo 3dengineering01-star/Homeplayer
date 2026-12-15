@@ -1,16 +1,24 @@
 import 'package:flutter/painting.dart';
 
+import '../l10n/l10n.dart';
+
 /// How the picture fills the screen: the "aspect" button cycles through these.
 enum FrameFit {
-  fit('Fit', BoxFit.contain, null),
-  fill('Fill', BoxFit.cover, null),
-  stretch('Stretch', BoxFit.fill, null),
-  wide('16:9', BoxFit.contain, 16 / 9),
-  classic('4:3', BoxFit.contain, 4 / 3);
+  fit(BoxFit.contain, null),
+  fill(BoxFit.cover, null),
+  stretch(BoxFit.fill, null),
+  wide(BoxFit.contain, 16 / 9),
+  classic(BoxFit.contain, 4 / 3);
 
-  const FrameFit(this.label, this.boxFit, this.aspectRatio);
+  const FrameFit(this.boxFit, this.aspectRatio);
 
-  final String label;
+  String get label => switch (this) {
+        fit => l10n.fitFit,
+        fill => l10n.fitFill,
+        stretch => l10n.fitStretch,
+        wide => '16:9',
+        classic => '4:3',
+      };
   final BoxFit boxFit;
 
   /// Forced picture shape; null keeps the file's own.

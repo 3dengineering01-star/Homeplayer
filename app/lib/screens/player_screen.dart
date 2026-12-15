@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
 import '../services/playback.dart';
 import '../widgets/music_view.dart';
 import '../widgets/video_view.dart';
@@ -48,7 +49,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (mounted && (ModalRoute.of(context)?.isCurrent ?? false)) Navigator.of(context).maybePop();
           });
-          return Scaffold(appBar: AppBar(), body: const Center(child: Text('Nothing is playing')));
+          return Scaffold(appBar: AppBar(), body: Center(child: Text(l10n.nothingPlaying)));
         }
         final count = _pb.items.value.length;
         if (item.isVideo) {

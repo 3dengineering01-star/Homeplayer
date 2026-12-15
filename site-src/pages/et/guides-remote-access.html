@@ -1,0 +1,86 @@
+title: Kodust eemal ja sõprade kutsumine
+description: Kuidas OwnMedia jõuab sinu serverini interneti kaudu Tailscale’iga, kuidas seda kiiremaks teha ja kuidas töötavad kutselingid sõpradele.
+path: guides/remote-access/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Juhendid</a> / Kaugjuurdepääs</div>
+    <h1>Kodust eemal ja sõbrad</h1>
+    <p class="lead">Vaata oma serverit kõikjal ja jaga seda inimestega, keda ise valid, ilma ruuteris porte
+      avamata.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <ul class="toc">
+      <li><a href="#how">Kuidas see töötab</a></li>
+      <li><a href="#you">Sina, kodust eemal</a></li>
+      <li><a href="#friends">Sõprade kutsumine</a></li>
+      <li><a href="#access">Kellel on ligipääs</a></li>
+      <li><a href="#speed">Kiirus</a></li>
+    </ul>
+
+    <h2 id="how">Kuidas see töötab</h2>
+    <p>Kodus suhtleb telefon serveriga sinu Wi-Fi kaudu. Interneti jaoks kasutab OwnMedia <b>Tailscale Funnelit</b>:
+      Tailscale, tasuta teenus, annab sinu serverile turvalise aadressi, näiteks
+      <code>https://my-pc.tail1234.ts.net</code>. Selle kaudu on kättesaadav ainult Jellyfin; arvutis või NAS-is ei
+      avata midagi muud ja ruuteris sa midagi ei muuda.</p>
+    <ul>
+      <li><b>Windows:</b> jäta installiprogrammis <i>“Let friends watch from anywhere”</i> märgituks. See paigaldab
+        Tailscale’i, sina logid korra brauseris sisse ja see lülitab Funneli sisse. Esimesel korral jäi märkimata?
+        Käivita OwnMediaSetup uuesti. <a href="{{root}}guides/windows/">Windowsi juhend</a>.</li>
+      <li><b>Synology:</b> <a href="{{root}}guides/synology/#internet">Synology juhendi 7. samm</a>.</li>
+      <li><b>Docker:</b> <a href="{{root}}guides/docker/">üks käsk</a> hostis.</li>
+    </ul>
+    <p>Sul on juba oma lahendus, VPN või oma domeen? OwnMedia töötab mis tahes aadressiga, milleni su telefon
+      jõuab.</p>
+
+    <h2 id="you">Sina, kodust eemal</h2>
+    <p>Lisa server OwnMediasse tema <code>https://….ts.net</code>-aadressiga või jäta kodune aadress ja lülita
+      telefonis sisse Tailscale’i rakendus, mis on sisse logitud sama kontoga kui server. Tailscale’i rakendusega on
+      ühendus tavaliselt kiirem (vt <a href="#speed">Kiirus</a>).</p>
+    <p>Mobiilse andmesidega saab OwnMedia liiklust säästa: vali üks kvaliteet Wi-Fi ja teine mobiilse andmeside jaoks
+      (<i>Video kvaliteet Wi-Fi kaudu</i> ja <i>Video kvaliteet mobiilse andmeside kaudu</i>, hammasratta ikoon
+      serverite nimekirjas). „Automaatne“ mõõdab enne videot ühendust ja server teisendab ainult selle, mis muidu ära ei
+      mahuks.</p>
+
+    <h2 id="friends">Sõprade kutsumine</h2>
+    <ol class="ol-steps">
+      <li>Ava OwnMedias serveri menüü ⋮ → <b>Jaga sõpradega</b>.</li>
+      <li>Kirjuta sõbra nimi ja vali teegid, mida jagada. Fotod pole kaasas, kui sa neid ise ei lisa.</li>
+      <li>Saada link mis tahes sõnumirakenduse või e-postiga.</li>
+      <li>Sõber avab lingi oma Android-telefonis, paigaldab OwnMedia, kui tal seda pole, ja lisab sinu serveri ühe
+        puudutusega: nime ega parooli pole vaja sisestada.</li>
+    </ol>
+    <div class="note">
+      <p>Link töötab <b>üks kord</b>, <b>7 päeva</b> jooksul: ligipääsu saab esimene, kes seda kasutab. Saada see ainult
+        sõbrale, kellele see on mõeldud.</p>
+    </div>
+    <p>Sõber saab ainult vaadata ja kuulata: ta ei saa midagi kustutada, sinu serverisse fotosid varundada ega seda
+      edasi jagada. Jaga ainult seda, mida sul on õigus jagada.</p>
+    <p>Sul on juba kutse link? OwnMedias: <b>Lisa oma server</b> → <i>Kas sul on kutse link?</i> ja kleebi see.</p>
+
+    <h3>Neile oma server</h3>
+    <p>Sõbrad, kellele see meeldib, saavad teha oma serveri: kutseleht ja rakendus näitavad kolme sammu ning <i>Saada
+      link mu arvutisse</i> saadab neile sinu serverist Windowsi installiprogrammi.</p>
+
+    <h2 id="access">Kellel on ligipääs</h2>
+    <p>Jaotises <b>Jaga sõpradega</b> näitab nimekiri <b>Kellel on ligipääs</b> iga sõpra: telefoni, millega ta liitus,
+      millal ta serverit viimati kasutas ja mida ta praegu vaatab. <b>Lõpeta ligipääs</b> eemaldab tema sisselogimise
+      sinu serverist kohe ja tema rakendus ütleb talle, et omanik sulges ligipääsu. (Vajab pistikprogrammi 1.7 või
+      uuemat.)</p>
+
+    <h2 id="speed">Kiirus</h2>
+    <ul>
+      <li>Funneli kaudu (nii ühenduvad sõbrad) ja Tailscale’i vahendusserveri kaudu, kui otseühendus pole võimalik, saad
+        umbes 20 Mbit/s. Sellest piisab tavalistele 1080p filmidele ja sarjadele (5–10 Mbit/s), kuid mitte rasketele
+        4K failidele: 4K 60 kaadriga sekundis vajab umbes 40 Mbit/s.</li>
+      <li>Tailscale’i rakendusega telefonis on ühendus sageli otsene ja nii kiire, kui internet mõlemas otsas
+        lubab.</li>
+      <li>Raskete failide jaoks reisil: laadi need kodus alla (pikk vajutus → <b>Laadi alla</b>) või vali mängijas
+        madalam kvaliteet ja server teisendab video.</li>
+    </ul>
+    <p>Rohkem üksikasju NAS-i omanikele: <a href="{{root}}guides/synology/#slow">kui video hakib</a>.</p>
+  </article>
+</div>

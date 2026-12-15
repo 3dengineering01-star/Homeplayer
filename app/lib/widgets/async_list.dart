@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../api/common.dart';
+import '../l10n/l10n.dart';
+import 'error_view.dart';
+import 'artwork.dart';
 
 /// Loads a list, shows progress, errors with a retry button, and pull-to-refresh.
 class AsyncList<T> extends StatefulWidget {
@@ -8,14 +10,15 @@ class AsyncList<T> extends StatefulWidget {
     super.key,
     required this.load,
     required this.itemBuilder,
-    this.emptyText = 'Nothing here',
+    this.emptyText,
     this.gridItemBuilder,
     this.useGrid,
   });
 
   final Future<List<T>> Function() load;
   final Widget Function(BuildContext context, List<T> items, int index) itemBuilder;
-  final String emptyText;
+  /// "Nothing here" when null.
+  final String? emptyText;
 
   /// Square tiles instead of rows, for lists [useGrid] picks (e.g. a folder of photos).
   final Widget Function(BuildContext context, List<T> items, int index)? gridItemBuilder;
@@ -43,23 +46,14 @@ class _AsyncListState<T> extends State<AsyncList<T>> {
           return const Center(child: CircularProgressIndicator());
         }
         if (snap.hasError) {
-          return Center(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Text(describeError(snap.error!), textAlign: TextAlign.center),
-                const SizedBox(height: 16),
-                FilledButton(onPressed: _reload, child: const Text('Retry')),
-              ]),
-            ),
-          );
+          return ErrorView(error: snap.error!, onRetry: _reload);
         }
         final items = snap.data!;
         return RefreshIndicator(
           onRefresh: _reload,
           child: items.isEmpty
               ? ListView(children: [
-                  Padding(padding: const EdgeInsets.all(32), child: Center(child: Text(widget.emptyText))),
+                  Padding(padding: const EdgeInsets.all(32), child: Center(child: Text(widget.emptyText ?? l10n.nothingHere))),
                 ])
               : widget.gridItemBuilder != null && (widget.useGrid?.call(items) ?? false)
                   ? GridView.builder(
@@ -105,8 +99,7 @@ class ArtThumb extends StatelessWidget {
         width: h * aspect,
         child: url == null
             ? fallback
-            : Image.network(url.toString(),
-                headers: headers, fit: BoxFit.cover, errorBuilder: (_, _, _) => fallback),
+            : serverImage(url!, headers: headers, fallback: fallback),
       ),
     );
   }

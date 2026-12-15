@@ -186,7 +186,7 @@ public class ShareController : ControllerBase
                 return null;
             }
 
-            // Kept before 1.10, when such an address was still taken: the link would not open away from home.
+            // Kept before 1.11, when such an address was still taken: the link would not open away from home.
             if (SharingStore.IsHomeOnly(state.PublicUrl))
             {
                 refusal = SharingStore.HomeOnlyMessage;
@@ -259,7 +259,7 @@ public class ShareController : ControllerBase
         var names = invite?.Libraries.Select(id => libraries.FirstOrDefault(l => l.Id == id)?.Name).OfType<string>().ToList() ?? [];
         var server = state.PublicUrl.Length > 0 ? state.PublicUrl : $"{Request.Scheme}://{Request.Host}";
         var folder = System.IO.Path.GetDirectoryName(typeof(ShareController).Assembly.Location) ?? ".";
-        var appUrl = PhoneLink.AppUrl;
+        var appUrl = PhoneLink.PlayStoreUrl;
         var setupUrl = PhoneLink.FindSetup(folder) is null ? null : $"{server.TrimEnd('/')}/Homeplay/Setup";
         var page = JoinPage.Html(SharingStore.StateOf(invite, DateTime.UtcNow), _host.FriendlyName, names, server, invite?.Code ?? code, appUrl, setupUrl);
         return Content(page, "text/html; charset=utf-8");

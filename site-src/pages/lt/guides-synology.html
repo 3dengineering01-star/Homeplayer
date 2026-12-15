@@ -1,0 +1,194 @@
+title: OwnMedia „Synology“ NAS įrenginyje
+description: Jellyfin programoje Container Manager, OwnMedia papildinys iš katalogo, prieiga iš interneto su Tailscale. Apie pusvalandį, vieną kartą.
+path: guides/synology/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Vadovai</a> / Synology</div>
+    <h1>OwnMedia „Synology“ įrenginyje</h1>
+    <p class="lead">Jellyfin programoje Container Manager ir OwnMedia papildinys iš papildinių katalogo. „Windows“
+      diegimo programos nereikia. Apie pusvalandį, vieną kartą.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p>Ką gaunate: NAS filmus, serialus, muziką ir nuotraukas savo telefone, nuotraukų atsargines kopijas iš telefono į
+      NAS, kvietimus draugams ir prieigą iš interneto.</p>
+    <p class="muted">DSM ir Jellyfin meniu čia nurodyti angliškai, taip, kaip jie vadinasi angliškoje sąsajoje.</p>
+    <ul class="toc">
+      <li><a href="#check">1. Patikra</a></li>
+      <li><a href="#folders">2. Aplankai</a></li>
+      <li><a href="#jellyfin">3. Jellyfin</a></li>
+      <li><a href="#setup">4. Pirmasis nustatymas</a></li>
+      <li><a href="#plugin">5. Papildinys</a></li>
+      <li><a href="#phone">6. Telefonas</a></li>
+      <li><a href="#internet">7. Internetas</a></li>
+      <li><a href="#slow">Strigantis vaizdo įrašas</a></li>
+      <li><a href="#remove">Pašalinimas</a></li>
+    </ul>
+
+    <h2 id="check">1. Ar šis NAS tai gali?</h2>
+    <p>Atidarykite <b>Package Center</b> ir ieškokite <b>Container Manager</b>. Jei jis yra, vadovaukitės šiuo
+      vadovu.</p>
+    <p>Jei jo nėra (mažesni modeliai), Jellyfin yra kaip SynoCommunity paketas, bet dažniausiai sena versija, o
+      OwnMedia papildiniui reikia Jellyfin 12.1 arba naujesnės. Tokiu atveju <a href="{{root}}support/">parašykite
+      mums</a>, ir rasime kitą būdą.</p>
+
+    <h2 id="folders">2. Aplankai</h2>
+    <p>Bendrinamas aplankas <code>docker</code> atsiranda, kai įdiegiamas Container Manager. Programoje
+      <b>File Station</b> sukurkite:</p>
+    <ul>
+      <li><code>docker/jellyfin/config</code> ir <code>docker/jellyfin/cache</code> pačiam Jellyfin;</li>
+      <li>aplanką iš telefonų kopijuojamoms nuotraukoms, pavyzdžiui, <code>photo/OwnMedia</code>.</li>
+    </ul>
+    <p>Filmus, serialus ir muziką palikite ten, kur jie yra; toliau jums reikės tik jų aplankų kelių (pavyzdžiui,
+      <code>/volume1/video</code>, <code>/volume1/music</code>). File Station rodo kelią: dešiniuoju pelės klavišu ant
+      aplanko → <b>Properties</b>.</p>
+    <div class="note"><p>Kiekvienas aplankas turi savo tomo numerį: NAS su keliais tomais <code>docker</code> gali būti
+      tome <code>/volume1</code>, o filmai ir nuotraukos – tome <code>/volume4</code>. 3 žingsnyje įrašykite kelius
+      tiksliai taip, kaip juos rodo Properties.</p></div>
+
+    <h2 id="jellyfin">3. Jellyfin programoje Container Manager</h2>
+    <p><b>Container Manager → Project → Create</b>:</p>
+    <ul>
+      <li>Project name: <code>ownmedia</code></li>
+      <li>Path: <code>/volume1/docker/jellyfin</code></li>
+      <li>Source: <b>Create docker-compose.yml</b>, ir įklijuokite žemiau esantį failą. Kelius kairėje nuo dvitaškio
+        pakeiskite savais iš 2 žingsnio, kartu su tomo numeriu; dešinės pusės nelieskite.</li>
+    </ul>
+<pre><code id="compose">services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.1
+    container_name: jellyfin
+    # Paties NAS tinklas: telefonai „Wi-Fi“ tinkle randa serverį patys ("Pridėti savo serverį").
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /volume1/docker/jellyfin/config:/config
+      - /volume1/docker/jellyfin/cache:/cache
+      - /volume1/video:/media/video:ro
+      - /volume1/music:/media/music:ro
+      - /volume1/photo/OwnMedia:/media/photos</code></pre>
+    <p><button class="btn btn-glass btn-small" type="button" data-copy="compose">Kopijuoti failą</button></p>
+    <p><b>Next → Done.</b> Container Manager atsisiunčia Jellyfin (apie 300 MB) ir jį paleidžia.</p>
+    <p><code>:ro</code> reiškia tik skaitymą: Jellyfin negali nieko pakeisti jūsų filmuose ir muzikoje. Nuotraukų
+      aplankas neturi <code>:ro</code>, nes į jį rašomos telefono atsarginės kopijos.</p>
+
+    <h2 id="setup">4. Pirmasis Jellyfin nustatymas</h2>
+    <p>Kompiuterio naršyklėje atidarykite <code>http://&lt;NAS adresas&gt;:8096</code> – tą patį adresą, kuriuo
+      atidarote DSM, pavyzdžiui, <code>http://192.168.1.50:8096</code>:</p>
+    <ol>
+      <li>Kalba → sukurkite naudotoją: vardą ir slaptažodį (juos įvesite telefone).</li>
+      <li>Bibliotekos: “Movies” → aplankas <code>/media/video</code>, “Music” → <code>/media/music</code> ir, jei
+        norite, “Photos” → <code>/media/photos</code>.</li>
+      <li>Nuotolinė prieiga: palikite įjungtą. Baigta.</li>
+    </ol>
+
+    <h2 id="plugin">5. OwnMedia papildinys</h2>
+    <p>Jellyfin: <b>Dashboard → Plugins → Manage Repositories → +</b>:</p>
+    <ul>
+      <li>Name: <code>OwnMedia</code></li>
+      <li>URL:</li>
+    </ul>
+    <div class="copy">
+      <code id="catalog">{{CATALOG_URL}}</code>
+      <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Kopijuoti</button>
+    </div>
+    <p>Išsaugokite → grįžkite į <b>Plugins</b>, pasirinkite filtrą <b>All</b> (arba ieškokite) → <b>Homeplay Backup</b>
+      → Install. Tada paleiskite Jellyfin iš naujo mygtuku <b>Restart</b> <b>Dashboard</b> pagrindiniame puslapyje (ne
+      skiltyje Plugins). Po paleidimo iš naujo papildinys yra po filtru <b>Installed</b>, pažymėtas Active.</p>
+    <p><b>Homeplay Backup</b> nustatymuose nurodykite aplanką nuotraukų atsarginėms kopijoms:
+      <code>/media/photos</code>.</p>
+    <p>Naujas papildinio versijas Jellyfin rodo pats, skiltyje Plugins.</p>
+
+    <h2 id="phone">6. Telefonas</h2>
+    <p>OwnMedia palieskite <b>Pridėti savo serverį</b>: NAS randamas pats, jei telefonas tame pačiame „Wi-Fi“ tinkle.
+      Jei ne, įveskite <code>&lt;NAS adresas&gt;:8096</code>. Naudokite 4 žingsnio vardą ir slaptažodį.</p>
+    <p>Puslapis su QR kodu telefonams: <code>http://&lt;NAS adresas&gt;:8096/Homeplay/Phone</code>.</p>
+    <div class="note"><p>Jei <code>http://&lt;NAS adresas&gt;:8096</code> neatsidaro naršyklėje arba telefonas neranda
+      NAS, o DSM ugniasienė įjungta (<b>Control Panel → Security → Firewall</b>), jos profilyje pridėkite <b>Allow</b>
+      taisyklę prievadams 8096 (TCP) ir 7359 (UDP; per jį telefonai randa serverį „Wi-Fi“ tinkle).</p></div>
+
+    <h2 id="internet">7. Prieiga iš interneto ir kvietimai draugams (Tailscale)</h2>
+    <p>Internetui atveriamas tik Jellyfin (prievadas 8096); DSM lieka uždarytas, o maršrutizatoriuje niekas
+      nesikeičia.</p>
+    <ol class="ol-steps">
+      <li><b>Package Center → Tailscale</b> → įdiekite → atidarykite → prisijunkite su savo Tailscale paskyra. Jei
+        Tailscale šiame NAS jau buvo, vietoj to pamatysite <i>“Your device’s key has expired → Reauthenticate”</i>: tai
+        normalu, paspauskite ir prisijunkite.</li>
+      <li>Aplankas užduočių rezultatams (reikės 4 žingsnyje): programoje <b>File Station</b> sukurkite, pavyzdžiui,
+        <code>docker/tasklogs</code>. Tada <b>Control Panel → Task Scheduler → Settings</b> → <b>Save output
+        results</b> → šis aplankas.</li>
+      <li><b>Task Scheduler → Create → Triggered Task → User-defined script</b>:
+        <ul>
+          <li>skirtukas <b>General</b>: pavadinimas <code>OwnMedia Funnel</code>, naudotojas <code>root</code>, įvykis
+            <b>Boot-up</b>, <b>Enabled</b>;</li>
+          <li>skirtukas <b>Task Settings</b>, scenarijus:</li>
+        </ul>
+<pre><code id="funnel">/var/packages/Tailscale/target/bin/tailscale funnel --bg 8096</code></pre>
+        <p>Išsaugant DSM įspėja apie užduotį, vykdomą kaip <code>root</code>, ir paprašo <b>jūsų DSM paskyros
+          slaptažodžio</b> (tos, su kuria esate prisijungę prie DSM). Turėkite jį po ranka.</p></li>
+      <li>Pasirinkite užduotį → <b>Run</b>. Rezultatas yra 2 žingsnio aplanke:
+        <code>&lt;aplankas&gt;/OwnMedia Funnel/&lt;laikas&gt;/output.log</code>. Jame turi būti:
+<pre><code>Available on the internet:
+https://&lt;NAS pavadinimas&gt;.&lt;jūsų tailnet&gt;.ts.net/
+|-- proxy http://127.0.0.1:8096</code></pre>
+        <p>Jei vietoj to rodoma nuoroda Funnel įjungti, atidarykite ją, paspauskite <b>Enable Funnel</b> ir paleiskite
+          užduotį dar kartą. Nustatymas išsaugomas; užduotis paleidžiant yra apsauga po NAS paleidimo iš naujo.</p></li>
+      <li>Patikrinkite: atidarykite <code>https://&lt;NAS pavadinimas&gt;.&lt;jūsų tailnet&gt;.ts.net/Homeplay/Phone</code>
+        telefone <b>su išjungtu „Wi-Fi“</b>. Pirmomis minutėmis adresas kartais neatsidaro (saugaus ryšio klaida):
+        palaukite 2–3 minutes.</li>
+      <li>OwnMedia: serverio meniu ⋮ → <b>Bendrinti su draugais</b> → <i>Jau turiu adresą</i> → šis adresas.</li>
+    </ol>
+    <p class="muted">Išbandyta su RS2423+, DSM 7.3.2 ir Tailscale paketu 1.58.2.</p>
+
+    <h2 id="slow">Jei vaizdo įrašas stringa</h2>
+    <p>Pirmiausia išsiaiškinkite, ar serveris konvertuoja vaizdo įrašą: kol jis groja, atidarykite Jellyfin naršyklėje
+      → <b>Dashboard</b> → piktograma „i“ šalia atkūrimo. <i>Direct playing</i> reiškia, kad serveris siunčia failą
+      tokį, koks jis yra, o kliūtis yra kelias iki telefono, ne NAS.</p>
+    <p>Koks greitas tas kelias:</p>
+    <ul>
+      <li><b>Namuose</b> pridėkite NAS į OwnMedia dar kartą jo namų adresu (<code>&lt;NAS adresas&gt;:8096</code>) ir
+        žiūrėkite per jį: vaizdo įrašas eina tiesiai per „Wi-Fi“ visu greičiu.</li>
+      <li><b>Ne namuose</b> įdiekite telefone Tailscale programėlę ir prisijunkite ta pačia paskyra kaip NAS. Tada
+        adresas <code>https://….ts.net</code> eina per Tailscale, o ne per Funnel.</li>
+      <li>Tailscale sujungia telefoną su NAS tiesiogiai arba, kai maršrutizatorius to neleidžia, per savo tarpinį
+        serverį (relay). Per tarpinį serverį, kaip ir per Funnel (draugams), gaunate apie 20 Mbit/s. To pakanka
+        įprastiems 1080p filmams ir serialams (5–10 Mbit/s), bet ne sunkiems 4K failams: 4K su 60 kadrų per sekundę
+        reikia apie 40 Mbit/s, ir jis strigs („groja 2 sekundes, laukia 2 sekundes“).</li>
+      <li>Ar ryšys tiesioginis, matyti kompiuteryje tame pačiame tailnet: <code>tailscale ping &lt;NAS
+        pavadinimas&gt;</code>; „via DERP“ reiškia per tarpinį serverį. Tiesioginis ryšys dažniausiai atsiranda su
+        nauju Tailscale paketu NAS (Package Center gali turėti seną; naujas yra pkgs.tailscale.com) arba atvėrus UDP
+        prievadą 41641 NAS maršrutizatoriuje NAS link (juo eina tik šifruotas Tailscale srautas; DSM lieka
+        uždarytas).</li>
+    </ul>
+    <p>Ką daryti su sunkiais failais be tiesioginio ryšio:</p>
+    <ul>
+      <li>atsisiųskite juos iš anksto, kol esate namuose: ilgas palietimas → <b>Atsisiųsti</b>, tada žiūrėkite iš
+        <b>Atsisiuntimai</b>;</li>
+      <li>grotuve pasirinkite žemesnę kokybę (1080p): serveris konvertuoja vaizdo įrašą. NAS be vaizdo plokštės
+        konvertuoja procesoriumi ir gali nespėti su 4K.</li>
+    </ul>
+
+    <h2 id="app-for-friends">Programėlė draugams</h2>
+    <p>Nieko nereikia nustatyti: kvietimo puslapis ir QR kodas nukreipia draugus į
+      <a href="{{PLAY_URL}}" rel="noopener">Google Play</a>, kur visada yra naujausia programėlė.</p>
+
+    <h2 id="remove">OwnMedia pašalinimas iš NAS</h2>
+    <ol>
+      <li><b>Container Manager → Project → <code>ownmedia</code> → Stop → Delete</b>, tada <b>Image →
+        <code>jellyfin/jellyfin</code> → Delete</b> (apie 1,7 GB).</li>
+      <li><b>Task Scheduler → <code>OwnMedia Funnel</code> → Delete.</b> Tai neišjungia prieigos iš interneto: Funnel
+        lieka įjungtas pačiame Tailscale (adresas atsidaro, su klaida). Norėdami jį išjungti, arba pašalinkite Tailscale
+        paketą (<b>Package Center → Tailscale → Uninstall</b>, tada pašalinkite NAS iš sąrašo Machines Tailscale
+        svetainėje), arba, jei Tailscale reikia kam nors kitam, vieną kartą paleiskite užduotį kaip <code>root</code>:
+        <code>/var/packages/Tailscale/target/bin/tailscale funnel --https=443 off</code>.</li>
+      <li><b>File Station:</b> ištrinkite <code>docker/jellyfin</code> ir <code>docker/tasklogs</code>. Jei bendrinamas
+        aplankas <code>docker</code> dabar tuščias, jį galite ištrinti skiltyje <b>Control Panel → Shared Folder</b>
+        (kitam projektui jį teks sukurti iš naujo).</li>
+      <li>Jūsų filmai, muzika ir nuotraukų kopijos neliečiami: kopijų aplanką ištrinkite patys, jei jo nereikia.</li>
+      <li>Telefono OwnMedia: serverio meniu ⋮ → <b>Pašalinti serverį</b>.</li>
+    </ol>
+  </article>
+</div>

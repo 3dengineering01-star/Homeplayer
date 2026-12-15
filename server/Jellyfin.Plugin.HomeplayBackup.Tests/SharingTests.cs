@@ -136,39 +136,19 @@ public sealed class SharingTests : IDisposable
     }
 
     [Fact]
-    public void TheJoinPageOpensTheAppOrDownloadsIt()
+    public void TheJoinPageOpensTheAppOrGooglePlay()
     {
-        var page = JoinPage.Html(InviteState.Waiting, "Anna's <Homeplay>", ["Movies", "Music"], "https://pc.ts.net", "ABC", "https://pc.ts.net/Homeplay/App");
+        var page = JoinPage.Html(InviteState.Waiting, "Anna's <Homeplay>", ["Movies", "Music"], "https://pc.ts.net", "ABC", Phone.PhoneLink.PlayStoreUrl);
         Assert.Contains("Anna&#39;s &lt;Homeplay&gt;", page, StringComparison.Ordinal);
         Assert.Contains("Movies, Music", page, StringComparison.Ordinal);
-        Assert.Contains("intent://join?server=https%3A%2F%2Fpc.ts.net&amp;code=ABC#Intent;scheme=homeplay;package=dev.homeplay.homeplay;S.browser_fallback_url=https%3A%2F%2Fpc.ts.net%2FHomeplay%2FApp;end", page, StringComparison.Ordinal);
+        Assert.Contains("intent://join?server=https%3A%2F%2Fpc.ts.net&amp;code=ABC#Intent;scheme=homeplay;package=dev.homeplay.homeplay;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Ddev.homeplay.homeplay;end", page, StringComparison.Ordinal);
         Assert.Contains("homeplay://join?server=https%3A%2F%2Fpc.ts.net&amp;code=ABC", page, StringComparison.Ordinal);
-        Assert.Contains("Download OwnMedia for Android", page, StringComparison.Ordinal);
-        Assert.Contains("Install anyway", page, StringComparison.Ordinal);
+        Assert.Contains("href=\"https://play.google.com/store/apps/details?id=dev.homeplay.homeplay\"", page, StringComparison.Ordinal);
+        Assert.Contains("Get OwnMedia on Google Play", page, StringComparison.Ordinal);
+        Assert.DoesNotContain(".apk", page, StringComparison.Ordinal);
+        Assert.DoesNotContain("Install anyway", page, StringComparison.Ordinal);
         Assert.DoesNotContain("Open in OwnMedia", JoinPage.Html(InviteState.Joined, "PC", [], "https://pc.ts.net", "ABC", "x"), StringComparison.Ordinal);
         Assert.Contains("expired", JoinPage.Html(InviteState.Expired, "PC", [], "https://pc.ts.net", "ABC", "x"), StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void TheInviteGetsTheNewestAppFromTheWebsite()
-    {
-        Assert.Equal("https://ownmedia.app/download/OwnMedia.apk", Phone.PhoneLink.AppUrl);
-        var page = JoinPage.Html(InviteState.Waiting, "PC", ["Music"], "https://pc.ts.net", "ABC", Phone.PhoneLink.AppUrl);
-        Assert.Contains("S.browser_fallback_url=https%3A%2F%2Fownmedia.app%2Fdownload%2FOwnMedia.apk", page, StringComparison.Ordinal);
-        Assert.Contains("href=\"https://ownmedia.app/download/OwnMedia.apk\"", page, StringComparison.Ordinal);
-        Assert.Contains("Download OwnMedia for Android", page, StringComparison.Ordinal);
-        Assert.Contains("Install anyway", page, StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void AGooglePlayAddressSaysGooglePlay()
-    {
-        var store = Phone.PhoneLink.PlayStoreUrl;
-        var page = JoinPage.Html(InviteState.Waiting, "PC", ["Music"], "https://pc.ts.net", "ABC", store);
-        Assert.Contains("Get OwnMedia on Google Play", page, StringComparison.Ordinal);
-        Assert.Contains("opens it in Google Play", page, StringComparison.Ordinal);
-        Assert.DoesNotContain("Install anyway", page, StringComparison.Ordinal);
-        Assert.Contains("S.browser_fallback_url=https%3A%2F%2Fplay.google.com", page, StringComparison.Ordinal);
     }
 
     // The installer turns on Tailscale Funnel and leaves the address: the owner does not type it.
@@ -259,6 +239,32 @@ public sealed class SharingTests : IDisposable
     }
 
     [Fact]
+    public void TheOwnersPurchaseIsKeptForFriends()
+    {
+        var file = Path.Combine(_folder, "sharing.json");
+        var store = new SharingStore(file);
+        Assert.Null(store.Load().Licence);
+        var licence = new ProLicence(Purchase, "c2lnbmF0dXJl");
+        store.Update(s => s.Licence = licence);
+        Assert.Equal(licence, new SharingStore(file).Load().Licence);
+    }
+
+    [Fact]
+    public void OnlyAPurchaseOfOwnMediaProIsKept()
+    {
+        Assert.True(new ProLicence(Purchase, "c2lnbmF0dXJl").LooksRight());
+        Assert.False(new ProLicence(Purchase.Replace("ownmedia_pro", "other", StringComparison.Ordinal), "c2lnbmF0dXJl").LooksRight());
+        Assert.False(new ProLicence(Purchase.Replace("dev.homeplay.homeplay", "com.other", StringComparison.Ordinal), "c2lnbmF0dXJl").LooksRight());
+        Assert.False(new ProLicence(Purchase, "not base64!").LooksRight());
+        Assert.False(new ProLicence("not json", "c2lnbmF0dXJl").LooksRight());
+        Assert.False(new ProLicence(string.Empty, "c2lnbmF0dXJl").LooksRight());
+        Assert.False(new ProLicence(new string('x', 9000), "c2lnbmF0dXJl").LooksRight());
+    }
+
+    private const string Purchase =
+        "{\"orderId\":\"GPA.1\",\"packageName\":\"dev.homeplay.homeplay\",\"productId\":\"ownmedia_pro\",\"purchaseState\":0}";
+
+    [Fact]
     public void TheJoinPageTellsHowToMakeAServerOfOnesOwn()
     {
         var page = JoinPage.Html(InviteState.Waiting, "PC", ["Music"], "https://pc.ts.net", "ABC", "x", "https://pc.ts.net/Homeplay/Setup");
@@ -290,5 +296,17 @@ public sealed class SharingAccessTests
             .Cast<Microsoft.AspNetCore.Authorization.AuthorizeAttribute>()
             .Single();
         Assert.Equal("RequiresElevation", attribute.Policy);
+    }
+
+    // Only the owner leaves the purchase on the server; anyone signed in reads it.
+    [Fact]
+    public void OnlyTheOwnerLeavesThePurchase()
+    {
+        static string? PolicyOf(string method) => typeof(Api.LicenceController).GetMethod(method)!
+            .GetCustomAttributes(typeof(Microsoft.AspNetCore.Authorization.AuthorizeAttribute), false)
+            .Cast<Microsoft.AspNetCore.Authorization.AuthorizeAttribute>()
+            .Single().Policy;
+        Assert.Equal("RequiresElevation", PolicyOf(nameof(Api.LicenceController.SetLicence)));
+        Assert.Null(PolicyOf(nameof(Api.LicenceController.GetLicence)));
     }
 }

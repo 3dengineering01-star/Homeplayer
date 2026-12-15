@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../api/common.dart';
+import '../l10n/l10n.dart';
 import '../services/playback.dart';
 import '../services/track_lookup.dart';
 
@@ -9,7 +10,7 @@ import '../services/track_lookup.dart';
 Future<void> playInstantMix(BuildContext context,
     {required String from, required Future<List<PlayItem>> Function() load, PlayItem? seed}) async {
   final messenger = ScaffoldMessenger.of(context);
-  messenger.showSnackBar(SnackBar(content: Text('Making a mix from "$from"…')));
+  messenger.showSnackBar(SnackBar(content: Text(l10n.makingMix(from))));
   final List<PlayItem> mix;
   try {
     mix = await load();
@@ -19,14 +20,13 @@ Future<void> playInstantMix(BuildContext context,
   }
   messenger.hideCurrentSnackBar();
   if (mix.isEmpty) {
-    messenger.showSnackBar(const SnackBar(
-        content: Text('The server found no similar songs. Navidrome needs Last.fm set up for this.')));
+    messenger.showSnackBar(SnackBar(content: Text(l10n.noSimilarSongs)));
     return;
   }
   final pb = Playback.instance;
   final playingSeed = seed != null && identical(pb.currentItem, seed);
   await pb.start([?seed, ...mix], 0, startAt: playingSeed ? pb.player.state.position : null);
-  messenger.showSnackBar(SnackBar(content: Text('Playing a mix of ${mix.length + (seed == null ? 0 : 1)} songs')));
+  messenger.showSnackBar(SnackBar(content: Text(l10n.playingMix(mix.length + (seed == null ? 0 : 1)))));
 }
 
 /// The mix for a track known by its [PlayItem.ref]: the track first, then songs like it.
@@ -34,7 +34,7 @@ Future<void> playInstantMixOf(BuildContext context, PlayItem track) async {
   final ref = track.ref;
   if (ref == null) {
     ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('This track has no server to ask for similar songs')));
+        .showSnackBar(SnackBar(content: Text(l10n.noServerForMix)));
     return;
   }
   await playInstantMix(context, from: track.title, seed: track, load: () => TrackLookup.instantMix(ref));

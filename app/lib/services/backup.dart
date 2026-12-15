@@ -8,8 +8,10 @@ import 'package:workmanager/workmanager.dart';
 
 import '../api/backup.dart';
 import '../api/jellyfin.dart';
+import '../l10n/l10n.dart';
 import '../models/account.dart';
 import 'account_store.dart';
+import 'pro.dart';
 import 'backup_ledger.dart';
 import 'device_name.dart';
 
@@ -168,17 +170,20 @@ class Backup {
         await disable();
         return 0;
       }
+      if (!await Pro.instance.mayUse(account)) {
+        throw _BackupStop(l10n.backupStopPro);
+      }
       if (!background && !(await PhotoManager.getPermissionState(requestOption: permission)).hasAccess) {
-        throw const _BackupStop('No access to photos. Open the backup settings in OwnMedia to allow it.');
+        throw _BackupStop(l10n.backupStopAccess);
       }
       final api = BackupApi(JellyfinClient(account, await AccountStore.deviceId()));
       switch (await api.status()) {
         case BackupServerStatus.missing:
-          throw const _BackupStop('The Homeplay Backup plugin is not installed on the server.');
+          throw _BackupStop(l10n.backupStopPlugin);
         case BackupServerStatus.notConfigured:
-          throw const _BackupStop('The server has no backup folder yet. Set it in Jellyfin: Dashboard → Plugins → Homeplay Backup.');
+          throw _BackupStop(l10n.backupStopFolder);
         case BackupServerStatus.shared:
-          throw const _BackupStop("This server is a friend's, shared with you: photos go to your own server only.");
+          throw _BackupStop(l10n.backupStopShared);
         case BackupServerStatus.ready:
       }
 

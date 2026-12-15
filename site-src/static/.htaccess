@@ -1,0 +1,80 @@
+# OwnMedia site on Hostinger (Apache / LiteSpeed).
+
+# One address per page for search engines: www.ownmedia.app goes to ownmedia.app, and
+# .../index.html to the folder address (the same page, which Google would count twice).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.ownmedia\.app$ [NC]
+  RewriteRule ^(.*)$ https://ownmedia.app/$1 [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/(.*/)?index\.html[\s?]
+  RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
+</IfModule>
+
+# Our own "page not found".
+ErrorDocument 404 /404.html
+
+# The old address of the privacy policy (it may be in Google Play) goes to the new page.
+Redirect 301 /privacy.html /privacy/
+
+# The app comes from Google Play only. Invite pages and QR codes of plugins 1.8 to 1.10, and apps
+# installed from the file, still open the old address of the file: it leads to Google Play.
+# 302, so phones do not remember it for good.
+Redirect 302 /download/OwnMedia.apk https://play.google.com/store/apps/details?id=dev.homeplay.homeplay
+
+# No folder listings, and the owner's README is not for visitors.
+Options -Indexes
+<Files "README.md">
+  Require all denied
+</Files>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+</IfModule>
+
+# CSS, scripts and pictures are cached for a year: their links change with every new version
+# (?v=...). Pages are always checked for a new version.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 month"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml application/xml text/xml text/plain
+</IfModule>
+
+AddType image/webp .webp
+AddType font/woff2 .woff2
+
+# The installer keeps the same address for every version: always download it (never open in the
+# browser), and check for a newer file each time instead of using a cached one.
+<FilesMatch "\.exe$">
+  <IfModule mod_headers.c>
+    Header set Content-Disposition "attachment"
+    Header set Cache-Control "no-cache"
+  </IfModule>
+</FilesMatch>
+
+# Files, not pages: the installer and the font licence stay out of search results.
+<FilesMatch "\.exe$|^OFL-.*\.txt$">
+  <IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex"
+  </IfModule>
+</FilesMatch>
+
+# An app installed from a file asks for version.json once a day to offer an update: never answer from a stale copy.
+<Files "version.json">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+  </IfModule>
+</Files>

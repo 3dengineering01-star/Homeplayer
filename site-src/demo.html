@@ -1,0 +1,92 @@
+<!-- The live demo on the front page ({{DEMO}} in pages/*index.html): a small copy of the app in a phone
+     frame, on the same free content as the screenshots (img/demo/, cut by make_images.py). The words
+     inside the phone are the app's own, so they are English in every language. Without JavaScript the
+     Home screen shows and nothing else; js/site.js makes it work (the "Live demo" part). -->
+<div class="phone demo" data-demo role="region" aria-label="OwnMedia demo">
+  <div class="demo-screen">
+
+    <div class="demo-view" data-view="home">
+      <div class="demo-bar"><h3 class="demo-title" tabindex="-1">Home</h3>
+        <span class="demo-bar-icons">{{icon:search}}{{icon:sliders}}</span></div>
+      <p class="demo-label">Libraries</p>
+      <div class="demo-tiles">
+        <button class="demo-tile t-movies" type="button" data-go="movies">{{icon:film}}<b>Movies</b><span>5 movies</span></button>
+        <button class="demo-tile t-music" type="button" data-go="music">{{icon:music}}<b>Music</b><span>1 album</span></button>
+        <button class="demo-tile t-photos" type="button" data-go="photos">{{icon:photo}}<b>Photos</b><span>20 files</span></button>
+      </div>
+      <button class="demo-mini" type="button" data-go="music">
+        <img src="{{root}}img/demo/cover-dome.webp" width="44" height="44" alt="" loading="lazy">
+        <span><b>The dome</b><small>Joram Letwory</small></span>
+        <span class="demo-round">{{icon:play}}</span>
+      </button>
+    </div>
+
+    <div class="demo-view" data-view="movies" hidden>
+      <div class="demo-bar"><button class="demo-back" type="button" data-back aria-label="Back">{{icon:left}}</button>
+        <h3 class="demo-title" tabindex="-1">Movies</h3></div>
+      <div class="demo-posters">
+        <button type="button" data-movie data-title="Big Buck Bunny" data-year="2008" data-length="597"
+          data-poster="{{root}}img/demo/poster-bbb.webp"><img src="{{root}}img/demo/poster-bbb.webp" width="176" height="263" alt="" loading="lazy"><b>Big Buck Bunny</b><small>2008</small></button>
+        <button type="button" data-movie data-title="Caminandes: Gran Dillama" data-year="2013" data-length="146"
+          data-poster="{{root}}img/demo/poster-caminandes.webp"><img src="{{root}}img/demo/poster-caminandes.webp" width="176" height="263" alt="" loading="lazy"><b>Caminandes: Gran Dillama</b><small>2013</small></button>
+        <button type="button" data-movie data-title="Elephants Dream" data-year="2006" data-length="654"
+          data-poster="{{root}}img/demo/poster-elephants.webp"><img src="{{root}}img/demo/poster-elephants.webp" width="176" height="263" alt="" loading="lazy"><b>Elephants Dream</b><small>2006</small></button>
+        <button type="button" data-movie data-title="Sintel" data-year="2010" data-length="888"
+          data-poster="{{root}}img/demo/poster-sintel.webp" data-backdrop="{{root}}img/demo/sintel-backdrop.webp"
+          data-frames="{{root}}img/demo/frame-1.webp {{root}}img/demo/frame-2.webp {{root}}img/demo/sintel-backdrop.webp"><img src="{{root}}img/demo/poster-sintel.webp" width="176" height="263" alt="" loading="lazy"><b>Sintel</b><small>2010</small></button>
+        <button type="button" data-movie data-title="Tears of Steel" data-year="2012" data-length="734"
+          data-poster="{{root}}img/demo/poster-tears.webp"><img src="{{root}}img/demo/poster-tears.webp" width="176" height="263" alt="" loading="lazy"><b>Tears of Steel</b><small>2012</small></button>
+      </div>
+    </div>
+
+    <div class="demo-view demo-movie" data-view="movie" hidden>
+      <div class="demo-backdrop"><img data-slot="backdrop" src="{{root}}img/demo/sintel-backdrop.webp" width="600" height="288" alt="" loading="lazy"></div>
+      <div class="demo-bar demo-bar-over"><button class="demo-back" type="button" data-back aria-label="Back">{{icon:left}}</button></div>
+      <div class="demo-movie-head">
+        <img data-slot="poster" src="{{root}}img/demo/poster-sintel.webp" width="176" height="263" alt="" loading="lazy">
+        <div><h3 class="demo-title" tabindex="-1" data-slot="title">Sintel</h3>
+          <p class="demo-meta"><span data-slot="year">2010</span> · <span data-slot="minutes">15</span> min</p></div>
+      </div>
+      <div class="demo-actions">
+        <button class="demo-play" type="button" data-go="player">{{icon:play}} Play</button>
+        <button class="demo-round demo-cast" type="button" aria-label="Play on TV" data-toast="Play on TV sends the movie to a smart TV on your Wi-Fi.">{{icon:tv}}</button>
+      </div>
+      <p class="demo-toast" data-slot="toast" role="status"></p>
+    </div>
+
+    <div class="demo-view demo-player" data-view="player" hidden>
+      <div class="demo-bar"><button class="demo-back" type="button" data-back aria-label="Back">{{icon:left}}</button>
+        <h3 class="demo-title" tabindex="-1" data-slot="title">Sintel</h3></div>
+      <div class="demo-video">
+        <img data-slot="frame" src="{{root}}img/demo/frame-1.webp" width="480" height="270" alt="" loading="lazy">
+        <button class="demo-big" type="button" data-toggle aria-label="Play">{{icon:play}}{{icon:pause}}</button>
+        <button class="demo-skip" type="button" data-skip hidden>Skip intro</button>
+      </div>
+      <div class="demo-seek">
+        <div class="demo-preview" data-slot="preview" hidden><img alt="" width="160" height="90"><span></span></div>
+        <input type="range" min="0" max="888" value="0" step="1" aria-label="Position" data-slot="seek">
+        <p class="demo-times"><span data-slot="now">0:00</span><span data-slot="total">14:48</span></p>
+      </div>
+      <p class="demo-hint">Drag the seek bar: a picture shows where you land.</p>
+    </div>
+
+    <div class="demo-view demo-music" data-view="music" hidden>
+      <div class="demo-bar"><button class="demo-back" type="button" data-back aria-label="Back">{{icon:left}}</button>
+        <h3 class="demo-title" tabindex="-1">Now playing</h3></div>
+      <img class="demo-cover" src="{{root}}img/demo/cover-dome.webp" width="360" height="360" alt="" loading="lazy">
+      <p class="demo-song"><b>The dome</b><span>Joram Letwory</span></p>
+      <div class="demo-seek">
+        <input type="range" min="0" max="310" value="134" step="1" aria-label="Position" data-slot="seek">
+        <p class="demo-times"><span data-slot="now">2:14</span><span data-slot="total">5:10</span></p>
+      </div>
+      <button class="demo-big demo-big-music" type="button" data-toggle aria-label="Play">{{icon:play}}{{icon:pause}}</button>
+    </div>
+
+    <div class="demo-view demo-photos" data-view="photos" hidden>
+      <div class="demo-bar"><button class="demo-back" type="button" data-back aria-label="Back">{{icon:left}}</button>
+        <h3 class="demo-title" tabindex="-1">Earth from orbit</h3></div>
+      <img src="{{root}}img/demo/photos.webp" width="600" height="754" alt="Twenty photos of the Earth from orbit in a grid" loading="lazy">
+    </div>
+
+  </div>
+</div>

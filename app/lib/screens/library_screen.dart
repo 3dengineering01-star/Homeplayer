@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../api/common.dart';
 import '../api/jellyfin.dart';
+import '../l10n/l10n.dart';
 import '../widgets/media_cards.dart';
 import 'jellyfin_actions.dart';
 import 'jellyfin_browser.dart';
+import '../widgets/error_view.dart';
 
 /// A movie, show or music library as a grid of posters, loaded page by page as it scrolls. Movies
 /// and shows begin with a row of what is being watched.
@@ -52,17 +53,9 @@ class _LibraryScreenState extends State<LibraryScreen> with JellyfinActions {
 
   Future<void> _loadWatching() async {
     if (!watchesInLibrary(widget.library.collectionType)) return;
-    final id = widget.library.id;
-    // Either failing (an old server without an endpoint) leaves the other.
-    Future<List<JellyfinItem>> safe(Future<List<JellyfinItem>> f) => f.onError((e, _) {
-          debugPrint('homeplay continue watching failed: $e');
-          return const [];
-        });
-    final (resume, next) = await (
-      safe(client.resume(parentId: id)),
-      widget.library.collectionType == 'tvshows' ? safe(client.nextUp(parentId: id)) : Future.value(<JellyfinItem>[]),
-    ).wait;
-    if (mounted) setState(() => _watching = continueWatching(resume, next));
+    final watching = await client.watching(
+        parentId: widget.library.id, withNextUp: widget.library.collectionType == 'tvshows');
+    if (mounted) setState(() => _watching = watching);
   }
 
   @override
@@ -116,7 +109,7 @@ class _LibraryScreenState extends State<LibraryScreen> with JellyfinActions {
         title: Text(widget.library.name),
         actions: [
           PopupMenuButton<LibrarySort>(
-            tooltip: 'Sort',
+            tooltip: l10n.sort,
             icon: const Icon(Icons.sort),
             initialValue: _sort,
             onSelected: (s) {
@@ -127,7 +120,7 @@ class _LibraryScreenState extends State<LibraryScreen> with JellyfinActions {
             itemBuilder: (_) => [for (final s in LibrarySort.values) PopupMenuItem(value: s, child: Text(s.label))],
           ),
           IconButton(
-            tooltip: 'Folders',
+            tooltip: l10n.folders,
             icon: const Icon(Icons.folder_outlined),
             onPressed: () => Navigator.of(context).push(MaterialPageRoute(
                 builder: (_) => JellyfinBrowser(client: client, title: widget.library.name, parentId: widget.library.id))),
@@ -135,18 +128,9 @@ class _LibraryScreenState extends State<LibraryScreen> with JellyfinActions {
         ],
       ),
       body: _items.isEmpty && _error != null
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  Text(describeError(_error!), textAlign: TextAlign.center),
-                  const SizedBox(height: 16),
-                  FilledButton(onPressed: _reload, child: const Text('Retry')),
-                ]),
-              ),
-            )
+          ? ErrorView(error: _error!, onRetry: _reload)
           : _items.isEmpty && !_loading
-              ? const Center(child: Text('Nothing here'))
+              ? Center(child: Text(l10n.nothingHere))
               : RefreshIndicator(
                   onRefresh: () async {
                     _loadWatching();
@@ -156,7 +140,7 @@ class _LibraryScreenState extends State<LibraryScreen> with JellyfinActions {
                     if (_watching.isNotEmpty)
                       SliverToBoxAdapter(
                         child: Shelf(
-                          title: 'Continue watching',
+                          title: l10n.continueWatching,
                           height: 190,
                           children: [
                             for (final w in _watching)

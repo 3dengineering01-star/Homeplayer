@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../api/common.dart';
 import '../api/jellyfin.dart';
+import '../l10n/l10n.dart';
+import '../services/licence.dart';
 import '../services/appearance.dart';
+import '../services/library_order.dart';
 import '../widgets/library_tiles.dart';
 import '../widgets/media_cards.dart';
 import 'backup_screen.dart';
@@ -11,10 +13,12 @@ import 'jellyfin_actions.dart';
 import 'jellyfin_browser.dart';
 import 'search_screen.dart';
 import 'settings_screen.dart';
+import 'pro_screen.dart';
 import 'share_screen.dart';
+import '../widgets/error_view.dart';
 
-/// A Jellyfin server's front page: its libraries. What is being watched is inside the movie and
-/// show libraries.
+/// A Jellyfin server's front page: what is being watched on the whole server, when anything is,
+/// then its libraries. The movie and show libraries have their own row of what is being watched.
 class JellyfinHome extends StatefulWidget {
   const JellyfinHome({super.key, required this.client, required this.title});
 
@@ -38,16 +42,34 @@ class _JellyfinHomeState extends State<JellyfinHome> with JellyfinActions {
   /// menu item, and the server refuses them anyway.
   bool _owner = false;
 
+  /// The order and hidden libraries the person chose for this server.
+  LibraryOrder _order = const LibraryOrder();
+
+  /// Started movies and episodes, and the next episode of each show, on the whole server.
+  List<JellyfinItem> _watching = const [];
+
   @override
   void initState() {
     super.initState();
+    _loadWatching();
+    LibraryOrder.load(client.account.id).then((o) {
+      if (mounted) setState(() => _order = o);
+    });
     client.isAdmin().then((admin) {
       if (mounted) setState(() => _owner = admin);
     }, onError: (Object e) => debugPrint('homeplay owner check failed: $e'));
   }
 
   @override
-  void refresh() => setState(() => _libraries = _load());
+  void refresh() {
+    setState(() => _libraries = _load());
+    _loadWatching();
+  }
+
+  Future<void> _loadWatching() async {
+    final watching = await client.watching();
+    if (mounted) setState(() => _watching = watching);
+  }
 
   Future<List<JellyfinItem>> _load() async {
     final libraries = await client.views();
@@ -82,6 +104,22 @@ class _JellyfinHomeState extends State<JellyfinHome> with JellyfinActions {
 
   void _push(Widget screen) => Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
 
+  Future<void> _arrange(List<JellyfinItem> libraries) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => _ArrangeSheet(
+        libraries: libraries,
+        order: _order,
+        onChanged: (o) {
+          setState(() => _order = o);
+          o.save(client.account.id);
+        },
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -89,39 +127,45 @@ class _JellyfinHomeState extends State<JellyfinHome> with JellyfinActions {
         title: Text(widget.title),
         actions: [
           IconButton(
-            tooltip: 'Search',
+            tooltip: l10n.search,
             icon: const Icon(Icons.search),
             onPressed: () => _push(SearchScreen(client: client)),
           ),
           IconButton(
-            tooltip: 'Settings',
+            tooltip: l10n.settings,
             icon: const Icon(Icons.settings_outlined),
             onPressed: () => _push(const SettingsScreen()),
           ),
           PopupMenuButton<VoidCallback>(
-            tooltip: 'More',
+            tooltip: l10n.more,
             onSelected: (action) => action(),
             itemBuilder: (_) => [
               PopupMenuItem(
                 value: () => _push(JellyfinBrowser(client: client, title: widget.title)),
-                child: const ListTile(leading: Icon(Icons.folder_outlined), title: Text('Folders')),
+                child: ListTile(leading: const Icon(Icons.folder_outlined), title: Text(l10n.folders)),
+              ),
+              PopupMenuItem(
+                value: () => _libraries.then(_arrange, onError: (_) {}),
+                child: ListTile(leading: const Icon(Icons.reorder), title: Text(l10n.arrangeLibraries)),
               ),
               PopupMenuItem(
                 value: () => _push(const DownloadsScreen()),
-                child: const ListTile(leading: Icon(Icons.download_for_offline_outlined), title: Text('Downloads')),
+                child: ListTile(leading: const Icon(Icons.download_for_offline_outlined), title: Text(l10n.downloads)),
               ),
               if (_owner)
                 PopupMenuItem(
-                  value: () => _push(ShareScreen(client: client)),
-                  child: const ListTile(leading: Icon(Icons.group_add_outlined), title: Text('Share with friends')),
+                  value: () => withPro(context, ProFeature.share, () => _push(ShareScreen(client: client)),
+                      account: client.account),
+                  child: ListTile(leading: const Icon(Icons.group_add_outlined), title: Text(l10n.shareWithFriends)),
                 ),
               PopupMenuItem(
-                value: () => _push(BackupScreen(account: client.account)),
-                child: const ListTile(leading: Icon(Icons.backup_outlined), title: Text('Photo backup')),
+                value: () => withPro(context, ProFeature.backup, () => _push(BackupScreen(account: client.account)),
+                    account: client.account),
+                child: ListTile(leading: const Icon(Icons.backup_outlined), title: Text(l10n.proFeatureBackup)),
               ),
               PopupMenuItem(
                 value: () => Navigator.of(context).pop(),
-                child: const ListTile(leading: Icon(Icons.dns_outlined), title: Text('All servers')),
+                child: ListTile(leading: const Icon(Icons.dns_outlined), title: Text(l10n.allServers)),
               ),
             ],
           ),
@@ -130,31 +174,40 @@ class _JellyfinHomeState extends State<JellyfinHome> with JellyfinActions {
       body: FutureBuilder<List<JellyfinItem>>(
         future: _libraries,
         builder: (context, snap) {
-          if (snap.connectionState != ConnectionState.done) return const Center(child: CircularProgressIndicator());
-          if (snap.hasError) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  Text(describeError(snap.error!), textAlign: TextAlign.center),
-                  const SizedBox(height: 16),
-                  FilledButton(onPressed: refresh, child: const Text('Retry')),
-                ]),
-              ),
-            );
+          // Reloaded after a video or a library: the page stays as it was meanwhile.
+          if (snap.connectionState != ConnectionState.done && !snap.hasData) {
+            return const Center(child: CircularProgressIndicator());
           }
-          final libraries = snap.data!;
+          if (snap.hasError) {
+            return ErrorView(error: snap.error!, onRetry: refresh);
+          }
+          final all = snap.data!;
+          final libraries = _order.arrange(all, (l) => l.id);
           return RefreshIndicator(
             onRefresh: () async {
               refresh();
               await _libraries.then((_) {}, onError: (_) {});
             },
             child: ListView(padding: const EdgeInsets.only(bottom: 24), children: [
+              if (_watching.isNotEmpty)
+                Shelf(
+                  title: l10n.continueWatching,
+                  height: 190,
+                  children: [
+                    for (final w in _watching)
+                      WideCard(
+                        item: w,
+                        client: client,
+                        onTap: () => openItem([w], w),
+                        onLongPress: () => itemActions([w], w),
+                      ),
+                  ],
+                ),
               if (libraries.isNotEmpty)
                 ValueListenableBuilder<Appearance>(
                   valueListenable: AppearanceStore.current,
                   builder: (context, look, _) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    SectionTitle('Libraries', trailing: LibraryLayoutButton(look: look)),
+                    SectionTitle(l10n.libraries, trailing: LibraryLayoutButton(look: look)),
                     LibrariesView(
                       layout: look.libraries,
                       libraries: libraries,
@@ -163,12 +216,98 @@ class _JellyfinHomeState extends State<JellyfinHome> with JellyfinActions {
                     ),
                   ]),
                 ),
-              if (libraries.isEmpty)
-                const Padding(padding: EdgeInsets.all(32), child: Center(child: Text('No libraries on this server'))),
+              if (all.isEmpty)
+                Padding(padding: const EdgeInsets.all(32), child: Center(child: Text(l10n.noLibraries))),
+              if (all.isNotEmpty && libraries.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.all(32),
+                  child: Column(children: [
+                    Text(l10n.allLibrariesHidden),
+                    const SizedBox(height: 12),
+                    FilledButton.tonal(onPressed: () => _arrange(all), child: Text(l10n.arrangeLibraries)),
+                  ]),
+                ),
             ]),
           );
         },
       ),
+    );
+  }
+}
+
+/// The server's libraries to drag into another order and to show or hide.
+class _ArrangeSheet extends StatefulWidget {
+  const _ArrangeSheet({required this.libraries, required this.order, required this.onChanged});
+
+  final List<JellyfinItem> libraries;
+  final LibraryOrder order;
+  final void Function(LibraryOrder) onChanged;
+
+  @override
+  State<_ArrangeSheet> createState() => _ArrangeSheetState();
+}
+
+class _ArrangeSheetState extends State<_ArrangeSheet> {
+  late LibraryOrder _order = widget.order;
+  late List<JellyfinItem> _all = _order.arrange(widget.libraries, (l) => l.id, withHidden: true);
+
+  void _set(LibraryOrder o) {
+    setState(() => _order = o);
+    widget.onChanged(o);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final height = MediaQuery.sizeOf(context).height;
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: height * 0.8),
+      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(24, 0, 12, 8),
+          child: Row(children: [
+            Expanded(child: Text(l10n.arrangeLibraries, style: Theme.of(context).textTheme.titleLarge)),
+            if (!_order.isDefault)
+              TextButton(
+                onPressed: () {
+                  _all = const LibraryOrder().arrange(widget.libraries, (l) => l.id, withHidden: true);
+                  _set(const LibraryOrder());
+                },
+                child: Text(l10n.reset),
+              ),
+          ]),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+          child: Text(l10n.arrangeLibrariesHelp),
+        ),
+        Flexible(
+          child: ReorderableListView.builder(
+            shrinkWrap: true,
+            buildDefaultDragHandles: false,
+            itemCount: _all.length,
+            onReorderItem: (from, to) {
+              final moved = _all.removeAt(from);
+              _all.insert(to, moved);
+              _set(_order.copyWith(order: [for (final l in _all) l.id]));
+            },
+            itemBuilder: (context, i) {
+              final l = _all[i];
+              final shown = !_order.hidden.contains(l.id);
+              return CheckboxListTile(
+                key: ValueKey(l.id),
+                value: shown,
+                controlAffinity: ListTileControlAffinity.leading,
+                title: Text(l.name, style: shown ? null : TextStyle(color: Theme.of(context).disabledColor)),
+                secondary: ReorderableDragStartListener(index: i, child: const Icon(Icons.drag_handle)),
+                onChanged: (on) => _set(_order.copyWith(
+                  hidden: on == true ? ({..._order.hidden}..remove(l.id)) : {..._order.hidden, l.id},
+                )),
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: 16),
+      ]),
     );
   }
 }

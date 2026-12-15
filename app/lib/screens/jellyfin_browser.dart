@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../api/jellyfin.dart';
+import '../l10n/l10n.dart';
 import '../widgets/async_list.dart';
 import '../widgets/track_tile.dart';
 import 'jellyfin_actions.dart';
+import '../widgets/artwork.dart';
 
 /// Libraries at the top level, then any folder: series, season, album...
 class JellyfinBrowser extends StatefulWidget {
@@ -45,8 +47,7 @@ class _JellyfinBrowserState extends State<JellyfinBrowser> with JellyfinActions 
       child: Stack(fit: StackFit.expand, children: [
         url == null
             ? fallback
-            : Image.network(url.toString(),
-                headers: client.headers, fit: BoxFit.cover, errorBuilder: (_, _, _) => fallback),
+            : serverImage(url, headers: client.headers, fallback: fallback),
         if (item.isVideo)
           const Center(child: Icon(Icons.play_circle_fill, color: Colors.white70, size: 36)),
         if (item.isFolder)
@@ -112,7 +113,7 @@ class _JellyfinBrowserState extends State<JellyfinBrowser> with JellyfinActions 
             trailing: !item.isPlayable
                 ? null
                 : item.played
-                    ? Icon(Icons.check_circle, color: Theme.of(context).colorScheme.primary, semanticLabel: 'Watched')
+                    ? Icon(Icons.check_circle, color: Theme.of(context).colorScheme.primary, semanticLabel: l10n.watched)
                     : const Icon(Icons.play_arrow),
             onTap: () => openItem(items, item),
             onLongPress: item.isPlayable || item.isFolder ? () => itemActions(items, item) : null,

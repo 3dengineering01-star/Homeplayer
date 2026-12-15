@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import '../l10n/l10n.dart';
+
 /// Equalizer bands in Hz, an octave apart.
 const eqBands = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
 
@@ -23,15 +25,32 @@ const eqPresets = <String, List<double>>{
   'Electronic': [5, 4, 1, 0, -2, 1, 0, 1, 4, 5],
 };
 
+/// The name of an [eqPresets] curve in the app's language.
+String eqPresetLabel(String key) => switch (key) {
+      'Flat' => l10n.eqFlat,
+      'Bass boost' => l10n.eqBassBoost,
+      'Bass and treble' => l10n.eqBassTreble,
+      'Treble boost' => l10n.eqTrebleBoost,
+      'Vocal' => l10n.eqVocal,
+      'Classical' => l10n.eqClassical,
+      'Electronic' => l10n.eqElectronic,
+      // Rock, Pop, Jazz: the same in every language.
+      _ => key,
+    };
+
 /// Volume levelling from the files' ReplayGain tags.
 enum ReplayGain {
-  off('Off', 'no'),
-  track('Track', 'track'),
-  album('Album', 'album');
+  off('no'),
+  track('track'),
+  album('album');
 
-  const ReplayGain(this.label, this.mpv);
+  const ReplayGain(this.mpv);
 
-  final String label;
+  String get label => switch (this) {
+        off => l10n.off,
+        track => l10n.track,
+        album => l10n.album,
+      };
   final String mpv;
 }
 

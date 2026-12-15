@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import '../api/common.dart';
 import '../api/jellyfin.dart';
 import '../api/sharing.dart';
+import '../l10n/l10n.dart';
 import '../services/app_links.dart';
 import '../services/invite_link.dart';
 
@@ -102,7 +103,7 @@ class _ShareScreenState extends State<ShareScreen> {
 
   Future<void> _send(ShareInvite invite) async {
     try {
-      await AppLinks.share(inviteMessage(_client.account.serverName, invite.link), title: 'Send the invite');
+      await AppLinks.share(inviteMessage(_client.account.serverName, invite.link), title: l10n.sendInvite);
     } catch (e) {
       // No share sheet: the link goes to the clipboard instead, to paste anywhere.
       debugPrint('homeplay share failed: $e');
@@ -112,21 +113,22 @@ class _ShareScreenState extends State<ShareScreen> {
 
   void _copy(ShareInvite invite) {
     Clipboard.setData(ClipboardData(text: invite.link));
-    _say('Link copied. Paste it in a message to ${invite.friend}.');
+    _say(l10n.linkCopied(invite.friend));
   }
 
   Future<void> _remove(ShareInvite invite) async {
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text(invite.state == InviteState.joined ? 'End ${invite.friend}\'s access?' : 'Take the invite back?'),
+        title: Text(invite.state == InviteState.joined ? l10n.endAccessQ(invite.friend) : l10n.takeInviteBackQ),
         content: Text(invite.state == InviteState.joined
-            ? '${invite.device.isEmpty ? 'The phone that joined' : 'The ${invite.device} that joined'} by this invite '
-                'will no longer see your server, at once. You can invite ${invite.friend} again later.'
-            : 'The link will stop working.'),
+            ? (invite.device.isEmpty
+                ? l10n.endAccessPhone(invite.friend)
+                : l10n.endAccessDevice(invite.device, invite.friend))
+            : l10n.linkWillStop),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Remove')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l10n.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(l10n.remove)),
         ],
       ),
     );
@@ -154,7 +156,7 @@ class _ShareScreenState extends State<ShareScreen> {
   Widget build(BuildContext context) {
     final loaded = _info;
     return Scaffold(
-      appBar: AppBar(title: const Text('Share with friends')),
+      appBar: AppBar(title: Text(l10n.shareWithFriends)),
       body: Builder(
         builder: (context) {
           if (loaded == null && _error == null) return const Center(child: CircularProgressIndicator());
@@ -165,7 +167,7 @@ class _ShareScreenState extends State<ShareScreen> {
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
                   Text(describeError(_error!), textAlign: TextAlign.center),
                   const SizedBox(height: 16),
-                  FilledButton(onPressed: _load, child: const Text('Retry')),
+                  FilledButton(onPressed: _load, child: Text(l10n.retry)),
                 ]),
               ),
             );
@@ -184,9 +186,9 @@ class _ShareScreenState extends State<ShareScreen> {
                   Card(
                     child: ListTile(
                       leading: const Icon(Icons.public),
-                      title: const Text('Friends reach your server at'),
+                      title: Text(l10n.friendsReachAt),
                       subtitle: Text(info.publicUrl),
-                      trailing: TextButton(onPressed: () => _setAddress(info.publicUrl), child: const Text('Change')),
+                      trailing: TextButton(onPressed: () => _setAddress(info.publicUrl), child: Text(l10n.change)),
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -194,16 +196,15 @@ class _ShareScreenState extends State<ShareScreen> {
                     Padding(
                       padding: const EdgeInsets.all(24),
                       child: Column(children: [
-                        const Text(
-                          'Nobody yet. Invite a friend: you get a link to send them. '
-                          'It works once, and you can take it back any time.',
+                        Text(
+                          l10n.nobodyYet,
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: 16),
                         FilledButton.icon(
                           onPressed: () => _invite(info),
                           icon: const Icon(Icons.person_add),
-                          label: const Text('Invite a friend'),
+                          label: Text(l10n.inviteFriend),
                         ),
                       ]),
                     ),
@@ -220,19 +221,18 @@ class _ShareScreenState extends State<ShareScreen> {
                     final rest = [for (final i in newest) if (i.state != InviteState.joined) i];
                     return [
                       if (joined.isNotEmpty) ...[
-                        _Heading('Who has access (${joined.length})'),
-                        const Padding(
+                        _Heading(l10n.whoHasAccess(joined.length)),
+                        Padding(
                           padding: EdgeInsets.fromLTRB(4, 0, 4, 8),
                           child: Text(
-                            'A link works for whoever uses it first. If you do not know a phone here, '
-                            'or someone you did not invite watches, end their access.',
+                            l10n.whoHasAccessHelp,
                           ),
                         ),
                         for (final i in joined) tile(i),
                         const SizedBox(height: 16),
                       ],
                       if (rest.isNotEmpty) ...[
-                        _Heading('Invites not used'),
+                        _Heading(l10n.invitesNotUsed),
                         for (final i in rest) tile(i),
                       ],
                     ];
@@ -248,7 +248,7 @@ class _ShareScreenState extends State<ShareScreen> {
           : FloatingActionButton.extended(
               onPressed: () => _invite(loaded),
               icon: const Icon(Icons.person_add),
-              label: const Text('Invite a friend'),
+              label: Text(l10n.inviteFriend),
             ),
     );
   }
@@ -269,9 +269,9 @@ class _LinkReady extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text('The link for ${invite.friend} is ready', style: theme.textTheme.titleLarge),
+          Text(l10n.linkReady(invite.friend), style: theme.textTheme.titleLarge),
           const SizedBox(height: 8),
-          const Text('Send it in a message. It works once, for whoever opens it first.'),
+          Text(l10n.linkReadyText),
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(12),
@@ -288,7 +288,7 @@ class _LinkReady extends StatelessWidget {
               onSend();
             },
             icon: const Icon(Icons.send),
-            label: const Text('Send the link'),
+            label: Text(l10n.sendLink),
           ),
           const SizedBox(height: 8),
           OutlinedButton.icon(
@@ -297,7 +297,7 @@ class _LinkReady extends StatelessWidget {
               onCopy();
             },
             icon: const Icon(Icons.copy),
-            label: const Text('Copy the link'),
+            label: Text(l10n.copyLink),
           ),
         ]),
       ),
@@ -326,21 +326,18 @@ class _InternetSetup extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('First: your server on the internet', style: theme.textTheme.titleMedium),
+          Text(l10n.internetFirst, style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
-          const Text(
-            'Friends are not on your Wi-Fi, so they reach your server over the internet. '
-            'OwnMediaSetup does it for you with the free Tailscale service, with no router settings:',
-          ),
+          Text(l10n.internetFirstText),
           const SizedBox(height: 12),
-          step('1', 'On the computer with the server, run OwnMediaSetup again and keep "Let friends watch from anywhere" ticked.'),
-          step('2', 'Sign in to Tailscale in the browser window that opens, and allow what it asks.'),
-          step('3', 'Come back here and pull down to refresh: the address is already filled in.'),
+          step('1', l10n.internetStep1),
+          step('2', l10n.internetStep2),
+          step('3', l10n.internetStep3),
           const SizedBox(height: 4),
           OutlinedButton.icon(
             onPressed: onSet,
             icon: const Icon(Icons.public),
-            label: const Text('I have an address already'),
+            label: Text(l10n.haveAddress),
           ),
         ]),
       ),
@@ -356,7 +353,7 @@ class _InviteTile extends StatelessWidget {
   final VoidCallback onCopy;
   final VoidCallback onRemove;
 
-  static String _date(DateTime d) => '${d.day}.${d.month.toString().padLeft(2, '0')}.${d.year}';
+  static String _date(DateTime d) => shortDate(d);
 
   @override
   Widget build(BuildContext context) {
@@ -364,16 +361,18 @@ class _InviteTile extends StatelessWidget {
     final lines = [
       invite.libraryNames.join(', '),
       switch (invite.state) {
-        InviteState.waiting => 'Link not used yet · works until ${_date(invite.expires)}',
-        InviteState.joined => ['Joined ${_date(invite.joined!)}', if (invite.device.isNotEmpty) 'from ${invite.device}'].join(' '),
-        InviteState.expired => 'Link expired, not used',
+        InviteState.waiting => l10n.linkNotUsed(_date(invite.expires)),
+        InviteState.joined => invite.device.isEmpty
+            ? l10n.joinedOn(_date(invite.joined!))
+            : l10n.joinedOnFrom(_date(invite.joined!), invite.device),
+        InviteState.expired => l10n.linkExpired,
       },
       if (joined)
         invite.watching != null
-            ? 'Watching now: ${invite.watching}'
+            ? l10n.watchingNow(invite.watching!)
             : invite.lastSeen != null
-                ? 'Last seen ${seenLabel(invite.lastSeen!, DateTime.now())}'
-                : 'Not seen since joining',
+                ? l10n.lastSeen(seenLabel(invite.lastSeen!, DateTime.now()))
+                : l10n.notSeenSinceJoining,
     ];
     return Card(
       child: ListTile(
@@ -384,18 +383,18 @@ class _InviteTile extends StatelessWidget {
         subtitle: Text(lines.join('\n')),
         isThreeLine: true,
         trailing: joined
-            ? IconButton(tooltip: 'End access', onPressed: onRemove, icon: const Icon(Icons.person_remove))
+            ? IconButton(tooltip: l10n.endAccess, onPressed: onRemove, icon: const Icon(Icons.person_remove))
             : PopupMenuButton<VoidCallback>(
-                tooltip: 'More',
+                tooltip: l10n.more,
                 onSelected: (a) => a(),
                 itemBuilder: (_) => [
                   if (invite.state == InviteState.waiting) ...[
-                    PopupMenuItem(value: onSend, child: const ListTile(leading: Icon(Icons.send), title: Text('Send the link'))),
-                    PopupMenuItem(value: onCopy, child: const ListTile(leading: Icon(Icons.copy), title: Text('Copy the link'))),
+                    PopupMenuItem(value: onSend, child: ListTile(leading: const Icon(Icons.send), title: Text(l10n.sendLink))),
+                    PopupMenuItem(value: onCopy, child: ListTile(leading: const Icon(Icons.copy), title: Text(l10n.copyLink))),
                   ],
                   PopupMenuItem(
                     value: onRemove,
-                    child: const ListTile(leading: Icon(Icons.delete_outline), title: Text('Remove')),
+                    child: ListTile(leading: const Icon(Icons.delete_outline), title: Text(l10n.remove)),
                   ),
                 ],
               ),
@@ -468,30 +467,27 @@ class _NewInviteState extends State<_NewInvite> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Invite a friend', style: theme.textTheme.titleLarge),
+            Text(l10n.inviteFriend, style: theme.textTheme.titleLarge),
             const SizedBox(height: 12),
             TextField(
               controller: _name,
               autofocus: true,
               textCapitalization: TextCapitalization.words,
-              decoration: const InputDecoration(labelText: "Friend's name"),
+              decoration: InputDecoration(labelText: l10n.friendsName),
               onChanged: (_) => setState(() {}),
             ),
             const SizedBox(height: 12),
-            Text('They see:', style: theme.textTheme.titleSmall),
+            Text(l10n.theySee, style: theme.textTheme.titleSmall),
             for (final l in widget.libraries)
               CheckboxListTile(
                 contentPadding: EdgeInsets.zero,
                 value: _chosen.contains(l.id),
                 title: Text(l.name),
-                subtitle: l.sharedByDefault ? null : const Text('Personal: not shared unless you tick it'),
+                subtitle: l.sharedByDefault ? null : Text(l10n.personalLibrary),
                 onChanged: (on) => setState(() => on == true ? _chosen.add(l.id) : _chosen.remove(l.id)),
               ),
             Text(
-              'They can watch and listen, and cannot delete anything or invite others. '
-              'The link works once, for 7 days.\n'
-              'Share only what you have the right to share: your own videos, photos and music, '
-              'or what its owners allow you to share.',
+              l10n.inviteRules,
               style: theme.textTheme.bodySmall,
             ),
             if (_error != null) ...[
@@ -502,7 +498,7 @@ class _NewInviteState extends State<_NewInvite> {
             FilledButton.icon(
               onPressed: _busy || _chosen.isEmpty || _name.text.trim().isEmpty ? null : _create,
               icon: const Icon(Icons.link),
-              label: const Text('Make the link'),
+              label: Text(l10n.makeLink),
             ),
           ],
         ),
@@ -541,8 +537,8 @@ class _AddressDialogState extends State<_AddressDialog> {
     final address = normalizeAddress(_field.text);
     if (address == null) {
       setState(() => _error = _field.text.trim().isEmpty
-          ? 'Type the address Tailscale showed, like https://goodman.tail1234.ts.net'
-          : 'That is not a web address. It looks like https://goodman.tail1234.ts.net');
+          ? l10n.typeTailscaleAddress
+          : l10n.notWebAddress);
       return;
     }
     setState(() {
@@ -560,9 +556,8 @@ class _AddressDialogState extends State<_AddressDialog> {
           setState(() {
             _unchecked = address;
             _error = there == null
-                ? 'Your server does not answer at this address. On the server computer, run OwnMediaSetup '
-                      'again with "Let friends watch from anywhere" ticked. Then try again.'
-                : 'This address leads to another server, not to this one.';
+                ? l10n.serverNoAnswerAddress
+                : l10n.otherServerAddress;
           });
           return;
         }
@@ -580,7 +575,7 @@ class _AddressDialogState extends State<_AddressDialog> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return AlertDialog(
-      title: const Text('Internet address'),
+      title: Text(l10n.internetAddress),
       content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
         TextField(
           controller: _field,
@@ -590,17 +585,17 @@ class _AddressDialogState extends State<_AddressDialog> {
           enabled: !_busy,
           onChanged: (_) => setState(() => _unchecked = null),
           onSubmitted: (_) => _save(),
-          decoration: const InputDecoration(
-            labelText: 'Address from Tailscale',
-            helperText: 'For example https://goodman.tail1234.ts.net',
+          decoration: InputDecoration(
+            labelText: l10n.addressFromTailscale,
+            helperText: l10n.addressFromTailscaleHelp,
           ),
         ),
         if (_busy) ...[
           const SizedBox(height: 16),
-          const Row(children: [
-            SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2)),
-            SizedBox(width: 12),
-            Expanded(child: Text('Checking that friends can reach your server…')),
+          Row(children: [
+            const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2)),
+            const SizedBox(width: 12),
+            Expanded(child: Text(l10n.checkingFriendsReach)),
           ]),
         ],
         if (_error != null) ...[
@@ -609,10 +604,10 @@ class _AddressDialogState extends State<_AddressDialog> {
         ],
       ]),
       actions: [
-        TextButton(onPressed: _busy ? null : () => Navigator.pop(context), child: const Text('Cancel')),
+        TextButton(onPressed: _busy ? null : () => Navigator.pop(context), child: Text(l10n.cancel)),
         if (_unchecked != null && _unchecked == normalizeAddress(_field.text))
-          TextButton(onPressed: _busy ? null : () => _save(anyway: true), child: const Text('Save anyway')),
-        FilledButton(onPressed: _busy ? null : _save, child: const Text('Save')),
+          TextButton(onPressed: _busy ? null : () => _save(anyway: true), child: Text(l10n.saveAnyway)),
+        FilledButton(onPressed: _busy ? null : _save, child: Text(l10n.save)),
       ],
     );
   }

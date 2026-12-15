@@ -15,23 +15,20 @@ http.Client _site(Map<String, dynamic> body, List<Uri> asked) => MockClient((r) 
       return http.Response(jsonEncode(body), 200);
     });
 
-const _newer = {'version': '0.3.14', 'build': 2018, 'apk': 'OwnMedia.apk', 'notes': 'Lyrics from LRCLIB'};
+const _newer = {'version': '0.3.14', 'build': 2018, 'notes': 'Lyrics from LRCLIB'};
 
 void main() {
-  test('the website file: version, build, the app file next to it; nothing else counts', () {
-    final u = parseUpdate(_newer, updateUrl)!;
+  test('the website file: version and build; nothing else counts', () {
+    final u = parseUpdate(_newer)!;
     expect(u.version, '0.3.14');
     expect(u.build, 2018);
-    expect(u.apk.toString(), 'https://ownmedia.app/download/OwnMedia.apk');
     expect(u.notes, 'Lyrics from LRCLIB');
-    expect(parseUpdate({'version': '1', 'build': '2018', 'apk': 'a.apk'}, updateUrl), isNull);
-    expect(parseUpdate({'version': '1', 'build': 2018, 'apk': 'http://elsewhere/a.apk'}, updateUrl), isNull,
-        reason: 'only a secure download');
-    expect(parseUpdate('nonsense', updateUrl), isNull);
+    expect(parseUpdate({'version': '1', 'build': '2018'}), isNull);
+    expect(parseUpdate('nonsense'), isNull);
   });
 
   test('offered when newer and not put off, or when asked', () {
-    final u = parseUpdate(_newer, updateUrl);
+    final u = parseUpdate(_newer);
     expect(shouldOffer(u, localBuild: 2017), isTrue);
     expect(shouldOffer(u, localBuild: 2018), isFalse);
     expect(shouldOffer(u, localBuild: 2017, skipped: 2018), isFalse);

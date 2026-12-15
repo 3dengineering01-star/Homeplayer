@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import '../api/common.dart';
 import '../api/jellyfin.dart';
 import '../api/subsonic.dart';
+import '../l10n/l10n.dart';
 import '../models/account.dart';
 import 'downloads.dart';
 
@@ -78,7 +79,7 @@ class CarLibrary {
     if (parentId == root) {
       final music = await downloads();
       return [
-        if (music.isNotEmpty) _folder(downloadsId, 'Downloads', subtitle: '${music.length} tracks'),
+        if (music.isNotEmpty) _folder(downloadsId, l10n.downloads, subtitle: l10n.tracksCount(music.length)),
         for (final a in await accounts()) _folder('acc|${_acc(a)}', a.serverName, subtitle: a.username),
       ];
     }

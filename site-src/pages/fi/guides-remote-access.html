@@ -1,0 +1,86 @@
+title: Kodin ulkopuolella ja ystävien kutsuminen
+description: Miten OwnMedia tavoittaa palvelimesi internetin kautta Tailscalella, miten sen saa nopeammaksi ja miten kutsulinkit ystäville toimivat.
+path: guides/remote-access/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Ohjeet</a> / Etäkäyttö</div>
+    <h1>Kodin ulkopuolella ja ystävät</h1>
+    <p class="lead">Katso palvelintasi mistä tahansa ja jaa se valitsemillesi ihmisille avaamatta portteja
+      reitittimestä.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <ul class="toc">
+      <li><a href="#how">Miten se toimii</a></li>
+      <li><a href="#you">Sinä kodin ulkopuolella</a></li>
+      <li><a href="#friends">Ystävien kutsuminen</a></li>
+      <li><a href="#access">Kenellä on pääsy</a></li>
+      <li><a href="#speed">Nopeus</a></li>
+    </ul>
+
+    <h2 id="how">Miten se toimii</h2>
+    <p>Kotona puhelin keskustelee palvelimen kanssa Wi-Fisi kautta. Internetissä OwnMedia käyttää <b>Tailscale
+      Funnelia</b>: Tailscale, ilmainen palvelu, antaa palvelimellesi turvallisen osoitteen, kuten
+      <code>https://my-pc.tail1234.ts.net</code>. Siinä on tavoitettavissa vain Jellyfin; mitään muuta tietokoneella
+      tai NAS:ssa ei avata, etkä muuta reitittimessä mitään.</p>
+    <ul>
+      <li><b>Windows:</b> pidä <i>“Let friends watch from anywhere”</i> valittuna asennusohjelmassa. Se asentaa
+        Tailscalen, kirjaudut kerran selaimessa, ja se ottaa Funnelin käyttöön. Etkö valinnut sitä ensimmäisellä
+        kerralla? Käynnistä OwnMediaSetup uudelleen. <a href="{{root}}guides/windows/">Windows-ohje</a>.</li>
+      <li><b>Synology:</b> <a href="{{root}}guides/synology/#internet">Synology-ohjeen vaihe 7</a>.</li>
+      <li><b>Docker:</b> <a href="{{root}}guides/docker/">yksi komento</a> isäntäkoneella.</li>
+    </ul>
+    <p>Onko sinulla jo oma tapa, VPN tai oma verkkotunnus? OwnMedia toimii minkä tahansa osoitteen kanssa, jonka
+      puhelimesi tavoittaa.</p>
+
+    <h2 id="you">Sinä kodin ulkopuolella</h2>
+    <p>Lisää palvelin OwnMediaan sen <code>https://….ts.net</code>-osoitteella, tai pidä kotiosoite ja kytke
+      puhelimen Tailscale-sovellus päälle samalla tilillä kuin palvelin. Tailscale-sovelluksen kanssa yhteys on
+      yleensä nopeampi (katso <a href="#speed">Nopeus</a>).</p>
+    <p>Mobiilidatalla OwnMedia voi säästää liikennettä: valitse yksi laatu Wi-Fille ja toinen mobiilidatalle
+      (<i>Videon laatu Wi-Fissä</i> ja <i>Videon laatu mobiilidatalla</i>, rataskuvake palvelinluettelossa).
+      ”Automaattinen” mittaa yhteyden ennen videota, ja palvelin muuntaa vain sen, mikä ei mahtuisi.</p>
+
+    <h2 id="friends">Ystävien kutsuminen</h2>
+    <ol class="ol-steps">
+      <li>Avaa OwnMediassa palvelimen valikko ⋮ → <b>Jaa ystäville</b>.</li>
+      <li>Kirjoita ystävän nimi ja valitse jaettavat kirjastot. Kuvat eivät ole mukana, ellet lisää niitä.</li>
+      <li>Lähetä linkki millä tahansa viestisovelluksella tai sähköpostilla.</li>
+      <li>Ystävä avaa linkin Android-puhelimellaan, asentaa OwnMedian, jos sitä ei vielä ole, ja lisää palvelimesi
+        yhdellä napautuksella: nimeä tai salasanaa ei tarvitse kirjoittaa.</li>
+    </ol>
+    <div class="note">
+      <p>Linkki toimii <b>kerran</b>, <b>7 päivän</b> ajan: ensimmäinen sitä käyttävä saa pääsyn. Lähetä se vain
+        ystävälle, jolle se on tarkoitettu.</p>
+    </div>
+    <p>Ystävä voi vain katsoa ja kuunnella: hän ei voi poistaa mitään, varmuuskopioida kuvia palvelimellesi eikä
+      jakaa sitä eteenpäin. Jaa vain sitä, mitä sinulla on oikeus jakaa.</p>
+    <p>Onko sinulla jo kutsulinkki? OwnMediassa: <b>Lisää palvelimesi</b> → <i>Onko sinulla kutsulinkki?</i> ja liitä
+      se.</p>
+
+    <h3>Oma palvelin</h3>
+    <p>Ystävät, jotka pitävät tästä, voivat tehdä oman palvelimen: kutsusivu ja sovellus näyttävät kolme vaihetta, ja
+      <i>Lähetä linkki tietokoneelleni</i> lähettää heille Windowsin asennusohjelman sinun palvelimeltasi.</p>
+
+    <h2 id="access">Kenellä on pääsy</h2>
+    <p>Kohdassa <b>Jaa ystäville</b> luettelo <b>Kenellä on pääsy</b> näyttää jokaisen ystävän: puhelimen, jolla hän
+      liittyi, milloin hän viimeksi käytti palvelinta ja mitä hän katsoo nyt. <b>Lopeta pääsy</b> poistaa hänen
+      kirjautumisensa palvelimeltasi heti, ja hänen sovelluksensa kertoo, että omistaja sulki pääsyn. (Vaatii
+      laajennuksen 1.7 tai uudemman.)</p>
+
+    <h2 id="speed">Nopeus</h2>
+    <ul>
+      <li>Funnelin kautta (näin ystävät yhdistävät) ja Tailscalen välityspalvelimen kautta, kun suora yhteys ei ole
+        mahdollinen, saat noin 20 Mbit/s. Se riittää hyvin tavallisiin 1080p-elokuviin ja -sarjoihin (5–10 Mbit/s),
+        mutta ei raskaisiin 4K-tiedostoihin: 4K 60 kuvalla sekunnissa vaatii noin 40 Mbit/s.</li>
+      <li>Kun puhelimessa on Tailscale-sovellus, yhteys on usein suora ja niin nopea kuin internet molemmissa päissä
+        sallii.</li>
+      <li>Raskaille tiedostoille matkoilla: lataa ne kotona (pitkä painallus → <b>Lataa</b>), tai valitse soittimessa
+        pienempi laatu, niin palvelin muuntaa videon.</li>
+    </ul>
+    <p>Lisätietoja NAS-omistajille: <a href="{{root}}guides/synology/#slow">jos video nykii</a>.</p>
+  </article>
+</div>

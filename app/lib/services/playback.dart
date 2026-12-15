@@ -15,6 +15,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../api/common.dart';
 import '../api/jellyfin.dart';
 import '../api/subsonic.dart';
+import '../l10n/l10n.dart';
 import 'account_store.dart';
 import 'audio_details.dart';
 import 'audio_effects.dart';
@@ -22,12 +23,14 @@ import 'car_library.dart';
 import 'downloads.dart';
 import 'native_eq.dart';
 import 'quality.dart';
+import 'pro.dart';
 import 'queue_edit.dart';
 import 'saved_queue.dart';
 import 'stream_cache.dart';
 import 'track_cache.dart';
 import 'track_choice.dart';
 import 'track_lookup.dart';
+import 'video_extras.dart';
 import 'video_tuning.dart';
 
 /// The one player of the app. It outlives the player screen, so music keeps going in the
@@ -45,9 +48,9 @@ class Playback extends BaseAudioHandler with SeekHandler {
   static Future<void> init() async {
     _instance = await AudioService.init(
       builder: Playback._,
-      config: const AudioServiceConfig(
+      config: AudioServiceConfig(
         androidNotificationChannelId: 'dev.homeplay.playback',
-        androidNotificationChannelName: 'Playback',
+        androidNotificationChannelName: l10n.playbackChannel,
         androidNotificationIcon: 'drawable/ic_notification',
         // Paused: the notification stays but can be swiped away. Stopped: it goes. With the
         // defaults it stayed after Stop, detached from the service and impossible to dismiss.
@@ -179,6 +182,25 @@ class Playback extends BaseAudioHandler with SeekHandler {
   /// Completes once the server has the latest stop report, so a list reloaded after it
   /// shows the right resume point.
   Future<void> get reportsSent => _lastStopReport.timeout(const Duration(seconds: 3), onTimeout: () {});
+
+  // What the server knows about each video of the queue beyond the file (intro, credits, seek
+  // pictures): asked once per entry, and kept so the stop report knows where the credits are.
+  final Expando<Future<VideoExtras?>> _extrasAsked = Expando();
+  final Expando<VideoExtras> _extrasKnown = Expando();
+
+  /// The intro, credits and seek pictures of [item]; null when its server has none to give.
+  /// Asked again after a failure.
+  Future<VideoExtras?>? extrasOf(PlayItem item) {
+    final ask = item.extras;
+    if (ask == null) return null;
+    return _extrasAsked[item] ??= ask().then((x) {
+      if (x != null) _extrasKnown[item] = x;
+      return x;
+    }, onError: (Object e) {
+      _extrasAsked[item] = null;
+      throw e;
+    });
+  }
 
   AudioSession? _session;
   bool _resumeAfterInterruption = false;
@@ -581,10 +603,15 @@ class Playback extends BaseAudioHandler with SeekHandler {
 
   /// Android Auto and other media browsers: music from the downloads and the servers.
   late final CarLibrary car = CarLibrary(
-    accounts: AccountStore.load,
+    // Android Auto is part of OwnMedia Pro: after its free month, only servers whose owner bought it.
+    accounts: () async => [
+      for (final a in await AccountStore.load())
+        if (await Pro.instance.mayUse(a)) a,
+    ],
     jellyfin: (a) async => JellyfinClient(a, await AccountStore.deviceId()),
     subsonic: SubsonicClient.new,
     downloads: () async {
+      if (!await Pro.instance.mayUseAny()) return const [];
       await Downloads.instance.init();
       return Downloads.instance.entries.value.where((e) => !e.isVideo && e.state == DownloadState.done).toList();
     },
@@ -806,7 +833,10 @@ class Playback extends BaseAudioHandler with SeekHandler {
 
   void _beginReport(Duration position) {
     _stopReported.remove(current.value); // it may be played again after going back
-    currentItem?.reporter?.started(position);
+    final item = currentItem;
+    item?.reporter?.started(position);
+    // Where the credits are, also for a video that plays without its screen (picture in picture).
+    if (item != null && item.isVideo) extrasOf(item)?.ignore();
   }
 
   void _reportProgress([Duration? position]) {
@@ -817,8 +847,11 @@ class Playback extends BaseAudioHandler with SeekHandler {
   /// Once per queue entry: when it is left, skipped or finished.
   void _endReport(int index, Duration position) {
     if (index >= items.value.length || !_stopReported.add(index)) return;
-    _lastStopReport =
-        items.value[index].reporter?.stopped(position, duration: mediaItem.value?.duration) ?? Future.value();
+    final item = items.value[index];
+    final duration = mediaItem.value?.duration ?? item.duration;
+    // Left during the end credits: reported at the end, so the server counts it as watched.
+    final at = stopPosition(position, duration, _extrasKnown[item]?.segments ?? const []);
+    _lastStopReport = item.reporter?.stopped(at, duration: duration) ?? Future.value();
   }
 
   /// The playing track's length: the server's, else [fromPlayer] (mpv's). mpv only estimates
