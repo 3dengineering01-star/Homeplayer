@@ -1,0 +1,85 @@
+title: OwnMedia su Docker
+description: Jellyfin Docker aplinkoje Linux sistemoje ar bet kuriame NAS, ir OwnMedia papildinys iš papildinių katalogo. Tas pats compose failas kaip „Synology“.
+path: guides/docker/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Vadovai</a> / Docker</div>
+    <h1>OwnMedia su Docker</h1>
+    <p class="lead">Linux kompiuteriui ar bet kuriam NAS, kuriame veikia Docker Compose. „Synology“ įrenginyje
+      vadovaukitės <a href="{{root}}guides/synology/">„Synology“ vadovu žingsnis po žingsnio</a>.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p class="muted">Jellyfin meniu čia nurodyti angliškai, taip, kaip jie vadinasi angliškoje sąsajoje.</p>
+
+    <h2>1. Jellyfin</h2>
+    <p>Sukurkite aplankus Jellyfin nustatymams ir podėliui bei vieną iš telefonų kopijuojamoms nuotraukoms. Tada
+      <code>docker-compose.yml</code>; kelius kairėje nuo dvitaškio pakeiskite savais:</p>
+<pre><code id="compose">services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.1
+    container_name: jellyfin
+    # Paties pagrindinio kompiuterio tinklas: telefonai „Wi-Fi“ tinkle randa serverį patys ("Pridėti savo serverį").
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /srv/jellyfin/config:/config
+      - /srv/jellyfin/cache:/cache
+      - /srv/media/video:/media/video:ro
+      - /srv/media/music:/media/music:ro
+      - /srv/media/photos/OwnMedia:/media/photos</code></pre>
+    <p><button class="btn btn-glass btn-small" type="button" data-copy="compose">Kopijuoti failą</button></p>
+    <p>Paleiskite su <code>docker compose up -d</code>. <code>:ro</code> palieka filmus ir muziką tik skaitymui;
+      nuotraukų aplankas turi būti įrašomas, nes į jį patenka telefono atsarginės kopijos.</p>
+    <div class="note"><p>OwnMedia papildiniui reikia Jellyfin 12.1 arba naujesnės. <code>network_mode: host</code> leidžia
+      telefonams rasti serverį jūsų „Wi-Fi“ tinkle (UDP prievadas 7359). Jei įjungta ugniasienė, leiskite TCP 8096 ir
+      UDP 7359.</p></div>
+
+    <h2>2. Pirmasis nustatymas</h2>
+    <p>Naršyklėje atidarykite <code>http://&lt;serverio adresas&gt;:8096</code>, sukurkite naudotoją (vardą ir
+      slaptažodį telefonui) ir pridėkite bibliotekas: Movies → <code>/media/video</code>, Music →
+      <code>/media/music</code> ir, jei norite, Photos → <code>/media/photos</code>.</p>
+
+    <h2>3. OwnMedia papildinys</h2>
+    <p>Jellyfin: <b>Dashboard → Plugins → Manage Repositories → +</b>, pavadinimas <code>OwnMedia</code>, URL:</p>
+    <div class="copy">
+      <code id="catalog">{{CATALOG_URL}}</code>
+      <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Kopijuoti</button>
+    </div>
+    <p>Tada <b>Plugins</b> → filtras <b>All</b> → <b>Homeplay Backup</b> → Install, ir paleiskite Jellyfin iš naujo
+      <b>Dashboard</b> pagrindiniame puslapyje. Papildinio nustatymuose nurodykite nuotraukų aplanką
+      <code>/media/photos</code>.</p>
+
+    <h2>4. Telefonas</h2>
+    <p>OwnMedia palieskite <b>Pridėti savo serverį</b>; tame pačiame „Wi-Fi“ tinkle jis randamas pats, kitaip įveskite
+      <code>&lt;serverio adresas&gt;:8096</code>. Puslapis su QR kodu telefonams:
+      <code>http://&lt;serverio adresas&gt;:8096/Homeplay/Phone</code>.</p>
+
+    <h2>5. Prieiga iš interneto</h2>
+    <p>Įdiekite Tailscale pagrindiniame kompiuteryje, prisijunkite ir atverkite Jellyfin prievadą su Funnel:</p>
+<pre><code>sudo tailscale funnel --bg 8096</code></pre>
+    <p>Jis parodo adresą <code>https://&lt;kompiuteris&gt;.&lt;jūsų tailnet&gt;.ts.net/</code>. Pirmą kartą Tailscale
+      gali paprašyti įjungti Funnel naršyklėje. Atveriamas tik prievadas 8096; maršrutizatoriuje niekas nesikeičia.
+      Tada OwnMedia: serverio meniu ⋮ → <b>Bendrinti su draugais</b> → <i>Jau turiu adresą</i> → šis adresas.</p>
+    <p>Jau pasiekiate serverį kitu būdu, su savo domenu ir atvirkštiniu tarpiniu serveriu ar VPN? Tada naudokite tą
+      adresą. Daugiau skiltyje <a href="{{root}}guides/remote-access/">Ne namuose ir draugai</a>.</p>
+
+    <h2>Programėlė draugams</h2>
+    <p>Nieko nereikia nustatyti: kvietimo puslapis ir QR kodas nukreipia draugus į
+      <a href="{{PLAY_URL}}" rel="noopener">Google Play</a>, kur visada yra naujausia programėlė.</p>
+
+    <h2 id="remove">OwnMedia pašalinimas</h2>
+    <ol>
+      <li><code>docker compose down</code> aplanke su compose failu, tada
+        <code>docker image rm jellyfin/jellyfin:12.1</code>.</li>
+      <li>Išjunkite prieigą iš interneto: <code>sudo tailscale funnel --https=443 off</code>. Jellyfin sustabdymo
+        nepakanka: Funnel lieka įjungtas pačiame Tailscale (adresas atsidaro, su klaida), kol jį išjungsite arba
+        pašalinsite Tailscale ir kompiuterį iš sąrašo Machines Tailscale svetainėje.</li>
+      <li>Ištrinkite Jellyfin config ir cache aplankus. Jūsų filmai, muzika ir nuotraukų kopijos neliečiami.</li>
+      <li>Telefono OwnMedia: serverio meniu ⋮ → <b>Pašalinti serverį</b>.</li>
+    </ol>
+  </article>
+</div>

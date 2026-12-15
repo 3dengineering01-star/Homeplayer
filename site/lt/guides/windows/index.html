@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
+<title>Serverio nustatymas „Windows“ kompiuteryje — OwnMedia</title>
+<meta name="description" content="OwnMediaSetup.exe žingsnis po žingsnio: Jellyfin, jūsų aplankai, prieiga iš interneto su Tailscale ir QR kodas telefonui.">
+<link rel="canonical" href="https://ownmedia.app/lt/guides/windows/">
+<link rel="alternate" hreflang="en" href="https://ownmedia.app/guides/windows/">
+<link rel="alternate" hreflang="de" href="https://ownmedia.app/de/guides/windows/">
+<link rel="alternate" hreflang="fr" href="https://ownmedia.app/fr/guides/windows/">
+<link rel="alternate" hreflang="es" href="https://ownmedia.app/es/guides/windows/">
+<link rel="alternate" hreflang="it" href="https://ownmedia.app/it/guides/windows/">
+<link rel="alternate" hreflang="pt" href="https://ownmedia.app/pt/guides/windows/">
+<link rel="alternate" hreflang="nl" href="https://ownmedia.app/nl/guides/windows/">
+<link rel="alternate" hreflang="da" href="https://ownmedia.app/da/guides/windows/">
+<link rel="alternate" hreflang="sv" href="https://ownmedia.app/sv/guides/windows/">
+<link rel="alternate" hreflang="nb" href="https://ownmedia.app/nb/guides/windows/">
+<link rel="alternate" hreflang="fi" href="https://ownmedia.app/fi/guides/windows/">
+<link rel="alternate" hreflang="et" href="https://ownmedia.app/et/guides/windows/">
+<link rel="alternate" hreflang="lv" href="https://ownmedia.app/lv/guides/windows/">
+<link rel="alternate" hreflang="lt" href="https://ownmedia.app/lt/guides/windows/">
+<link rel="alternate" hreflang="pl" href="https://ownmedia.app/pl/guides/windows/">
+<link rel="alternate" hreflang="cs" href="https://ownmedia.app/cs/guides/windows/">
+<link rel="alternate" hreflang="el" href="https://ownmedia.app/el/guides/windows/">
+<link rel="alternate" hreflang="ru" href="https://ownmedia.app/ru/guides/windows/">
+<link rel="alternate" hreflang="be" href="https://ownmedia.app/be/guides/windows/">
+<link rel="alternate" hreflang="x-default" href="https://ownmedia.app/guides/windows/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OwnMedia">
+<meta property="og:locale" content="lt_LT">
+<meta property="og:title" content="Serverio nustatymas „Windows“ kompiuteryje — OwnMedia">
+<meta property="og:description" content="OwnMediaSetup.exe žingsnis po žingsnio: Jellyfin, jūsų aplankai, prieiga iš interneto su Tailscale ir QR kodas telefonui.">
+<meta property="og:url" content="https://ownmedia.app/lt/guides/windows/">
+<meta property="og:image" content="https://ownmedia.app/img/og-image.jpg?v=bcb906ff">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OwnMedia: filmai, muzika ir nuotraukos iš jūsų serverio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080a0f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="icon" href="../../../img/favicon-32.png?v=670ec50d" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../img/apple-touch-icon.png?v=71be1fb5">
+<link rel="preload" href="../../../fonts/bricolage-grotesque-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../css/site.css?v=3645ff86">
+<script src="../../../js/site.js?v=3645ff86" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Pereiti prie turinio</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../lt/" aria-label="OwnMedia pradžia">
+      <img src="../../../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="">OwnMedia
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../lt/download/">Atsisiųsti</a>
+      <a href="../../../lt/guides/" aria-current="page">Instrukcijos</a>
+      <a href="../../../privacy/">Privatumas</a>
+      <a href="../../../lt/support/">Pagalba</a>
+      <details class="lang">
+        <summary aria-label="Kalba: Lietuvių"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>LT</span></summary>
+        <div class="lang-panel"><a href="../../../guides/windows/" hreflang="en" lang="en">English</a><a href="../../../de/guides/windows/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/windows/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/windows/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/windows/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/windows/" hreflang="pt" lang="pt">Português</a><a href="../../../nl/guides/windows/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/windows/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/windows/" hreflang="sv" lang="sv">Svenska</a><a href="../../../nb/guides/windows/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/windows/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/windows/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/windows/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/windows/" hreflang="lt" lang="lt" aria-current="true">Lietuvių</a><a href="../../../pl/guides/windows/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/windows/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/windows/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/windows/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/windows/" hreflang="be" lang="be">Беларуская</a></div>
+      </details>
+      <a class="btn btn-small" href="../../../lt/download/#android">Gauti programą</a>
+    </nav>
+    <details class="menu">
+      <summary class="tip-below" aria-label="Atidaryti meniu" data-tip="Atidaryti meniu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav class="menu-panel" aria-label="Main">
+        <a href="../../../lt/">Pradžia</a>
+        <a href="../../../lt/download/">Atsisiųsti</a>
+      <a href="../../../lt/guides/" aria-current="page">Instrukcijos</a>
+      <a href="../../../privacy/">Privatumas</a>
+      <a href="../../../lt/support/">Pagalba</a>
+        <a class="btn" href="../../../lt/download/#android">Gauti programą</a>
+        <div class="menu-langs"><a href="../../../guides/windows/" hreflang="en" lang="en">English</a><a href="../../../de/guides/windows/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/windows/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/windows/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/windows/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/windows/" hreflang="pt" lang="pt">Português</a><a href="../../../nl/guides/windows/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/windows/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/windows/" hreflang="sv" lang="sv">Svenska</a><a href="../../../nb/guides/windows/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/windows/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/windows/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/windows/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/windows/" hreflang="lt" lang="lt" aria-current="true">Lietuvių</a><a href="../../../pl/guides/windows/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/windows/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/windows/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/windows/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/windows/" hreflang="be" lang="be">Беларуская</a></div>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="../../../lt/guides/">Vadovai</a> / Windows</div>
+    <h1>Serveris „Windows“ kompiuteryje</h1>
+    <p class="lead">Viena programa paverčia „Windows“ kompiuterį OwnMedia serveriu. Kelios minutės, vieną kartą.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p class="muted">Diegimo programa yra anglų kalba; jos mygtukai ir pranešimai čia nurodyti taip, kaip juos
+      matote.</p>
+
+    <h2 id="before">Prieš pradėdami</h2>
+    <ul>
+      <li>Kompiuteris su „Windows 10“ arba „11“ (64 bitų), kuris lieka įjungtas, kol žiūrite. Jūsų filmai, serialai ir
+        muzika yra jame arba prie jo prijungtame diske.</li>
+      <li>Administratoriaus teisės ir interneto ryšys: diegimas atsisiunčia Jellyfin, apie 200 MB.</li>
+      <li>Jellyfin šiame kompiuteryje jau yra? Gerai: diegimas tik prideda OwnMedia. Naudotojai ir bibliotekos lieka
+        kaip buvę, o aplankų ir slaptažodžio žingsniai praleidžiami.</li>
+    </ul>
+    <div class="btn-row"><a class="btn" href="../../../download/OwnMediaSetup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg> Atsisiųsti OwnMediaSetup.exe</a></div>
+    <p class="dl-meta">Versija 0.3.13, 26 MB. SHA-256: <code class="sha">bd54e4d5ef11a54a8e6793ba451914f8c728282d1a8a18dbfedd86e2522d3d50</code></p><p class="dl-note">Diegimo programa dar nepasirašyta skaitmeniniu parašu, todėl Windows gali parodyti <i>„Windows apsaugojo jūsų kompiuterį“</i>. Spustelėkite <i>Daugiau informacijos</i>, tada <i>Vis tiek paleisti</i>.</p>
+
+    <h2 id="steps">Žingsnis po žingsnio</h2>
+    <ol class="ol-steps">
+      <li><b>Paleiskite OwnMediaSetup.exe</b> ir leiskite jai atlikti pakeitimus. Jei „Windows“ sako <i>„„Windows“
+        apsaugojo jūsų kompiuterį“</i>, spustelėkite <i>Daugiau informacijos</i> → <i>Vis tiek vykdyti</i>: diegimo
+        programa dar neturi skaitmeninio parašo.</li>
+      <li><b>Jūsų filmai, serialai, muzika ir nuotraukos.</b> Kiekvienai eilutei nurodykite aplanką. Serialams reikia
+        atskiro aplanko kiekvienam serialui. Palikite eilutę tuščią, kad ją praleistumėte. Nauji failai, kuriuos vėliau
+        įdėsite į šiuos aplankus, atsiras patys. Iš telefono kopijuojamos nuotraukos patenka į paskutinį aplanką.</li>
+      <li><b>Jūsų vardas ir slaptažodis.</b> Su jais prisijungsite programėlėje; slaptažodyje turi būti bent 4 simboliai.
+        Palikite pažymėtą <i>“This computer is at home: let phones on this Wi-Fi connect to it”</i>, kad namų telefonai
+        rastų serverį.</li>
+      <li><b>Žiūrėti iš bet kur.</b> Palikite pažymėtą <i>“Let friends watch from anywhere”</i>, jei norite žiūrėti ne
+        namuose arba pakviesti draugų. Diegimas įdiegia Tailscale – nemokamą paslaugą, kuri suteikia serveriui saugų
+        interneto adresą be maršrutizatoriaus nustatymų.</li>
+      <li><b>Diegimas.</b> Diegimas atsisiunčia, įdiegia ir nustato Jellyfin; tai trunka minutę ar dvi.</li>
+      <li><b>Prisijunkite prie Tailscale</b> (tik pasirinkus „žiūrėti iš bet kur“). Atsidaro naršyklės langas:
+        prisijunkite (greičiausia su „Google“, „Microsoft“ arba „Apple“ mygtuku) ir paspauskite <i>Connect</i>. Jei
+        Tailscale klausia, paspauskite <i>Enable Funnel</i>. Tada diegimas laukia, kol adresas ims veikti internete,
+        iki 10 minučių.</li>
+      <li><b>Pabaiga.</b> Naršyklėje atsidaro puslapis <i>“Your server is ready”</i> su QR kodu ir serverio adresu. Jis
+        lieka meniu Pradžia kaip <i>OwnMedia – connect a phone</i>, kitam telefonui.</li>
+    </ol>
+
+    <h2 id="phone">Telefone</h2>
+    <ol class="ol-steps">
+      <li>Prijunkite telefoną prie to paties „Wi-Fi“ tinklo kaip kompiuteris.</li>
+      <li>Gaukite programėlę: nukreipkite telefono kamerą į QR kodą ir atidarykite nuorodą arba susiraskite OwnMedia
+        parduotuvėje <a href="https://play.google.com/store/apps/details?id=dev.homeplay.homeplay" rel="noopener">Google Play</a>. Palieskite <i>Įdiegti</i>.</li>
+      <li>Atidarykite OwnMedia ir palieskite <i>Pridėti savo serverį</i>. Programėlė kompiuterį randa pati. Jei ne,
+        įveskite puslapyje rodomą adresą, pavyzdžiui, <code>http://192.168.1.10:8096</code>.</li>
+      <li>Įveskite 3 žingsnio vardą ir slaptažodį ir palieskite <i>Prisijungti</i>.</li>
+    </ol>
+    <p>Toliau: <a href="../../../lt/guides/remote-access/#friends">pakvieskite draugų</a>.</p>
+
+    <h2 id="if-something-goes-wrong">Jei kas nors nepavyksta</h2>
+    <ul>
+      <li><b>“Jellyfin could not be downloaded.”</b> Patikrinkite interneto ryšį ir paleiskite diegimą dar kartą.</li>
+      <li><b>Atverti internetui nepavyko</b> (niekas laiku neprisijungė prie Tailscale arba Funnel nebuvo leistas).
+        Namuose serveris veikia kaip anksčiau. Paleiskite OwnMediaSetup dar kartą ir bandykite iš naujo: jau atlikti
+        žingsniai praleidžiami.</li>
+      <li><b>“Its address is still new.”</b> Serveris jau internete, bet kvietimo nuorodos dar kelias minutes gali
+        neatsidaryti. Šiek tiek palaukite, prieš jas siųsdami.</li>
+      <li><b>Telefonas neranda serverio.</b> Įsitikinkite, kad jis tame pačiame „Wi-Fi“ tinkle, arba įveskite adresą
+        ranka.</li>
+      <li>Kas vyko diegiant, įrašyta faile <code>C:\ProgramData\Homeplay\setup.log</code> (jame niekada nėra jūsų
+        slaptažodžio). Jei įstrigote, nusiųskite jį <a href="../../../lt/support/">pagalbos tarnybai</a>.</li>
+    </ul>
+
+    <h2 id="updates">Atnaujinimai ir pašalinimas</h2>
+    <p>Nauja OwnMediaSetup versija įsidiegia ant senosios; jūsų nustatymai, naudotojai ir bibliotekos lieka. Norėdami
+      pašalinti, naudokite „Windows“ <i>Parametrai → Programos</i>: <i>OwnMedia Server</i>, o Jellyfin ir Tailscale
+      atskirai, jei jų nebereikia. Jūsų filmai, muzika ir nuotraukos niekada neliečiami.</p>
+  </article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../../lt/"><img src="../../../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="" loading="lazy">OwnMedia</a>
+        <p>Filmai, serialai, muzika ir nuotraukos iš jūsų serverio jūsų Android telefone.</p>
+      </div>
+      <div>
+        <h2>Programa</h2>
+        <ul>
+          <li><a href="../../../lt/#features">Galimybės</a></li>
+          <li><a href="../../../lt/#whats-new">Naujienos</a></li>
+          <li><a href="../../../lt/#share">Dalijimasis su draugais</a></li>
+          <li><a href="../../../lt/download/">Atsisiųsti</a></li>
+          <li><a href="../../../lt/#screens">Ekrano nuotraukos</a></li>
+          <li><a href="../../../lt/#faq">Dažni klausimai</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Pagalba</h2>
+        <ul>
+          <li><a href="../../../lt/guides/windows/">Serveris Windows kompiuteryje</a></li>
+          <li><a href="../../../lt/guides/synology/">Synology NAS</a></li>
+          <li><a href="../../../lt/guides/docker/">Docker</a></li>
+          <li><a href="../../../lt/guides/remote-access/">Ne namuose ir draugai</a></li>
+          <li><a href="../../../lt/guides/tv/">Žiūrėti televizoriuje</a></li>
+          <li><a href="../../../lt/support/">Pagalba</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Įmonė</h2>
+        <address>
+          MROYA SIA<br>
+          <a class="mail-link" data-u="troppus" data-d="ppa.aidemnwo">support (at) ownmedia.app</a>
+        </address>
+        <ul>
+          <li><a href="../../../legal/">Įmonės duomenys (angliškai)</a></li>
+          <li><a href="../../../privacy/">Privatumo politika (angliškai)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 MROYA SIA. Jokių slapukų, jokios statistikos, jokio sekimo.</span>
+      <span>OwnMedia yra nepriklausomas projektas, nesusijęs su Jellyfin, Navidrome, Plex ar Tailscale.</span>
+    </div>
+    <nav class="footer-langs" aria-label="Kalba"><div class="footer-langs-list"><a href="../../../guides/windows/" hreflang="en" lang="en">English</a><a href="../../../de/guides/windows/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/windows/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/windows/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/windows/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/windows/" hreflang="pt" lang="pt">Português</a><a href="../../../nl/guides/windows/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/windows/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/windows/" hreflang="sv" lang="sv">Svenska</a><a href="../../../nb/guides/windows/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/windows/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/windows/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/windows/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/windows/" hreflang="lt" lang="lt" aria-current="true">Lietuvių</a><a href="../../../pl/guides/windows/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/windows/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/windows/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/windows/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/windows/" hreflang="be" lang="be">Беларуская</a></div></nav>
+  </div>
+</footer>
+</body>
+</html>

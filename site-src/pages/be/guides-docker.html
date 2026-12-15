@@ -1,0 +1,84 @@
+title: OwnMedia у Docker
+description: Jellyfin у Docker на Linux або любым NAS, плюс плагін OwnMedia з каталога плагінаў. Той жа файл compose, што і для Synology.
+path: guides/docker/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Інструкцыі</a> / Docker</div>
+    <h1>OwnMedia у Docker</h1>
+    <p class="lead">Для камп'ютара з Linux або любога NAS з Docker Compose. На Synology лепш рабіце па
+      <a href="{{root}}guides/synology/">пакрокавай інструкцыі для Synology</a>.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p class="muted">Меню Jellyfin пададзены па-англійску, як яны называюцца ў англійскім інтэрфейсе.</p>
+
+    <h2>1. Jellyfin</h2>
+    <p>Стварыце папкі для налад і кэша Jellyfin і адну для фота, захаваных з тэлефонаў. Потым
+      <code>docker-compose.yml</code>; шляхі злева ад двукроп'я замяніце сваімі:</p>
+<pre><code id="compose">services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.1
+    container_name: jellyfin
+    # Уласная сетка хоста: тэлефоны ў Wi-Fi самі знаходзяць сервер ("Дадаць свой сервер").
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /srv/jellyfin/config:/config
+      - /srv/jellyfin/cache:/cache
+      - /srv/media/video:/media/video:ro
+      - /srv/media/music:/media/music:ro
+      - /srv/media/photos/OwnMedia:/media/photos</code></pre>
+    <p><button class="btn btn-glass btn-small" type="button" data-copy="compose">Скапіраваць файл</button></p>
+    <p>Запусціце камандай <code>docker compose up -d</code>. <code>:ro</code> пакідае фільмы і музыку толькі для
+      чытання; у папку з фота павінна быць можна пісаць, туды прыходзяць копіі з тэлефона.</p>
+    <div class="note"><p>Плагіну OwnMedia патрэбны Jellyfin 12.1 або навейшы. <code>network_mode: host</code> дазваляе
+      тэлефонам знаходзіць сервер у вашым Wi-Fi (порт UDP 7359). Калі ўключаны брандмаўэр, дазвольце TCP 8096 і
+      UDP 7359.</p></div>
+
+    <h2>2. Першая налада</h2>
+    <p>Адкрыйце <code>http://&lt;адрас сервера&gt;:8096</code> у браўзеры, стварыце карыстальніка (імя і пароль для
+      тэлефона) і дадайце медыятэкі: Movies → <code>/media/video</code>, Music → <code>/media/music</code> і, калі
+      хочаце, Photos → <code>/media/photos</code>.</p>
+
+    <h2>3. Плагін OwnMedia</h2>
+    <p>У Jellyfin: <b>Dashboard → Plugins → Manage Repositories → +</b>, імя <code>OwnMedia</code>, URL:</p>
+    <div class="copy">
+      <code id="catalog">{{CATALOG_URL}}</code>
+      <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Скапіраваць</button>
+    </div>
+    <p>Потым <b>Plugins</b> → фільтр <b>All</b> → <b>Homeplay Backup</b> → Install і перазапусціце Jellyfin з галоўнай
+      старонкі <b>Dashboard</b>. У наладах плагіна пазначце папку фота <code>/media/photos</code>.</p>
+
+    <h2>4. Тэлефон</h2>
+    <p>У OwnMedia націсніце <b>Дадаць свой сервер</b>; у тым жа Wi-Fi ён знойдзецца сам, інакш увядзіце
+      <code>&lt;адрас сервера&gt;:8096</code>. Старонка з QR-кодам для тэлефонаў:
+      <code>http://&lt;адрас сервера&gt;:8096/Homeplay/Phone</code>.</p>
+
+    <h2>5. Доступ з інтэрнэту</h2>
+    <p>Усталюйце Tailscale на хост, увайдзіце і адкрыйце порт Jellyfin праз Funnel:</p>
+<pre><code>sudo tailscale funnel --bg 8096</code></pre>
+    <p>Каманда пакажа адрас <code>https://&lt;камп'ютар&gt;.&lt;ваш tailnet&gt;.ts.net/</code>. У першы раз Tailscale
+      можа папрасіць уключыць Funnel у браўзеры. Адкрываецца толькі порт 8096; на роўтары нічога не мяняецца. Потым у
+      OwnMedia: меню сервера ⋮ → <b>Падзяліцца з сябрамі</b> → <i>У мяне ўжо ёсць адрас</i> → гэты адрас.</p>
+    <p>Вы ўжо падключаецеся да сервера інакш, праз свой дамен і зваротны проксі або VPN? Выкарыстоўвайце гэты адрас.
+      Падрабязней у <a href="{{root}}guides/remote-access/">Па-за домам і сябры</a>.</p>
+
+    <h2>Праграма для сяброў</h2>
+    <p>Наладжваць нічога не трэба: старонка запрашэння і QR-код адпраўляюць сяброў у
+      <a href="{{PLAY_URL}}" rel="noopener">Google Play</a>, дзе заўсёды свежая праграма.</p>
+
+    <h2 id="remove">Выдаленне OwnMedia</h2>
+    <ol>
+      <li><code>docker compose down</code> у папцы з файлам compose, потым
+        <code>docker image rm jellyfin/jellyfin:12.1</code>.</li>
+      <li>Закрыйце доступ з інтэрнэту: <code>sudo tailscale funnel --https=443 off</code>. Спыніць Jellyfin недастаткова:
+        Funnel застаецца ўключаным у самім Tailscale (адрас адкрываецца, з памылкай), пакуль вы яго не выключыце або не
+        выдаліце Tailscale і не прыбярэце камп'ютар са спіса Machines на сайце Tailscale.</li>
+      <li>Выдаліце папкі config і cache Jellyfin. Вашы фільмы, музыка і копіі фота не закранаюцца.</li>
+      <li>У OwnMedia на тэлефоне: меню сервера ⋮ → <b>Выдаліць сервер</b>.</li>
+    </ol>
+  </article>
+</div>

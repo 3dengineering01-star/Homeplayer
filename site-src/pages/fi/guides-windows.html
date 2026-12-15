@@ -1,0 +1,81 @@
+title: Palvelimen käyttöönotto Windowsissa
+description: OwnMediaSetup.exe vaihe vaiheelta: Jellyfin, kansiosi, pääsy internetistä Tailscalella ja QR-koodi puhelimeesi.
+path: guides/windows/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Ohjeet</a> / Windows</div>
+    <h1>Palvelin Windowsissa</h1>
+    <p class="lead">Yksi ohjelma tekee Windows-tietokoneesta OwnMedian palvelimen. Muutama minuutti, kerran.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p class="muted">Asennusohjelma on englanninkielinen; sen painikkeet ja viestit on kirjoitettu tähän niin kuin
+      näet ne.</p>
+
+    <h2 id="before">Ennen kuin aloitat</h2>
+    <ul>
+      <li>Tietokone, jossa on Windows 10 tai 11 (64-bittinen) ja joka on päällä, kun katsot. Elokuvasi, sarjasi ja
+        musiikkisi ovat siinä tai siihen liitetyllä levyllä.</li>
+      <li>Järjestelmänvalvojan oikeudet ja internetyhteys: asennus lataa Jellyfinin, noin 200 Mt.</li>
+      <li>Onko Jellyfin jo tässä tietokoneessa? Hyvä: asennus vain lisää siihen OwnMedian. Käyttäjät ja kirjastot
+        pysyvät ennallaan, ja kansio- ja salasanavaiheet ohitetaan.</li>
+    </ul>
+    <div class="btn-row">{{INSTALLER_BUTTON}}</div>
+    {{INSTALLER_META}}
+
+    <h2 id="steps">Vaihe vaiheelta</h2>
+    <ol class="ol-steps">
+      <li><b>Käynnistä OwnMediaSetup.exe</b> ja salli sen tehdä muutoksia. Jos Windows sanoo <i>”Windows suojasi
+        tietokonettasi”</i>, valitse <i>Lisätietoja</i> → <i>Suorita silti</i>: asennusohjelmalla ei vielä ole
+        digitaalista allekirjoitusta.</li>
+      <li><b>Elokuvasi, sarjasi, musiikkisi ja kuvasi.</b> Osoita jokaiselle riville kansio. Sarjat haluavat oman
+        kansion kullekin sarjalle. Jätä rivi tyhjäksi ohittaaksesi sen. Uudet tiedostot, jotka myöhemmin lisäät näihin
+        kansioihin, ilmestyvät itsestään. Puhelimesta varmuuskopioidut kuvat menevät viimeiseen kansioon.</li>
+      <li><b>Nimesi ja salasanasi.</b> Niillä kirjaudut sovellukseen; salasanassa on oltava vähintään 4 merkkiä.
+        Pidä <i>“This computer is at home: let phones on this Wi-Fi connect to it”</i> valittuna, jotta kotona olevat
+        puhelimet löytävät palvelimen.</li>
+      <li><b>Katso mistä tahansa.</b> Pidä <i>“Let friends watch from anywhere”</i> valittuna, jos haluat katsoa
+        kodin ulkopuolella tai kutsua ystäviä. Asennus asentaa Tailscalen, ilmaisen palvelun, joka antaa
+        palvelimelle turvallisen internetosoitteen ilman reititinasetuksia.</li>
+      <li><b>Asenna.</b> Asennus lataa, asentaa ja määrittää Jellyfinin; se kestää minuutin tai kaksi.</li>
+      <li><b>Kirjaudu Tailscaleen</b> (vain jos valitsit ”katso mistä tahansa”). Selainikkuna avautuu: kirjaudu
+        (Google-, Microsoft- tai Apple-painike on nopein) ja paina <i>Connect</i>. Jos Tailscale kysyy, paina
+        <i>Enable Funnel</i>. Sitten asennus odottaa, kunnes osoite toimii internetissä, enintään 10 minuuttia.</li>
+      <li><b>Valmis.</b> Sivu <i>“Your server is ready”</i> avautuu selaimeen, ja siinä on QR-koodi ja palvelimen
+        osoite. Se jää Käynnistä-valikkoon nimellä <i>OwnMedia – connect a phone</i> seuraavaa puhelinta varten.</li>
+    </ol>
+
+    <h2 id="phone">Puhelimessa</h2>
+    <ol class="ol-steps">
+      <li>Yhdistä puhelin samaan Wi-Fi-verkkoon kuin tietokone.</li>
+      <li>Hae sovellus: osoita puhelimen kameralla QR-koodia ja avaa linkki, tai etsi OwnMedia
+        <a href="{{PLAY_URL}}" rel="noopener">Google Play</a> -kaupasta. Napauta <i>Asenna</i>.</li>
+      <li>Avaa OwnMedia ja napauta <i>Lisää palvelimesi</i>. Sovellus löytää tietokoneesi itse. Jos ei löydä, kirjoita
+        sivulla näkyvä osoite, esimerkiksi <code>http://192.168.1.10:8096</code>.</li>
+      <li>Syötä vaiheen 3 nimi ja salasana ja napauta <i>Yhdistä</i>.</li>
+    </ol>
+    <p>Seuraavaksi: <a href="{{root}}guides/remote-access/#friends">kutsu ystäviä</a>.</p>
+
+    <h2 id="if-something-goes-wrong">Jos jokin menee pieleen</h2>
+    <ul>
+      <li><b>“Jellyfin could not be downloaded.”</b> Tarkista internetyhteys ja käynnistä asennus uudelleen.</li>
+      <li><b>Avaaminen internetiin ei onnistunut</b> (kukaan ei kirjautunut Tailscaleen ajoissa, tai Funnelia ei
+        sallittu). Kotona palvelin toimii kuten ennenkin. Käynnistä OwnMediaSetup uudelleen yrittääksesi vielä
+        kerran: jo tehdyt vaiheet ohitetaan.</li>
+      <li><b>“Its address is still new.”</b> Palvelin on internetissä, mutta kutsulinkit eivät ehkä aukea vielä
+        muutamaan minuuttiin. Odota hetki ennen kuin lähetät niitä.</li>
+      <li><b>Puhelin ei löydä palvelinta.</b> Varmista, että se on samassa Wi-Fi-verkossa, tai kirjoita osoite
+        käsin.</li>
+      <li>Asennuksen tapahtumat on kirjoitettu tiedostoon <code>C:\ProgramData\Homeplay\setup.log</code> (siinä ei
+        koskaan ole salasanaasi). Lähetä se <a href="{{root}}support/">tukeen</a>, jos jäät jumiin.</li>
+    </ul>
+
+    <h2 id="updates">Päivitykset ja poistaminen</h2>
+    <p>OwnMediaSetupin uusi versio asentuu vanhan päälle; asetuksesi, käyttäjäsi ja kirjastosi säilyvät. Poista se
+      Windowsin kohdasta <i>Asetukset → Sovellukset</i>: <i>OwnMedia Server</i>, sekä Jellyfin ja Tailscale erikseen,
+      jos et enää tarvitse niitä. Elokuviisi, musiikkiisi ja kuviisi ei koskaan kosketa.</p>
+  </article>
+</div>

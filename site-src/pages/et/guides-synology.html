@@ -1,0 +1,190 @@
+title: OwnMedia Synology NAS-il
+description: Jellyfin Container Manageris, OwnMedia pistikprogramm kataloogist, ligipääs internetist Tailscale’iga. Umbes pool tundi, üks kord.
+path: guides/synology/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Juhendid</a> / Synology</div>
+    <h1>OwnMedia Synologyl</h1>
+    <p class="lead">Jellyfin Container Manageris ja OwnMedia pistikprogramm pistikprogrammide kataloogist. Windowsi
+      installiprogrammi pole vaja. Umbes pool tundi, üks kord.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p>Mida saad: NAS-i filmid, sarjad, muusika ja fotod oma telefonis, fotode varundamise telefonist NAS-i, kutsed
+      sõpradele ja ligipääsu internetist.</p>
+    <p class="muted">DSM-i ja Jellyfini menüüd on siin inglise keeles, nii nagu need on ingliskeelses liideses.</p>
+    <ul class="toc">
+      <li><a href="#check">1. Kontroll</a></li>
+      <li><a href="#folders">2. Kaustad</a></li>
+      <li><a href="#jellyfin">3. Jellyfin</a></li>
+      <li><a href="#setup">4. Esmane seadistus</a></li>
+      <li><a href="#plugin">5. Pistikprogramm</a></li>
+      <li><a href="#phone">6. Telefon</a></li>
+      <li><a href="#internet">7. Internet</a></li>
+      <li><a href="#slow">Hakkiv video</a></li>
+      <li><a href="#remove">Eemaldamine</a></li>
+    </ul>
+
+    <h2 id="check">1. Kas see NAS saab hakkama?</h2>
+    <p>Ava <b>Package Center</b> ja otsi <b>Container Manager</b>. Kui see on olemas, järgi seda juhendit.</p>
+    <p>Kui seda pole (väiksemad mudelid), on Jellyfin saadaval SynoCommunity paketina, kuid enamasti vana versioonina,
+      ja OwnMedia pistikprogramm vajab Jellyfini 12.1 või uuemat. Sel juhul <a href="{{root}}support/">kirjuta
+      meile</a> ja leiame teise tee.</p>
+
+    <h2 id="folders">2. Kaustad</h2>
+    <p>Jagatud kaust <code>docker</code> ilmub, kui Container Manager on paigaldatud. Loo <b>File Stationis</b>:</p>
+    <ul>
+      <li><code>docker/jellyfin/config</code> ja <code>docker/jellyfin/cache</code> Jellyfinile endale;</li>
+      <li>kaust telefonidest varundatud fotode jaoks, näiteks <code>photo/OwnMedia</code>.</li>
+    </ul>
+    <p>Jäta filmid, sarjad ja muusika sinna, kus need on; allpool on sul vaja ainult nende kaustade teid (näiteks
+      <code>/volume1/video</code>, <code>/volume1/music</code>). File Station näitab teed: paremklõps kaustal →
+      <b>Properties</b>.</p>
+    <div class="note"><p>Igal kaustal on oma köite number: mitme köitega NAS-il võib <code>docker</code> olla köitel
+      <code>/volume1</code>, filmid ja fotod aga köitel <code>/volume4</code>. Kirjuta 3. sammus teed täpselt nii, nagu
+      Properties neid näitab.</p></div>
+
+    <h2 id="jellyfin">3. Jellyfin Container Manageris</h2>
+    <p><b>Container Manager → Project → Create</b>:</p>
+    <ul>
+      <li>Project name: <code>ownmedia</code></li>
+      <li>Path: <code>/volume1/docker/jellyfin</code></li>
+      <li>Source: <b>Create docker-compose.yml</b> ja kleebi allolev fail. Asenda koolonist vasakul olevad teed oma
+        teedega 2. sammust, koos köite numbriga; paremat poolt ära puutu.</li>
+    </ul>
+<pre><code id="compose">services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.1
+    container_name: jellyfin
+    # NAS-i enda võrk: Wi-Fi telefonid leiavad serveri ise ("Lisa oma server").
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /volume1/docker/jellyfin/config:/config
+      - /volume1/docker/jellyfin/cache:/cache
+      - /volume1/video:/media/video:ro
+      - /volume1/music:/media/music:ro
+      - /volume1/photo/OwnMedia:/media/photos</code></pre>
+    <p><button class="btn btn-glass btn-small" type="button" data-copy="compose">Kopeeri fail</button></p>
+    <p><b>Next → Done.</b> Container Manager laadib Jellyfini alla (umbes 300 MB) ja käivitab selle.</p>
+    <p><code>:ro</code> tähendab kirjutuskaitset: Jellyfin ei saa sinu filmides ja muusikas midagi muuta. Fotokaustal
+      pole <code>:ro</code>, sest sinna kirjutatakse telefoni varukoopiad.</p>
+
+    <h2 id="setup">4. Jellyfini esmane seadistus</h2>
+    <p>Ava arvuti brauseris <code>http://&lt;NAS-i aadress&gt;:8096</code>, sama aadress, millega avad DSM-i, näiteks
+      <code>http://192.168.1.50:8096</code>:</p>
+    <ol>
+      <li>Keel → loo kasutaja: nimi ja parool (need sisestad telefonis).</li>
+      <li>Teegid: “Movies” → kaust <code>/media/video</code>, “Music” → <code>/media/music</code> ja soovi korral
+        “Photos” → <code>/media/photos</code>.</li>
+      <li>Kaugjuurdepääs: jäta sisse. Valmis.</li>
+    </ol>
+
+    <h2 id="plugin">5. OwnMedia pistikprogramm</h2>
+    <p>Jellyfinis: <b>Dashboard → Plugins → Manage Repositories → +</b>:</p>
+    <ul>
+      <li>Name: <code>OwnMedia</code></li>
+      <li>URL:</li>
+    </ul>
+    <div class="copy">
+      <code id="catalog">{{CATALOG_URL}}</code>
+      <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Kopeeri</button>
+    </div>
+    <p>Salvesta → mine tagasi jaotisse <b>Plugins</b>, vali filter <b>All</b> (või otsi) → <b>Homeplay Backup</b> →
+      Install. Seejärel taaskäivita Jellyfin nupuga <b>Restart</b> <b>Dashboardi</b> pealehel (mitte Pluginsis). Pärast
+      taaskäivitust on pistikprogramm filtri <b>Installed</b> all, märgiga Active.</p>
+    <p>Määra <b>Homeplay Backupi</b> seadetes fotode varukoopiate kaust: <code>/media/photos</code>.</p>
+    <p>Jellyfin näitab pistikprogrammi uusi versioone ise, jaotises Plugins.</p>
+
+    <h2 id="phone">6. Telefon</h2>
+    <p>Puuduta OwnMedias <b>Lisa oma server</b>: NAS leitakse ise, kui telefon on samas Wi-Fi võrgus. Kui ei, sisesta
+      <code>&lt;NAS-i aadress&gt;:8096</code>. Kasuta 4. sammu nime ja parooli.</p>
+    <p>Leht QR-koodiga telefonidele: <code>http://&lt;NAS-i aadress&gt;:8096/Homeplay/Phone</code>.</p>
+    <div class="note"><p>Kui <code>http://&lt;NAS-i aadress&gt;:8096</code> brauseris ei avane või telefon ei leia
+      NAS-i ja DSM-i tulemüür on sees (<b>Control Panel → Security → Firewall</b>), lisa selle profiili <b>Allow</b>-reegel
+      portidele 8096 (TCP) ja 7359 (UDP; selle kaudu leiavad telefonid serveri Wi-Fi võrgus).</p></div>
+
+    <h2 id="internet">7. Ligipääs internetist ja kutsed sõpradele (Tailscale)</h2>
+    <p>Internetile avatakse ainult Jellyfin (port 8096); DSM jääb suletuks ja ruuteris ei muutu midagi.</p>
+    <ol class="ol-steps">
+      <li><b>Package Center → Tailscale</b> → installi → ava → logi sisse oma Tailscale’i kontoga. Kui Tailscale on
+        selles NAS-is varem olnud, näed selle asemel <i>“Your device’s key has expired → Reauthenticate”</i>: see on
+        korras, vajuta sellele ja logi sisse.</li>
+      <li>Kaust ülesannete tulemuste jaoks (vaja 4. sammus): loo <b>File Stationis</b> näiteks
+        <code>docker/tasklogs</code>. Siis <b>Control Panel → Task Scheduler → Settings</b> → <b>Save output
+        results</b> → see kaust.</li>
+      <li><b>Task Scheduler → Create → Triggered Task → User-defined script</b>:
+        <ul>
+          <li>vahekaart <b>General</b>: nimi <code>OwnMedia Funnel</code>, kasutaja <code>root</code>, sündmus
+            <b>Boot-up</b>, <b>Enabled</b>;</li>
+          <li>vahekaart <b>Task Settings</b>, skript:</li>
+        </ul>
+<pre><code id="funnel">/var/packages/Tailscale/target/bin/tailscale funnel --bg 8096</code></pre>
+        <p>Salvestamisel hoiatab DSM kasutajana <code>root</code> töötava ülesande eest ja küsib <b>sinu DSM-i konto
+          parooli</b> (konto, millega oled DSM-i sisse loginud). Hoia see käepärast.</p></li>
+      <li>Vali ülesanne → <b>Run</b>. Tulemus on 2. sammu kaustas:
+        <code>&lt;kaust&gt;/OwnMedia Funnel/&lt;aeg&gt;/output.log</code>. Seal peaks olema:
+<pre><code>Available on the internet:
+https://&lt;NAS-i nimi&gt;.&lt;sinu tailnet&gt;.ts.net/
+|-- proxy http://127.0.0.1:8096</code></pre>
+        <p>Kui seal on hoopis link Funneli sisselülitamiseks, ava see, vajuta <b>Enable Funnel</b> ja käivita ülesanne
+          uuesti. Seade jääb meelde; käivitamisel töötav ülesanne on turvavõrk pärast NAS-i taaskäivitust.</p></li>
+      <li>Kontrolli: ava <code>https://&lt;NAS-i nimi&gt;.&lt;sinu tailnet&gt;.ts.net/Homeplay/Phone</code> telefonis,
+        <b>mille Wi-Fi on välja lülitatud</b>. Esimestel minutitel ei pruugi aadress mõnikord avaneda (turvalise
+        ühenduse viga): oota 2–3 minutit.</li>
+      <li>OwnMedias: serveri menüü ⋮ → <b>Jaga sõpradega</b> → <i>Mul on juba aadress</i> → see aadress.</li>
+    </ol>
+    <p class="muted">Testitud seadmel RS2423+ DSM 7.3.2 ja Tailscale’i paketiga 1.58.2.</p>
+
+    <h2 id="slow">Kui video hakib</h2>
+    <p>Kõigepealt selgita välja, kas server teisendab videot: taasesituse ajal ava Jellyfin brauseris →
+      <b>Dashboard</b> → „i“-ikoon taasesituse kõrval. <i>Direct playing</i> tähendab, et server saadab faili sellisena,
+      nagu see on, ja kitsaskoht on tee telefonini, mitte NAS.</p>
+    <p>Kui kiire see tee on:</p>
+    <ul>
+      <li><b>Kodus</b> lisa NAS OwnMediasse veel kord tema koduse aadressiga (<code>&lt;NAS-i aadress&gt;:8096</code>)
+        ja vaata selle kaudu: video liigub otse üle Wi-Fi, täiskiirusel.</li>
+      <li><b>Kodust eemal</b> paigalda telefoni Tailscale’i rakendus ja logi sisse sama kontoga mis NAS-is. Siis käib
+        aadress <code>https://….ts.net</code> läbi Tailscale’i, mitte Funneli.</li>
+      <li>Tailscale ühendab telefoni NAS-iga otse või, kui ruuter seda ei luba, oma vahendusserveri (relay) kaudu.
+        Vahendusserveri kaudu, nagu ka Funneli kaudu (sõpradele), saad umbes 20 Mbit/s. Sellest piisab tavalistele
+        1080p filmidele ja sarjadele (5–10 Mbit/s), kuid mitte rasketele 4K failidele: 4K 60 kaadriga sekundis vajab
+        umbes 40 Mbit/s ja hakib („mängib 2 sekundit, ootab 2 sekundit“).</li>
+      <li>Kas ühendus on otsene, näeb samas tailnetis olevas arvutis: <code>tailscale ping &lt;NAS-i nimi&gt;</code>;
+        „via DERP“ tähendab vahendusserveri kaudu. Otsene ühendus tuleb tavaliselt värske Tailscale’i paketiga NAS-is
+        (Package Centeris võib olla vana; uus on aadressil pkgs.tailscale.com) või NAS-i ruuteris NAS-i suunas avatud
+        UDP-pordiga 41641 (selle kaudu käib ainult Tailscale’i krüpteeritud liiklus; DSM jääb suletuks).</li>
+    </ul>
+    <p>Mida teha raskete failidega ilma otseühenduseta:</p>
+    <ul>
+      <li>laadi need kodus olles ette alla: pikk vajutus → <b>Laadi alla</b>, siis vaata jaotisest
+        <b>Allalaadimised</b>;</li>
+      <li>vali mängijas madalam kvaliteet (1080p): server teisendab video. Graafikakaardita NAS teisendab protsessoriga
+        ega pruugi 4K-ga sammu pidada.</li>
+    </ul>
+
+    <h2 id="app-for-friends">Rakendus sõpradele</h2>
+    <p>Midagi pole vaja seadistada: kutseleht ja QR-kood suunavad sõbrad
+      <a href="{{PLAY_URL}}" rel="noopener">Google Play</a> poodi, kus on alati uusim rakendus.</p>
+
+    <h2 id="remove">OwnMedia eemaldamine NAS-ist</h2>
+    <ol>
+      <li><b>Container Manager → Project → <code>ownmedia</code> → Stop → Delete</b>, siis <b>Image →
+        <code>jellyfin/jellyfin</code> → Delete</b> (umbes 1,7 GB).</li>
+      <li><b>Task Scheduler → <code>OwnMedia Funnel</code> → Delete.</b> See ei lülita välja ligipääsu internetist:
+        Funnel jääb Tailscale’is endas sisse (aadress avaneb, veaga). Väljalülitamiseks eemalda kas Tailscale’i pakett
+        (<b>Package Center → Tailscale → Uninstall</b>, seejärel eemalda NAS Tailscale’i veebilehe nimekirjast
+        Machines) või, kui vajad Tailscale’i millekski muuks, käivita üks kord ülesanne kasutajana <code>root</code>:
+        <code>/var/packages/Tailscale/target/bin/tailscale funnel --https=443 off</code>.</li>
+      <li><b>File Station:</b> kustuta <code>docker/jellyfin</code> ja <code>docker/tasklogs</code>. Kui jagatud kaust
+        <code>docker</code> on nüüd tühi, võid selle kustutada jaotises <b>Control Panel → Shared Folder</b> (järgmise
+        projekti jaoks tuleb see uuesti luua).</li>
+      <li>Sinu filmide, muusika ja fotode varukoopiate külge ei puututa: kustuta varukoopiate kaust ise, kui sul seda
+        vaja pole.</li>
+      <li>Telefoni OwnMedias: serveri menüü ⋮ → <b>Eemalda server</b>.</li>
+    </ol>
+  </article>
+</div>

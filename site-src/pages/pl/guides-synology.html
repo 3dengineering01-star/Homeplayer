@@ -1,0 +1,194 @@
+title: OwnMedia na Synology NAS
+description: Jellyfin w Container Manager, wtyczka OwnMedia z katalogu, dostęp z internetu przez Tailscale. Około pół godziny, raz.
+path: guides/synology/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Poradniki</a> / Synology</div>
+    <h1>OwnMedia na Synology</h1>
+    <p class="lead">Jellyfin w Container Manager i wtyczka OwnMedia z katalogu wtyczek. Bez instalatora dla Windows.
+      Około pół godziny, raz.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p>Co dostajesz: filmy, seriale, muzykę i zdjęcia z NAS na telefonie, kopię zapasową zdjęć z telefonu na NAS,
+      zaproszenia dla znajomych i dostęp z internetu.</p>
+    <p class="muted">Menu DSM i Jellyfin podajemy po angielsku, tak jak nazywają się w angielskim interfejsie.</p>
+    <ul class="toc">
+      <li><a href="#check">1. Sprawdzenie</a></li>
+      <li><a href="#folders">2. Foldery</a></li>
+      <li><a href="#jellyfin">3. Jellyfin</a></li>
+      <li><a href="#setup">4. Pierwsza konfiguracja</a></li>
+      <li><a href="#plugin">5. Wtyczka</a></li>
+      <li><a href="#phone">6. Telefon</a></li>
+      <li><a href="#internet">7. Internet</a></li>
+      <li><a href="#slow">Zacinające się wideo</a></li>
+      <li><a href="#remove">Usuwanie</a></li>
+    </ul>
+
+    <h2 id="check">1. Czy ten NAS da radę?</h2>
+    <p>Otwórz <b>Package Center</b> i poszukaj <b>Container Manager</b>. Jeśli jest, postępuj według tego
+      poradnika.</p>
+    <p>Jeśli go nie ma (mniejsze modele), Jellyfin jest dostępny jako pakiet SynoCommunity, ale zwykle w starej wersji,
+      a wtyczka OwnMedia potrzebuje Jellyfin 12.1 lub nowszego. W takim razie <a href="{{root}}support/">napisz do
+      nas</a>, a znajdziemy inny sposób.</p>
+
+    <h2 id="folders">2. Foldery</h2>
+    <p>Folder udostępniony <code>docker</code> pojawia się po instalacji Container Manager. W <b>File Station</b>
+      utwórz:</p>
+    <ul>
+      <li><code>docker/jellyfin/config</code> i <code>docker/jellyfin/cache</code> dla samego Jellyfin;</li>
+      <li>folder na zdjęcia z kopii zapasowej telefonów, na przykład <code>photo/OwnMedia</code>.</li>
+    </ul>
+    <p>Filmy, seriale i muzykę zostaw tam, gdzie są; niżej potrzebujesz tylko ścieżek do ich folderów (na przykład
+      <code>/volume1/video</code>, <code>/volume1/music</code>). File Station pokazuje ścieżkę: prawy przycisk myszy na
+      folderze → <b>Properties</b>.</p>
+    <div class="note"><p>Każdy folder ma swój numer woluminu: na NAS z kilkoma woluminami <code>docker</code> może być na
+      <code>/volume1</code>, a filmy i zdjęcia na <code>/volume4</code>. W kroku 3 wpisz ścieżki dokładnie tak, jak
+      pokazuje je Properties.</p></div>
+
+    <h2 id="jellyfin">3. Jellyfin w Container Manager</h2>
+    <p><b>Container Manager → Project → Create</b>:</p>
+    <ul>
+      <li>Project name: <code>ownmedia</code></li>
+      <li>Path: <code>/volume1/docker/jellyfin</code></li>
+      <li>Source: <b>Create docker-compose.yml</b>, i wklej poniższy plik. Zamień ścieżki po lewej stronie dwukropka na
+        swoje z kroku 2, razem z numerem woluminu; prawej strony nie ruszaj.</li>
+    </ul>
+<pre><code id="compose">services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.1
+    container_name: jellyfin
+    # Własna sieć NAS: telefony w Wi-Fi same znajdują serwer ("Dodaj swój serwer").
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /volume1/docker/jellyfin/config:/config
+      - /volume1/docker/jellyfin/cache:/cache
+      - /volume1/video:/media/video:ro
+      - /volume1/music:/media/music:ro
+      - /volume1/photo/OwnMedia:/media/photos</code></pre>
+    <p><button class="btn btn-glass btn-small" type="button" data-copy="compose">Kopiuj plik</button></p>
+    <p><b>Next → Done.</b> Container Manager pobiera Jellyfin (około 300 MB) i go uruchamia.</p>
+    <p><code>:ro</code> oznacza tylko do odczytu: Jellyfin nie może niczego zmienić w twoich filmach i muzyce. Folder
+      ze zdjęciami nie ma <code>:ro</code>, bo zapisywane są w nim kopie zapasowe z telefonu.</p>
+
+    <h2 id="setup">4. Pierwsza konfiguracja Jellyfin</h2>
+    <p>W przeglądarce na komputerze otwórz <code>http://&lt;adres NAS&gt;:8096</code>, ten sam adres, pod którym
+      otwierasz DSM, na przykład <code>http://192.168.1.50:8096</code>:</p>
+    <ol>
+      <li>Język → utwórz użytkownika: nazwę i hasło (wpiszesz je na telefonie).</li>
+      <li>Biblioteki: “Movies” → folder <code>/media/video</code>, “Music” → <code>/media/music</code> i, jeśli chcesz,
+        “Photos” → <code>/media/photos</code>.</li>
+      <li>Dostęp zdalny: zostaw włączony. Gotowe.</li>
+    </ol>
+
+    <h2 id="plugin">5. Wtyczka OwnMedia</h2>
+    <p>W Jellyfin: <b>Dashboard → Plugins → Manage Repositories → +</b>:</p>
+    <ul>
+      <li>Name: <code>OwnMedia</code></li>
+      <li>URL:</li>
+    </ul>
+    <div class="copy">
+      <code id="catalog">{{CATALOG_URL}}</code>
+      <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Kopiuj</button>
+    </div>
+    <p>Zapisz → wróć do <b>Plugins</b>, wybierz filtr <b>All</b> (albo wyszukaj) → <b>Homeplay Backup</b> → Install.
+      Potem uruchom Jellyfin ponownie przyciskiem <b>Restart</b> na stronie głównej <b>Dashboard</b> (nie w Plugins). Po
+      ponownym uruchomieniu wtyczka jest pod filtrem <b>Installed</b>, oznaczona jako Active.</p>
+    <p>W ustawieniach <b>Homeplay Backup</b> ustaw folder na kopie zdjęć: <code>/media/photos</code>.</p>
+    <p>Nowe wersje wtyczki Jellyfin pokazuje sam, w Plugins.</p>
+
+    <h2 id="phone">6. Telefon</h2>
+    <p>W OwnMedia stuknij <b>Dodaj swój serwer</b>: NAS zostanie znaleziony sam, jeśli telefon jest w tej samej sieci
+      Wi-Fi. Jeśli nie, wpisz <code>&lt;adres NAS&gt;:8096</code>. Użyj nazwy i hasła z kroku 4.</p>
+    <p>Strona z kodem QR dla telefonów: <code>http://&lt;adres NAS&gt;:8096/Homeplay/Phone</code>.</p>
+    <div class="note"><p>Jeśli <code>http://&lt;adres NAS&gt;:8096</code> nie otwiera się w przeglądarce albo telefon nie
+      znajduje NAS, a zapora DSM jest włączona (<b>Control Panel → Security → Firewall</b>), dodaj do jej profilu regułę
+      <b>Allow</b> dla portów 8096 (TCP) i 7359 (UDP; przez niego telefony znajdują serwer w Wi-Fi).</p></div>
+
+    <h2 id="internet">7. Dostęp z internetu i zaproszenia dla znajomych (Tailscale)</h2>
+    <p>Na internet otwierany jest tylko Jellyfin (port 8096); DSM pozostaje zamknięty, a na routerze nic się nie
+      zmienia.</p>
+    <ol class="ol-steps">
+      <li><b>Package Center → Tailscale</b> → zainstaluj → otwórz → zaloguj się kontem Tailscale. Jeśli Tailscale był
+        już wcześniej na tym NAS, zobaczysz zamiast tego <i>“Your device’s key has expired → Reauthenticate”</i>: to w
+        porządku, naciśnij i zaloguj się.</li>
+      <li>Folder na wyniki zadań (potrzebny w kroku 4): w <b>File Station</b> utwórz na przykład
+        <code>docker/tasklogs</code>. Potem <b>Control Panel → Task Scheduler → Settings</b> → <b>Save output
+        results</b> → ten folder.</li>
+      <li><b>Task Scheduler → Create → Triggered Task → User-defined script</b>:
+        <ul>
+          <li>karta <b>General</b>: nazwa <code>OwnMedia Funnel</code>, użytkownik <code>root</code>, zdarzenie
+            <b>Boot-up</b>, <b>Enabled</b>;</li>
+          <li>karta <b>Task Settings</b>, skrypt:</li>
+        </ul>
+<pre><code id="funnel">/var/packages/Tailscale/target/bin/tailscale funnel --bg 8096</code></pre>
+        <p>Przy zapisie DSM ostrzega przed zadaniem uruchamianym jako <code>root</code> i prosi o <b>hasło do twojego
+          konta DSM</b> (tego, na które jesteś zalogowany w DSM). Miej je pod ręką.</p></li>
+      <li>Zaznacz zadanie → <b>Run</b>. Wynik jest w folderze z kroku 2:
+        <code>&lt;folder&gt;/OwnMedia Funnel/&lt;czas&gt;/output.log</code>. Powinno tam być:
+<pre><code>Available on the internet:
+https://&lt;nazwa NAS&gt;.&lt;twój tailnet&gt;.ts.net/
+|-- proxy http://127.0.0.1:8096</code></pre>
+        <p>Jeśli zamiast tego jest link do włączenia Funnel, otwórz go, naciśnij <b>Enable Funnel</b> i uruchom zadanie
+          ponownie. Ustawienie zostaje zapamiętane; zadanie przy starcie to zabezpieczenie po ponownym uruchomieniu
+          NAS.</p></li>
+      <li>Sprawdź: otwórz <code>https://&lt;nazwa NAS&gt;.&lt;twój tailnet&gt;.ts.net/Homeplay/Phone</code> na telefonie
+        <b>z wyłączonym Wi-Fi</b>. W pierwszych minutach adres czasem się nie otwiera (błąd bezpiecznego połączenia):
+        poczekaj 2–3 minuty.</li>
+      <li>W OwnMedia: menu serwera ⋮ → <b>Udostępnij znajomym</b> → <i>Mam już adres</i> → ten adres.</li>
+    </ol>
+    <p class="muted">Sprawdzone na RS2423+ z DSM 7.3.2 i pakietem Tailscale 1.58.2.</p>
+
+    <h2 id="slow">Jeśli wideo się zacina</h2>
+    <p>Najpierw sprawdź, czy serwer konwertuje wideo: w trakcie odtwarzania otwórz Jellyfin w przeglądarce →
+      <b>Dashboard</b> → ikona „i” przy odtwarzaniu. <i>Direct playing</i> oznacza, że serwer wysyła plik bez zmian, a
+      wąskim gardłem jest droga do telefonu, nie NAS.</p>
+    <p>Jak szybka jest ta droga:</p>
+    <ul>
+      <li><b>W domu</b> dodaj NAS do OwnMedia jeszcze raz po adresie domowym (<code>&lt;adres NAS&gt;:8096</code>) i
+        oglądaj przez niego: wideo idzie prosto przez Wi-Fi, z pełną prędkością.</li>
+      <li><b>Poza domem</b> zainstaluj na telefonie aplikację Tailscale i zaloguj się tym samym kontem co na NAS. Wtedy
+        adres <code>https://….ts.net</code> idzie przez Tailscale zamiast przez Funnel.</li>
+      <li>Tailscale łączy telefon z NAS bezpośrednio albo, gdy router na to nie pozwala, przez swój serwer
+        przekaźnikowy (relay). Przez przekaźnik, tak jak przez Funnel (dla znajomych), masz około 20 Mbit/s. To
+        wystarcza na zwykłe filmy i seriale w 1080p (5–10 Mbit/s), ale nie na ciężkie pliki 4K: 4K w 60 klatkach na
+        sekundę potrzebuje około 40 Mbit/s i będzie się zacinać („gra 2 sekundy, czeka 2 sekundy”).</li>
+      <li>Czy połączenie jest bezpośrednie, widać na komputerze w tym samym tailnecie:
+        <code>tailscale ping &lt;nazwa NAS&gt;</code>; „via DERP” oznacza przez przekaźnik. Połączenie bezpośrednie
+        zwykle pojawia się ze świeżym pakietem Tailscale na NAS (w Package Center może być stary; nowy jest na
+        pkgs.tailscale.com) albo po otwarciu portu UDP 41641 na routerze NAS w kierunku NAS (przechodzi przez niego
+        tylko zaszyfrowany ruch Tailscale; DSM pozostaje zamknięty).</li>
+    </ul>
+    <p>Co zrobić z ciężkimi plikami bez połączenia bezpośredniego:</p>
+    <ul>
+      <li>pobierz je wcześniej, będąc w domu: długie przytrzymanie → <b>Pobierz</b>, potem oglądaj z
+        <b>Pobrane</b>;</li>
+      <li>wybierz w odtwarzaczu niższą jakość (1080p): serwer przekonwertuje wideo. NAS bez karty graficznej konwertuje
+        procesorem i może nie nadążyć z 4K.</li>
+    </ul>
+
+    <h2 id="app-for-friends">Aplikacja dla znajomych</h2>
+    <p>Nic do ustawiania: strona zaproszenia i kod QR kierują znajomych do
+      <a href="{{PLAY_URL}}" rel="noopener">Google Play</a>, gdzie zawsze jest najnowsza aplikacja.</p>
+
+    <h2 id="remove">Usuwanie OwnMedia z NAS</h2>
+    <ol>
+      <li><b>Container Manager → Project → <code>ownmedia</code> → Stop → Delete</b>, potem <b>Image →
+        <code>jellyfin/jellyfin</code> → Delete</b> (około 1,7 GB).</li>
+      <li><b>Task Scheduler → <code>OwnMedia Funnel</code> → Delete.</b> To nie wyłącza dostępu z internetu: Funnel
+        zostaje włączony w samym Tailscale (adres się otwiera, z błędem). Aby go wyłączyć, usuń pakiet Tailscale
+        (<b>Package Center → Tailscale → Uninstall</b>, potem usuń NAS z listy Machines na stronie Tailscale) albo,
+        jeśli Tailscale jest ci potrzebny do czegoś innego, uruchom jednorazowo zadanie jako <code>root</code>:
+        <code>/var/packages/Tailscale/target/bin/tailscale funnel --https=443 off</code>.</li>
+      <li><b>File Station:</b> usuń <code>docker/jellyfin</code> i <code>docker/tasklogs</code>. Jeśli folder
+        udostępniony <code>docker</code> jest teraz pusty, możesz go usunąć w <b>Control Panel → Shared Folder</b>
+        (przy następnym projekcie trzeba go będzie utworzyć od nowa).</li>
+      <li>Twoje filmy, muzyka i kopie zdjęć nie są ruszane: folder z kopiami usuń sam, jeśli nie jest ci potrzebny.</li>
+      <li>W OwnMedia na telefonie: menu serwera ⋮ → <b>Usuń serwer</b>.</li>
+    </ol>
+  </article>
+</div>

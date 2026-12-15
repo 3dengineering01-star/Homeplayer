@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
+<title>Fora de casa e convidar amigos — OwnMedia</title>
+<meta name="description" content="Como o OwnMedia chega ao seu servidor pela internet com o Tailscale, como o tornar mais rápido e como funcionam os links de convite para amigos.">
+<link rel="canonical" href="https://ownmedia.app/pt/guides/remote-access/">
+<link rel="alternate" hreflang="en" href="https://ownmedia.app/guides/remote-access/">
+<link rel="alternate" hreflang="de" href="https://ownmedia.app/de/guides/remote-access/">
+<link rel="alternate" hreflang="fr" href="https://ownmedia.app/fr/guides/remote-access/">
+<link rel="alternate" hreflang="es" href="https://ownmedia.app/es/guides/remote-access/">
+<link rel="alternate" hreflang="it" href="https://ownmedia.app/it/guides/remote-access/">
+<link rel="alternate" hreflang="pt" href="https://ownmedia.app/pt/guides/remote-access/">
+<link rel="alternate" hreflang="nl" href="https://ownmedia.app/nl/guides/remote-access/">
+<link rel="alternate" hreflang="da" href="https://ownmedia.app/da/guides/remote-access/">
+<link rel="alternate" hreflang="sv" href="https://ownmedia.app/sv/guides/remote-access/">
+<link rel="alternate" hreflang="nb" href="https://ownmedia.app/nb/guides/remote-access/">
+<link rel="alternate" hreflang="fi" href="https://ownmedia.app/fi/guides/remote-access/">
+<link rel="alternate" hreflang="et" href="https://ownmedia.app/et/guides/remote-access/">
+<link rel="alternate" hreflang="lv" href="https://ownmedia.app/lv/guides/remote-access/">
+<link rel="alternate" hreflang="lt" href="https://ownmedia.app/lt/guides/remote-access/">
+<link rel="alternate" hreflang="pl" href="https://ownmedia.app/pl/guides/remote-access/">
+<link rel="alternate" hreflang="cs" href="https://ownmedia.app/cs/guides/remote-access/">
+<link rel="alternate" hreflang="el" href="https://ownmedia.app/el/guides/remote-access/">
+<link rel="alternate" hreflang="ru" href="https://ownmedia.app/ru/guides/remote-access/">
+<link rel="alternate" hreflang="be" href="https://ownmedia.app/be/guides/remote-access/">
+<link rel="alternate" hreflang="x-default" href="https://ownmedia.app/guides/remote-access/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OwnMedia">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="Fora de casa e convidar amigos — OwnMedia">
+<meta property="og:description" content="Como o OwnMedia chega ao seu servidor pela internet com o Tailscale, como o tornar mais rápido e como funcionam os links de convite para amigos.">
+<meta property="og:url" content="https://ownmedia.app/pt/guides/remote-access/">
+<meta property="og:image" content="https://ownmedia.app/img/og-image.jpg?v=bcb906ff">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OwnMedia: filmes, música e fotos do seu próprio servidor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080a0f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="icon" href="../../../img/favicon-32.png?v=670ec50d" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../img/apple-touch-icon.png?v=71be1fb5">
+<link rel="preload" href="../../../fonts/bricolage-grotesque-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../css/site.css?v=3645ff86">
+<script src="../../../js/site.js?v=3645ff86" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../pt/" aria-label="Início do OwnMedia">
+      <img src="../../../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="">OwnMedia
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../pt/download/">Transferir</a>
+      <a href="../../../pt/guides/" aria-current="page">Guias</a>
+      <a href="../../../privacy/">Privacidade</a>
+      <a href="../../../pt/support/">Apoio</a>
+      <details class="lang">
+        <summary aria-label="Idioma: Português"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>PT</span></summary>
+        <div class="lang-panel"><a href="../../../guides/remote-access/" hreflang="en" lang="en">English</a><a href="../../../de/guides/remote-access/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/remote-access/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/remote-access/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/remote-access/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/remote-access/" hreflang="pt" lang="pt" aria-current="true">Português</a><a href="../../../nl/guides/remote-access/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/remote-access/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/remote-access/" hreflang="sv" lang="sv">Svenska</a><a href="../../../nb/guides/remote-access/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/remote-access/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/remote-access/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/remote-access/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/remote-access/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/remote-access/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/remote-access/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/remote-access/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/remote-access/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/remote-access/" hreflang="be" lang="be">Беларуская</a></div>
+      </details>
+      <a class="btn btn-small" href="../../../pt/download/#android">Obter a app</a>
+    </nav>
+    <details class="menu">
+      <summary class="tip-below" aria-label="Abrir o menu" data-tip="Abrir o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav class="menu-panel" aria-label="Main">
+        <a href="../../../pt/">Início</a>
+        <a href="../../../pt/download/">Transferir</a>
+      <a href="../../../pt/guides/" aria-current="page">Guias</a>
+      <a href="../../../privacy/">Privacidade</a>
+      <a href="../../../pt/support/">Apoio</a>
+        <a class="btn" href="../../../pt/download/#android">Obter a app</a>
+        <div class="menu-langs"><a href="../../../guides/remote-access/" hreflang="en" lang="en">English</a><a href="../../../de/guides/remote-access/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/remote-access/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/remote-access/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/remote-access/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/remote-access/" hreflang="pt" lang="pt" aria-current="true">Português</a><a href="../../../nl/guides/remote-access/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/remote-access/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/remote-access/" hreflang="sv" lang="sv">Svenska</a><a href="../../../nb/guides/remote-access/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/remote-access/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/remote-access/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/remote-access/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/remote-access/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/remote-access/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/remote-access/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/remote-access/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/remote-access/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/remote-access/" hreflang="be" lang="be">Беларуская</a></div>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="../../../pt/guides/">Guias</a> / Acesso remoto</div>
+    <h1>Fora de casa e amigos</h1>
+    <p class="lead">Veja o seu servidor em qualquer lado e partilhe-o com as pessoas que escolher, sem abrir portas
+      no router.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <ul class="toc">
+      <li><a href="#how">Como funciona</a></li>
+      <li><a href="#you">Para si, fora de casa</a></li>
+      <li><a href="#friends">Convidar amigos</a></li>
+      <li><a href="#access">Quem tem acesso</a></li>
+      <li><a href="#speed">Velocidade</a></li>
+    </ul>
+
+    <h2 id="how">Como funciona</h2>
+    <p>Em casa, o telemóvel fala com o servidor pelo seu Wi-Fi. Para a internet, o OwnMedia usa o
+      <b>Tailscale Funnel</b>: o Tailscale, um serviço gratuito, dá ao seu servidor um endereço seguro como
+      <code>https://my-pc.tail1234.ts.net</code>. Só o Jellyfin fica acessível nesse endereço; nada mais no
+      computador ou no NAS é aberto, e não muda nada no router.</p>
+    <ul>
+      <li><b>Windows:</b> deixe marcado <i>“Let friends watch from anywhere”</i> no programa de instalação. Este
+        instala o Tailscale, o senhor inicia sessão uma vez no navegador e o Funnel fica ativo. Não marcou da primeira vez?
+        Execute o OwnMediaSetup de novo. <a href="../../../pt/guides/windows/">Guia para Windows</a>.</li>
+      <li><b>Synology:</b> <a href="../../../pt/guides/synology/#internet">passo 7 do guia para Synology</a>.</li>
+      <li><b>Docker:</b> <a href="../../../pt/guides/docker/">um comando</a> no anfitrião.</li>
+    </ul>
+    <p>Já tem a sua própria solução, uma VPN ou o seu próprio domínio? O OwnMedia funciona com qualquer endereço a
+      que o telemóvel consiga chegar.</p>
+
+    <h2 id="you">Para si, fora de casa</h2>
+    <p>Adicione o servidor no OwnMedia pelo seu endereço <code>https://….ts.net</code>, ou mantenha o endereço de
+      casa e ligue a app Tailscale no telemóvel, com sessão iniciada na mesma conta do servidor. Com a app Tailscale
+      a ligação costuma ser mais rápida (ver <a href="#speed">Velocidade</a>).</p>
+    <p>Com dados móveis, o OwnMedia pode poupar tráfego: escolha uma qualidade para o Wi-Fi e outra para os dados
+      móveis (<i>Qualidade de vídeo com Wi-Fi</i> e <i>Qualidade de vídeo com dados móveis</i>, ícone da roda
+      dentada na lista de servidores). “Auto” mede a ligação antes de cada vídeo, e o servidor converte apenas o que
+      não caberia.</p>
+
+    <h2 id="friends">Convidar amigos</h2>
+    <ol class="ol-steps">
+      <li>No OwnMedia, abra o menu do servidor ⋮ → <b>Partilhar com amigos</b>.</li>
+      <li>Escreva o nome do amigo e escolha as bibliotecas a partilhar. As fotos não são incluídas, a menos que as
+        acrescente.</li>
+      <li>Envie o link por qualquer mensageiro ou por email.</li>
+      <li>O amigo abre o link no seu telemóvel Android, instala o OwnMedia se não o tiver, e adiciona o seu servidor
+        com um toque: sem nome nem palavra-passe para escrever.</li>
+    </ol>
+    <div class="note">
+      <p>O link funciona <b>uma vez</b>, durante <b>7 dias</b>: a primeira pessoa que o usar recebe o acesso.
+        Envie-o apenas ao amigo a quem se destina.</p>
+    </div>
+    <p>Um amigo só pode ver e ouvir: não pode apagar nada, guardar fotos no seu servidor nem partilhá-lo com outros.
+      Partilhe apenas o que tem direito de partilhar.</p>
+    <p>Já tem um link de convite? No OwnMedia: <b>Adicionar o seu servidor</b> → <i>Tem um link de convite?</i> e
+      cole-o.</p>
+
+    <h3>Um servidor só deles</h3>
+    <p>Os amigos que gostarem podem criar o seu próprio servidor: a página de convite e a app mostram três passos,
+      e <i>Enviar o link para o meu computador</i> envia-lhes o programa de instalação para Windows a partir do seu
+      servidor.</p>
+
+    <h2 id="access">Quem tem acesso</h2>
+    <p>Em <b>Partilhar com amigos</b>, a lista <b>Quem tem acesso</b> mostra cada amigo: o telemóvel com que entrou,
+      quando usou o servidor pela última vez e o que está a ver agora. <b>Retirar acesso</b> remove de imediato a
+      sessão dele do seu servidor, e a app dele informa-o de que o dono fechou o acesso. (Precisa do plugin 1.7 ou
+      mais recente.)</p>
+
+    <h2 id="speed">Velocidade</h2>
+    <ul>
+      <li>Pelo Funnel (a forma como os amigos se ligam), e pelo relay do Tailscale quando não é possível uma ligação
+        direta, obtém cerca de 20 Mbit/s. É mais do que suficiente para filmes e séries normais em 1080p
+        (5–10 Mbit/s), mas não para ficheiros 4K pesados: 4K a 60 imagens por segundo precisa de cerca de
+        40 Mbit/s.</li>
+      <li>Com a app Tailscale no telemóvel, a ligação é muitas vezes direta e tão rápida quanto a internet nas duas
+        pontas permitir.</li>
+      <li>Para ficheiros pesados em viagem: transfira-os em casa (toque longo → <b>Transferir</b>), ou escolha uma
+        qualidade mais baixa no leitor e o servidor converte o vídeo.</li>
+    </ul>
+    <p>Mais detalhes para quem tem um NAS: <a href="../../../pt/guides/synology/#slow">se o vídeo encravar</a>.</p>
+  </article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../../pt/"><img src="../../../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="" loading="lazy">OwnMedia</a>
+        <p>Filmes, séries, música e fotos do seu próprio servidor, no seu telemóvel Android.</p>
+      </div>
+      <div>
+        <h2>App</h2>
+        <ul>
+          <li><a href="../../../pt/#features">Funcionalidades</a></li>
+          <li><a href="../../../pt/#whats-new">Novidades</a></li>
+          <li><a href="../../../pt/#share">Partilhar com amigos</a></li>
+          <li><a href="../../../pt/download/">Transferir</a></li>
+          <li><a href="../../../pt/#screens">Capturas de ecrã</a></li>
+          <li><a href="../../../pt/#faq">Perguntas frequentes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Ajuda</h2>
+        <ul>
+          <li><a href="../../../pt/guides/windows/">Servidor em Windows</a></li>
+          <li><a href="../../../pt/guides/synology/">NAS Synology</a></li>
+          <li><a href="../../../pt/guides/docker/">Docker</a></li>
+          <li><a href="../../../pt/guides/remote-access/">Fora de casa e amigos</a></li>
+          <li><a href="../../../pt/guides/tv/">Ver na TV</a></li>
+          <li><a href="../../../pt/support/">Apoio</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Empresa</h2>
+        <address>
+          MROYA SIA<br>
+          <a class="mail-link" data-u="troppus" data-d="ppa.aidemnwo">support (at) ownmedia.app</a>
+        </address>
+        <ul>
+          <li><a href="../../../legal/">Dados da empresa (em inglês)</a></li>
+          <li><a href="../../../privacy/">Política de privacidade (em inglês)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 MROYA SIA. Sem cookies, sem estatísticas, sem rastreio.</span>
+      <span>O OwnMedia é um projeto independente, sem ligação ao Jellyfin, Navidrome, Plex ou Tailscale.</span>
+    </div>
+    <nav class="footer-langs" aria-label="Idioma"><div class="footer-langs-list"><a href="../../../guides/remote-access/" hreflang="en" lang="en">English</a><a href="../../../de/guides/remote-access/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/remote-access/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/remote-access/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/remote-access/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/remote-access/" hreflang="pt" lang="pt" aria-current="true">Português</a><a href="../../../nl/guides/remote-access/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/remote-access/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/remote-access/" hreflang="sv" lang="sv">Svenska</a><a href="../../../nb/guides/remote-access/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/remote-access/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/remote-access/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/remote-access/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/remote-access/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/remote-access/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/remote-access/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/remote-access/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/remote-access/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/remote-access/" hreflang="be" lang="be">Беларуская</a></div></nav>
+  </div>
+</footer>
+</body>
+</html>

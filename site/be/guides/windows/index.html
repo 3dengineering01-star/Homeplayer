@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="be">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
+<title>Сервер на Windows — OwnMedia</title>
+<meta name="description" content="OwnMediaSetup.exe крок за крокам: Jellyfin, вашы папкі, доступ з інтэрнэту праз Tailscale і QR-код для тэлефона.">
+<link rel="canonical" href="https://ownmedia.app/be/guides/windows/">
+<link rel="alternate" hreflang="en" href="https://ownmedia.app/guides/windows/">
+<link rel="alternate" hreflang="de" href="https://ownmedia.app/de/guides/windows/">
+<link rel="alternate" hreflang="fr" href="https://ownmedia.app/fr/guides/windows/">
+<link rel="alternate" hreflang="es" href="https://ownmedia.app/es/guides/windows/">
+<link rel="alternate" hreflang="it" href="https://ownmedia.app/it/guides/windows/">
+<link rel="alternate" hreflang="pt" href="https://ownmedia.app/pt/guides/windows/">
+<link rel="alternate" hreflang="nl" href="https://ownmedia.app/nl/guides/windows/">
+<link rel="alternate" hreflang="da" href="https://ownmedia.app/da/guides/windows/">
+<link rel="alternate" hreflang="sv" href="https://ownmedia.app/sv/guides/windows/">
+<link rel="alternate" hreflang="nb" href="https://ownmedia.app/nb/guides/windows/">
+<link rel="alternate" hreflang="fi" href="https://ownmedia.app/fi/guides/windows/">
+<link rel="alternate" hreflang="et" href="https://ownmedia.app/et/guides/windows/">
+<link rel="alternate" hreflang="lv" href="https://ownmedia.app/lv/guides/windows/">
+<link rel="alternate" hreflang="lt" href="https://ownmedia.app/lt/guides/windows/">
+<link rel="alternate" hreflang="pl" href="https://ownmedia.app/pl/guides/windows/">
+<link rel="alternate" hreflang="cs" href="https://ownmedia.app/cs/guides/windows/">
+<link rel="alternate" hreflang="el" href="https://ownmedia.app/el/guides/windows/">
+<link rel="alternate" hreflang="ru" href="https://ownmedia.app/ru/guides/windows/">
+<link rel="alternate" hreflang="be" href="https://ownmedia.app/be/guides/windows/">
+<link rel="alternate" hreflang="x-default" href="https://ownmedia.app/guides/windows/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OwnMedia">
+<meta property="og:locale" content="be_BY">
+<meta property="og:title" content="Сервер на Windows — OwnMedia">
+<meta property="og:description" content="OwnMediaSetup.exe крок за крокам: Jellyfin, вашы папкі, доступ з інтэрнэту праз Tailscale і QR-код для тэлефона.">
+<meta property="og:url" content="https://ownmedia.app/be/guides/windows/">
+<meta property="og:image" content="https://ownmedia.app/img/og-image.jpg?v=bcb906ff">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OwnMedia: фільмы, музыка і фота з вашага ўласнага сервера">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080a0f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="icon" href="../../../img/favicon-32.png?v=670ec50d" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../img/apple-touch-icon.png?v=71be1fb5">
+<link rel="preload" href="../../../fonts/bricolage-grotesque-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../css/site.css?v=3645ff86">
+<script src="../../../js/site.js?v=3645ff86" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Перайсці да зместу</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../be/" aria-label="Галоўная OwnMedia">
+      <img src="../../../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="">OwnMedia
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../be/download/">Спампаваць</a>
+      <a href="../../../be/guides/" aria-current="page">Інструкцыі</a>
+      <a href="../../../privacy/">Прыватнасць</a>
+      <a href="../../../be/support/">Падтрымка</a>
+      <details class="lang">
+        <summary aria-label="Мова: Беларуская"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>BE</span></summary>
+        <div class="lang-panel"><a href="../../../guides/windows/" hreflang="en" lang="en">English</a><a href="../../../de/guides/windows/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/windows/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/windows/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/windows/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/windows/" hreflang="pt" lang="pt">Português</a><a href="../../../nl/guides/windows/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/windows/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/windows/" hreflang="sv" lang="sv">Svenska</a><a href="../../../nb/guides/windows/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/windows/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/windows/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/windows/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/windows/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/windows/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/windows/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/windows/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/windows/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/windows/" hreflang="be" lang="be" aria-current="true">Беларуская</a></div>
+      </details>
+      <a class="btn btn-small" href="../../../be/download/#android">Спампаваць праграму</a>
+    </nav>
+    <details class="menu">
+      <summary class="tip-below" aria-label="Адкрыць меню" data-tip="Адкрыць меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav class="menu-panel" aria-label="Main">
+        <a href="../../../be/">Галоўная</a>
+        <a href="../../../be/download/">Спампаваць</a>
+      <a href="../../../be/guides/" aria-current="page">Інструкцыі</a>
+      <a href="../../../privacy/">Прыватнасць</a>
+      <a href="../../../be/support/">Падтрымка</a>
+        <a class="btn" href="../../../be/download/#android">Спампаваць праграму</a>
+        <div class="menu-langs"><a href="../../../guides/windows/" hreflang="en" lang="en">English</a><a href="../../../de/guides/windows/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/windows/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/windows/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/windows/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/windows/" hreflang="pt" lang="pt">Português</a><a href="../../../nl/guides/windows/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/windows/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/windows/" hreflang="sv" lang="sv">Svenska</a><a href="../../../nb/guides/windows/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/windows/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/windows/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/windows/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/windows/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/windows/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/windows/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/windows/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/windows/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/windows/" hreflang="be" lang="be" aria-current="true">Беларуская</a></div>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="../../../be/guides/">Інструкцыі</a> / Windows</div>
+    <h1>Сервер на Windows</h1>
+    <p class="lead">Адна праграма робіць з камп'ютара з Windows сервер для OwnMedia. Некалькі хвілін, адзін раз.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p class="muted">Усталёўшчык на англійскай; яго кнопкі і паведамленні пададзены тут так, як вы іх убачыце. Беларускай
+      мовы ў Windows няма, таму назвы акон і пунктаў Windows таксама пададзены па-англійску.</p>
+
+    <h2 id="before">Перад пачаткам</h2>
+    <ul>
+      <li>Камп'ютар з Windows 10 або 11 (64-разрадным), які ўключаны, калі вы глядзіце. Вашы фільмы, серыялы і музыка
+        ляжаць на ім або на падключаным да яго дыску.</li>
+      <li>Правы адміністратара і інтэрнэт: усталёўшчык спампоўвае Jellyfin, каля 200 МБ.</li>
+      <li>Jellyfin на гэтым камп'ютары ўжо стаіць? Выдатна: усталёўшчык толькі дадасць да яго OwnMedia. Карыстальнікі і
+        медыятэкі застануцца як ёсць, а крокі з папкамі і паролем прапускаюцца.</li>
+    </ul>
+    <div class="btn-row"><a class="btn" href="../../../download/OwnMediaSetup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg> Спампаваць OwnMediaSetup.exe</a></div>
+    <p class="dl-meta">Версія 0.3.13, 26 МБ. SHA-256: <code class="sha">bd54e4d5ef11a54a8e6793ba451914f8c728282d1a8a18dbfedd86e2522d3d50</code></p><p class="dl-note">Усталёўшчык пакуль не мае лічбавага подпісу, таму Windows можа напісаць <i>«Windows protected your PC»</i>. Націсніце <i>More info</i>, потым <i>Run anyway</i> (у рускай Windows: <i>Подробнее</i> і <i>Выполнить в любом случае</i>).</p>
+
+    <h2 id="steps">Крок за крокам</h2>
+    <ol class="ol-steps">
+      <li><b>Запусціце OwnMediaSetup.exe</b> і дазвольце яму ўносіць змены. Калі Windows піша <i>“Windows protected your
+        PC”</i>, націсніце <i>More info</i> → <i>Run anyway</i>: у ўсталёўшчыка пакуль няма лічбавага подпісу.</li>
+      <li><b>Вашы фільмы, серыялы, музыка і фота.</b> У кожным радку выберыце папку. Серыялам патрэбна асобная папка на
+        кожны серыял. Пакіньце радок пустым, каб яго прапусціць. Новыя файлы, якія вы потым пакладзяце ў гэтыя папкі,
+        з'явяцца самі. Фота, захаваныя з тэлефона, трапляюць у апошнюю папку.</li>
+      <li><b>Ваша імя і пароль.</b> З імі вы ўваходзіце ў праграму; пароль не карацейшы за 4 сімвалы. Пакіньце адзначаным
+        <i>“This computer is at home: let phones on this Wi-Fi connect to it”</i>, каб тэлефоны дома знаходзілі
+        сервер.</li>
+      <li><b>Глядзець адкуль заўгодна.</b> Пакіньце адзначаным <i>“Let friends watch from anywhere”</i>, калі хочаце
+        глядзець па-за домам або запрашаць сяброў. Усталёўшчык паставіць Tailscale, бясплатны сэрвіс, які дае серверу
+        абаронены адрас у інтэрнэце без налады роўтара.</li>
+      <li><b>Усталёўка.</b> Усталёўшчык спампоўвае, ставіць і наладжвае Jellyfin; гэта хвіліна-дзве.</li>
+      <li><b>Увайдзіце ў Tailscale</b> (толькі з «адкуль заўгодна»). Адкрыецца акно браўзера: увайдзіце (хутчэй за ўсё
+        кнопкай Google, Microsoft або Apple) і націсніце <i>Connect</i>. Калі Tailscale спытае, націсніце <i>Enable
+        Funnel</i>. Потым усталёўшчык чакае, пакуль адрас запрацуе ў інтэрнэце, да 10 хвілін.</li>
+      <li><b>Гатова.</b> У браўзеры адкрыецца старонка <i>“Your server is ready”</i> з QR-кодам і адрасам сервера. Яна
+        застаецца ў меню «Пуск» як <i>OwnMedia – connect a phone</i> для наступнага тэлефона.</li>
+    </ol>
+
+    <h2 id="phone">На тэлефоне</h2>
+    <ol class="ol-steps">
+      <li>Падключыце тэлефон да таго ж Wi-Fi, што і камп'ютар.</li>
+      <li>Усталюйце праграму: навядзіце камеру тэлефона на QR-код і адкрыйце спасылку або знайдзіце OwnMedia ў
+        <a href="https://play.google.com/store/apps/details?id=dev.homeplay.homeplay" rel="noopener">Google Play</a>. Націсніце <i>Усталяваць</i>.</li>
+      <li>Адкрыйце OwnMedia і націсніце <i>Дадаць свой сервер</i>. Праграма знойдзе камп'ютар сама. Калі не, увядзіце
+        адрас са старонкі, напрыклад <code>http://192.168.1.10:8096</code>.</li>
+      <li>Увядзіце імя і пароль з кроку 3 і націсніце <i>Падключыць</i>.</li>
+    </ol>
+    <p>Далей: <a href="../../../be/guides/remote-access/#friends">запрасіце сяброў</a>.</p>
+
+    <h2 id="if-something-goes-wrong">Калі нешта пайшло не так</h2>
+    <ul>
+      <li><b>“Jellyfin could not be downloaded.”</b> Праверце інтэрнэт і запусціце ўсталёўшчык яшчэ раз.</li>
+      <li><b>Адкрыць доступ з інтэрнэту не атрымалася</b> (ніхто не ўвайшоў у Tailscale своечасова або Funnel не
+        ўключылі). Дома сервер працуе як раней. Запусціце OwnMediaSetup яшчэ раз і паспрабуйце зноў: зробленыя крокі
+        прапускаюцца.</li>
+      <li><b>“Its address is still new.”</b> Сервер ужо ў інтэрнэце, але спасылкі-запрашэнні яшчэ некалькі хвілін могуць
+        не адкрывацца. Пачакайце крыху, перш чым іх адпраўляць.</li>
+      <li><b>Тэлефон не знаходзіць сервер.</b> Праверце, што ён у тым жа Wi-Fi, або ўвядзіце адрас уручную.</li>
+      <li>Што адбывалася пры ўсталёўцы, запісана ў <code>C:\ProgramData\Homeplay\setup.log</code> (вашага пароля там
+        ніколі няма). Калі не атрымліваецца разабрацца, адпраўце яго ў <a href="../../../be/support/">падтрымку</a>.</li>
+    </ul>
+
+    <h2 id="updates">Абнаўленне і выдаленне</h2>
+    <p>Новая версія OwnMediaSetup ставіцца паверх старой; вашы налады, карыстальнікі і медыятэкі захоўваюцца. Каб
+      выдаліць, адкрыйце ў Windows <i>Settings → Apps</i>: <i>OwnMedia Server</i>, а Jellyfin і Tailscale асобна, калі
+      яны больш не патрэбныя. Вашы фільмы, музыка і фота не закранаюцца.</p>
+  </article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../../be/"><img src="../../../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="" loading="lazy">OwnMedia</a>
+        <p>Фільмы, серыялы, музыка і фота з вашага ўласнага сервера на вашым Android-тэлефоне.</p>
+      </div>
+      <div>
+        <h2>Праграма</h2>
+        <ul>
+          <li><a href="../../../be/#features">Магчымасці</a></li>
+          <li><a href="../../../be/#whats-new">Што новага</a></li>
+          <li><a href="../../../be/#share">Доступ для сяброў</a></li>
+          <li><a href="../../../be/download/">Спампаваць</a></li>
+          <li><a href="../../../be/#screens">Скрыншоты</a></li>
+          <li><a href="../../../be/#faq">Пытанні і адказы</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Дапамога</h2>
+        <ul>
+          <li><a href="../../../be/guides/windows/">Сервер на Windows</a></li>
+          <li><a href="../../../be/guides/synology/">Synology NAS</a></li>
+          <li><a href="../../../be/guides/docker/">Docker</a></li>
+          <li><a href="../../../be/guides/remote-access/">Па-за домам і сябры</a></li>
+          <li><a href="../../../be/guides/tv/">Глядзець на тэлевізары</a></li>
+          <li><a href="../../../be/support/">Падтрымка</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Кампанія</h2>
+        <address>
+          MROYA SIA<br>
+          <a class="mail-link" data-u="troppus" data-d="ppa.aidemnwo">support (at) ownmedia.app</a>
+        </address>
+        <ul>
+          <li><a href="../../../legal/">Рэквізіты кампаніі (па-англійску)</a></li>
+          <li><a href="../../../privacy/">Палітыка прыватнасці (па-англійску)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 MROYA SIA. Без cookies, без статыстыкі, без сачэння.</span>
+      <span>OwnMedia — незалежны праект, не звязаны з Jellyfin, Navidrome, Plex або Tailscale.</span>
+    </div>
+    <nav class="footer-langs" aria-label="Мова"><div class="footer-langs-list"><a href="../../../guides/windows/" hreflang="en" lang="en">English</a><a href="../../../de/guides/windows/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/windows/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/windows/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/windows/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/windows/" hreflang="pt" lang="pt">Português</a><a href="../../../nl/guides/windows/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/windows/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/windows/" hreflang="sv" lang="sv">Svenska</a><a href="../../../nb/guides/windows/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/windows/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/windows/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/windows/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/windows/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/windows/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/windows/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/windows/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/windows/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/windows/" hreflang="be" lang="be" aria-current="true">Беларуская</a></div></nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,199 @@
+title: OwnMedia num NAS Synology
+description: Jellyfin no Container Manager, o plugin OwnMedia do catálogo, acesso pela internet com Tailscale. Cerca de meia hora, uma só vez.
+path: guides/synology/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Guias</a> / Synology</div>
+    <h1>OwnMedia no Synology</h1>
+    <p class="lead">Jellyfin no Container Manager e o plugin OwnMedia do catálogo de plugins. Não precisa do
+      programa de instalação para Windows. Cerca de meia hora, uma só vez.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p>O que obtém: filmes, séries, música e fotos do NAS no seu telemóvel, cópia de segurança das fotos do
+      telemóvel para o NAS, convites para amigos e acesso pela internet.</p>
+    <p class="muted">Os menus do DSM e do Jellyfin aparecem em inglês, tal como se chamam na interface em
+      inglês.</p>
+    <ul class="toc">
+      <li><a href="#check">1. Verificar</a></li>
+      <li><a href="#folders">2. Pastas</a></li>
+      <li><a href="#jellyfin">3. Jellyfin</a></li>
+      <li><a href="#setup">4. Primeira configuração</a></li>
+      <li><a href="#plugin">5. Plugin</a></li>
+      <li><a href="#phone">6. Telemóvel</a></li>
+      <li><a href="#internet">7. Internet</a></li>
+      <li><a href="#slow">Vídeo lento</a></li>
+      <li><a href="#remove">Remover</a></li>
+    </ul>
+
+    <h2 id="check">1. Este NAS consegue?</h2>
+    <p>Abra o <b>Package Center</b> e procure o <b>Container Manager</b>. Se estiver lá, siga este guia.</p>
+    <p>Se não estiver (modelos mais pequenos), o Jellyfin existe como pacote da SynoCommunity, mas normalmente numa
+      versão antiga, e o plugin OwnMedia precisa do Jellyfin 12.1 ou mais recente. Nesse caso
+      <a href="{{root}}support/">escreva-nos</a> e encontraremos outra solução.</p>
+
+    <h2 id="folders">2. Pastas</h2>
+    <p>A pasta partilhada <code>docker</code> aparece quando o Container Manager está instalado. No
+      <b>File Station</b>, crie:</p>
+    <ul>
+      <li><code>docker/jellyfin/config</code> e <code>docker/jellyfin/cache</code> para o próprio Jellyfin;</li>
+      <li>uma pasta para as fotos copiadas dos telemóveis, por exemplo <code>photo/OwnMedia</code>.</li>
+    </ul>
+    <p>Deixe os seus filmes, séries e música onde estão; mais abaixo só precisa dos caminhos das suas pastas (por
+      exemplo <code>/volume1/video</code>, <code>/volume1/music</code>). O File Station mostra o caminho: clique
+      com o botão direito numa pasta → <b>Properties</b>.</p>
+    <div class="note"><p>Cada pasta tem o seu número de volume: num NAS com vários volumes, <code>docker</code>
+      pode estar em <code>/volume1</code> e os filmes e fotos em <code>/volume4</code>. No passo 3, escreva os
+      caminhos exatamente como Properties os mostra.</p></div>
+
+    <h2 id="jellyfin">3. Jellyfin no Container Manager</h2>
+    <p><b>Container Manager → Project → Create</b>:</p>
+    <ul>
+      <li>Project name: <code>ownmedia</code></li>
+      <li>Path: <code>/volume1/docker/jellyfin</code></li>
+      <li>Source: <b>Create docker-compose.yml</b>, e cole o ficheiro abaixo. Substitua os caminhos à esquerda dos
+        dois pontos pelos seus do passo 2, incluindo o número de volume; não mexa no lado direito.</li>
+    </ul>
+<pre><code id="compose">services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.1
+    container_name: jellyfin
+    # A rede do próprio NAS: os telemóveis no Wi-Fi encontram o servidor sozinhos ("Adicionar o seu servidor").
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /volume1/docker/jellyfin/config:/config
+      - /volume1/docker/jellyfin/cache:/cache
+      - /volume1/video:/media/video:ro
+      - /volume1/music:/media/music:ro
+      - /volume1/photo/OwnMedia:/media/photos</code></pre>
+    <p><button class="btn btn-glass btn-small" type="button" data-copy="compose">Copiar o ficheiro</button></p>
+    <p><b>Next → Done.</b> O Container Manager transfere o Jellyfin (cerca de 300 MB) e inicia-o.</p>
+    <p><code>:ro</code> significa só leitura: o Jellyfin não pode alterar nada nos seus filmes e música. A pasta das
+      fotos não tem <code>:ro</code>, porque é lá que as cópias de segurança do telemóvel são gravadas.</p>
+
+    <h2 id="setup">4. Primeira configuração do Jellyfin</h2>
+    <p>Num navegador no computador, abra <code>http://&lt;endereço do NAS&gt;:8096</code>, o mesmo endereço onde
+      abre o DSM, por exemplo <code>http://192.168.1.50:8096</code>:</p>
+    <ol>
+      <li>Idioma → criar um utilizador: um nome e uma palavra-passe (vai escrevê-los no telemóvel).</li>
+      <li>Bibliotecas: “Movies” → pasta <code>/media/video</code>, “Music” → <code>/media/music</code> e, se
+        quiser, “Photos” → <code>/media/photos</code>.</li>
+      <li>Acesso remoto: deixe-o ligado. Concluído.</li>
+    </ol>
+
+    <h2 id="plugin">5. O plugin OwnMedia</h2>
+    <p>No Jellyfin: <b>Dashboard → Plugins → Manage Repositories → +</b>:</p>
+    <ul>
+      <li>Name: <code>OwnMedia</code></li>
+      <li>URL:</li>
+    </ul>
+    <div class="copy">
+      <code id="catalog">{{CATALOG_URL}}</code>
+      <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Copiar</button>
+    </div>
+    <p>Guarde → volte a <b>Plugins</b>, escolha o filtro <b>All</b> (ou pesquise) → <b>Homeplay Backup</b> →
+      Install. Depois reinicie o Jellyfin com o botão <b>Restart</b> na página principal do <b>Dashboard</b> (não em
+      Plugins). Após o reinício, o plugin está no filtro <b>Installed</b>, marcado como Active.</p>
+    <p>Nas definições do <b>Homeplay Backup</b>, indique a pasta para as cópias das fotos:
+      <code>/media/photos</code>.</p>
+    <p>O Jellyfin mostra sozinho as novas versões do plugin, em Plugins.</p>
+
+    <h2 id="phone">6. O telemóvel</h2>
+    <p>No OwnMedia, toque em <b>Adicionar o seu servidor</b>: o NAS é encontrado sozinho se o telemóvel estiver na
+      mesma rede Wi-Fi. Se não, escreva <code>&lt;endereço do NAS&gt;:8096</code>. Use o nome e a palavra-passe do
+      passo 4.</p>
+    <p>Uma página com um código QR para telemóveis: <code>http://&lt;endereço do NAS&gt;:8096/Homeplay/Phone</code>.</p>
+    <div class="note"><p>Se <code>http://&lt;endereço do NAS&gt;:8096</code> não abrir no navegador, ou o telemóvel
+      não encontrar o NAS, e a firewall do DSM estiver ligada (<b>Control Panel → Security → Firewall</b>),
+      acrescente ao seu perfil uma regra <b>Allow</b> para as portas 8096 (TCP) e 7359 (UDP; os telemóveis usam-na
+      para encontrar o servidor no Wi-Fi).</p></div>
+
+    <h2 id="internet">7. Acesso pela internet e convites para amigos (Tailscale)</h2>
+    <p>Só o Jellyfin (porta 8096) fica aberto à internet; o DSM continua fechado, e nada muda no router.</p>
+    <ol class="ol-steps">
+      <li><b>Package Center → Tailscale</b> → instalar → abrir → iniciar sessão com a sua conta Tailscale. Se o
+        Tailscale já esteve neste NAS, verá em vez disso <i>“Your device’s key has expired → Reauthenticate”</i>: não
+        faz mal, prima e inicie sessão.</li>
+      <li>Uma pasta para os resultados das tarefas (necessária no passo 4): no <b>File Station</b> crie, por
+        exemplo, <code>docker/tasklogs</code>. Depois <b>Control Panel → Task Scheduler → Settings</b> → <b>Save
+        output results</b> → esta pasta.</li>
+      <li><b>Task Scheduler → Create → Triggered Task → User-defined script</b>:
+        <ul>
+          <li>separador <b>General</b>: nome <code>OwnMedia Funnel</code>, utilizador <code>root</code>, evento
+            <b>Boot-up</b>, <b>Enabled</b>;</li>
+          <li>separador <b>Task Settings</b>, script:</li>
+        </ul>
+<pre><code id="funnel">/var/packages/Tailscale/target/bin/tailscale funnel --bg 8096</code></pre>
+        <p>Ao guardar, o DSM avisa sobre uma tarefa executada como <code>root</code> e pede a <b>palavra-passe da sua
+          conta DSM</b> (aquela com que iniciou sessão no DSM). Tenha-a à mão.</p></li>
+      <li>Selecione a tarefa → <b>Run</b>. O resultado fica na pasta do passo 2:
+        <code>&lt;pasta&gt;/OwnMedia Funnel/&lt;hora&gt;/output.log</code>. Deve dizer:
+<pre><code>Available on the internet:
+https://&lt;nome do NAS&gt;.&lt;a sua tailnet&gt;.ts.net/
+|-- proxy http://127.0.0.1:8096</code></pre>
+        <p>Se em vez disso mostrar um link para ativar o Funnel, abra-o, prima <b>Enable Funnel</b> e execute a
+          tarefa de novo. A definição fica guardada; a tarefa no arranque é uma rede de segurança depois de o NAS
+          reiniciar.</p></li>
+      <li>Verifique: abra <code>https://&lt;nome do NAS&gt;.&lt;a sua tailnet&gt;.ts.net/Homeplay/Phone</code> num
+        telemóvel <b>com o Wi-Fi desligado</b>. Nos primeiros minutos o endereço pode por vezes não abrir (um erro
+        de ligação segura): espere 2–3 minutos.</li>
+      <li>No OwnMedia: o menu do servidor ⋮ → <b>Partilhar com amigos</b> → <i>Já tenho um endereço</i> → este
+        endereço.</li>
+    </ol>
+    <p class="muted">Testado num RS2423+ com o DSM 7.3.2 e o pacote Tailscale 1.58.2.</p>
+
+    <h2 id="slow">Se o vídeo encravar</h2>
+    <p>Primeiro descubra se o servidor converte o vídeo: enquanto ele reproduz, abra o Jellyfin num navegador →
+      <b>Dashboard</b> → o ícone “i” junto à reprodução. <i>Direct playing</i> significa que o servidor envia o
+      ficheiro tal como está, e o estrangulamento é o caminho até ao telemóvel, não o NAS.</p>
+    <p>Quão rápido é esse caminho:</p>
+    <ul>
+      <li><b>Em casa</b>, adicione o NAS ao OwnMedia mais uma vez pelo seu endereço de casa
+        (<code>&lt;endereço do NAS&gt;:8096</code>) e veja por aí: o vídeo vai diretamente pelo Wi-Fi, à velocidade
+        máxima.</li>
+      <li><b>Fora de casa</b>, instale a app Tailscale no telemóvel e inicie sessão na mesma conta do NAS. Então o
+        endereço <code>https://….ts.net</code> passa pelo Tailscale em vez do Funnel.</li>
+      <li>O Tailscale liga o telemóvel ao NAS diretamente ou, quando o router não o permite, através do seu servidor
+        de retransmissão (relay). Pelo relay, tal como pelo Funnel (para amigos), obtém cerca de 20 Mbit/s. Chega
+        para filmes e séries normais em 1080p (5–10 Mbit/s), mas não para ficheiros 4K pesados: 4K a 60 imagens
+        por segundo precisa de cerca de 40 Mbit/s e vai encravar (“reproduz 2 segundos, espera 2 segundos”).</li>
+      <li>Se a ligação é direta vê-se num computador na mesma tailnet:
+        <code>tailscale ping &lt;nome do NAS&gt;</code>; “via DERP” significa através do relay. Uma ligação direta
+        costuma vir com um pacote Tailscale recente no NAS (o Package Center pode ter um antigo; o novo está em
+        pkgs.tailscale.com), ou com a porta UDP 41641 aberta no router do NAS em direção ao NAS (só passa por ela
+        o tráfego cifrado do Tailscale; o DSM continua fechado).</li>
+    </ul>
+    <p>O que fazer com ficheiros pesados sem ligação direta:</p>
+    <ul>
+      <li>transfira-os antecipadamente enquanto está em casa: toque longo → <b>Transferir</b>, depois veja em
+        <b>Transferências</b>;</li>
+      <li>escolha uma qualidade mais baixa (1080p) no leitor: o servidor converte o vídeo. Um NAS sem placa gráfica
+        converte no processador e pode não aguentar o 4K.</li>
+    </ul>
+
+    <h2 id="app-for-friends">A app para amigos</h2>
+    <p>Nada a configurar: a página de convite e o código QR levam os amigos ao
+      <a href="{{PLAY_URL}}" rel="noopener">Google Play</a>, onde está sempre a app mais recente.</p>
+
+    <h2 id="remove">Remover o OwnMedia do NAS</h2>
+    <ol>
+      <li><b>Container Manager → Project → <code>ownmedia</code> → Stop → Delete</b>, depois <b>Image →
+        <code>jellyfin/jellyfin</code> → Delete</b> (cerca de 1,7 GB).</li>
+      <li><b>Task Scheduler → <code>OwnMedia Funnel</code> → Delete.</b> Isto não desliga o acesso pela internet: o
+        Funnel continua ligado no próprio Tailscale (o endereço abre, com um erro). Para o desligar, remova o pacote
+        Tailscale (<b>Package Center → Tailscale → Uninstall</b>, e depois retire o NAS da lista Machines no site do
+        Tailscale), ou, se precisar do Tailscale para outra coisa, execute uma vez uma tarefa como
+        <code>root</code>: <code>/var/packages/Tailscale/target/bin/tailscale funnel --https=443 off</code>.</li>
+      <li><b>File Station:</b> apague <code>docker/jellyfin</code> e <code>docker/tasklogs</code>. Se a pasta
+        partilhada <code>docker</code> ficar vazia, pode apagá-la em <b>Control Panel → Shared Folder</b> (no próximo
+        projeto terá de a criar de novo).</li>
+      <li>Os seus filmes, música e cópias das fotos não são tocados: apague a pasta das cópias por si, se não
+        precisar dela.</li>
+      <li>No OwnMedia no telemóvel: o menu do servidor ⋮ → <b>Remover servidor</b>.</li>
+    </ol>
+  </article>
+</div>

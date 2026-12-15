@@ -1,0 +1,84 @@
+title: Mimo domov a zvaní přátel
+description: Jak se OwnMedia připojí k vašemu serveru přes internet s Tailscale, jak to zrychlit a jak fungují odkazy s pozvánkou pro přátele.
+path: guides/remote-access/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Návody</a> / Vzdálený přístup</div>
+    <h1>Mimo domov a přátelé</h1>
+    <p class="lead">Sledujte svůj server odkudkoli a sdílejte ho s lidmi, které si vyberete, bez otevírání portů na
+      routeru.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <ul class="toc">
+      <li><a href="#how">Jak to funguje</a></li>
+      <li><a href="#you">Vy mimo domov</a></li>
+      <li><a href="#friends">Zvaní přátel</a></li>
+      <li><a href="#access">Kdo má přístup</a></li>
+      <li><a href="#speed">Rychlost</a></li>
+    </ul>
+
+    <h2 id="how">Jak to funguje</h2>
+    <p>Doma telefon mluví se serverem přes vaši Wi-Fi. Pro internet používá OwnMedia <b>Tailscale Funnel</b>:
+      Tailscale, bezplatná služba, dá vašemu serveru bezpečnou adresu jako <code>https://my-pc.tail1234.ts.net</code>.
+      Je na ní dostupný jen Jellyfin; nic jiného na počítači nebo NAS se neotevře a na routeru nic neměníte.</p>
+    <ul>
+      <li><b>Windows:</b> v instalačním programu nechte zaškrtnuté <i>“Let friends watch from anywhere”</i>. Nainstaluje
+        Tailscale, vy se jednou přihlásíte v prohlížeči a on zapne Funnel. Poprvé jste to nezaškrtli? Spusťte
+        OwnMediaSetup znovu. <a href="{{root}}guides/windows/">Návod pro Windows</a>.</li>
+      <li><b>Synology:</b> <a href="{{root}}guides/synology/#internet">krok 7 návodu pro Synology</a>.</li>
+      <li><b>Docker:</b> <a href="{{root}}guides/docker/">jeden příkaz</a> na hostiteli.</li>
+    </ul>
+    <p>Už máte vlastní řešení, VPN nebo vlastní doménu? OwnMedia funguje s jakoukoli adresou, na kterou se váš telefon
+      dostane.</p>
+
+    <h2 id="you">Vy mimo domov</h2>
+    <p>Přidejte server v OwnMedia podle jeho adresy <code>https://….ts.net</code>, nebo si nechte domácí adresu a
+      zapněte v telefonu aplikaci Tailscale přihlášenou ke stejnému účtu jako server. S aplikací Tailscale je spojení
+      obvykle rychlejší (viz <a href="#speed">Rychlost</a>).</p>
+    <p>Na mobilních datech umí OwnMedia šetřit přenos: nastavte jednu kvalitu pro Wi-Fi a jinou pro mobilní data
+      (<i>Kvalita videa na Wi-Fi</i> a <i>Kvalita videa na mobilních datech</i>, ikona ozubeného kola v seznamu
+      serverů). „Automaticky“ změří spojení před videem a server převede jen to, co by se nevešlo.</p>
+
+    <h2 id="friends">Zvaní přátel</h2>
+    <ol class="ol-steps">
+      <li>V OwnMedia otevřete nabídku serveru ⋮ → <b>Sdílet s přáteli</b>.</li>
+      <li>Zadejte jméno přítele a vyberte knihovny ke sdílení. Fotky nejsou zahrnuty, pokud je nepřidáte.</li>
+      <li>Pošlete odkaz libovolným messengerem nebo e-mailem.</li>
+      <li>Přítel otevře odkaz ve svém telefonu s Androidem, nainstaluje OwnMedia, pokud ji nemá, a přidá váš server
+        jedním klepnutím: žádné jméno ani heslo nemusí zadávat.</li>
+    </ol>
+    <div class="note">
+      <p>Odkaz funguje <b>jednou</b>, po dobu <b>7 dní</b>: přístup dostane první, kdo ho použije. Posílejte ho jen
+        příteli, pro kterého je určen.</p>
+    </div>
+    <p>Přítel může jen sledovat a poslouchat: nemůže nic mazat, zálohovat fotky na váš server ani ho sdílet dál.
+      Sdílejte jen to, k čemu máte právo.</p>
+    <p>Už máte odkaz s pozvánkou? V OwnMedia: <b>Přidat svůj server</b> → <i>Máte odkaz s pozvánkou?</i> a vložte
+      ho.</p>
+
+    <h3>Vlastní server pro ně</h3>
+    <p>Přátelé, kterým se to zalíbí, si mohou udělat vlastní server: stránka s pozvánkou a aplikace ukážou tři kroky a
+      <i>Poslat odkaz do počítače</i> jim pošle instalační program pro Windows z vašeho serveru.</p>
+
+    <h2 id="access">Kdo má přístup</h2>
+    <p>V <b>Sdílet s přáteli</b> seznam <b>Kdo má přístup</b> ukazuje každého přítele: telefon, ze kterého se připojil,
+      kdy naposledy použil server a co právě sleduje. <b>Ukončit přístup</b> okamžitě odebere jeho přihlášení z vašeho
+      serveru a jeho aplikace mu oznámí, že vlastník přístup ukončil. (Vyžaduje plugin 1.7 nebo novější.)</p>
+
+    <h2 id="speed">Rychlost</h2>
+    <ul>
+      <li>Přes Funnel (tak se připojují přátelé) a přes relay Tailscale, když přímé spojení není možné, máte asi
+        20 Mbit/s. To bohatě stačí na běžné filmy a seriály v 1080p (5–10 Mbit/s), ale ne na těžké soubory 4K: 4K při
+        60 snímcích za sekundu potřebuje asi 40 Mbit/s.</li>
+      <li>S aplikací Tailscale v telefonu je spojení často přímé a tak rychlé, jak dovolí internet na obou
+        stranách.</li>
+      <li>Na těžké soubory na cestách: stáhněte si je doma (dlouhé podržení → <b>Stáhnout</b>), nebo zvolte v přehrávači
+        nižší kvalitu a server video převede.</li>
+    </ul>
+    <p>Více pro majitele NAS: <a href="{{root}}guides/synology/#slow">když se video seká</a>.</p>
+  </article>
+</div>

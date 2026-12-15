@@ -1,0 +1,85 @@
+title: OwnMedia Dockeriga
+description: Jellyfin Dockeris Linuxis või mis tahes NAS-is, lisaks OwnMedia pistikprogramm kataloogist. Sama compose-fail mis Synologyl.
+path: guides/docker/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Juhendid</a> / Docker</div>
+    <h1>OwnMedia Dockeriga</h1>
+    <p class="lead">Linuxi masinale või mis tahes NAS-ile, kus töötab Docker Compose. Synologyl järgi selle asemel
+      <a href="{{root}}guides/synology/">Synology samm-sammulist juhendit</a>.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p class="muted">Jellyfini menüüd on siin inglise keeles, nii nagu need on ingliskeelses liideses.</p>
+
+    <h2>1. Jellyfin</h2>
+    <p>Tee kaustad Jellyfini seadetele ja vahemälule ning üks telefonidest varundatud fotodele. Siis
+      <code>docker-compose.yml</code>; asenda koolonist vasakul olevad teed enda omadega:</p>
+<pre><code id="compose">services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.1
+    container_name: jellyfin
+    # Hosti enda võrk: Wi-Fi telefonid leiavad serveri ise ("Lisa oma server").
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /srv/jellyfin/config:/config
+      - /srv/jellyfin/cache:/cache
+      - /srv/media/video:/media/video:ro
+      - /srv/media/music:/media/music:ro
+      - /srv/media/photos/OwnMedia:/media/photos</code></pre>
+    <p><button class="btn btn-glass btn-small" type="button" data-copy="compose">Kopeeri fail</button></p>
+    <p>Käivita käsuga <code>docker compose up -d</code>. <code>:ro</code> hoiab filmid ja muusika kirjutuskaitstuna;
+      fotokaust peab olema kirjutatav, sest sinna lähevad telefoni varukoopiad.</p>
+    <div class="note"><p>OwnMedia pistikprogramm vajab Jellyfini 12.1 või uuemat. <code>network_mode: host</code> laseb
+      telefonidel serveri sinu Wi-Fi võrgus üles leida (UDP-port 7359). Kui tulemüür on sees, luba TCP 8096 ja
+      UDP 7359.</p></div>
+
+    <h2>2. Esmane seadistus</h2>
+    <p>Ava brauseris <code>http://&lt;serveri aadress&gt;:8096</code>, loo kasutaja (nimi ja parool telefoni jaoks) ja
+      lisa teegid: Movies → <code>/media/video</code>, Music → <code>/media/music</code> ja soovi korral Photos →
+      <code>/media/photos</code>.</p>
+
+    <h2>3. OwnMedia pistikprogramm</h2>
+    <p>Jellyfinis: <b>Dashboard → Plugins → Manage Repositories → +</b>, nimi <code>OwnMedia</code>, URL:</p>
+    <div class="copy">
+      <code id="catalog">{{CATALOG_URL}}</code>
+      <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Kopeeri</button>
+    </div>
+    <p>Siis <b>Plugins</b> → filter <b>All</b> → <b>Homeplay Backup</b> → Install ja taaskäivita Jellyfin
+      <b>Dashboardi</b> pealehelt. Määra pistikprogrammi seadetes fotokaustaks <code>/media/photos</code>.</p>
+
+    <h2>4. Telefon</h2>
+    <p>Puuduta OwnMedias <b>Lisa oma server</b>; samas Wi-Fi võrgus leitakse see ise, muidu sisesta
+      <code>&lt;serveri aadress&gt;:8096</code>. Leht QR-koodiga telefonidele:
+      <code>http://&lt;serveri aadress&gt;:8096/Homeplay/Phone</code>.</p>
+
+    <h2>5. Ligipääs internetist</h2>
+    <p>Paigalda hostile Tailscale, logi sisse ja ava Jellyfini port Funneliga:</p>
+<pre><code>sudo tailscale funnel --bg 8096</code></pre>
+    <p>See näitab aadressi <code>https://&lt;masin&gt;.&lt;sinu tailnet&gt;.ts.net/</code>. Esimesel korral võib
+      Tailscale paluda sul Funneli brauseris sisse lülitada. Avatakse ainult port 8096; ruuteris ei muutu midagi. Siis
+      OwnMedias: serveri menüü ⋮ → <b>Jaga sõpradega</b> → <i>Mul on juba aadress</i> → see aadress.</p>
+    <p>Jõuad serverini juba muul viisil, oma domeeni ja pöördpuhverserveriga või VPN-iga? Kasuta siis seda aadressi.
+      Rohkem jaotises <a href="{{root}}guides/remote-access/">Kodust eemal ja sõbrad</a>.</p>
+
+    <h2>Rakendus sõpradele</h2>
+    <p>Midagi pole vaja seadistada: kutseleht ja QR-kood suunavad sõbrad
+      <a href="{{PLAY_URL}}" rel="noopener">Google Play</a> poodi, kus on alati uusim rakendus.</p>
+
+    <h2 id="remove">OwnMedia eemaldamine</h2>
+    <ol>
+      <li><code>docker compose down</code> compose-faili kaustas, siis
+        <code>docker image rm jellyfin/jellyfin:12.1</code>.</li>
+      <li>Lülita ligipääs internetist välja: <code>sudo tailscale funnel --https=443 off</code>. Jellyfini peatamisest
+        ei piisa: Funnel jääb Tailscale’is endas sisse (aadress avaneb, veaga), kuni sa selle välja lülitad või
+        eemaldad Tailscale’i ja masina Tailscale’i veebilehe nimekirjast Machines.</li>
+      <li>Kustuta Jellyfini config- ja cache-kaustad. Sinu filmide, muusika ja fotode varukoopiate külge ei
+        puututa.</li>
+      <li>Telefoni OwnMedias: serveri menüü ⋮ → <b>Eemalda server</b>.</li>
+    </ol>
+  </article>
+</div>

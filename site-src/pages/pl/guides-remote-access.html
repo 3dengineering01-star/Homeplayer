@@ -1,0 +1,86 @@
+title: Poza domem i zapraszanie znajomych
+description: Jak OwnMedia łączy się z twoim serwerem przez internet z Tailscale, jak to przyspieszyć i jak działają linki z zaproszeniem dla znajomych.
+path: guides/remote-access/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Poradniki</a> / Dostęp zdalny</div>
+    <h1>Poza domem i znajomi</h1>
+    <p class="lead">Oglądaj swój serwer z dowolnego miejsca i udostępniaj go wybranym osobom, bez otwierania portów na
+      routerze.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <ul class="toc">
+      <li><a href="#how">Jak to działa</a></li>
+      <li><a href="#you">Ty, poza domem</a></li>
+      <li><a href="#friends">Zapraszanie znajomych</a></li>
+      <li><a href="#access">Kto ma dostęp</a></li>
+      <li><a href="#speed">Prędkość</a></li>
+    </ul>
+
+    <h2 id="how">Jak to działa</h2>
+    <p>W domu telefon rozmawia z serwerem przez twoje Wi-Fi. Do internetu OwnMedia używa <b>Tailscale Funnel</b>:
+      Tailscale, darmowa usługa, daje twojemu serwerowi bezpieczny adres, na przykład
+      <code>https://my-pc.tail1234.ts.net</code>. Pod nim dostępny jest tylko Jellyfin; nic innego na komputerze ani
+      NAS nie jest otwierane, a na routerze niczego nie zmieniasz.</p>
+    <ul>
+      <li><b>Windows:</b> zostaw zaznaczone <i>“Let friends watch from anywhere”</i> w instalatorze. Instaluje on
+        Tailscale, ty logujesz się raz w przeglądarce, a on włącza Funnel. Za pierwszym razem nie zaznaczyłeś?
+        Uruchom OwnMediaSetup ponownie. <a href="{{root}}guides/windows/">Poradnik dla Windows</a>.</li>
+      <li><b>Synology:</b> <a href="{{root}}guides/synology/#internet">krok 7 poradnika dla Synology</a>.</li>
+      <li><b>Docker:</b> <a href="{{root}}guides/docker/">jedno polecenie</a> na hoście.</li>
+    </ul>
+    <p>Masz już własny sposób, VPN albo własną domenę? OwnMedia działa z każdym adresem, do którego twój telefon może
+      się połączyć.</p>
+
+    <h2 id="you">Ty, poza domem</h2>
+    <p>Dodaj serwer w OwnMedia po adresie <code>https://….ts.net</code> albo zostaw adres domowy i włącz na telefonie
+      aplikację Tailscale, zalogowaną na to samo konto co serwer. Z aplikacją Tailscale połączenie jest zwykle szybsze
+      (zobacz <a href="#speed">Prędkość</a>).</p>
+    <p>Na danych komórkowych OwnMedia może oszczędzać transfer: ustaw jedną jakość dla Wi-Fi i drugą dla danych
+      komórkowych (<i>Jakość wideo przez Wi-Fi</i> i <i>Jakość wideo przez dane komórkowe</i>, ikona koła zębatego na
+      liście serwerów). „Automatycznie” mierzy połączenie przed filmem, a serwer konwertuje tylko to, co by się nie
+      zmieściło.</p>
+
+    <h2 id="friends">Zapraszanie znajomych</h2>
+    <ol class="ol-steps">
+      <li>W OwnMedia otwórz menu serwera ⋮ → <b>Udostępnij znajomym</b>.</li>
+      <li>Wpisz imię znajomego i wybierz biblioteki do udostępnienia. Zdjęcia nie są włączone, chyba że je dodasz.</li>
+      <li>Wyślij link dowolnym komunikatorem albo mailem.</li>
+      <li>Znajomy otwiera link na swoim telefonie z Androidem, instaluje OwnMedia, jeśli jej nie ma, i dodaje twój serwer
+        jednym stuknięciem: bez wpisywania nazwy i hasła.</li>
+    </ol>
+    <div class="note">
+      <p>Link działa <b>raz</b>, przez <b>7 dni</b>: dostęp dostaje pierwsza osoba, która go użyje. Wysyłaj go tylko
+        znajomemu, dla którego jest przeznaczony.</p>
+    </div>
+    <p>Znajomy może tylko oglądać i słuchać: nie może niczego usuwać, robić kopii zdjęć na twój serwer ani udostępniać
+      go dalej. Udostępniaj tylko to, do czego masz prawo.</p>
+    <p>Masz już link z zaproszeniem? W OwnMedia: <b>Dodaj swój serwer</b> → <i>Masz link z zaproszeniem?</i> i wklej
+      go.</p>
+
+    <h3>Własny serwer dla nich</h3>
+    <p>Znajomi, którym się spodoba, mogą zrobić własny serwer: strona zaproszenia i aplikacja pokazują trzy kroki, a
+      <i>Wyślij link na mój komputer</i> wysyła im instalator dla Windows z twojego serwera.</p>
+
+    <h2 id="access">Kto ma dostęp</h2>
+    <p>W <b>Udostępnij znajomym</b> lista <b>Kto ma dostęp</b> pokazuje każdego znajomego: telefon, z którego dołączył,
+      kiedy ostatnio korzystał z serwera i co teraz ogląda. <b>Zakończ dostęp</b> od razu usuwa jego logowanie z twojego
+      serwera, a jego aplikacja informuje go, że właściciel zamknął dostęp. (Wymaga wtyczki 1.7 lub nowszej.)</p>
+
+    <h2 id="speed">Prędkość</h2>
+    <ul>
+      <li>Przez Funnel (tak łączą się znajomi) i przez przekaźnik Tailscale, gdy połączenie bezpośrednie nie jest
+        możliwe, masz około 20 Mbit/s. To aż nadto na zwykłe filmy i seriale w 1080p (5–10 Mbit/s), ale nie na ciężkie
+        pliki 4K: 4K w 60 klatkach na sekundę potrzebuje około 40 Mbit/s.</li>
+      <li>Z aplikacją Tailscale na telefonie połączenie jest często bezpośrednie i tak szybkie, na ile pozwala internet
+        po obu stronach.</li>
+      <li>Na ciężkie pliki w podróży: pobierz je w domu (długie przytrzymanie → <b>Pobierz</b>) albo wybierz niższą
+        jakość w odtwarzaczu, a serwer przekonwertuje wideo.</li>
+    </ul>
+    <p>Więcej dla właścicieli NAS: <a href="{{root}}guides/synology/#slow">jeśli wideo się zacina</a>.</p>
+  </article>
+</div>

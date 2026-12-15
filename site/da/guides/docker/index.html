@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
+<title>OwnMedia med Docker — OwnMedia</title>
+<meta name="description" content="Jellyfin i Docker på Linux eller en hvilken som helst NAS, plus OwnMedia-pluginet fra plugin-kataloget. Samme compose-fil som til Synology.">
+<link rel="canonical" href="https://ownmedia.app/da/guides/docker/">
+<link rel="alternate" hreflang="en" href="https://ownmedia.app/guides/docker/">
+<link rel="alternate" hreflang="de" href="https://ownmedia.app/de/guides/docker/">
+<link rel="alternate" hreflang="fr" href="https://ownmedia.app/fr/guides/docker/">
+<link rel="alternate" hreflang="es" href="https://ownmedia.app/es/guides/docker/">
+<link rel="alternate" hreflang="it" href="https://ownmedia.app/it/guides/docker/">
+<link rel="alternate" hreflang="pt" href="https://ownmedia.app/pt/guides/docker/">
+<link rel="alternate" hreflang="nl" href="https://ownmedia.app/nl/guides/docker/">
+<link rel="alternate" hreflang="da" href="https://ownmedia.app/da/guides/docker/">
+<link rel="alternate" hreflang="sv" href="https://ownmedia.app/sv/guides/docker/">
+<link rel="alternate" hreflang="nb" href="https://ownmedia.app/nb/guides/docker/">
+<link rel="alternate" hreflang="fi" href="https://ownmedia.app/fi/guides/docker/">
+<link rel="alternate" hreflang="et" href="https://ownmedia.app/et/guides/docker/">
+<link rel="alternate" hreflang="lv" href="https://ownmedia.app/lv/guides/docker/">
+<link rel="alternate" hreflang="lt" href="https://ownmedia.app/lt/guides/docker/">
+<link rel="alternate" hreflang="pl" href="https://ownmedia.app/pl/guides/docker/">
+<link rel="alternate" hreflang="cs" href="https://ownmedia.app/cs/guides/docker/">
+<link rel="alternate" hreflang="el" href="https://ownmedia.app/el/guides/docker/">
+<link rel="alternate" hreflang="ru" href="https://ownmedia.app/ru/guides/docker/">
+<link rel="alternate" hreflang="be" href="https://ownmedia.app/be/guides/docker/">
+<link rel="alternate" hreflang="x-default" href="https://ownmedia.app/guides/docker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OwnMedia">
+<meta property="og:locale" content="da_DK">
+<meta property="og:title" content="OwnMedia med Docker — OwnMedia">
+<meta property="og:description" content="Jellyfin i Docker på Linux eller en hvilken som helst NAS, plus OwnMedia-pluginet fra plugin-kataloget. Samme compose-fil som til Synology.">
+<meta property="og:url" content="https://ownmedia.app/da/guides/docker/">
+<meta property="og:image" content="https://ownmedia.app/img/og-image.jpg?v=bcb906ff">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OwnMedia: film, musik og fotos fra din egen server">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080a0f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="icon" href="../../../img/favicon-32.png?v=670ec50d" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../img/apple-touch-icon.png?v=71be1fb5">
+<link rel="preload" href="../../../fonts/bricolage-grotesque-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../css/site.css?v=3645ff86">
+<script src="../../../js/site.js?v=3645ff86" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Gå til indhold</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../da/" aria-label="OwnMedia forside">
+      <img src="../../../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="">OwnMedia
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../da/download/">Hent</a>
+      <a href="../../../da/guides/" aria-current="page">Vejledninger</a>
+      <a href="../../../privacy/">Privatliv</a>
+      <a href="../../../da/support/">Support</a>
+      <details class="lang">
+        <summary aria-label="Sprog: Dansk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>DA</span></summary>
+        <div class="lang-panel"><a href="../../../guides/docker/" hreflang="en" lang="en">English</a><a href="../../../de/guides/docker/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/docker/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/docker/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/docker/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/docker/" hreflang="pt" lang="pt">Português</a><a href="../../../nl/guides/docker/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/docker/" hreflang="da" lang="da" aria-current="true">Dansk</a><a href="../../../sv/guides/docker/" hreflang="sv" lang="sv">Svenska</a><a href="../../../nb/guides/docker/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/docker/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/docker/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/docker/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/docker/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/docker/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/docker/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/docker/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/docker/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/docker/" hreflang="be" lang="be">Беларуская</a></div>
+      </details>
+      <a class="btn btn-small" href="../../../da/download/#android">Hent appen</a>
+    </nav>
+    <details class="menu">
+      <summary class="tip-below" aria-label="Åbn menu" data-tip="Åbn menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav class="menu-panel" aria-label="Main">
+        <a href="../../../da/">Forside</a>
+        <a href="../../../da/download/">Hent</a>
+      <a href="../../../da/guides/" aria-current="page">Vejledninger</a>
+      <a href="../../../privacy/">Privatliv</a>
+      <a href="../../../da/support/">Support</a>
+        <a class="btn" href="../../../da/download/#android">Hent appen</a>
+        <div class="menu-langs"><a href="../../../guides/docker/" hreflang="en" lang="en">English</a><a href="../../../de/guides/docker/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/docker/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/docker/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/docker/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/docker/" hreflang="pt" lang="pt">Português</a><a href="../../../nl/guides/docker/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/docker/" hreflang="da" lang="da" aria-current="true">Dansk</a><a href="../../../sv/guides/docker/" hreflang="sv" lang="sv">Svenska</a><a href="../../../nb/guides/docker/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/docker/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/docker/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/docker/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/docker/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/docker/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/docker/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/docker/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/docker/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/docker/" hreflang="be" lang="be">Беларуская</a></div>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="../../../da/guides/">Vejledninger</a> / Docker</div>
+    <h1>OwnMedia med Docker</h1>
+    <p class="lead">Til en Linux-maskine eller en hvilken som helst NAS, der kører Docker Compose. På Synology skal
+      du i stedet følge <a href="../../../da/guides/synology/">trin-for-trin-vejledningen til Synology</a>.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p class="muted">Menuer i Jellyfin står her på engelsk, sådan som de hedder i den engelske brugerflade.</p>
+
+    <h2>1. Jellyfin</h2>
+    <p>Lav mapper til Jellyfins indstillinger og cache og én til billeder, der sikkerhedskopieres fra telefoner. Så
+      en <code>docker-compose.yml</code>; erstat stierne til venstre for kolonet med dine:</p>
+<pre><code id="compose">services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.1
+    container_name: jellyfin
+    # Værtens eget netværk: telefoner på wi-fi'en finder serveren af sig selv ("Tilføj din server").
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /srv/jellyfin/config:/config
+      - /srv/jellyfin/cache:/cache
+      - /srv/media/video:/media/video:ro
+      - /srv/media/music:/media/music:ro
+      - /srv/media/photos/OwnMedia:/media/photos</code></pre>
+    <p><button class="btn btn-glass btn-small" type="button" data-copy="compose">Kopiér filen</button></p>
+    <p>Start den med <code>docker compose up -d</code>. <code>:ro</code> holder dine film og din musik
+      skrivebeskyttede; billedmappen skal være skrivbar, fordi sikkerhedskopier fra telefonen havner der.</p>
+    <div class="note"><p>OwnMedias plugin kræver Jellyfin 12.1 eller nyere. <code>network_mode: host</code> lader
+      telefoner finde serveren på din wi-fi (UDP-port 7359). Er en firewall slået til, så tillad TCP 8096 og
+      UDP 7359.</p></div>
+
+    <h2>2. Første opsætning</h2>
+    <p>Åbn <code>http://&lt;serveradresse&gt;:8096</code> i en browser, opret en bruger (navn og adgangskode til
+      telefonen), og tilføj biblioteker: Movies → <code>/media/video</code>, Music → <code>/media/music</code> og, hvis
+      du vil, Photos → <code>/media/photos</code>.</p>
+
+    <h2>3. OwnMedia-pluginet</h2>
+    <p>I Jellyfin: <b>Dashboard → Plugins → Manage Repositories → +</b>, navn <code>OwnMedia</code>, URL:</p>
+    <div class="copy">
+      <code id="catalog">https://raw.githubusercontent.com/3dengineering01-star/Homeplayer/main/jellyfin-repo/manifest.json</code>
+      <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Kopiér</button>
+    </div>
+    <p>Derefter <b>Plugins</b> → filteret <b>All</b> → <b>Homeplay Backup</b> → Install, og genstart Jellyfin fra
+      hovedsiden af <b>Dashboard</b>. Sæt billedmappen til <code>/media/photos</code> i pluginets indstillinger.</p>
+
+    <h2>4. Telefonen</h2>
+    <p>Tryk på <b>Tilføj din server</b> i OwnMedia; på samme wi-fi findes den af sig selv, ellers skriv
+      <code>&lt;serveradresse&gt;:8096</code>. En side med en QR-kode til telefoner:
+      <code>http://&lt;serveradresse&gt;:8096/Homeplay/Phone</code>.</p>
+
+    <h2>5. Adgang fra internettet</h2>
+    <p>Installér Tailscale på værten, log ind, og åbn Jellyfins port med Funnel:</p>
+<pre><code>sudo tailscale funnel --bg 8096</code></pre>
+    <p>Den viser adressen, <code>https://&lt;maskine&gt;.&lt;dit tailnet&gt;.ts.net/</code>. Første gang beder
+      Tailscale dig måske om at slå Funnel til i browseren. Kun port 8096 åbnes; intet ændres på routeren. Derefter i
+      OwnMedia: serverens menu ⋮ → <b>Del med venner</b> → <i>Jeg har allerede en adresse</i> → denne adresse.</p>
+    <p>Når du allerede serveren på en anden måde, med dit eget domæne og en reverse proxy eller en VPN? Så brug den
+      adresse i stedet. Mere i <a href="../../../da/guides/remote-access/">Ude og venner</a>.</p>
+
+    <h2>Appen til venner</h2>
+    <p>Intet at sætte op: invitationssiden og QR-koden sender venner til
+      <a href="https://play.google.com/store/apps/details?id=dev.homeplay.homeplay" rel="noopener">Google Play</a>, hvor den nyeste app altid ligger.</p>
+
+    <h2 id="remove">Fjern OwnMedia</h2>
+    <ol>
+      <li><code>docker compose down</code> i mappen med compose-filen, derefter
+        <code>docker image rm jellyfin/jellyfin:12.1</code>.</li>
+      <li>Slå adgangen fra internettet fra: <code>sudo tailscale funnel --https=443 off</code>. Det er ikke nok at
+        stoppe Jellyfin: Funnel forbliver slået til i selve Tailscale (adressen åbner, med en fejl), indtil du slår
+        den fra eller fjerner Tailscale og maskinen fra listen Machines på Tailscales websted.</li>
+      <li>Slet Jellyfins config- og cache-mapper. Dine film, din musik og dine billedkopier røres ikke.</li>
+      <li>I OwnMedia på telefonen: serverens menu ⋮ → <b>Fjern server</b>.</li>
+    </ol>
+  </article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../../da/"><img src="../../../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="" loading="lazy">OwnMedia</a>
+        <p>Film, serier, musik og fotos fra din egen server, på din Android-telefon.</p>
+      </div>
+      <div>
+        <h2>App</h2>
+        <ul>
+          <li><a href="../../../da/#features">Funktioner</a></li>
+          <li><a href="../../../da/#whats-new">Nyheder</a></li>
+          <li><a href="../../../da/#share">Del med venner</a></li>
+          <li><a href="../../../da/download/">Hent</a></li>
+          <li><a href="../../../da/#screens">Skærmbilleder</a></li>
+          <li><a href="../../../da/#faq">Ofte stillede spørgsmål</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Hjælp</h2>
+        <ul>
+          <li><a href="../../../da/guides/windows/">Server på Windows</a></li>
+          <li><a href="../../../da/guides/synology/">Synology NAS</a></li>
+          <li><a href="../../../da/guides/docker/">Docker</a></li>
+          <li><a href="../../../da/guides/remote-access/">Ude og venner</a></li>
+          <li><a href="../../../da/guides/tv/">Se på tv</a></li>
+          <li><a href="../../../da/support/">Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Firma</h2>
+        <address>
+          MROYA SIA<br>
+          <a class="mail-link" data-u="troppus" data-d="ppa.aidemnwo">support (at) ownmedia.app</a>
+        </address>
+        <ul>
+          <li><a href="../../../legal/">Firmaoplysninger (engelsk)</a></li>
+          <li><a href="../../../privacy/">Privatlivspolitik (engelsk)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 MROYA SIA. Ingen cookies, ingen statistik, ingen sporing.</span>
+      <span>OwnMedia er et uafhængigt projekt uden forbindelse til Jellyfin, Navidrome, Plex eller Tailscale.</span>
+    </div>
+    <nav class="footer-langs" aria-label="Sprog"><div class="footer-langs-list"><a href="../../../guides/docker/" hreflang="en" lang="en">English</a><a href="../../../de/guides/docker/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/docker/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/docker/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/docker/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/docker/" hreflang="pt" lang="pt">Português</a><a href="../../../nl/guides/docker/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/docker/" hreflang="da" lang="da" aria-current="true">Dansk</a><a href="../../../sv/guides/docker/" hreflang="sv" lang="sv">Svenska</a><a href="../../../nb/guides/docker/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/docker/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/docker/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/docker/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/docker/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/docker/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/docker/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/docker/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/docker/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/docker/" hreflang="be" lang="be">Беларуская</a></div></nav>
+  </div>
+</footer>
+</body>
+</html>
