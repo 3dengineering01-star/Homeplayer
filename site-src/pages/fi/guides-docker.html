@@ -1,0 +1,88 @@
+title: OwnMedia Dockerilla
+description: Jellyfin Dockerissa Linuxissa tai missä tahansa NAS:ssa sekä OwnMedia-laajennus laajennusluettelosta. Sama compose-tiedosto kuin Synologylle.
+path: guides/docker/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Ohjeet</a> / Docker</div>
+    <h1>OwnMedia Dockerilla</h1>
+    <p class="lead">Linux-koneelle tai mille tahansa NAS:lle, jossa toimii Docker Compose. Synologyssa seuraa sen
+      sijaan <a href="{{root}}guides/synology/">Synologyn vaiheittaista ohjetta</a>.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p class="muted">Jellyfinin valikot on kirjoitettu tähän englanniksi, niin kuin ne on nimetty englanninkielisessä
+      käyttöliittymässä.</p>
+
+    <h2>1. Jellyfin</h2>
+    <p>Tee kansiot Jellyfinin asetuksille ja välimuistille sekä yksi puhelimista varmuuskopioiduille kuville. Sitten
+      <code>docker-compose.yml</code>; korvaa kaksoispisteen vasemmalla puolella olevat polut omillasi:</p>
+<pre><code id="compose">services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.1
+    container_name: jellyfin
+    # Isäntäkoneen oma verkko: Wi-Fissä olevat puhelimet löytävät palvelimen itse ("Lisää palvelimesi").
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /srv/jellyfin/config:/config
+      - /srv/jellyfin/cache:/cache
+      - /srv/media/video:/media/video:ro
+      - /srv/media/music:/media/music:ro
+      - /srv/media/photos/OwnMedia:/media/photos</code></pre>
+    <p><button class="btn btn-glass btn-small" type="button" data-copy="compose">Kopioi tiedosto</button></p>
+    <p>Käynnistä komennolla <code>docker compose up -d</code>. <code>:ro</code> pitää elokuvat ja musiikin vain luku
+      -tilassa; kuvakansioon on voitava kirjoittaa, koska puhelimen varmuuskopiot menevät sinne.</p>
+    <div class="note"><p>OwnMedian laajennus vaatii Jellyfinin 12.1 tai uudemman. <code>network_mode: host</code> antaa
+      puhelimien löytää palvelimen Wi-Fistäsi (UDP-portti 7359). Jos palomuuri on päällä, salli TCP 8096 ja
+      UDP 7359.</p></div>
+
+    <h2>2. Ensiasetukset</h2>
+    <p>Avaa <code>http://&lt;palvelimen osoite&gt;:8096</code> selaimessa, luo käyttäjä (nimi ja salasana puhelinta
+      varten) ja lisää kirjastot: Movies → <code>/media/video</code>, Music → <code>/media/music</code> ja halutessasi
+      Photos → <code>/media/photos</code>.</p>
+
+    <h2>3. OwnMedia-laajennus</h2>
+    <p>Jellyfinissä: <b>Dashboard → Plugins → Manage Repositories → +</b>, nimi <code>OwnMedia</code>, URL:</p>
+    <div class="copy">
+      <code id="catalog">{{CATALOG_URL}}</code>
+      <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Kopioi</button>
+    </div>
+    <p>Sitten <b>Plugins</b> → suodatin <b>All</b> → <b>Homeplay Backup</b> → Install, ja käynnistä Jellyfin uudelleen
+      <b>Dashboardin</b> pääsivulta. Aseta laajennuksen asetuksissa kuvakansioksi <code>/media/photos</code>.</p>
+
+    <h2>4. Puhelin</h2>
+    <p>Napauta OwnMediassa <b>Lisää palvelimesi</b>; samassa Wi-Fissä se löytyy itse, muuten kirjoita
+      <code>&lt;palvelimen osoite&gt;:8096</code>. Sivu, jossa on QR-koodi puhelimille:
+      <code>http://&lt;palvelimen osoite&gt;:8096/Homeplay/Phone</code>.</p>
+
+    <h2>5. Pääsy internetistä</h2>
+    <p>Asenna Tailscale isäntäkoneelle, kirjaudu ja avaa Jellyfinin portti Funnelilla:</p>
+<pre><code>sudo tailscale funnel --bg 8096</code></pre>
+    <p>Se tulostaa osoitteen, <code>https://&lt;kone&gt;.&lt;tailnetisi&gt;.ts.net/</code>. Ensimmäisellä kerralla
+      Tailscale voi pyytää sinua ottamaan Funnelin käyttöön selaimessa. Vain portti 8096 avataan; reitittimessä ei muutu
+      mitään. Sitten OwnMediassa: palvelimen valikko ⋮ → <b>Jaa ystäville</b> → <i>Minulla on jo osoite</i> → tämä
+      osoite.</p>
+    <p>Pääsetkö palvelimelle jo muuta kautta, omalla verkkotunnuksella ja käänteisellä välityspalvelimella tai VPN:llä?
+      Käytä silloin sitä osoitetta. Lisää kohdassa <a href="{{root}}guides/remote-access/">Kodin ulkopuolella ja
+      ystävät</a>.</p>
+
+    <h2>Sovellus ystäville</h2>
+    <p>Ei mitään määritettävää: kutsusivu ja QR-koodi ohjaavat ystävät
+      <a href="{{PLAY_URL}}" rel="noopener">Google Play</a> -kauppaan, jossa on aina uusin sovellus.</p>
+
+    <h2 id="remove">OwnMedian poistaminen</h2>
+    <ol>
+      <li><code>docker compose down</code> compose-tiedoston kansiossa, sitten
+        <code>docker image rm jellyfin/jellyfin:12.1</code>.</li>
+      <li>Sulje pääsy internetistä: <code>sudo tailscale funnel --https=443 off</code>. Jellyfinin pysäyttäminen ei
+        riitä: Funnel pysyy päällä itse Tailscalessa (osoite aukeaa, virheen kanssa), kunnes suljet sen tai poistat
+        Tailscalen ja koneen Tailscalen verkkosivuston Machines-luettelosta.</li>
+      <li>Poista Jellyfinin config- ja cache-kansiot. Elokuviisi, musiikkiisi ja kuvien varmuuskopioihin ei
+        kosketa.</li>
+      <li>Puhelimen OwnMediassa: palvelimen valikko ⋮ → <b>Poista palvelin</b>.</li>
+    </ol>
+  </article>
+</div>

@@ -1,0 +1,193 @@
+title: OwnMedia uz Synology NAS
+description: Jellyfin programmā Container Manager, OwnMedia spraudnis no kataloga, piekļuve no interneta ar Tailscale. Apmēram pusstunda, vienreiz.
+path: guides/synology/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Pamācības</a> / Synology</div>
+    <h1>OwnMedia uz Synology</h1>
+    <p class="lead">Jellyfin programmā Container Manager un OwnMedia spraudnis no spraudņu kataloga. Windows
+      instalēšanas programma nav vajadzīga. Apmēram pusstunda, vienreiz.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p>Ko jūs iegūstat: filmas, seriālus, mūziku un fotoattēlus no NAS savā tālrunī, fotoattēlu dublēšanu no tālruņa
+      uz NAS, uzaicinājumus draugiem un piekļuvi no interneta.</p>
+    <p class="muted">DSM un Jellyfin izvēlnes šeit ir norādītas angļu valodā, kā tās sauc angļu saskarnē.</p>
+    <ul class="toc">
+      <li><a href="#check">1. Pārbaude</a></li>
+      <li><a href="#folders">2. Mapes</a></li>
+      <li><a href="#jellyfin">3. Jellyfin</a></li>
+      <li><a href="#setup">4. Pirmā iestatīšana</a></li>
+      <li><a href="#plugin">5. Spraudnis</a></li>
+      <li><a href="#phone">6. Tālrunis</a></li>
+      <li><a href="#internet">7. Internets</a></li>
+      <li><a href="#slow">Raustīgs video</a></li>
+      <li><a href="#remove">Noņemšana</a></li>
+    </ul>
+
+    <h2 id="check">1. Vai šis NAS to spēj?</h2>
+    <p>Atveriet <b>Package Center</b> un meklējiet <b>Container Manager</b>. Ja tas ir, sekojiet šai pamācībai.</p>
+    <p>Ja tā nav (mazākiem modeļiem), Jellyfin ir pieejams kā SynoCommunity pakotne, taču parasti veca versija, bet
+      OwnMedia spraudnim vajag Jellyfin 12.1 vai jaunāku. Tādā gadījumā <a href="{{root}}support/">uzrakstiet
+      mums</a>, un mēs atradīsim citu ceļu.</p>
+
+    <h2 id="folders">2. Mapes</h2>
+    <p>Koplietotā mape <code>docker</code> parādās, kad Container Manager ir instalēts. Programmā
+      <b>File Station</b> izveidojiet:</p>
+    <ul>
+      <li><code>docker/jellyfin/config</code> un <code>docker/jellyfin/cache</code> pašam Jellyfin;</li>
+      <li>mapi no tālruņiem dublētajiem fotoattēliem, piemēram, <code>photo/OwnMedia</code>.</li>
+    </ul>
+    <p>Atstājiet filmas, seriālus un mūziku, kur tie ir; tālāk jums vajadzēs tikai to mapju ceļus (piemēram,
+      <code>/volume1/video</code>, <code>/volume1/music</code>). File Station rāda ceļu: ar peles labo pogu uz mapes →
+      <b>Properties</b>.</p>
+    <div class="note"><p>Katrai mapei ir savs sējuma numurs: NAS ar vairākiem sējumiem <code>docker</code> var būt
+      sējumā <code>/volume1</code>, bet filmas un fotoattēli sējumā <code>/volume4</code>. 3. solī ierakstiet ceļus
+      tieši tā, kā tos rāda Properties.</p></div>
+
+    <h2 id="jellyfin">3. Jellyfin programmā Container Manager</h2>
+    <p><b>Container Manager → Project → Create</b>:</p>
+    <ul>
+      <li>Project name: <code>ownmedia</code></li>
+      <li>Path: <code>/volume1/docker/jellyfin</code></li>
+      <li>Source: <b>Create docker-compose.yml</b>, un ielīmējiet zemāk esošo failu. Aizstājiet ceļus pa kreisi no
+        kola ar saviem no 2. soļa, ieskaitot sējuma numuru; labo pusi neaiztieciet.</li>
+    </ul>
+<pre><code id="compose">services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.1
+    container_name: jellyfin
+    # Paša NAS tīkls: tālruņi Wi-Fi tīklā atrod serveri paši ("Pievienot savu serveri").
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /volume1/docker/jellyfin/config:/config
+      - /volume1/docker/jellyfin/cache:/cache
+      - /volume1/video:/media/video:ro
+      - /volume1/music:/media/music:ro
+      - /volume1/photo/OwnMedia:/media/photos</code></pre>
+    <p><button class="btn btn-glass btn-small" type="button" data-copy="compose">Kopēt failu</button></p>
+    <p><b>Next → Done.</b> Container Manager lejupielādē Jellyfin (apmēram 300 MB) un palaiž to.</p>
+    <p><code>:ro</code> nozīmē tikai lasīšanai: Jellyfin nevar neko mainīt jūsu filmās un mūzikā. Fotoattēlu mapei nav
+      <code>:ro</code>, jo tajā tiek ierakstītas tālruņa dublējumkopijas.</p>
+
+    <h2 id="setup">4. Jellyfin pirmā iestatīšana</h2>
+    <p>Datora pārlūkā atveriet <code>http://&lt;NAS adrese&gt;:8096</code> — to pašu adresi, kurā atverat DSM,
+      piemēram, <code>http://192.168.1.50:8096</code>:</p>
+    <ol>
+      <li>Valoda → izveidojiet lietotāju: vārdu un paroli (tos ierakstīsiet tālrunī).</li>
+      <li>Bibliotēkas: “Movies” → mape <code>/media/video</code>, “Music” → <code>/media/music</code> un, ja vēlaties,
+        “Photos” → <code>/media/photos</code>.</li>
+      <li>Attālā piekļuve: atstājiet ieslēgtu. Gatavs.</li>
+    </ol>
+
+    <h2 id="plugin">5. OwnMedia spraudnis</h2>
+    <p>Programmā Jellyfin: <b>Dashboard → Plugins → Manage Repositories → +</b>:</p>
+    <ul>
+      <li>Name: <code>OwnMedia</code></li>
+      <li>URL:</li>
+    </ul>
+    <div class="copy">
+      <code id="catalog">{{CATALOG_URL}}</code>
+      <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Kopēt</button>
+    </div>
+    <p>Saglabājiet → atgriezieties sadaļā <b>Plugins</b>, izvēlieties filtru <b>All</b> (vai meklējiet) →
+      <b>Homeplay Backup</b> → Install. Pēc tam restartējiet Jellyfin ar pogu <b>Restart</b> <b>Dashboard</b> galvenajā
+      lapā (nevis sadaļā Plugins). Pēc restartēšanas spraudnis ir zem filtra <b>Installed</b>, atzīmēts kā Active.</p>
+    <p><b>Homeplay Backup</b> iestatījumos norādiet mapi fotoattēlu dublējumiem: <code>/media/photos</code>.</p>
+    <p>Jaunas spraudņa versijas Jellyfin parāda pats, sadaļā Plugins.</p>
+
+    <h2 id="phone">6. Tālrunis</h2>
+    <p>Programmā OwnMedia pieskarieties <b>Pievienot savu serveri</b>: NAS tiek atrasts pats, ja tālrunis ir tajā pašā
+      Wi-Fi tīklā. Ja ne, ierakstiet <code>&lt;NAS adrese&gt;:8096</code>. Izmantojiet 4. soļa vārdu un paroli.</p>
+    <p>Lapa ar QR kodu tālruņiem: <code>http://&lt;NAS adrese&gt;:8096/Homeplay/Phone</code>.</p>
+    <div class="note"><p>Ja <code>http://&lt;NAS adrese&gt;:8096</code> neatveras pārlūkā vai tālrunis neatrod NAS, un
+      DSM ugunsmūris ir ieslēgts (<b>Control Panel → Security → Firewall</b>), pievienojiet tā profilam
+      <b>Allow</b> kārtulu portiem 8096 (TCP) un 7359 (UDP; ar to tālruņi atrod serveri Wi-Fi tīklā).</p></div>
+
+    <h2 id="internet">7. Piekļuve no interneta un uzaicinājumi draugiem (Tailscale)</h2>
+    <p>Internetam tiek atvērts tikai Jellyfin (ports 8096); DSM paliek slēgts, un maršrutētājā nekas nemainās.</p>
+    <ol class="ol-steps">
+      <li><b>Package Center → Tailscale</b> → instalējiet → atveriet → pierakstieties ar savu Tailscale kontu. Ja
+        Tailscale šajā NAS jau ir bijis, tā vietā redzēsiet <i>“Your device’s key has expired → Reauthenticate”</i>:
+        tas ir kārtībā, nospiediet to un pierakstieties.</li>
+      <li>Mape uzdevumu rezultātiem (vajadzīga 4. solī): programmā <b>File Station</b> izveidojiet, piemēram,
+        <code>docker/tasklogs</code>. Pēc tam <b>Control Panel → Task Scheduler → Settings</b> → <b>Save output
+        results</b> → šī mape.</li>
+      <li><b>Task Scheduler → Create → Triggered Task → User-defined script</b>:
+        <ul>
+          <li>cilne <b>General</b>: nosaukums <code>OwnMedia Funnel</code>, lietotājs <code>root</code>, notikums
+            <b>Boot-up</b>, <b>Enabled</b>;</li>
+          <li>cilne <b>Task Settings</b>, skripts:</li>
+        </ul>
+<pre><code id="funnel">/var/packages/Tailscale/target/bin/tailscale funnel --bg 8096</code></pre>
+        <p>Saglabājot DSM brīdina par uzdevumu, kas darbojas kā <code>root</code>, un prasa <b>jūsu DSM konta
+          paroli</b> (konta, ar kuru esat pierakstījies DSM). Turiet to pa rokai.</p></li>
+      <li>Atlasiet uzdevumu → <b>Run</b>. Rezultāts ir 2. soļa mapē:
+        <code>&lt;mape&gt;/OwnMedia Funnel/&lt;laiks&gt;/output.log</code>. Tajā jābūt:
+<pre><code>Available on the internet:
+https://&lt;NAS nosaukums&gt;.&lt;jūsu tailnet&gt;.ts.net/
+|-- proxy http://127.0.0.1:8096</code></pre>
+        <p>Ja tā vietā redzama saite Funnel ieslēgšanai, atveriet to, nospiediet <b>Enable Funnel</b> un palaidiet
+          uzdevumu vēlreiz. Iestatījums saglabājas; uzdevums startēšanas laikā ir drošības tīkls pēc NAS
+          restartēšanas.</p></li>
+      <li>Pārbaudiet: atveriet <code>https://&lt;NAS nosaukums&gt;.&lt;jūsu tailnet&gt;.ts.net/Homeplay/Phone</code>
+        tālrunī <b>ar izslēgtu Wi-Fi</b>. Pirmajās minūtēs adrese dažreiz neatveras (drošā savienojuma kļūda):
+        pagaidiet 2–3 minūtes.</li>
+      <li>Programmā OwnMedia: servera izvēlne ⋮ → <b>Kopīgot ar draugiem</b> → <i>Man jau ir adrese</i> → šī
+        adrese.</li>
+    </ol>
+    <p class="muted">Pārbaudīts uz RS2423+ ar DSM 7.3.2 un Tailscale pakotni 1.58.2.</p>
+
+    <h2 id="slow">Ja video raustās</h2>
+    <p>Vispirms noskaidrojiet, vai serveris pārveido video: atskaņošanas laikā atveriet Jellyfin pārlūkā →
+      <b>Dashboard</b> → ikona “i” blakus atskaņošanai. <i>Direct playing</i> nozīmē, ka serveris sūta failu tādu, kāds
+      tas ir, un šaurā vieta ir ceļš līdz tālrunim, nevis NAS.</p>
+    <p>Cik ātrs ir šis ceļš:</p>
+    <ul>
+      <li><b>Mājās</b> pievienojiet NAS programmai OwnMedia vēlreiz ar tā mājas adresi
+        (<code>&lt;NAS adrese&gt;:8096</code>) un skatieties caur to: video iet tieši pa Wi-Fi ar pilnu ātrumu.</li>
+      <li><b>Ārpus mājām</b> instalējiet tālrunī lietotni Tailscale un pierakstieties ar to pašu kontu kā NAS. Tad
+        adrese <code>https://….ts.net</code> iet caur Tailscale, nevis Funnel.</li>
+      <li>Tailscale savieno tālruni ar NAS tieši vai, ja maršrutētājs to neļauj, caur savu starpniekserveri (relay).
+        Caur starpniekserveri, tāpat kā caur Funnel (draugiem), jūs iegūstat ap 20 Mbit/s. Ar to pietiek parastām
+        1080p filmām un seriāliem (5–10 Mbit/s), bet ne smagiem 4K failiem: 4K ar 60 kadriem sekundē vajag apmēram
+        40 Mbit/s, un tas raustīsies (“atskaņo 2 sekundes, gaida 2 sekundes”).</li>
+      <li>Vai savienojums ir tiešs, redzams datorā tajā pašā tailnet: <code>tailscale ping &lt;NAS nosaukums&gt;</code>;
+        “via DERP” nozīmē caur starpniekserveri. Tiešs savienojums parasti rodas ar svaigu Tailscale pakotni NAS
+        (Package Center var būt veca; jaunā ir pkgs.tailscale.com) vai ar UDP portu 41641, kas atvērts NAS
+        maršrutētājā NAS virzienā (caur to iet tikai Tailscale šifrētā datplūsma; DSM paliek slēgts).</li>
+    </ul>
+    <p>Ko darīt ar smagiem failiem bez tieša savienojuma:</p>
+    <ul>
+      <li>lejupielādējiet tos iepriekš, kamēr esat mājās: ilgs pieskāriens → <b>Lejupielādēt</b>, pēc tam skatieties
+        no <b>Lejupielādes</b>;</li>
+      <li>atskaņotājā izvēlieties zemāku kvalitāti (1080p): serveris pārveido video. NAS bez videokartes pārveido ar
+        procesoru un var netikt līdzi 4K.</li>
+    </ul>
+
+    <h2 id="app-for-friends">Lietotne draugiem</h2>
+    <p>Nekas nav jāiestata: uzaicinājuma lapa un QR kods aizved draugus uz
+      <a href="{{PLAY_URL}}" rel="noopener">Google Play</a>, kur vienmēr ir jaunākā lietotne.</p>
+
+    <h2 id="remove">OwnMedia noņemšana no NAS</h2>
+    <ol>
+      <li><b>Container Manager → Project → <code>ownmedia</code> → Stop → Delete</b>, pēc tam <b>Image →
+        <code>jellyfin/jellyfin</code> → Delete</b> (apmēram 1,7 GB).</li>
+      <li><b>Task Scheduler → <code>OwnMedia Funnel</code> → Delete.</b> Tas neizslēdz piekļuvi no interneta: Funnel
+        paliek ieslēgts pašā Tailscale (adrese atveras, ar kļūdu). Lai to izslēgtu, vai nu noņemiet Tailscale pakotni
+        (<b>Package Center → Tailscale → Uninstall</b>, pēc tam izņemiet NAS no saraksta Machines Tailscale vietnē),
+        vai, ja Tailscale jums vajadzīgs kam citam, vienreiz palaidiet uzdevumu kā <code>root</code>:
+        <code>/var/packages/Tailscale/target/bin/tailscale funnel --https=443 off</code>.</li>
+      <li><b>File Station:</b> izdzēsiet <code>docker/jellyfin</code> un <code>docker/tasklogs</code>. Ja koplietotā
+        mape <code>docker</code> tagad ir tukša, to var izdzēst sadaļā <b>Control Panel → Shared Folder</b> (nākamajam
+        projektam tā būs jāizveido no jauna).</li>
+      <li>Jūsu filmas, mūzika un fotoattēlu dublējumi netiek aizskarti: dublējumu mapi izdzēsiet paši, ja tā nav
+        vajadzīga.</li>
+      <li>Tālruņa OwnMedia: servera izvēlne ⋮ → <b>Noņemt serveri</b>.</li>
+    </ol>
+  </article>
+</div>

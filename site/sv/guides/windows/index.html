@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
+<title>Ställ in servern på Windows — OwnMedia</title>
+<meta name="description" content="OwnMediaSetup.exe steg för steg: Jellyfin, dina mappar, åtkomst från internet med Tailscale och en QR-kod till mobilen.">
+<link rel="canonical" href="https://ownmedia.app/sv/guides/windows/">
+<link rel="alternate" hreflang="en" href="https://ownmedia.app/guides/windows/">
+<link rel="alternate" hreflang="de" href="https://ownmedia.app/de/guides/windows/">
+<link rel="alternate" hreflang="fr" href="https://ownmedia.app/fr/guides/windows/">
+<link rel="alternate" hreflang="es" href="https://ownmedia.app/es/guides/windows/">
+<link rel="alternate" hreflang="it" href="https://ownmedia.app/it/guides/windows/">
+<link rel="alternate" hreflang="pt" href="https://ownmedia.app/pt/guides/windows/">
+<link rel="alternate" hreflang="nl" href="https://ownmedia.app/nl/guides/windows/">
+<link rel="alternate" hreflang="da" href="https://ownmedia.app/da/guides/windows/">
+<link rel="alternate" hreflang="sv" href="https://ownmedia.app/sv/guides/windows/">
+<link rel="alternate" hreflang="nb" href="https://ownmedia.app/nb/guides/windows/">
+<link rel="alternate" hreflang="fi" href="https://ownmedia.app/fi/guides/windows/">
+<link rel="alternate" hreflang="et" href="https://ownmedia.app/et/guides/windows/">
+<link rel="alternate" hreflang="lv" href="https://ownmedia.app/lv/guides/windows/">
+<link rel="alternate" hreflang="lt" href="https://ownmedia.app/lt/guides/windows/">
+<link rel="alternate" hreflang="pl" href="https://ownmedia.app/pl/guides/windows/">
+<link rel="alternate" hreflang="cs" href="https://ownmedia.app/cs/guides/windows/">
+<link rel="alternate" hreflang="el" href="https://ownmedia.app/el/guides/windows/">
+<link rel="alternate" hreflang="ru" href="https://ownmedia.app/ru/guides/windows/">
+<link rel="alternate" hreflang="be" href="https://ownmedia.app/be/guides/windows/">
+<link rel="alternate" hreflang="x-default" href="https://ownmedia.app/guides/windows/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OwnMedia">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:title" content="Ställ in servern på Windows — OwnMedia">
+<meta property="og:description" content="OwnMediaSetup.exe steg för steg: Jellyfin, dina mappar, åtkomst från internet med Tailscale och en QR-kod till mobilen.">
+<meta property="og:url" content="https://ownmedia.app/sv/guides/windows/">
+<meta property="og:image" content="https://ownmedia.app/img/og-image.jpg?v=bcb906ff">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OwnMedia: filmer, musik och foton från din egen server">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080a0f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+<link rel="icon" href="../../../img/favicon-32.png?v=670ec50d" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../img/apple-touch-icon.png?v=71be1fb5">
+<link rel="preload" href="../../../fonts/bricolage-grotesque-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../css/site.css?v=3645ff86">
+<script src="../../../js/site.js?v=3645ff86" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../../sv/" aria-label="OwnMedia startsida">
+      <img src="../../../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="">OwnMedia
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../../sv/download/">Ladda ner</a>
+      <a href="../../../sv/guides/" aria-current="page">Guider</a>
+      <a href="../../../privacy/">Integritet</a>
+      <a href="../../../sv/support/">Support</a>
+      <details class="lang">
+        <summary aria-label="Språk: Svenska"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>SV</span></summary>
+        <div class="lang-panel"><a href="../../../guides/windows/" hreflang="en" lang="en">English</a><a href="../../../de/guides/windows/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/windows/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/windows/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/windows/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/windows/" hreflang="pt" lang="pt">Português</a><a href="../../../nl/guides/windows/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/windows/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/windows/" hreflang="sv" lang="sv" aria-current="true">Svenska</a><a href="../../../nb/guides/windows/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/windows/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/windows/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/windows/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/windows/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/windows/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/windows/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/windows/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/windows/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/windows/" hreflang="be" lang="be">Беларуская</a></div>
+      </details>
+      <a class="btn btn-small" href="../../../sv/download/#android">Skaffa appen</a>
+    </nav>
+    <details class="menu">
+      <summary class="tip-below" aria-label="Öppna menyn" data-tip="Öppna menyn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav class="menu-panel" aria-label="Main">
+        <a href="../../../sv/">Start</a>
+        <a href="../../../sv/download/">Ladda ner</a>
+      <a href="../../../sv/guides/" aria-current="page">Guider</a>
+      <a href="../../../privacy/">Integritet</a>
+      <a href="../../../sv/support/">Support</a>
+        <a class="btn" href="../../../sv/download/#android">Skaffa appen</a>
+        <div class="menu-langs"><a href="../../../guides/windows/" hreflang="en" lang="en">English</a><a href="../../../de/guides/windows/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/windows/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/windows/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/windows/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/windows/" hreflang="pt" lang="pt">Português</a><a href="../../../nl/guides/windows/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/windows/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/windows/" hreflang="sv" lang="sv" aria-current="true">Svenska</a><a href="../../../nb/guides/windows/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/windows/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/windows/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/windows/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/windows/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/windows/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/windows/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/windows/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/windows/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/windows/" hreflang="be" lang="be">Беларуская</a></div>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="../../../sv/guides/">Guider</a> / Windows</div>
+    <h1>Server på Windows</h1>
+    <p class="lead">Ett enda program gör en Windows-dator till servern för OwnMedia. Några minuter, en gång.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p class="muted">Installationsprogrammet är på engelska; dess knappar och meddelanden står här så som du ser
+      dem.</p>
+
+    <h2 id="before">Innan du börjar</h2>
+    <ul>
+      <li>En dator med Windows 10 eller 11 (64-bitars) som är på medan du tittar. Dina filmer, serier och din musik
+        ligger på den, eller på en enhet som är ansluten till den.</li>
+      <li>Administratörsbehörighet och en internetanslutning: installationen laddar ner Jellyfin, ungefär
+        200 MB.</li>
+      <li>Finns Jellyfin redan på datorn? Bra: installationen lägger bara till OwnMedia. Användare och bibliotek
+        förblir som de är, och stegen för mappar och lösenord hoppas över.</li>
+    </ul>
+    <div class="btn-row"><a class="btn" href="../../../download/OwnMediaSetup.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg> Ladda ner OwnMediaSetup.exe</a></div>
+    <p class="dl-meta">Version 0.3.13, 26 MB. SHA-256: <code class="sha">bd54e4d5ef11a54a8e6793ba451914f8c728282d1a8a18dbfedd86e2522d3d50</code></p><p class="dl-note">Installationsprogrammet är ännu inte digitalt signerat, så Windows kan visa <i>”Windows skyddade datorn”</i>. Klicka på <i>Mer information</i> och sedan på <i>Kör ändå</i>.</p>
+
+    <h2 id="steps">Steg för steg</h2>
+    <ol class="ol-steps">
+      <li><b>Kör OwnMediaSetup.exe</b> och låt det göra ändringar. Om Windows säger <i>“Windows skyddade
+        datorn”</i>, klicka på <i>Mer information</i> → <i>Kör ändå</i>: installationsprogrammet är ännu inte
+        digitalt signerat.</li>
+      <li><b>Dina filmer, serier, musik och foton.</b> Peka varje rad mot en mapp. Serier vill ha en mapp per serie.
+        Lämna en rad tom för att hoppa över den. Nya filer som du senare lägger i mapparna dyker upp av sig själva.
+        Foton som säkerhetskopieras från mobilen hamnar i den sista mappen.</li>
+      <li><b>Ditt namn och lösenord.</b> Med dem loggar du in i appen; lösenordet behöver minst 4 tecken. Låt
+        <i>“This computer is at home: let phones on this Wi-Fi connect to it”</i> vara ikryssad så att mobiler hemma
+        hittar servern.</li>
+      <li><b>Titta var som helst.</b> Låt <i>“Let friends watch from anywhere”</i> vara ikryssad om du vill titta
+        hemifrån eller bjuda in vänner. Installationen installerar Tailscale, en gratistjänst som ger servern en
+        säker internetadress utan routerinställningar.</li>
+      <li><b>Installera.</b> Installationen laddar ner, installerar och ställer in Jellyfin; det tar en eller två
+        minuter.</li>
+      <li><b>Logga in på Tailscale</b> (bara med ”titta var som helst”). Ett webbläsarfönster öppnas: logga in
+        (knappen för Google, Microsoft eller Apple går snabbast) och tryck på <i>Connect</i>. Om Tailscale frågar,
+        tryck på <i>Enable Funnel</i>. Sedan väntar installationen tills adressen fungerar på internet, upp till
+        10 minuter.</li>
+      <li><b>Klart.</b> Sidan <i>“Your server is ready”</i> öppnas i webbläsaren, med en QR-kod och serverns adress.
+        Den finns kvar på Start-menyn som <i>OwnMedia – connect a phone</i>, till nästa mobil.</li>
+    </ol>
+
+    <h2 id="phone">På mobilen</h2>
+    <ol class="ol-steps">
+      <li>Anslut mobilen till samma wifi som datorn.</li>
+      <li>Skaffa appen: rikta mobilens kamera mot QR-koden och öppna länken, eller sök efter OwnMedia på
+        <a href="https://play.google.com/store/apps/details?id=dev.homeplay.homeplay" rel="noopener">Google Play</a>. Tryck på <i>Installera</i>.</li>
+      <li>Öppna OwnMedia och tryck på <i>Lägg till din server</i>. Appen hittar datorn av sig själv. Om inte, skriv
+        adressen som visas på sidan, till exempel <code>http://192.168.1.10:8096</code>.</li>
+      <li>Ange namnet och lösenordet från steg 3 och tryck på <i>Anslut</i>.</li>
+    </ol>
+    <p>Sedan: <a href="../../../sv/guides/remote-access/#friends">bjud in vänner</a>.</p>
+
+    <h2 id="if-something-goes-wrong">Om något går fel</h2>
+    <ul>
+      <li><b>“Jellyfin could not be downloaded.”</b> Kontrollera internetanslutningen och kör installationen
+        igen.</li>
+      <li><b>Öppningen mot internet fungerade inte</b> (ingen loggade in på Tailscale i tid, eller Funnel tilläts
+        inte). Hemma fungerar servern som förut. Kör OwnMediaSetup igen för att försöka en gång till: steg som redan
+        är klara hoppas över.</li>
+      <li><b>“Its address is still new.”</b> Servern är ute på internet, men inbjudningslänkar kanske inte öppnas på
+        några minuter till. Vänta en stund innan du skickar dem.</li>
+      <li><b>Mobilen hittar inte servern.</b> Se till att den är på samma wifi, eller skriv adressen för hand.</li>
+      <li>Vad som hände under installationen står i <code>C:\ProgramData\Homeplay\setup.log</code> (där står aldrig
+        ditt lösenord). Skicka den till <a href="../../../sv/support/">supporten</a> om du kör fast.</li>
+    </ul>
+
+    <h2 id="updates">Uppdateringar och borttagning</h2>
+    <p>En ny version av OwnMediaSetup installeras ovanpå den gamla; dina inställningar, användare och bibliotek finns
+      kvar. För att ta bort den, använd Windows <i>Inställningar → Appar</i>: <i>OwnMedia Server</i>, och Jellyfin och
+      Tailscale var för sig om du inte behöver dem längre. Dina filmer, din musik och dina foton rörs aldrig.</p>
+  </article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../../sv/"><img src="../../../img/logo-64.webp?v=64fb83cc" width="34" height="34" alt="" loading="lazy">OwnMedia</a>
+        <p>Filmer, serier, musik och foton från din egen server, i din Android-mobil.</p>
+      </div>
+      <div>
+        <h2>App</h2>
+        <ul>
+          <li><a href="../../../sv/#features">Funktioner</a></li>
+          <li><a href="../../../sv/#whats-new">Nyheter</a></li>
+          <li><a href="../../../sv/#share">Dela med vänner</a></li>
+          <li><a href="../../../sv/download/">Ladda ner</a></li>
+          <li><a href="../../../sv/#screens">Skärmbilder</a></li>
+          <li><a href="../../../sv/#faq">Vanliga frågor</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Hjälp</h2>
+        <ul>
+          <li><a href="../../../sv/guides/windows/">Server på Windows</a></li>
+          <li><a href="../../../sv/guides/synology/">Synology NAS</a></li>
+          <li><a href="../../../sv/guides/docker/">Docker</a></li>
+          <li><a href="../../../sv/guides/remote-access/">Borta och vänner</a></li>
+          <li><a href="../../../sv/guides/tv/">Titta på tv</a></li>
+          <li><a href="../../../sv/support/">Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Företag</h2>
+        <address>
+          MROYA SIA<br>
+          <a class="mail-link" data-u="troppus" data-d="ppa.aidemnwo">support (at) ownmedia.app</a>
+        </address>
+        <ul>
+          <li><a href="../../../legal/">Företagsuppgifter (engelska)</a></li>
+          <li><a href="../../../privacy/">Integritetspolicy (engelska)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 MROYA SIA. Inga cookies, ingen statistik, ingen spårning.</span>
+      <span>OwnMedia är ett oberoende projekt utan koppling till Jellyfin, Navidrome, Plex eller Tailscale.</span>
+    </div>
+    <nav class="footer-langs" aria-label="Språk"><div class="footer-langs-list"><a href="../../../guides/windows/" hreflang="en" lang="en">English</a><a href="../../../de/guides/windows/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/windows/" hreflang="fr" lang="fr">Français</a><a href="../../../es/guides/windows/" hreflang="es" lang="es">Español</a><a href="../../../it/guides/windows/" hreflang="it" lang="it">Italiano</a><a href="../../../pt/guides/windows/" hreflang="pt" lang="pt">Português</a><a href="../../../nl/guides/windows/" hreflang="nl" lang="nl">Nederlands</a><a href="../../../da/guides/windows/" hreflang="da" lang="da">Dansk</a><a href="../../../sv/guides/windows/" hreflang="sv" lang="sv" aria-current="true">Svenska</a><a href="../../../nb/guides/windows/" hreflang="nb" lang="nb">Norsk</a><a href="../../../fi/guides/windows/" hreflang="fi" lang="fi">Suomi</a><a href="../../../et/guides/windows/" hreflang="et" lang="et">Eesti</a><a href="../../../lv/guides/windows/" hreflang="lv" lang="lv">Latviešu</a><a href="../../../lt/guides/windows/" hreflang="lt" lang="lt">Lietuvių</a><a href="../../../pl/guides/windows/" hreflang="pl" lang="pl">Polski</a><a href="../../../cs/guides/windows/" hreflang="cs" lang="cs">Čeština</a><a href="../../../el/guides/windows/" hreflang="el" lang="el">Ελληνικά</a><a href="../../../ru/guides/windows/" hreflang="ru" lang="ru">Русский</a><a href="../../../be/guides/windows/" hreflang="be" lang="be">Беларуская</a></div></nav>
+  </div>
+</footer>
+</body>
+</html>

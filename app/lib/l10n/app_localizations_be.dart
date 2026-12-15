@@ -1421,7 +1421,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get updateText =>
-      'Файл спампуецца ў браўзеры; адкрыйце яго і ўсталюйце паверх гэтай версіі. Серверы і налады захаваюцца.';
+      'Адкрыецца Google Play: усталюйце яго там паверх гэтай версіі. Серверы і налады захаваюцца.';
 
   @override
   String noBrowser(String url) {

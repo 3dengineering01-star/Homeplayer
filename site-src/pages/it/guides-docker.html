@@ -1,0 +1,88 @@
+title: OwnMedia con Docker
+description: Jellyfin in Docker su Linux o su qualsiasi NAS, più il plugin OwnMedia dal catalogo dei plugin. Lo stesso file compose di Synology.
+path: guides/docker/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Guide</a> / Docker</div>
+    <h1>OwnMedia con Docker</h1>
+    <p class="lead">Per una macchina Linux o qualsiasi NAS con Docker Compose. Su Synology segui invece la
+      <a href="{{root}}guides/synology/">guida passo dopo passo per Synology</a>.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p class="muted">I menu di Jellyfin sono riportati in inglese, come si chiamano nell'interfaccia
+      inglese.</p>
+
+    <h2>1. Jellyfin</h2>
+    <p>Crea le cartelle per le impostazioni e la cache di Jellyfin, e una per le foto salvate dai telefoni. Poi un
+      <code>docker-compose.yml</code>; sostituisci i percorsi a sinistra dei due punti con i tuoi:</p>
+<pre><code id="compose">services:
+  jellyfin:
+    image: jellyfin/jellyfin:12.1
+    container_name: jellyfin
+    # La rete dell'host stesso: i telefoni sul Wi-Fi trovano il server da soli ("Aggiungi il tuo server").
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /srv/jellyfin/config:/config
+      - /srv/jellyfin/cache:/cache
+      - /srv/media/video:/media/video:ro
+      - /srv/media/music:/media/music:ro
+      - /srv/media/photos/OwnMedia:/media/photos</code></pre>
+    <p><button class="btn btn-glass btn-small" type="button" data-copy="compose">Copia il file</button></p>
+    <p>Avvialo con <code>docker compose up -d</code>. <code>:ro</code> tiene film e musica in sola lettura; la
+      cartella delle foto deve essere scrivibile, perché lì arrivano i backup dal telefono.</p>
+    <div class="note"><p>Il plugin di OwnMedia richiede Jellyfin 12.1 o più recente. <code>network_mode: host</code>
+      permette ai telefoni di trovare il server sul tuo Wi-Fi (porta UDP 7359). Se c'è un firewall attivo,
+      consenti TCP 8096 e UDP 7359.</p></div>
+
+    <h2>2. Prima configurazione</h2>
+    <p>Apri <code>http://&lt;indirizzo del server&gt;:8096</code> in un browser, crea un utente (nome e password
+      per il telefono) e aggiungi le librerie: Movies → <code>/media/video</code>, Music →
+      <code>/media/music</code> e, se vuoi, Photos → <code>/media/photos</code>.</p>
+
+    <h2>3. Il plugin OwnMedia</h2>
+    <p>In Jellyfin: <b>Dashboard → Plugins → Manage Repositories → +</b>, nome <code>OwnMedia</code>, URL:</p>
+    <div class="copy">
+      <code id="catalog">{{CATALOG_URL}}</code>
+      <button class="btn btn-glass btn-small" type="button" data-copy="catalog">Copia</button>
+    </div>
+    <p>Poi <b>Plugins</b> → filtro <b>All</b> → <b>Homeplay Backup</b> → Install, e riavvia Jellyfin dalla pagina
+      principale della <b>Dashboard</b>. Nelle impostazioni del plugin imposta la cartella delle foto su
+      <code>/media/photos</code>.</p>
+
+    <h2>4. Il telefono</h2>
+    <p>In OwnMedia tocca <b>Aggiungi il tuo server</b>; sullo stesso Wi-Fi viene trovato da solo, altrimenti
+      scrivi <code>&lt;indirizzo del server&gt;:8096</code>. Una pagina con un codice QR per i telefoni:
+      <code>http://&lt;indirizzo del server&gt;:8096/Homeplay/Phone</code>.</p>
+
+    <h2>5. Accesso da internet</h2>
+    <p>Installa Tailscale sull'host, accedi e apri la porta di Jellyfin con Funnel:</p>
+<pre><code>sudo tailscale funnel --bg 8096</code></pre>
+    <p>Mostra l'indirizzo, <code>https://&lt;macchina&gt;.&lt;la tua tailnet&gt;.ts.net/</code>. La prima volta
+      Tailscale può chiederti di attivare Funnel nel browser. Si apre solo la porta 8096; sul router non cambia
+      nulla. Poi in OwnMedia: il menu del server ⋮ → <b>Condividi con amici</b> → <i>Ho già un indirizzo</i> →
+      questo indirizzo.</p>
+    <p>Raggiungi già il server in un altro modo, con il tuo dominio e un reverse proxy o una VPN? Usa quell'indirizzo.
+      Di più in <a href="{{root}}guides/remote-access/">Fuori casa e amici</a>.</p>
+
+    <h2>L'app per gli amici</h2>
+    <p>Niente da configurare: la pagina di invito e il codice QR mandano gli amici su
+      <a href="{{PLAY_URL}}" rel="noopener">Google Play</a>, dove c'è sempre l'app più recente.</p>
+
+    <h2 id="remove">Togliere OwnMedia</h2>
+    <ol>
+      <li><code>docker compose down</code> nella cartella con il file compose, poi
+        <code>docker image rm jellyfin/jellyfin:12.1</code>.</li>
+      <li>Spegni l'accesso da internet: <code>sudo tailscale funnel --https=443 off</code>. Fermare Jellyfin non
+        basta: Funnel resta attivo in Tailscale stesso (l'indirizzo si apre, con un errore) finché non lo spegni o
+        non rimuovi Tailscale e la macchina dall'elenco Machines sul sito di Tailscale.</li>
+      <li>Elimina le cartelle config e cache di Jellyfin. I tuoi film, la musica e i backup delle foto non vengono
+        toccati.</li>
+      <li>In OwnMedia sul telefono: il menu del server ⋮ → <b>Rimuovi server</b>.</li>
+    </ol>
+  </article>
+</div>

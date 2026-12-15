@@ -353,7 +353,7 @@
   "kbps": "{kbps} kbit/s",
   "reportQuestion": "Hva skjedde, og hva forventet du?",
   "updateAvailable": "OwnMedia {version} er tilgjengelig",
-  "updateText": "Den lastes ned i nettleseren; åpne filen og installer den over denne versjonen. Serverne og innstillingene dine blir værende.",
+  "updateText": "Den åpnes i Google Play; installer den der over denne versjonen. Serverne og innstillingene dine blir værende.",
   "noBrowser": "Ingen nettleser å laste ned med. Adressen: {url}",
   "sendInvite": "Send invitasjonen",
   "linkCopied": "Lenken er kopiert. Lim den inn i en melding til {friend}.",

@@ -1,0 +1,86 @@
+title: Væk hjemmefra og invitér venner
+description: Sådan når OwnMedia din server over internettet med Tailscale, sådan gør du det hurtigere, og sådan virker invitationslinks til venner.
+path: guides/remote-access/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Vejledninger</a> / Fjernadgang</div>
+    <h1>Ude og venner</h1>
+    <p class="lead">Se din server hvor som helst, og del den med de mennesker, du vælger, uden at åbne porte på din
+      router.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <ul class="toc">
+      <li><a href="#how">Sådan virker det</a></li>
+      <li><a href="#you">Du, væk hjemmefra</a></li>
+      <li><a href="#friends">Invitér venner</a></li>
+      <li><a href="#access">Hvem har adgang</a></li>
+      <li><a href="#speed">Hastighed</a></li>
+    </ul>
+
+    <h2 id="how">Sådan virker det</h2>
+    <p>Derhjemme taler telefonen med serveren over din wi-fi. Til internettet bruger OwnMedia <b>Tailscale
+      Funnel</b>: Tailscale, en gratis tjeneste, giver din server en sikker adresse som
+      <code>https://my-pc.tail1234.ts.net</code>. Kun Jellyfin kan nås på den; intet andet på computeren eller din
+      NAS åbnes, og du ændrer intet på din router.</p>
+    <ul>
+      <li><b>Windows:</b> lad <i>“Let friends watch from anywhere”</i> være markeret i installationsprogrammet. Det
+        installerer Tailscale, du logger ind én gang i browseren, og det slår Funnel til. Markerede du det ikke
+        første gang? Kør OwnMediaSetup igen. <a href="{{root}}guides/windows/">Vejledning til Windows</a>.</li>
+      <li><b>Synology:</b> <a href="{{root}}guides/synology/#internet">trin 7 i vejledningen til Synology</a>.</li>
+      <li><b>Docker:</b> <a href="{{root}}guides/docker/">én kommando</a> på værten.</li>
+    </ul>
+    <p>Har du allerede din egen løsning, en VPN eller dit eget domæne? OwnMedia virker med enhver adresse, din
+      telefon kan nå.</p>
+
+    <h2 id="you">Du, væk hjemmefra</h2>
+    <p>Tilføj serveren i OwnMedia med dens <code>https://….ts.net</code>-adresse, eller behold hjemmeadressen og slå
+      Tailscale-appen til på din telefon, logget ind med samme konto som serveren. Med Tailscale-appen er
+      forbindelsen som regel hurtigere (se <a href="#speed">Hastighed</a>).</p>
+    <p>På mobildata kan OwnMedia spare trafik: vælg én kvalitet til wi-fi og én til mobildata (<i>Videokvalitet på
+      wi-fi</i> og <i>Videokvalitet på mobildata</i>, tandhjulsikonet i serverlisten). “Auto” måler forbindelsen
+      før en video, og serveren konverterer kun det, der ikke ville passe.</p>
+
+    <h2 id="friends">Invitér venner</h2>
+    <ol class="ol-steps">
+      <li>Åbn serverens menu ⋮ i OwnMedia → <b>Del med venner</b>.</li>
+      <li>Skriv vennens navn, og vælg de biblioteker, du vil dele. Billeder er ikke med, medmindre du tilføjer
+        dem.</li>
+      <li>Send linket i en hvilken som helst beskedapp eller på e-mail.</li>
+      <li>Vennen åbner linket på sin Android-telefon, installerer OwnMedia, hvis vedkommende ikke har den, og tilføjer
+        din server med ét tryk: intet navn eller adgangskode at skrive.</li>
+    </ol>
+    <div class="note">
+      <p>Linket virker <b>én gang</b>, i <b>7 dage</b>: den første, der bruger det, får adgangen. Send det kun til
+        den ven, det er til.</p>
+    </div>
+    <p>En ven kan kun se og lytte: vedkommende kan ikke slette noget, sikkerhedskopiere billeder til din server eller
+      dele den videre. Del kun det, du har ret til at dele.</p>
+    <p>Har du allerede et invitationslink? I OwnMedia: <b>Tilføj din server</b> → <i>Har du et
+      invitationslink?</i> og indsæt det.</p>
+
+    <h3>Deres egen server</h3>
+    <p>Venner, der kan lide det, kan lave deres egen server: invitationssiden og appen viser tre trin, og <i>Send
+      linket til min computer</i> sender dem Windows-installationsprogrammet fra din server.</p>
+
+    <h2 id="access">Hvem har adgang</h2>
+    <p>I <b>Del med venner</b> viser listen <b>Hvem har adgang</b> hver ven: den telefon, vedkommende kom ind fra,
+      hvornår serveren sidst blev brugt, og hvad der ses lige nu. <b>Afslut adgang</b> fjerner straks vennens login
+      fra din server, og vennens app fortæller, at ejeren har lukket adgangen. (Kræver plugin 1.7 eller nyere.)</p>
+
+    <h2 id="speed">Hastighed</h2>
+    <ul>
+      <li>Gennem Funnel (sådan forbinder venner sig), og gennem Tailscales relay, når en direkte forbindelse ikke er
+        mulig, får du omkring 20 Mbit/s. Det er rigeligt til almindelige film og serier i 1080p (5–10 Mbit/s), men
+        ikke til tunge 4K-filer: 4K med 60 billeder i sekundet kræver omkring 40 Mbit/s.</li>
+      <li>Med Tailscale-appen på telefonen er forbindelsen ofte direkte og så hurtig, som internettet i begge ender
+        tillader.</li>
+      <li>Til tunge filer på farten: hent dem derhjemme (langt tryk → <b>Download</b>), eller vælg en lavere
+        kvalitet i afspilleren, så konverterer serveren videoen.</li>
+    </ul>
+    <p>Flere detaljer for NAS-ejere: <a href="{{root}}guides/synology/#slow">hvis videoen hakker</a>.</p>
+  </article>
+</div>

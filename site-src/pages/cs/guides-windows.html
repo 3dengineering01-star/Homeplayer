@@ -1,0 +1,79 @@
+title: Nastavení serveru ve Windows
+description: OwnMediaSetup.exe krok za krokem: Jellyfin, vaše složky, přístup z internetu přes Tailscale a QR kód pro telefon.
+path: guides/windows/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Návody</a> / Windows</div>
+    <h1>Server ve Windows</h1>
+    <p class="lead">Jeden program udělá z počítače s Windows server pro OwnMedia. Pár minut, jednou.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <p class="muted">Instalační program je v angličtině; jeho tlačítka a zprávy zde uvádíme tak, jak je uvidíte.</p>
+
+    <h2 id="before">Než začnete</h2>
+    <ul>
+      <li>Počítač s Windows 10 nebo 11 (64bitový), který je zapnutý, když se díváte. Vaše filmy, seriály a hudba jsou
+        na něm nebo na k němu připojeném disku.</li>
+      <li>Práva správce a připojení k internetu: instalace stáhne Jellyfin, asi 200 MB.</li>
+      <li>Jellyfin už na tomto počítači je? Výborně: instalace k němu jen přidá OwnMedia. Uživatelé a knihovny zůstanou,
+        jak jsou, a kroky se složkami a heslem se přeskočí.</li>
+    </ul>
+    <div class="btn-row">{{INSTALLER_BUTTON}}</div>
+    {{INSTALLER_META}}
+
+    <h2 id="steps">Krok za krokem</h2>
+    <ol class="ol-steps">
+      <li><b>Spusťte OwnMediaSetup.exe</b> a povolte mu provádět změny. Pokud Windows hlásí <i>„Systém Windows ochránil
+        váš počítač“</i>, klikněte na <i>Další informace</i> → <i>Přesto spustit</i>: instalační program zatím nemá
+        digitální podpis.</li>
+      <li><b>Vaše filmy, seriály, hudba a fotky.</b> Na každém řádku vyberte složku. Seriály chtějí samostatnou složku pro
+        každý seriál. Řádek nechte prázdný, chcete-li ho přeskočit. Nové soubory, které do těchto složek později
+        přidáte, se objeví samy. Fotky zálohované z telefonu jdou do poslední složky.</li>
+      <li><b>Vaše jméno a heslo.</b> Těmi se přihlásíte v aplikaci; heslo musí mít aspoň 4 znaky. Nechte zaškrtnuté
+        <i>“This computer is at home: let phones on this Wi-Fi connect to it”</i>, aby telefony doma server
+        našly.</li>
+      <li><b>Sledovat odkudkoli.</b> Nechte zaškrtnuté <i>“Let friends watch from anywhere”</i>, pokud chcete sledovat
+        mimo domov nebo zvát přátele. Instalace nainstaluje Tailscale, bezplatnou službu, která serveru dá bezpečnou
+        internetovou adresu bez nastavování routeru.</li>
+      <li><b>Instalace.</b> Instalace stáhne, nainstaluje a nastaví Jellyfin; trvá to minutu nebo dvě.</li>
+      <li><b>Přihlaste se do Tailscale</b> (jen se „sledovat odkudkoli“). Otevře se okno prohlížeče: přihlaste se
+        (nejrychleji tlačítkem Google, Microsoft nebo Apple) a stiskněte <i>Connect</i>. Pokud se Tailscale zeptá,
+        stiskněte <i>Enable Funnel</i>. Pak instalace čeká, až adresa začne fungovat na internetu, až 10 minut.</li>
+      <li><b>Hotovo.</b> V prohlížeči se otevře stránka <i>“Your server is ready”</i> s QR kódem a adresou serveru.
+        Zůstane v nabídce Start jako <i>OwnMedia – connect a phone</i> pro další telefon.</li>
+    </ol>
+
+    <h2 id="phone">V telefonu</h2>
+    <ol class="ol-steps">
+      <li>Připojte telefon ke stejné Wi-Fi jako počítač.</li>
+      <li>Získejte aplikaci: namiřte fotoaparát telefonu na QR kód a otevřete odkaz, nebo najděte OwnMedia na
+        <a href="{{PLAY_URL}}" rel="noopener">Google Play</a>. Klepněte na <i>Instalovat</i>.</li>
+      <li>Otevřete OwnMedia a klepněte na <i>Přidat svůj server</i>. Aplikace počítač najde sama. Pokud ne, zadejte
+        adresu ze stránky, například <code>http://192.168.1.10:8096</code>.</li>
+      <li>Zadejte jméno a heslo z kroku 3 a klepněte na <i>Připojit</i>.</li>
+    </ol>
+    <p>Dále: <a href="{{root}}guides/remote-access/#friends">pozvěte přátele</a>.</p>
+
+    <h2 id="if-something-goes-wrong">Když se něco pokazí</h2>
+    <ul>
+      <li><b>“Jellyfin could not be downloaded.”</b> Zkontrolujte připojení k internetu a spusťte instalaci znovu.</li>
+      <li><b>Otevření do internetu se nepovedlo</b> (nikdo se včas nepřihlásil do Tailscale nebo Funnel nebyl povolen).
+        Doma server funguje jako dřív. Spusťte OwnMediaSetup znovu a zkuste to ještě jednou: hotové kroky se
+        přeskočí.</li>
+      <li><b>“Its address is still new.”</b> Server je na internetu, ale odkazy s pozvánkou se ještě pár minut nemusí
+        otevřít. Chvíli počkejte, než je pošlete.</li>
+      <li><b>Telefon server nenajde.</b> Ověřte, že je na stejné Wi-Fi, nebo zadejte adresu ručně.</li>
+      <li>Co se při instalaci dělo, je zapsáno v <code>C:\ProgramData\Homeplay\setup.log</code> (nikdy neobsahuje vaše
+        heslo). Pokud si nevíte rady, pošlete ho <a href="{{root}}support/">podpoře</a>.</li>
+    </ul>
+
+    <h2 id="updates">Aktualizace a odebrání</h2>
+    <p>Nová verze OwnMediaSetup se nainstaluje přes starou; vaše nastavení, uživatelé a knihovny zůstanou. K odebrání
+      použijte ve Windows <i>Nastavení → Aplikace</i>: <i>OwnMedia Server</i>, a Jellyfin a Tailscale zvlášť, pokud je
+      už nepotřebujete. Vašich filmů, hudby a fotek se nic nedotkne.</p>
+  </article>
+</div>

@@ -1380,7 +1380,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get updateText =>
-      'Den downloades i browseren; åbn filen, og installer den oven på denne version. Dine servere og indstillinger bliver.';
+      'Den åbner i Google Play; installer den der oven på denne version. Dine servere og indstillinger bliver.';
 
   @override
   String noBrowser(String url) {

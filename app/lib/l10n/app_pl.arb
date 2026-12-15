@@ -353,7 +353,7 @@
   "kbps": "{kbps} kb/s",
   "reportQuestion": "Co się stało i czego się spodziewałeś?",
   "updateAvailable": "Dostępna jest OwnMedia {version}",
-  "updateText": "Pobierze się w przeglądarce; otwórz plik i zainstaluj na tej wersji. Serwery i ustawienia zostaną.",
+  "updateText": "Otworzy się w Google Play; zainstaluj ją tam na tej wersji. Serwery i ustawienia zostaną.",
   "noBrowser": "Brak przeglądarki do pobrania. Adres: {url}",
   "sendInvite": "Wyślij zaproszenie",
   "linkCopied": "Link skopiowany. Wklej go w wiadomości do: {friend}.",

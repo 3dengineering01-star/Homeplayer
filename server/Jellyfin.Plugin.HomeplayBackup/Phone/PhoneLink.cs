@@ -8,16 +8,11 @@ using System.Net.Sockets;
 namespace Jellyfin.Plugin.HomeplayBackup.Phone;
 
 /// <summary>
-/// How a phone on the home Wi-Fi reaches this computer to fetch the app: the address to put in
-/// the QR code and the app file shipped next to the plugin.
+/// How a phone gets the app (the QR code leads to Google Play) and then finds this computer in the
+/// home network.
 /// </summary>
 public static class PhoneLink
 {
-    /// <summary>
-    /// The file name the app is served and saved under.
-    /// </summary>
-    public const string ApkName = "OwnMedia.apk";
-
     /// <summary>
     /// The server installer for Windows, kept next to the plugin by the installer itself, so a
     /// friend can make a server of their own from here.
@@ -38,22 +33,9 @@ public static class PhoneLink
         new[] { SetupName, OldSetupName }.Select(n => Path.Combine(folder, n)).FirstOrDefault(File.Exists);
 
     /// <summary>
-    /// The app in Google Play: where phones get it when no app file came with the plugin (a
-    /// plugin from the store era ships without one).
+    /// The app in Google Play: the only place phones get it from. The plugin has no app file.
     /// </summary>
     public const string PlayStoreUrl = "https://play.google.com/store/apps/details?id=dev.homeplay.homeplay";
-
-    /// <summary>
-    /// The newest app on the OwnMedia website. Every release goes there (publish-app.cmd), so a
-    /// friend always gets the latest version, whatever an older setup put next to the plugin.
-    /// </summary>
-    public const string SiteApkUrl = "https://ownmedia.app/download/OwnMedia.apk";
-
-    /// <summary>
-    /// Where a phone gets the app: the website. The file next to the plugin (/Homeplay/App) still
-    /// answers for links and QR codes made before.
-    /// </summary>
-    public const string AppUrl = SiteApkUrl;
 
     /// <summary>
     /// The address of this computer in the home network: on an adapter with a router (not a
@@ -99,24 +81,6 @@ public static class PhoneLink
     public static string ServerUrl(string host, int port) => $"http://{host}:{port}";
 
     /// <summary>
-    /// The app file next to the plugin: OwnMedia.apk, else any other .apk (e.g. Homeplay.apk of an older setup).
-    /// </summary>
-    /// <param name="folder">The plugin's folder.</param>
-    /// <returns>The file's path, or null when there is none.</returns>
-    public static string? FindApk(string folder)
-    {
-        if (!Directory.Exists(folder))
-        {
-            return null;
-        }
-
-        var exact = Path.Combine(folder, ApkName);
-        return File.Exists(exact)
-            ? exact
-            : Directory.GetFiles(folder, "*.apk").OrderByDescending(f => f, StringComparer.Ordinal).FirstOrDefault();
-    }
-
-    /// <summary>
     /// The page shown on the computer after setup: a QR code to scan with the phone, and what to do next.
     /// </summary>
     /// <param name="serverName">The server's name, as the app will find it.</param>
@@ -128,7 +92,7 @@ public static class PhoneLink
         var name = WebUtility.HtmlEncode(serverName);
         var url = WebUtility.HtmlEncode(serverUrl);
         var qr = qrPng is null
-            ? "<p class=\"warn\">No QR code could be made. On the phone, open ownmedia.app and download OwnMedia for Android.</p>"
+            ? "<p class=\"warn\">No QR code could be made. On the phone, find OwnMedia on Google Play (ownmedia.app has the link).</p>"
             : $"<img class=\"qr\" alt=\"QR code: the OwnMedia app for Android\" src=\"data:image/png;base64,{Convert.ToBase64String(qrPng)}\">";
         return $$"""
             <!doctype html>
@@ -161,8 +125,7 @@ public static class PhoneLink
                 {{qr}}
                 <ol>
                   <li>Connect the phone to the same Wi-Fi as this computer.</li>
-                  <li>Point the phone's camera at the code and open the link. The OwnMedia app downloads from this computer.</li>
-                  <li>Open the file and tap <b>Install</b>. If the phone asks, allow installing from this source. If Google Play Protect warns about an unknown developer, tap <b>More details</b>, then <b>Install anyway</b>.</li>
+                  <li>Point the phone's camera at the code and open the link. It shows OwnMedia on Google Play: tap <b>Install</b>.</li>
                   <li>Open OwnMedia and tap <b>Add your server</b>. It finds <b>{{name}}</b> by itself: enter your name and password.</li>
                 </ol>
               </div>

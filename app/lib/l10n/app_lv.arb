@@ -353,7 +353,7 @@
   "kbps": "{kbps} kbit/s",
   "reportQuestion": "Kas notika, un ko jūs gaidījāt?",
   "updateAvailable": "Pieejams OwnMedia {version}",
-  "updateText": "Tas lejupielādējas pārlūkā; atveriet failu un instalējiet to pāri šai versijai. Jūsu serveri un iestatījumi saglabāsies.",
+  "updateText": "Tas atvērsies Google Play; instalējiet to tur pāri šai versijai. Jūsu serveri un iestatījumi saglabāsies.",
   "noBrowser": "Nav pārlūka, lai to lejupielādētu. Adrese: {url}",
   "sendInvite": "Sūtīt uzaicinājumu",
   "linkCopied": "Saite nokopēta. Ielīmējiet to ziņā: {friend}.",

@@ -353,7 +353,7 @@
   "kbps": "{kbps} kbit/s",
   "reportQuestion": "Mitä tapahtui ja mitä odotit?",
   "updateAvailable": "OwnMedia {version} on saatavilla",
-  "updateText": "Se ladataan selaimessa; avaa tiedosto ja asenna se tämän version päälle. Palvelimesi ja asetuksesi säilyvät.",
+  "updateText": "Se avautuu Google Playssa; asenna se sieltä tämän version päälle. Palvelimesi ja asetuksesi säilyvät.",
   "noBrowser": "Ei selainta latausta varten. Osoite: {url}",
   "sendInvite": "Lähetä kutsu",
   "linkCopied": "Linkki kopioitu. Liitä se viestiin: {friend}.",

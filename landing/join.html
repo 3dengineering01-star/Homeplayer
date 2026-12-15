@@ -10,7 +10,7 @@
   An invite to a friend's own server. The link looks like
     https://ownmedia.app/join.html#s=<server address>&n=<server name>&c=<code>
   Everything after # stays in the phone: the browser does not send it to this website, so the site
-  never learns whose server it is or the code. The page only offers the app (from this website)
+  never learns whose server it is or the code. The page only offers the app (from Google Play)
   and hands the server address and code to it; the app then talks to the friend's server directly.
   The buttons also copy this page's address: OwnMedia, opened for the first time with no servers,
   finds the invite on the clipboard and offers it, so a friend who has just installed the app does
@@ -60,11 +60,9 @@
       <div class="step">
         <span class="num">1</span>
         <div>
-          <p>No OwnMedia on this phone yet? Download it, install it and tap <b>Open</b>: the app picks up this
-            invite by itself.</p>
-          <a class="button secondary" id="download" href="/download/OwnMedia.apk">Download OwnMedia for Android</a>
-          <p class="small">If the phone warns about an app from an unknown developer, tap <b>More details</b>, then
-            <b>Install anyway</b>. The button that stands out cancels the install.</p>
+          <p>No OwnMedia on this phone yet? Install it from Google Play and tap <b>Open</b>: the app picks up
+            this invite by itself.</p>
+          <a class="button secondary" id="download" href="https://play.google.com/store/apps/details?id=dev.homeplay.homeplay">Get OwnMedia on Google Play</a>
         </div>
       </div>
       <div class="step">
@@ -84,7 +82,7 @@
   <main id="broken" hidden>
     <h1>This invite link is not complete</h1>
     <p class="lead">Part of it was lost when it was copied. Ask whoever sent it for a new one.</p>
-    <a class="button secondary" href="/download/OwnMedia.apk">Download OwnMedia for Android</a>
+    <a class="button secondary" href="https://play.google.com/store/apps/details?id=dev.homeplay.homeplay">Get OwnMedia on Google Play</a>
   </main>
 </div>
 <script>
@@ -104,11 +102,11 @@
     : 'to watch and listen with OwnMedia: movies, shows and music from a friend’s own server.';
 
   var query = 'server=' + encodeURIComponent(server) + '&code=' + encodeURIComponent(code);
-  var apk = new URL('/download/OwnMedia.apk', location.href).href;
+  var store = document.getElementById('download').href;
   var android = /Android/i.test(navigator.userAgent);
-  // On Android, Chrome opens the app, or without it goes to the download.
+  // On Android, Chrome opens the app, or without it goes to Google Play.
   document.getElementById('open').href = android
-    ? 'intent://join?' + query + '#Intent;scheme=homeplay;package=dev.homeplay.homeplay;S.browser_fallback_url=' + encodeURIComponent(apk) + ';end'
+    ? 'intent://join?' + query + '#Intent;scheme=homeplay;package=dev.homeplay.homeplay;S.browser_fallback_url=' + encodeURIComponent(store) + ';end'
     : 'homeplay://join?' + query;
   document.getElementById('invite').hidden = false;
 

@@ -1,0 +1,88 @@
+title: Ne namuose ir draugų kvietimas
+description: Kaip OwnMedia pasiekia jūsų serverį per internetą su Tailscale, kaip tai pagreitinti ir kaip veikia kvietimo nuorodos draugams.
+path: guides/remote-access/
+---
+<div class="page-hero">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="{{root}}guides/">Vadovai</a> / Nuotolinė prieiga</div>
+    <h1>Ne namuose ir draugai</h1>
+    <p class="lead">Žiūrėkite savo serverį iš bet kur ir bendrinkite jį su pasirinktais žmonėmis, neatverdami
+      prievadų maršrutizatoriuje.</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <article class="article glass">
+    <ul class="toc">
+      <li><a href="#how">Kaip tai veikia</a></li>
+      <li><a href="#you">Jūs ne namuose</a></li>
+      <li><a href="#friends">Draugų kvietimas</a></li>
+      <li><a href="#access">Kas turi prieigą</a></li>
+      <li><a href="#speed">Greitis</a></li>
+    </ul>
+
+    <h2 id="how">Kaip tai veikia</h2>
+    <p>Namuose telefonas bendrauja su serveriu per jūsų „Wi-Fi“. Internetui OwnMedia naudoja <b>Tailscale Funnel</b>:
+      Tailscale, nemokama paslauga, suteikia jūsų serveriui saugų adresą, pavyzdžiui,
+      <code>https://my-pc.tail1234.ts.net</code>. Juo pasiekiamas tik Jellyfin; nieko kito kompiuteryje ar NAS
+      neatveriama, ir maršrutizatoriuje jūs nieko nekeičiate.</p>
+    <ul>
+      <li><b>Windows:</b> diegimo programoje palikite pažymėtą <i>“Let friends watch from anywhere”</i>. Ji įdiegia
+        Tailscale, jūs vieną kartą prisijungiate naršyklėje, ir ji įjungia Funnel. Pirmą kartą nepažymėjote?
+        Paleiskite OwnMediaSetup dar kartą. <a href="{{root}}guides/windows/">„Windows“ vadovas</a>.</li>
+      <li><b>Synology:</b> <a href="{{root}}guides/synology/#internet">„Synology“ vadovo 7 žingsnis</a>.</li>
+      <li><b>Docker:</b> <a href="{{root}}guides/docker/">viena komanda</a> pagrindiniame kompiuteryje.</li>
+    </ul>
+    <p>Jau turite savo būdą, VPN ar savo domeną? OwnMedia veikia su bet kuriuo adresu, kurį jūsų telefonas gali
+      pasiekti.</p>
+
+    <h2 id="you">Jūs ne namuose</h2>
+    <p>Pridėkite serverį OwnMedia jo <code>https://….ts.net</code> adresu arba palikite namų adresą ir telefone
+      įjunkite Tailscale programėlę, prisijungę ta pačia paskyra kaip serveris. Su Tailscale programėle ryšys paprastai
+      greitesnis (žr. <a href="#speed">Greitis</a>).</p>
+    <p>Naudojant mobiliuosius duomenis OwnMedia gali taupyti srautą: pasirinkite vieną kokybę „Wi-Fi“, kitą –
+      mobiliesiems duomenims (<i>Vaizdo kokybė per „Wi-Fi“</i> ir <i>Vaizdo kokybė per mobiliuosius duomenis</i>,
+      krumpliaračio piktograma serverių sąraše). „Automatiškai“ prieš vaizdo įrašą išmatuoja ryšį, ir serveris
+      konvertuoja tik tai, kas netilptų.</p>
+
+    <h2 id="friends">Draugų kvietimas</h2>
+    <ol class="ol-steps">
+      <li>OwnMedia atidarykite serverio meniu ⋮ → <b>Bendrinti su draugais</b>.</li>
+      <li>Įrašykite draugo vardą ir pasirinkite bendrinamas bibliotekas. Nuotraukos neįtraukiamos, nebent jas
+        pridėsite.</li>
+      <li>Nusiųskite nuorodą bet kuria pokalbių programėle ar el. paštu.</li>
+      <li>Draugas atidaro nuorodą savo „Android“ telefone, įdiegia OwnMedia, jei jos neturi, ir prideda jūsų serverį
+        vienu palietimu: nereikia įvesti nei vardo, nei slaptažodžio.</li>
+    </ol>
+    <div class="note">
+      <p>Nuoroda veikia <b>vieną kartą</b>, <b>7 dienas</b>: prieigą gauna pirmasis ja pasinaudojęs. Siųskite ją tik
+        tam draugui, kuriam ji skirta.</p>
+    </div>
+    <p>Draugas gali tik žiūrėti ir klausytis: jis negali nieko ištrinti, kopijuoti nuotraukų į jūsų serverį ar
+      bendrinti jo toliau. Bendrinkite tik tai, ką turite teisę bendrinti.</p>
+    <p>Jau turite kvietimo nuorodą? OwnMedia: <b>Pridėti savo serverį</b> → <i>Turite kvietimo nuorodą?</i> ir
+      įklijuokite ją.</p>
+
+    <h3>Draugų nuosavas serveris</h3>
+    <p>Draugai, kuriems patinka, gali susikurti savo serverį: kvietimo puslapis ir programėlė rodo tris žingsnius, o
+      <i>Siųsti nuorodą į kompiuterį</i> nusiunčia jiems „Windows“ diegimo programą iš jūsų serverio.</p>
+
+    <h2 id="access">Kas turi prieigą</h2>
+    <p>Skiltyje <b>Bendrinti su draugais</b> sąrašas <b>Kas turi prieigą</b> rodo kiekvieną draugą: telefoną, iš kurio
+      jis prisijungė, kada jis paskutinį kartą naudojo serverį ir ką jis žiūri dabar. <b>Nutraukti prieigą</b> iš karto
+      pašalina jo prisijungimą iš jūsų serverio, o jo programėlė praneša, kad savininkas uždarė prieigą. (Reikia
+      papildinio 1.7 arba naujesnio.)</p>
+
+    <h2 id="speed">Greitis</h2>
+    <ul>
+      <li>Per Funnel (taip jungiasi draugai) ir per Tailscale tarpinį serverį, kai tiesioginis ryšys neįmanomas, gaunate
+        apie 20 Mbit/s. To visiškai pakanka įprastiems 1080p filmams ir serialams (5–10 Mbit/s), bet ne sunkiems 4K
+        failams: 4K su 60 kadrų per sekundę reikia apie 40 Mbit/s.</li>
+      <li>Su Tailscale programėle telefone ryšys dažnai tiesioginis ir toks greitas, kokį leidžia internetas abiejuose
+        galuose.</li>
+      <li>Sunkiems failams kelionėje: atsisiųskite juos namuose (ilgas palietimas → <b>Atsisiųsti</b>) arba grotuve
+        pasirinkite žemesnę kokybę, ir serveris konvertuos vaizdo įrašą.</li>
+    </ul>
+    <p>Daugiau NAS savininkams: <a href="{{root}}guides/synology/#slow">jei vaizdo įrašas stringa</a>.</p>
+  </article>
+</div>

@@ -57,7 +57,9 @@ SETTINGS = {
     # As the owner gave it (17.10.2026), letter for letter.
     "COMPANY_ADDRESS": "Riga, Ganibu dambis 20A, LV-1045",
     "COMPANY_COUNTRY": "Latvia",
-    # The app in Google Play (public since 10.11.2026); empty would bring back the "coming soon" texts.
+    # The app in Google Play (public since 10.11.2026): the only place the app comes from. The site has
+    # no app file; the old address download/OwnMedia.apk leads to Google Play (static/.htaccess).
+    # Empty would bring back the "coming soon" texts.
     "PLAY_URL": "https://play.google.com/store/apps/details?id=dev.homeplay.homeplay",
     # OwnMedia Pro in Google Play, in euro (Play Console → Monetize → In-app products, ownmedia_pro).
     # The front page shows it in the Free and Pro table; Google Play shows each buyer their own currency.
@@ -69,12 +71,6 @@ SETTINGS = {
     # too big for git: it stays in the release folder (git ignores the copy in site/).
     "INSTALLER_FILE": r"D:\APP\OwnMedia-release\0.3.13\OwnMediaSetup.exe",
     "INSTALLER_VERSION": "0.3.13",
-    # The Android app file the site serves at a fixed address, download/OwnMedia.apk. publish-app.cmd
-    # leaves the fresh signed build in app\dist\site\OwnMedia.apk; the build copies it from there
-    # (too big for git, like the installer). The version shown next to it comes from version.json,
-    # which publish-app.cmd writes beside the file (and the app reads to offer updates).
-    "APK_URL": "{{root}}download/OwnMedia.apk",
-    "APK_FILE": r"D:\APP\OwnMedia\app\dist\site\OwnMedia.apk",
     # The Jellyfin plugin catalogue for NAS, Docker and Linux (jellyfin-repo/manifest.json).
     "CATALOG_URL": "https://raw.githubusercontent.com/3dengineering01-star/Homeplayer/main/jellyfin-repo/manifest.json",
     # Bing Webmaster Tools: proof that the site is ours (meta msvalidate.01 on the English home page).
@@ -165,34 +161,10 @@ def snippets(s, lang="en"):
         out["INSTALLER_BUTTON"] = (f'<a class="btn" aria-disabled="true" role="link">{icon("download")} '
                                    f'{u["installer_soon"]}</a>')
     out["INSTALLER_META"] = installer_meta(s, u)
-    apk = Path(s["APK_FILE"])
-    if s["APK_URL"] and apk.is_file():
-        v = html.escape(apk_version(apk))
-        out["APP_VERSION"] = v
-        out["APK_BUTTON"] = (f'<a class="btn" href="{e["APK_URL"]}" download type="application/vnd.android.package-archive">'
-                             f'{icon("download")} {u["apk_button"]}</a>')
-        mb = round(apk.stat().st_size / 1_000_000)
-        sha = hashlib.sha256(apk.read_bytes()).hexdigest()
-        warn = u["apk_warn"]
-        if s["PLAY_URL"]:
-            # Google Play is the way in; the file stays as a quiet link for phones without Google Play.
-            a = f'<a href="{e["APK_URL"]}" download type="application/vnd.android.package-archive">'
-            out["APK_NOTE"] = f'<p class="hero-note">{u["apk_note_play"].format(v=v, a=a)}</p>'
-            meta = u["apk_meta_play"].format(v=v, mb=mb, warn=warn, a=a)
-        else:
-            out["APK_NOTE"] = f'<p class="hero-note">{u["apk_note"].format(v=v, warn=warn)}</p>'
-            meta = u["apk_meta"].format(v=v, mb=mb, warn=warn)
-        out["APK_META"] = (f'<p class="dl-note">{meta}</p>'
-                           f'<p class="dl-meta">SHA-256: <code class="sha">{sha}</code></p>')
-        out["ANDROID_STATE"] = u["android_state"]
-    else:
-        out["APP_VERSION"] = ""
-        out["APK_BUTTON"] = out["PLAY_BUTTON"]
-        out["APK_NOTE"] = ""
-        out["APK_META"] = ""
-        out["ANDROID_STATE"] = out["PLAY_STATE"]
-    # The main "get the app" button: Google Play once the app is there, the file before that.
-    out["APP_BUTTON"] = out["PLAY_BUTTON"] if s["PLAY_URL"] else out["APK_BUTTON"]
+    out["APP_VERSION"] = html.escape(app_version())
+    out["ANDROID_STATE"] = u["android_state"]
+    # The "get the app" button: Google Play.
+    out["APP_BUTTON"] = out["PLAY_BUTTON"]
     out["PLAY_LINE"] = u["play_line"] if s["PLAY_URL"] else u["play_line_soon"]
     out["YEAR"] = str(date.today().year)
     # OwnMedia Pro's price the way the language writes it: €9.99 in English, 9,99 € elsewhere.
@@ -203,9 +175,9 @@ def snippets(s, lang="en"):
     return out
 
 
-def apk_version(apk):
-    """The app's version from version.json next to the file ("0.3.15"), as publish-app.cmd wrote it."""
-    info = apk.with_name("version.json")
+def app_version():
+    """The app's version ("0.3.22") from static/download/version.json, which publish-app.cmd writes."""
+    info = STATIC / "download" / "version.json"
     try:
         return str(json.loads(info.read_text(encoding="utf-8-sig"))["version"])
     except (OSError, ValueError, KeyError) as err:
@@ -534,13 +506,6 @@ def main():
         shutil.copy2(installer, OUT / "download" / "OwnMediaSetup.exe")
     elif s["INSTALLER_URL"]:
         print(f"Installer not found: {installer}", file=sys.stderr)
-    apk = Path(s["APK_FILE"])
-    if s["APK_URL"] and apk.is_file():
-        (OUT / "download").mkdir(exist_ok=True)
-        shutil.copy2(apk, OUT / "download" / "OwnMedia.apk")
-        shutil.copy2(apk.with_name("version.json"), OUT / "download" / "version.json")
-    elif s["APK_URL"]:
-        print(f"Android app not found: {apk}", file=sys.stderr)
 
     digest = hashlib.sha1()
     for f in sorted((STATIC / "css").glob("*")) + sorted((STATIC / "js").glob("*")):

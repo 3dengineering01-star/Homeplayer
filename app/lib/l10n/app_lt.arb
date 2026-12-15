@@ -353,7 +353,7 @@
   "kbps": "{kbps} kb/s",
   "reportQuestion": "Kas nutiko ir ko tikėjotės?",
   "updateAvailable": "Yra OwnMedia {version}",
-  "updateText": "Ji atsisiųs naršyklėje; atidarykite failą ir įdiekite ant šios versijos. Serveriai ir nustatymai išliks.",
+  "updateText": "Atsidarys „Google Play“; įdiekite ją ten ant šios versijos. Serveriai ir nustatymai išliks.",
   "noBrowser": "Nėra naršyklės atsisiuntimui. Adresas: {url}",
   "sendInvite": "Siųsti kvietimą",
   "linkCopied": "Nuoroda nukopijuota. Įklijuokite ją žinutėje: {friend}.",
