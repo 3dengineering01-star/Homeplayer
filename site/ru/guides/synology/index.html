@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
 <title>OwnMedia на Synology NAS — OwnMedia</title>
-<meta name="description" content="Jellyfin в Container Manager, модуль OwnMedia из каталога, доступ из интернета через Tailscale. Около получаса, один раз.">
+<meta name="description" content="Jellyfin в Container Manager, плагин OwnMedia из каталога, доступ из интернета через Tailscale. Около получаса, один раз.">
 <link rel="canonical" href="https://ownmedia.app/ru/guides/synology/">
 <link rel="alternate" hreflang="en" href="https://ownmedia.app/guides/synology/">
 <link rel="alternate" hreflang="de" href="https://ownmedia.app/de/guides/synology/">
@@ -31,7 +31,7 @@
 <meta property="og:site_name" content="OwnMedia">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="OwnMedia на Synology NAS — OwnMedia">
-<meta property="og:description" content="Jellyfin в Container Manager, модуль OwnMedia из каталога, доступ из интернета через Tailscale. Около получаса, один раз.">
+<meta property="og:description" content="Jellyfin в Container Manager, плагин OwnMedia из каталога, доступ из интернета через Tailscale. Около получаса, один раз.">
 <meta property="og:url" content="https://ownmedia.app/ru/guides/synology/">
 <meta property="og:image" content="https://ownmedia.app/img/og-image.jpg?v=bcb906ff">
 <meta property="og:image:width" content="1200">
@@ -84,7 +84,7 @@
   <div class="wrap narrow">
     <div class="crumbs"><a href="../../../ru/guides/">Инструкции</a> / Synology</div>
     <h1>OwnMedia на Synology</h1>
-    <p class="lead">Jellyfin в Container Manager и модуль OwnMedia из каталога модулей. Установщик для Windows не нужен.
+    <p class="lead">Jellyfin в Container Manager и плагин OwnMedia из каталога плагинов. Установщик для Windows не нужен.
       Около получаса, один раз.</p>
   </div>
 </div>
@@ -99,7 +99,7 @@
       <li><a href="#folders">2. Папки</a></li>
       <li><a href="#jellyfin">3. Jellyfin</a></li>
       <li><a href="#setup">4. Первая настройка</a></li>
-      <li><a href="#plugin">5. Модуль</a></li>
+      <li><a href="#plugin">5. Плагин</a></li>
       <li><a href="#phone">6. Телефон</a></li>
       <li><a href="#internet">7. Интернет</a></li>
       <li><a href="#slow">Видео тормозит</a></li>
@@ -108,7 +108,7 @@
 
     <h2 id="check">1. Потянет ли этот NAS?</h2>
     <p>Откройте <b>Package Center</b> и найдите <b>Container Manager</b>. Если он есть, следуйте этой инструкции.</p>
-    <p>Если его нет (младшие модели), Jellyfin есть пакетом SynoCommunity, но обычно старой версии, а модулю OwnMedia
+    <p>Если его нет (младшие модели), Jellyfin есть пакетом SynoCommunity, но обычно старой версии, а плагину OwnMedia
       нужен Jellyfin 12.1 или новее. В этом случае <a href="../../../ru/support/">напишите нам</a>, и мы найдём другой
       путь.</p>
 
@@ -162,7 +162,7 @@
       <li>Удалённый доступ: оставьте включённым. Готово.</li>
     </ol>
 
-    <h2 id="plugin">5. Модуль OwnMedia</h2>
+    <h2 id="plugin">5. Плагин OwnMedia</h2>
     <p>В Jellyfin: <b>Dashboard → Plugins → Manage Repositories → +</b>:</p>
     <ul>
       <li>Name: <code>OwnMedia</code></li>
@@ -174,9 +174,9 @@
     </div>
     <p>Сохраните → вернитесь в <b>Plugins</b>, выберите фильтр <b>All</b> (или поиск) → <b>Homeplay Backup</b> →
       Install. Затем перезапустите Jellyfin кнопкой <b>Restart</b> на главной странице <b>Dashboard</b> (не в Plugins).
-      После перезапуска модуль будет в фильтре <b>Installed</b> с отметкой Active.</p>
+      После перезапуска плагин будет в фильтре <b>Installed</b> с отметкой Active.</p>
     <p>В настройках <b>Homeplay Backup</b> укажите папку для копий фото: <code>/media/photos</code>.</p>
-    <p>Новые версии модуля Jellyfin показывает сам, в Plugins.</p>
+    <p>Новые версии плагина Jellyfin показывает сам, в Plugins.</p>
 
     <h2 id="phone">6. Телефон</h2>
     <p>В OwnMedia нажмите <b>Добавить свой сервер</b>: NAS найдётся сам, если телефон в той же Wi-Fi. Если нет, введите
