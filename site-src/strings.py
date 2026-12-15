@@ -244,21 +244,9 @@ UI = {
         "installer_unsigned": ("Il programma di installazione non è ancora firmato digitalmente, quindi Windows può "
                                "mostrare <i>«PC protetto da Windows»</i>. Fai clic su <i>Ulteriori informazioni</i>, "
                                "poi su <i>Esegui comunque</i>."),
-        "apk_button": "Scarica per Android",
-        "apk_warn": ("Se il telefono avvisa di uno sviluppatore sconosciuto, tocca <i>Altri dettagli</i> → "
-                     "<i>Installa comunque</i>."),
-        "apk_note": ("Versione {v} per telefoni Android. {warn} L’app ti avvisa quando esce una nuova versione."
-                     "<small>Presto su Google Play.</small>"),
-        "apk_meta": ("Versione {v} per telefoni Android, {mb} MB. {warn} Se te lo chiede, consenti l’installazione "
-                     "di app dal browser. L’app ti avvisa quando esce una nuova versione; si installa sopra la "
-                     "vecchia e i tuoi server e le impostazioni restano."),
         "android_state": "L’app per il tuo telefono: film, serie, musica e foto dai tuoi server.",
         "play_line": "Su Google Play",
         "play_line_soon": "Presto su Google Play",
-        "apk_note_play": "Versione {v}. Niente Google Play sul telefono? {a}Scarica il file dell’app</a>.",
-        "apk_meta_play": ("Niente Google Play sul telefono? {a}Scarica il file dell’app</a> (versione {v}, {mb} MB). "
-                          "{warn} Se te lo chiede, consenti l’installazione di app dal browser. L’app ti avvisa "
-                          "quando esce una nuova versione."),
         "og_alt": "OwnMedia: film, musica e foto dal tuo server",
     },
     "pt": {
@@ -302,21 +290,9 @@ UI = {
         "installer_unsigned": ("O instalador ainda não tem assinatura digital, por isso o Windows pode mostrar "
                                "<i>«O Windows protegeu o computador»</i>. Clique em <i>Mais informações</i> e depois "
                                "em <i>Executar mesmo assim</i>."),
-        "apk_button": "Transferir para Android",
-        "apk_warn": ("Se o telemóvel avisar sobre um programador desconhecido, toque em <i>Mais detalhes</i> → "
-                     "<i>Instalar mesmo assim</i>."),
-        "apk_note": ("Versão {v} para telemóveis Android. {warn} A app avisa quando sai uma nova versão."
-                     "<small>Em breve no Google Play.</small>"),
-        "apk_meta": ("Versão {v} para telemóveis Android, {mb} MB. {warn} Se pedir, permita instalar apps a partir "
-                     "do navegador. A app avisa quando sai uma nova versão; instala-se por cima da antiga e os seus "
-                     "servidores e definições ficam."),
         "android_state": "A app para o seu telemóvel: filmes, séries, música e fotos dos seus servidores.",
         "play_line": "No Google Play",
         "play_line_soon": "Em breve no Google Play",
-        "apk_note_play": "Versão {v}. Sem Google Play no telemóvel? {a}Transfira o ficheiro da app</a>.",
-        "apk_meta_play": ("Sem Google Play no telemóvel? {a}Transfira o ficheiro da app</a> (versão {v}, {mb} MB). "
-                          "{warn} Se pedir, permita instalar apps a partir do navegador. A app avisa quando sai uma "
-                          "nova versão."),
         "og_alt": "OwnMedia: filmes, música e fotos do seu próprio servidor",
     },
     "nl": {
@@ -360,21 +336,9 @@ UI = {
         "installer_unsigned": ("Het installatieprogramma is nog niet digitaal ondertekend, dus Windows meldt misschien "
                                "<i>‘Uw pc is beveiligd door Windows’</i>. Klik op <i>Meer informatie</i> en dan op "
                                "<i>Toch uitvoeren</i>."),
-        "apk_button": "Downloaden voor Android",
-        "apk_warn": ("Waarschuwt de telefoon voor een onbekende ontwikkelaar, tik dan op <i>Meer details</i> → "
-                     "<i>Toch installeren</i>."),
-        "apk_note": ("Versie {v} voor Android-telefoons. {warn} De app laat weten wanneer er een nieuwe versie is."
-                     "<small>Binnenkort op Google Play.</small>"),
-        "apk_meta": ("Versie {v} voor Android-telefoons, {mb} MB. {warn} Als de telefoon erom vraagt, sta het "
-                     "installeren van apps uit je browser toe. De app laat weten wanneer er een nieuwe versie is; "
-                     "die komt over de oude heen, en je servers en instellingen blijven."),
         "android_state": "De app voor je telefoon: films, series, muziek en foto's van je servers.",
         "play_line": "Op Google Play",
         "play_line_soon": "Binnenkort op Google Play",
-        "apk_note_play": "Versie {v}. Geen Google Play op je telefoon? {a}Download het app-bestand</a>.",
-        "apk_meta_play": ("Geen Google Play op je telefoon? {a}Download het app-bestand</a> (versie {v}, {mb} MB). "
-                          "{warn} Als de telefoon erom vraagt, sta het installeren van apps uit je browser toe. De "
-                          "app laat weten wanneer er een nieuwe versie is."),
         "og_alt": "OwnMedia: films, muziek en foto's van je eigen server",
     },
     "da": {
@@ -418,21 +382,9 @@ UI = {
         "installer_unsigned": ("Installationsprogrammet er endnu ikke digitalt signeret, så Windows viser måske "
                                "<i>»Windows beskyttede din pc«</i>. Klik på <i>Flere oplysninger</i> og derefter på "
                                "<i>Kør alligevel</i>."),
-        "apk_button": "Hent til Android",
-        "apk_warn": ("Advarer telefonen om en ukendt udvikler, så tryk på <i>Flere detaljer</i> → "
-                     "<i>Installer alligevel</i>."),
-        "apk_note": ("Version {v} til Android-telefoner. {warn} Appen siger til, når der er en ny version."
-                     "<small>Snart på Google Play.</small>"),
-        "apk_meta": ("Version {v} til Android-telefoner, {mb} MB. {warn} Hvis telefonen spørger, så tillad "
-                     "installation af apps fra din browser. Appen siger til, når der er en ny version; den installeres "
-                     "oven på den gamle, og dine servere og indstillinger bliver."),
         "android_state": "Appen til din telefon: film, serier, musik og fotos fra dine servere.",
         "play_line": "På Google Play",
         "play_line_soon": "Snart på Google Play",
-        "apk_note_play": "Version {v}. Ingen Google Play på telefonen? {a}Hent app-filen</a>.",
-        "apk_meta_play": ("Ingen Google Play på telefonen? {a}Hent app-filen</a> (version {v}, {mb} MB). {warn} Hvis "
-                          "telefonen spørger, så tillad installation af apps fra din browser. Appen siger til, når "
-                          "der er en ny version."),
         "og_alt": "OwnMedia: film, musik og fotos fra din egen server",
     },
     "sv": {
@@ -476,21 +428,9 @@ UI = {
         "installer_unsigned": ("Installationsprogrammet är ännu inte digitalt signerat, så Windows kan visa "
                                "<i>”Windows skyddade datorn”</i>. Klicka på <i>Mer information</i> och sedan på "
                                "<i>Kör ändå</i>."),
-        "apk_button": "Ladda ner för Android",
-        "apk_warn": ("Om mobilen varnar för en okänd utvecklare, tryck på <i>Mer information</i> → "
-                     "<i>Installera ändå</i>."),
-        "apk_note": ("Version {v} för Android-mobiler. {warn} Appen säger till när en ny version finns."
-                     "<small>Snart på Google Play.</small>"),
-        "apk_meta": ("Version {v} för Android-mobiler, {mb} MB. {warn} Om mobilen frågar, tillåt installation av appar "
-                     "från webbläsaren. Appen säger till när en ny version finns; den installeras över den gamla, och "
-                     "dina servrar och inställningar finns kvar."),
         "android_state": "Appen för din mobil: filmer, serier, musik och foton från dina servrar.",
         "play_line": "På Google Play",
         "play_line_soon": "Snart på Google Play",
-        "apk_note_play": "Version {v}. Inget Google Play i mobilen? {a}Ladda ner appfilen</a>.",
-        "apk_meta_play": ("Inget Google Play i mobilen? {a}Ladda ner appfilen</a> (version {v}, {mb} MB). {warn} Om "
-                          "mobilen frågar, tillåt installation av appar från webbläsaren. Appen säger till när en ny "
-                          "version finns."),
         "og_alt": "OwnMedia: filmer, musik och foton från din egen server",
     },
     "nb": {
@@ -534,21 +474,9 @@ UI = {
         "installer_unsigned": ("Installasjonsprogrammet er ennå ikke digitalt signert, så Windows kan vise "
                                "<i>«Windows beskyttet PC-en»</i>. Klikk på <i>Mer informasjon</i> og deretter på "
                                "<i>Kjør likevel</i>."),
-        "apk_button": "Last ned for Android",
-        "apk_warn": ("Advarer mobilen om en ukjent utvikler, trykk på <i>Flere detaljer</i> → "
-                     "<i>Installer likevel</i>."),
-        "apk_note": ("Versjon {v} for Android-mobiler. {warn} Appen sier fra når en ny versjon er ute."
-                     "<small>Snart på Google Play.</small>"),
-        "apk_meta": ("Versjon {v} for Android-mobiler, {mb} MB. {warn} Hvis mobilen spør, tillat installering av apper "
-                     "fra nettleseren. Appen sier fra når en ny versjon er ute; den installeres over den gamle, og "
-                     "serverne og innstillingene dine blir."),
         "android_state": "Appen for mobilen din: filmer, serier, musikk og bilder fra serverne dine.",
         "play_line": "På Google Play",
         "play_line_soon": "Snart på Google Play",
-        "apk_note_play": "Versjon {v}. Ikke Google Play på mobilen? {a}Last ned appfilen</a>.",
-        "apk_meta_play": ("Ikke Google Play på mobilen? {a}Last ned appfilen</a> (versjon {v}, {mb} MB). {warn} Hvis "
-                          "mobilen spør, tillat installering av apper fra nettleseren. Appen sier fra når en ny "
-                          "versjon er ute."),
         "og_alt": "OwnMedia: filmer, musikk og bilder fra din egen server",
     },
     "fi": {
@@ -592,21 +520,9 @@ UI = {
         "installer_unsigned": ("Asennusohjelmaa ei ole vielä allekirjoitettu digitaalisesti, joten Windows voi näyttää "
                                "<i>”Windows suojasi tietokonettasi”</i>. Valitse <i>Lisätietoja</i> ja sitten "
                                "<i>Suorita silti</i>."),
-        "apk_button": "Lataa Androidille",
-        "apk_warn": ("Jos puhelin varoittaa tuntemattomasta kehittäjästä, napauta <i>Lisätietoja</i> → "
-                     "<i>Asenna silti</i>."),
-        "apk_note": ("Versio {v} Android-puhelimille. {warn} Sovellus kertoo, kun uusi versio on saatavilla."
-                     "<small>Pian Google Playssa.</small>"),
-        "apk_meta": ("Versio {v} Android-puhelimille, {mb} Mt. {warn} Jos puhelin kysyy, salli sovellusten asennus "
-                     "selaimesta. Sovellus kertoo, kun uusi versio on saatavilla; se asentuu vanhan päälle, ja "
-                     "palvelimesi ja asetuksesi säilyvät."),
         "android_state": "Sovellus puhelimeesi: elokuvat, sarjat, musiikki ja kuvat palvelimiltasi.",
         "play_line": "Google Playssa",
         "play_line_soon": "Pian Google Playssa",
-        "apk_note_play": "Versio {v}. Eikö puhelimessa ole Google Playta? {a}Lataa sovellustiedosto</a>.",
-        "apk_meta_play": ("Eikö puhelimessa ole Google Playta? {a}Lataa sovellustiedosto</a> (versio {v}, {mb} Mt). "
-                          "{warn} Jos puhelin kysyy, salli sovellusten asennus selaimesta. Sovellus kertoo, kun uusi "
-                          "versio on saatavilla."),
         "og_alt": "OwnMedia: elokuvat, musiikki ja kuvat omalta palvelimeltasi",
     },
     "et": {
@@ -650,21 +566,9 @@ UI = {
         "installer_unsigned": ("Paigaldusprogramm pole veel digitaalselt allkirjastatud, seega võib Windows näidata "
                                "teadet <i>„Windows kaitses teie arvutit“</i>. Klõpsa <i>Lisateave</i> ja siis "
                                "<i>Käivita ikkagi</i>."),
-        "apk_button": "Laadi alla Androidile",
-        "apk_warn": ("Kui telefon hoiatab tundmatu arendaja eest, puuduta <i>Rohkem üksikasju</i> → "
-                     "<i>Installi ikkagi</i>."),
-        "apk_note": ("Versioon {v} Android-telefonidele. {warn} Rakendus annab teada, kui uus versioon on väljas."
-                     "<small>Peagi Google Plays.</small>"),
-        "apk_meta": ("Versioon {v} Android-telefonidele, {mb} MB. {warn} Kui telefon küsib, luba rakenduste "
-                     "paigaldamine brauserist. Rakendus annab teada, kui uus versioon on väljas; see paigaldub vana "
-                     "peale ning sinu serverid ja seaded jäävad alles."),
         "android_state": "Rakendus sinu telefonile: filmid, sarjad, muusika ja fotod sinu serveritest.",
         "play_line": "Google Plays",
         "play_line_soon": "Peagi Google Plays",
-        "apk_note_play": "Versioon {v}. Telefonis pole Google Playd? {a}Laadi rakenduse fail alla</a>.",
-        "apk_meta_play": ("Telefonis pole Google Playd? {a}Laadi rakenduse fail alla</a> (versioon {v}, {mb} MB). "
-                          "{warn} Kui telefon küsib, luba rakenduste paigaldamine brauserist. Rakendus annab teada, "
-                          "kui uus versioon on väljas."),
         "og_alt": "OwnMedia: filmid, muusika ja fotod sinu enda serverist",
     },
     "lv": {
@@ -708,21 +612,9 @@ UI = {
         "installer_unsigned": ("Instalētājs vēl nav digitāli parakstīts, tāpēc Windows var parādīt "
                                "<i>“Sistēma Windows aizsargāja jūsu datoru”</i>. Noklikšķiniet uz "
                                "<i>Papildinformācija</i> un pēc tam uz <i>Tik un tā palaist</i>."),
-        "apk_button": "Lejupielādēt Android ierīcēm",
-        "apk_warn": ("Ja tālrunis brīdina par nezināmu izstrādātāju, pieskarieties <i>Vairāk informācijas</i> → "
-                     "<i>Tik un tā instalēt</i>."),
-        "apk_note": ("Versija {v} Android tālruņiem. {warn} Lietotne paziņo, kad iznāk jauna versija."
-                     "<small>Drīzumā Google Play.</small>"),
-        "apk_meta": ("Versija {v} Android tālruņiem, {mb} MB. {warn} Ja tālrunis jautā, atļaujiet instalēt lietotnes "
-                     "no pārlūka. Lietotne paziņo, kad iznāk jauna versija; tā instalējas virs vecās, un jūsu serveri "
-                     "un iestatījumi saglabājas."),
         "android_state": "Lietotne jūsu tālrunim: filmas, seriāli, mūzika un fotoattēli no jūsu serveriem.",
         "play_line": "Google Play",
         "play_line_soon": "Drīzumā Google Play",
-        "apk_note_play": "Versija {v}. Tālrunī nav Google Play? {a}Lejupielādējiet lietotnes failu</a>.",
-        "apk_meta_play": ("Tālrunī nav Google Play? {a}Lejupielādējiet lietotnes failu</a> (versija {v}, {mb} MB). "
-                          "{warn} Ja tālrunis jautā, atļaujiet instalēt lietotnes no pārlūka. Lietotne paziņo, kad "
-                          "iznāk jauna versija."),
         "og_alt": "OwnMedia: filmas, mūzika un fotoattēli no jūsu servera",
     },
     "lt": {
@@ -766,21 +658,9 @@ UI = {
         "installer_unsigned": ("Diegimo programa dar nepasirašyta skaitmeniniu parašu, todėl Windows gali parodyti "
                                "<i>„Windows apsaugojo jūsų kompiuterį“</i>. Spustelėkite <i>Daugiau informacijos</i>, "
                                "tada <i>Vis tiek paleisti</i>."),
-        "apk_button": "Atsisiųsti Android",
-        "apk_warn": ("Jei telefonas įspėja apie nežinomą kūrėją, palieskite <i>Daugiau informacijos</i> → "
-                     "<i>Vis tiek įdiegti</i>."),
-        "apk_note": ("Versija {v} Android telefonams. {warn} Programa praneša, kai išeina nauja versija."
-                     "<small>Netrukus „Google Play“.</small>"),
-        "apk_meta": ("Versija {v} Android telefonams, {mb} MB. {warn} Jei telefonas paklaus, leiskite diegti programas "
-                     "iš naršyklės. Programa praneša, kai išeina nauja versija; ji įdiegiama ant senosios, o jūsų "
-                     "serveriai ir nustatymai lieka."),
         "android_state": "Programa jūsų telefonui: filmai, serialai, muzika ir nuotraukos iš jūsų serverių.",
         "play_line": "„Google Play“",
         "play_line_soon": "Netrukus „Google Play“",
-        "apk_note_play": "Versija {v}. Telefone nėra „Google Play“? {a}Atsisiųskite programos failą</a>.",
-        "apk_meta_play": ("Telefone nėra „Google Play“? {a}Atsisiųskite programos failą</a> (versija {v}, {mb} MB). "
-                          "{warn} Jei telefonas paklaus, leiskite diegti programas iš naršyklės. Programa praneša, "
-                          "kai išeina nauja versija."),
         "og_alt": "OwnMedia: filmai, muzika ir nuotraukos iš jūsų serverio",
     },
     "pl": {
@@ -823,21 +703,9 @@ UI = {
         "installer_unsigned": ("Instalator nie ma jeszcze podpisu cyfrowego, więc Windows może pokazać "
                                "<i>„System Windows ochronił ten komputer”</i>. Kliknij <i>Więcej informacji</i>, "
                                "a potem <i>Uruchom mimo to</i>."),
-        "apk_button": "Pobierz na Androida",
-        "apk_warn": ("Jeśli telefon ostrzega przed nieznanym deweloperem, stuknij <i>Więcej szczegółów</i> → "
-                     "<i>Zainstaluj mimo to</i>."),
-        "apk_note": ("Wersja {v} na telefony z Androidem. {warn} Aplikacja da znać, gdy wyjdzie nowa wersja."
-                     "<small>Wkrótce w Google Play.</small>"),
-        "apk_meta": ("Wersja {v} na telefony z Androidem, {mb} MB. {warn} Jeśli telefon zapyta, zezwól na instalowanie "
-                     "aplikacji z przeglądarki. Aplikacja da znać, gdy wyjdzie nowa wersja; instaluje się na starą, "
-                     "a twoje serwery i ustawienia zostają."),
         "android_state": "Aplikacja na twój telefon: filmy, seriale, muzyka i zdjęcia z twoich serwerów.",
         "play_line": "W Google Play",
         "play_line_soon": "Wkrótce w Google Play",
-        "apk_note_play": "Wersja {v}. Nie masz Google Play w telefonie? {a}Pobierz plik aplikacji</a>.",
-        "apk_meta_play": ("Nie masz Google Play w telefonie? {a}Pobierz plik aplikacji</a> (wersja {v}, {mb} MB). "
-                          "{warn} Jeśli telefon zapyta, zezwól na instalowanie aplikacji z przeglądarki. Aplikacja "
-                          "da znać, gdy wyjdzie nowa wersja."),
         "og_alt": "OwnMedia: filmy, muzyka i zdjęcia z twojego serwera",
     },
     "cs": {
@@ -880,21 +748,9 @@ UI = {
         "installer_unsigned": ("Instalační program zatím není digitálně podepsaný, takže Windows může ukázat "
                                "<i>„Systém Windows ochránil váš počítač“</i>. Klikněte na <i>Další informace</i> "
                                "a potom na <i>Přesto spustit</i>."),
-        "apk_button": "Stáhnout pro Android",
-        "apk_warn": ("Pokud telefon varuje před neznámým vývojářem, klepněte na <i>Další podrobnosti</i> → "
-                     "<i>Přesto nainstalovat</i>."),
-        "apk_note": ("Verze {v} pro telefony s Androidem. {warn} Aplikace vám dá vědět, když vyjde nová verze."
-                     "<small>Brzy na Google Play.</small>"),
-        "apk_meta": ("Verze {v} pro telefony s Androidem, {mb} MB. {warn} Pokud se telefon zeptá, povolte instalaci "
-                     "aplikací z prohlížeče. Aplikace vám dá vědět, když vyjde nová verze; nainstaluje se přes starou "
-                     "a vaše servery a nastavení zůstanou."),
         "android_state": "Aplikace pro váš telefon: filmy, seriály, hudba a fotky z vašich serverů.",
         "play_line": "Na Google Play",
         "play_line_soon": "Brzy na Google Play",
-        "apk_note_play": "Verze {v}. Nemáte v telefonu Google Play? {a}Stáhněte soubor aplikace</a>.",
-        "apk_meta_play": ("Nemáte v telefonu Google Play? {a}Stáhněte soubor aplikace</a> (verze {v}, {mb} MB). "
-                          "{warn} Pokud se telefon zeptá, povolte instalaci aplikací z prohlížeče. Aplikace vám dá "
-                          "vědět, když vyjde nová verze."),
         "og_alt": "OwnMedia: filmy, hudba a fotky z vašeho vlastního serveru",
     },
     "el": {
@@ -938,21 +794,9 @@ UI = {
         "installer_unsigned": ("Το πρόγραμμα εγκατάστασης δεν έχει ακόμα ψηφιακή υπογραφή, οπότε τα Windows μπορεί να "
                                "δείξουν <i>«Τα Windows προστάτευσαν τον υπολογιστή σας»</i>. Κάντε κλικ στο "
                                "<i>Περισσότερες πληροφορίες</i> και μετά στο <i>Εκτέλεση οπωσδήποτε</i>."),
-        "apk_button": "Λήψη για Android",
-        "apk_warn": ("Αν το κινητό προειδοποιήσει για άγνωστο προγραμματιστή, πατήστε <i>Περισσότερες λεπτομέρειες</i> "
-                     "→ <i>Εγκατάσταση οπωσδήποτε</i>."),
-        "apk_note": ("Έκδοση {v} για κινητά Android. {warn} Η εφαρμογή σας ειδοποιεί όταν βγαίνει νέα έκδοση."
-                     "<small>Σύντομα στο Google Play.</small>"),
-        "apk_meta": ("Έκδοση {v} για κινητά Android, {mb} MB. {warn} Αν σας ζητηθεί, επιτρέψτε την εγκατάσταση "
-                     "εφαρμογών από τον browser. Η εφαρμογή σας ειδοποιεί όταν βγαίνει νέα έκδοση· εγκαθίσταται πάνω "
-                     "στην παλιά και οι διακομιστές και οι ρυθμίσεις σας μένουν."),
         "android_state": "Η εφαρμογή για το κινητό σας: ταινίες, σειρές, μουσική και φωτογραφίες από τους διακομιστές σας.",
         "play_line": "Στο Google Play",
         "play_line_soon": "Σύντομα στο Google Play",
-        "apk_note_play": "Έκδοση {v}. Δεν έχει Google Play το κινητό σας; {a}Κατεβάστε το αρχείο της εφαρμογής</a>.",
-        "apk_meta_play": ("Δεν έχει Google Play το κινητό σας; {a}Κατεβάστε το αρχείο της εφαρμογής</a> (έκδοση {v}, "
-                          "{mb} MB). {warn} Αν σας ζητηθεί, επιτρέψτε την εγκατάσταση εφαρμογών από τον browser. Η "
-                          "εφαρμογή σας ειδοποιεί όταν βγαίνει νέα έκδοση."),
         "og_alt": "OwnMedia: ταινίες, μουσική και φωτογραφίες από τον δικό σας διακομιστή",
     },
     "ru": {
@@ -996,21 +840,9 @@ UI = {
         "installer_unsigned": ("У установщика пока нет цифровой подписи, поэтому Windows может написать "
                                "<i>«Система Windows защитила ваш компьютер»</i>. Нажмите <i>Подробнее</i>, затем "
                                "<i>Выполнить в любом случае</i>."),
-        "apk_button": "Скачать для Android",
-        "apk_warn": ("Если телефон предупредит о неизвестном разработчике, нажмите <i>Подробнее</i> → "
-                     "<i>Всё равно установить</i>."),
-        "apk_note": ("Версия {v} для Android-телефонов. {warn} Приложение само скажет, когда выйдет новая версия."
-                     "<small>Скоро в Google Play.</small>"),
-        "apk_meta": ("Версия {v} для Android-телефонов, {mb} МБ. {warn} Если телефон спросит, разрешите установку "
-                     "приложений из браузера. Приложение само скажет, когда выйдет новая версия; она ставится поверх "
-                     "старой, ваши серверы и настройки сохраняются."),
         "android_state": "Приложение для телефона: фильмы, сериалы, музыка и фото с ваших серверов.",
         "play_line": "В Google Play",
         "play_line_soon": "Скоро в Google Play",
-        "apk_note_play": "Версия {v}. Нет Google Play на телефоне? {a}Скачайте файл приложения</a>.",
-        "apk_meta_play": ("Нет Google Play на телефоне? {a}Скачайте файл приложения</a> (версия {v}, {mb} МБ). "
-                          "{warn} Если телефон спросит, разрешите установку приложений из браузера. Приложение "
-                          "само скажет, когда выйдет новая версия."),
         "og_alt": "OwnMedia: фильмы, музыка и фото с вашего собственного сервера",
     },
     "be": {
@@ -1055,21 +887,9 @@ UI = {
                                "<i>«Windows protected your PC»</i>. Націсніце <i>More info</i>, потым "
                                "<i>Run anyway</i> (у рускай Windows: <i>Подробнее</i> і <i>Выполнить в любом "
                                "случае</i>)."),
-        "apk_button": "Спампаваць для Android",
-        "apk_warn": ("Калі тэлефон папярэдзіць пра невядомага распрацоўшчыка, націсніце <i>Падрабязней</i> → "
-                     "<i>Усё роўна ўсталяваць</i>."),
-        "apk_note": ("Версія {v} для Android-тэлефонаў. {warn} Праграма сама скажа, калі выйдзе новая версія."
-                     "<small>Хутка ў Google Play.</small>"),
-        "apk_meta": ("Версія {v} для Android-тэлефонаў, {mb} МБ. {warn} Калі тэлефон спытае, дазвольце ўсталёўку "
-                     "праграм з браўзера. Праграма сама скажа, калі выйдзе новая версія; яна ставіцца паверх "
-                     "старой, вашы серверы і налады захоўваюцца."),
         "android_state": "Праграма для тэлефона: фільмы, серыялы, музыка і фота з вашых сервераў.",
         "play_line": "У Google Play",
         "play_line_soon": "Хутка ў Google Play",
-        "apk_note_play": "Версія {v}. Няма Google Play на тэлефоне? {a}Спампуйце файл праграмы</a>.",
-        "apk_meta_play": ("Няма Google Play на тэлефоне? {a}Спампуйце файл праграмы</a> (версія {v}, {mb} МБ). "
-                          "{warn} Калі тэлефон спытае, дазвольце ўсталёўку праграм з браўзера. Праграма сама "
-                          "скажа, калі выйдзе новая версія."),
         "og_alt": "OwnMedia: фільмы, музыка і фота з вашага ўласнага сервера",
     },
 }

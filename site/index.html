@@ -29,7 +29,7 @@
 <link rel="alternate" hreflang="be" href="https://ownmedia.app/be/">
 <link rel="alternate" hreflang="x-default" href="https://ownmedia.app/">
 <script src="./js/lang.js?v=3645ff86"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OwnMedia", "description": "An Android app for Jellyfin and Navidrome. Plays almost any file as it is, works away from home without router settings, backs up your photos to your server. No account, no ads, no tracking.", "url": "https://ownmedia.app/", "inLanguage": "en", "operatingSystem": "Android", "applicationCategory": "MultimediaApplication", "image": "https://ownmedia.app/img/apple-touch-icon.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "MROYA SIA", "url": "https://ownmedia.app"}, "installUrl": "https://play.google.com/store/apps/details?id=dev.homeplay.homeplay", "downloadUrl": "https://play.google.com/store/apps/details?id=dev.homeplay.homeplay", "softwareVersion": "0.3.21"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "OwnMedia", "description": "An Android app for Jellyfin and Navidrome. Plays almost any file as it is, works away from home without router settings, backs up your photos to your server. No account, no ads, no tracking.", "url": "https://ownmedia.app/", "inLanguage": "en", "operatingSystem": "Android", "applicationCategory": "MultimediaApplication", "image": "https://ownmedia.app/img/apple-touch-icon.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "MROYA SIA", "url": "https://ownmedia.app"}, "installUrl": "https://play.google.com/store/apps/details?id=dev.homeplay.homeplay", "downloadUrl": "https://play.google.com/store/apps/details?id=dev.homeplay.homeplay", "softwareVersion": "0.3.22"}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OwnMedia">
 <meta property="og:locale" content="en_US">
@@ -86,7 +86,7 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero-text">
-      <span class="eyebrow"><span class="dot"></span>Version 0.3.21 for Android</span>
+      <span class="eyebrow"><span class="dot"></span>Version 0.3.22 for Android</span>
       <h1>Your movies and music.<br>Your server. One&nbsp;app.</h1>
       <p class="lead">OwnMedia plays the movies, shows, music and photos on your own Jellyfin or Navidrome
         server. Almost any file plays as it is, at home and away, with nothing sent anywhere else.</p>
@@ -94,7 +94,6 @@
         <a class="btn" href="https://play.google.com/store/apps/details?id=dev.homeplay.homeplay" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg> Get it on Google Play</a>
         <a class="btn btn-glass" href="./guides/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 11h8"/><circle cx="12" cy="16.5" r="1.5"/></svg> Set up your server</a>
       </div>
-      <p class="hero-note">Version 0.3.21. No Google Play on your phone? <a href="./download/OwnMedia.apk" download type="application/vnd.android.package-archive">Download the app file</a>.</p>
       <ul class="hero-points">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> No account</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> No ads</li>
@@ -172,8 +171,8 @@
       <article class="card glass">
         <div class="icon i-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
         <h3>No strings</h3>
-        <p>No account, no ads, no analytics. The app talks to your servers. Two small exceptions, both easy to
-          turn off: lyrics from LRCLIB, and a daily look at ownmedia.app for a new version.</p>
+        <p>No account, no ads, no analytics. The app talks to your servers. One small exception,
+          easy to turn off: lyrics from LRCLIB.</p>
       </article>
     </div>
   </div>
@@ -311,7 +310,7 @@
         <li>In airplane mode, Downloads open straight away, and covers are kept on the phone.</li>
         <li>Report a problem, in Settings: an email to us with the app version, which you see before
           sending.</li>
-        <li>Invites in one tap: a friend gets the app from ownmedia.app, and it opens your invite by
+        <li>Invites in one tap: a friend gets the app from Google Play, and it opens your invite by
           itself.</li>
         <li>Share with friends: a new invite shows its link at once, ready to send.</li>
         <li>The version from Google Play installs over the one from this site; your servers and settings
@@ -523,17 +522,16 @@
         <summary>What happens to my data?</summary>
         <div class="answer">
           <p>It stays between your phone and your server. There is no OwnMedia account, and the app sends us
-            nothing about you: no analytics, no crash reports, no ads. The app from this site asks ownmedia.app
-            once a day whether there is a new version; you can turn that off. Details in the
+            nothing about you: no analytics, no crash reports, no ads. Details in the
             <a href="./privacy/">privacy policy</a>.</p>
         </div>
       </details>
       <details class="glass">
         <summary>How do I get new versions?</summary>
         <div class="answer">
-          <p>The app tells you when a new version is out (Settings → Updates). Tap to download it and install
-            it over the old one: your servers, downloads and settings stay. The newest version is always at
-            <a href="./download/#android">ownmedia.app/download</a>.</p>
+          <p>From <a href="https://play.google.com/store/apps/details?id=dev.homeplay.homeplay" rel="noopener">Google Play</a>, like any other app: it updates OwnMedia by itself, and your
+            servers, downloads and settings stay. If you once installed OwnMedia from a file, get it there too:
+            it installs over the old one.</p>
         </div>
       </details>
       <details class="glass">
