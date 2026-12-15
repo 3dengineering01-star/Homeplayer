@@ -8,16 +8,13 @@
 ## Download (кнопка и подпись)
 
 **EN**
-- Button: `Download for Android` → `/download/OwnMedia.apk`
-- Under it: `Version 0.3.14 for Android phones. If the phone warns about an unknown developer, tap More details → Install anyway. The app tells you when a new version is out.`
-- Small: `Coming to Google Play.`
+- Button: `Get it on Google Play` → `https://play.google.com/store/apps/details?id=dev.homeplay.homeplay`
 
 **RU**
-- Кнопка: `Скачать для Android`
-- Под ней: `Версия 0.3.14 для телефонов на Android. Если телефон предупредит о неизвестном разработчике, нажмите «Подробнее» → «Всё равно установить». О новых версиях приложение скажет само.`
-- Мелко: `Скоро в Google Play.`
+- Кнопка: `Доступно в Google Play` → тот же адрес
 
-(Номер версии брать из `app/dist/site/version.json` после `publish-app.cmd`.)
+Файла приложения на сайте нет: скачивают только из Google Play. Старый адрес `/download/OwnMedia.apk`
+перенаправляет туда же (`site-src/static/.htaccess`).
 
 ## Страница приглашения `/join.html` (обязательно)
 
@@ -25,7 +22,7 @@
 `https://ownmedia.app/join.html#s=<адрес сервера>&n=<имя сервера>&c=<код>`.
 Файл `landing/join.html` загрузить в корень сайта как есть, под именем `join.html`, рядом с папкой
 `download/`. Встраивать в конструктор сайта не нужно: страница сама читает всё после `#`, показывает
-«Download OwnMedia for Android» (`/download/OwnMedia.apk`) и «Open in OwnMedia», которая передаёт
+«Get OwnMedia on Google Play» и «Open in OwnMedia», которая передаёт
 приложению адрес сервера и код. Часть после `#` браузер на сайт не отправляет, поэтому сайт не узнаёт,
 чей это сервер. Страница закрыта от поисковиков (`noindex`). Обе кнопки заодно копируют адрес страницы:
 OwnMedia 0.3.16+ при первом открытии находит приглашение и предлагает подключиться сам, без возврата на

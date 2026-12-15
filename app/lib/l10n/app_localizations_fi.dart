@@ -1379,7 +1379,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get updateText =>
-      'Se ladataan selaimessa; avaa tiedosto ja asenna se tämän version päälle. Palvelimesi ja asetuksesi säilyvät.';
+      'Se avautuu Google Playssa; asenna se sieltä tämän version päälle. Palvelimesi ja asetuksesi säilyvät.';
 
   @override
   String noBrowser(String url) {

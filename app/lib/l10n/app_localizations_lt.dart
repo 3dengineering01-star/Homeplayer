@@ -1396,7 +1396,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get updateText =>
-      'Ji atsisiųs naršyklėje; atidarykite failą ir įdiekite ant šios versijos. Serveriai ir nustatymai išliks.';
+      'Atsidarys „Google Play“; įdiekite ją ten ant šios versijos. Serveriai ir nustatymai išliks.';
 
   @override
   String noBrowser(String url) {

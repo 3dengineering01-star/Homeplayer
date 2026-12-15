@@ -1,15 +1,15 @@
 ; OwnMediaSetup.exe: a home media server in a few clicks. Asks where the movies, shows, music
 ; and photos are and for a name and password, downloads and installs Jellyfin, puts in the
-; Homeplay Backup plugin with the OwnMedia phone app, sets the server up (configure.ps1) and opens the page with
-; the QR code for the phone. On a computer that has Jellyfin already, only the plugin and the app
-; are put in; its users and libraries stay as they are.
+; Homeplay Backup plugin, sets the server up (configure.ps1) and opens the page with
+; the QR code for the phone. On a computer that has Jellyfin already, only the plugin
+; is put in; its users and libraries stay as they are.
 ;
 ; Silent, for tests (e.g. in Windows Sandbox), the answers come from the command line:
 ;   OwnMediaSetup.exe /VERYSILENT /SUPPRESSMSGBOXES /NAME=Test /PASSWORD=test1234 [/MOVIES=... /SHOWS=...
 ;   /MUSIC=... /PHOTOS=... /HOMENETWORK=0] /LOG=C:\setup.log
 ;
 ; Built with Inno Setup 6 (installer/build.sh). Needs, built first: the plugin in
-; server/Jellyfin.Plugin.HomeplayBackup/bin/Release/net10.0 and app/dist/OwnMedia-<AppVersion>.apk.
+; server/Jellyfin.Plugin.HomeplayBackup/bin/Release/net10.0. Phones get the app from Google Play.
 
 #define AppVersion "0.3.8"
 ; Jellyfin's installer is downloaded during setup and checked against this hash: the file is not
@@ -54,7 +54,6 @@ Source: "{#PluginBin}\QRCoder.dll"; DestDir: "{app}\plugin"; Flags: ignoreversio
 ; The plugin is GPL; its source is public. The notices go with it.
 Source: "..\server\LICENSE"; DestDir: "{app}\plugin"; DestName: "LICENSE.txt"; Flags: ignoreversion
 Source: "..\server\THIRD-PARTY-NOTICES.txt"; DestDir: "{app}\plugin"; Flags: ignoreversion
-Source: "..\app\dist\OwnMedia-{#AppVersion}.apk"; DestDir: "{app}\plugin"; DestName: "OwnMedia.apk"; Flags: ignoreversion
 
 [INI]
 ; A Start menu link back to the phone page, for the next phone.
@@ -63,7 +62,8 @@ Filename: "{autoprograms}\OwnMedia - connect a phone.url"; Section: "InternetSho
 Filename: "{autoprograms}\OwnMedia - connect a phone.url"; Section: "InternetShortcut"; Key: "IconIndex"; String: "0"
 
 [InstallDelete]
-; Left by a setup from before the name OwnMedia: they would be copied to the server again.
+; Left by older setups: they would be copied to the server again. The app comes from Google Play.
+Type: files; Name: "{app}\plugin\OwnMedia.apk"
 Type: files; Name: "{app}\plugin\Homeplay.apk"
 Type: files; Name: "{app}\plugin\HomeplaySetup.exe"
 Type: files; Name: "{autoprograms}\Homeplay - connect a phone.url"

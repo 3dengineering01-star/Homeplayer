@@ -860,7 +860,7 @@
       }
     }
   },
-  "updateText": "It downloads in the browser; open the file and install it over this one. Your servers and settings stay.",
+  "updateText": "It opens in Google Play: install it there over this one. Your servers and settings stay.",
   "noBrowser": "No browser to download it. The address: {url}",
   "@noBrowser": {
     "placeholders": {

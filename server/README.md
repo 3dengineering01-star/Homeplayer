@@ -24,10 +24,9 @@
 
 - `GET /Homeplay/Phone` — страница для компьютера после установки: QR-код со ссылкой на приложение и что делать
   дальше. Открытая на самом компьютере (`localhost`), она подставляет в код адрес компьютера в домашней сети.
-- С версии 1.8 QR-код и страница приглашения ведут за приложением на сайт:
-  `https://ownmedia.app/download/OwnMedia.apk` (`PhoneLink.AppUrl`) — там всегда последняя версия.
-- `GET /Homeplay/App` — файл `OwnMedia.apk` (или другой `*.apk`) рядом с dll плагина, для ссылок и QR-кодов,
-  сделанных раньше; без файла — 404.
+- QR-код и страница приглашения ведут за приложением в Google Play (`PhoneLink.PlayStoreUrl`). Модули 1.8–1.10
+  ведут на `https://ownmedia.app/download/OwnMedia.apk`, а сайт перенаправляет этот адрес туда же.
+- `GET /Homeplay/App` — для старых ссылок и QR-кодов: перенаправляет в Google Play.
 - QR-код рисует QRCoder (MIT): `QRCoder.dll` лежит в папке плагина рядом с его dll.
 
 ## OwnMedia Pro (с версии 1.10)
@@ -101,6 +100,6 @@ dotnet build server/Jellyfin.Plugin.HomeplayBackup -c Release
 Модуль работает на любом Jellyfin 12.1+, не только на Windows. Для установки из интерфейса Jellyfin есть
 каталог: Панель управления → Плагины → Каталог → Репозитории → адрес
 `https://raw.githubusercontent.com/3dengineering01-star/Homeplayer/main/jellyfin-repo/manifest.json`.
-Собирается `tools/make_plugin_repo.sh` (zip без APK и установщика). Проверено на Jellyfin 12.1 под Linux:
+Собирается `tools/make_plugin_repo.sh` (zip без установщика). Проверено на Jellyfin 12.1 под Linux:
 установка из каталога, статус «Активен», приглашения, страница телефона. Пошагово для Synology —
 `docs/synology.md`.

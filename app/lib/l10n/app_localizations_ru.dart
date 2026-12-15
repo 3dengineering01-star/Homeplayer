@@ -1421,7 +1421,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get updateText =>
-      'Файл скачается в браузере; откройте его и установите поверх этой версии. Серверы и настройки сохранятся.';
+      'Откроется Google Play: установите его там поверх этой версии. Серверы и настройки сохранятся.';
 
   @override
   String noBrowser(String url) {

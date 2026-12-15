@@ -1391,7 +1391,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get updateText =>
-      'Κατεβαίνει στο πρόγραμμα περιήγησης· ανοίξτε το αρχείο και εγκαταστήστε το πάνω από αυτή την έκδοση. Οι διακομιστές και οι ρυθμίσεις σας μένουν.';
+      'Ανοίγει στο Google Play· εγκαταστήστε το από εκεί πάνω από αυτή την έκδοση. Οι διακομιστές και οι ρυθμίσεις σας μένουν.';
 
   @override
   String noBrowser(String url) {

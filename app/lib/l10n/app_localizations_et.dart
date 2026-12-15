@@ -1375,7 +1375,7 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get updateText =>
-      'See laaditakse brauseris; ava fail ja paigalda see selle versiooni peale. Serverid ja seaded jäävad alles.';
+      'See avaneb Google Plays; paigalda see sealt selle versiooni peale. Serverid ja seaded jäävad alles.';
 
   @override
   String noBrowser(String url) {

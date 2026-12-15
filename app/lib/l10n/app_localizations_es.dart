@@ -1383,7 +1383,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get updateText =>
-      'Se descarga en el navegador; abre el archivo e instálalo encima de esta versión. Tus servidores y ajustes se mantienen.';
+      'Se abre en Google Play; instálalo allí encima de esta versión. Tus servidores y ajustes se mantienen.';
 
   @override
   String noBrowser(String url) {

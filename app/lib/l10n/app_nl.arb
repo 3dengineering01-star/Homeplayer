@@ -353,7 +353,7 @@
   "kbps": "{kbps} kbit/s",
   "reportQuestion": "Wat gebeurde er, en wat verwachtte je?",
   "updateAvailable": "OwnMedia {version} is beschikbaar",
-  "updateText": "Hij downloadt in de browser; open het bestand en installeer het over deze versie heen. Je servers en instellingen blijven.",
+  "updateText": "Hij opent in Google Play; installeer hem daar over deze versie heen. Je servers en instellingen blijven.",
   "noBrowser": "Geen browser om te downloaden. Het adres: {url}",
   "sendInvite": "Uitnodiging versturen",
   "linkCopied": "Link gekopieerd. Plak hem in een bericht aan {friend}.",

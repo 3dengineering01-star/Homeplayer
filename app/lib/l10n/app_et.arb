@@ -353,7 +353,7 @@
   "kbps": "{kbps} kbit/s",
   "reportQuestion": "Mis juhtus ja mida ootasid?",
   "updateAvailable": "OwnMedia {version} on saadaval",
-  "updateText": "See laaditakse brauseris; ava fail ja paigalda see selle versiooni peale. Serverid ja seaded jäävad alles.",
+  "updateText": "See avaneb Google Plays; paigalda see sealt selle versiooni peale. Serverid ja seaded jäävad alles.",
   "noBrowser": "Allalaadimiseks pole brauserit. Aadress: {url}",
   "sendInvite": "Saada kutse",
   "linkCopied": "Link kopeeritud. Kleebi see sõnumisse: {friend}.",

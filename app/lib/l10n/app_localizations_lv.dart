@@ -1404,7 +1404,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get updateText =>
-      'Tas lejupielādējas pārlūkā; atveriet failu un instalējiet to pāri šai versijai. Jūsu serveri un iestatījumi saglabāsies.';
+      'Tas atvērsies Google Play; instalējiet to tur pāri šai versijai. Jūsu serveri un iestatījumi saglabāsies.';
 
   @override
   String noBrowser(String url) {

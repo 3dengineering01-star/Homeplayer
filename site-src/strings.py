@@ -52,21 +52,9 @@ UI = {
         "mb": "MB",
         "installer_unsigned": ("The installer isn’t digitally signed yet, so Windows may say "
                                "<i>“Windows protected your PC”</i>. Click <i>More info</i>, then <i>Run anyway</i>."),
-        "apk_button": "Download for Android",
-        "apk_warn": ("If the phone warns about an unknown developer, tap <i>More details</i> → "
-                     "<i>Install anyway</i>."),
-        "apk_note": ("Version {v} for Android phones. {warn} The app tells you when a new version is out."
-                     "<small>Coming to Google Play.</small>"),
-        "apk_meta": ("Version {v} for Android phones, {mb} MB. {warn} If it asks, allow installing apps from "
-                     "your browser. The app tells you when a new version is out; it installs over the old one, "
-                     "and your servers and settings stay."),
         "android_state": "The app for your phone: movies, shows, music and photos from your servers.",
         "play_line": "On Google Play",
         "play_line_soon": "Coming to Google Play",
-        "apk_note_play": "Version {v}. No Google Play on your phone? {a}Download the app file</a>.",
-        "apk_meta_play": ("No Google Play on your phone? {a}Download the app file</a> (version {v}, {mb} MB). "
-                          "{warn} If it asks, allow installing apps from your browser. The app tells you when a "
-                          "new version is out."),
         "og_alt": "OwnMedia: movies, music and photos from your own server",
     },
     "de": {
@@ -110,21 +98,9 @@ UI = {
         "installer_unsigned": ("Das Installationsprogramm ist noch nicht digital signiert, deshalb meldet Windows "
                                "vielleicht <i>„Der Computer wurde durch Windows geschützt“</i>. Klicke auf "
                                "<i>Weitere Informationen</i> und dann auf <i>Trotzdem ausführen</i>."),
-        "apk_button": "Für Android herunterladen",
-        "apk_warn": ("Warnt das Handy vor einem unbekannten Entwickler, tippe auf <i>Weitere Details</i> → "
-                     "<i>Trotzdem installieren</i>."),
-        "apk_note": ("Version {v} für Android-Handys. {warn} Die App sagt dir, wenn eine neue Version da ist."
-                     "<small>Bald bei Google Play.</small>"),
-        "apk_meta": ("Version {v} für Android-Handys, {mb} MB. {warn} Wenn das Handy fragt, erlaube die "
-                     "Installation von Apps aus deinem Browser. Die App sagt dir, wenn eine neue Version da ist; "
-                     "sie wird über die alte installiert, deine Server und Einstellungen bleiben."),
         "android_state": "Die App für dein Handy: Filme, Serien, Musik und Fotos von deinen Servern.",
         "play_line": "Bei Google Play",
         "play_line_soon": "Bald bei Google Play",
-        "apk_note_play": "Version {v}. Kein Google Play auf dem Handy? {a}App-Datei herunterladen</a>.",
-        "apk_meta_play": ("Kein Google Play auf dem Handy? {a}Lade die App-Datei herunter</a> (Version {v}, "
-                          "{mb} MB). {warn} Wenn das Handy fragt, erlaube die Installation von Apps aus deinem "
-                          "Browser. Die App sagt dir, wenn eine neue Version da ist."),
         "og_alt": "OwnMedia: Filme, Musik und Fotos von deinem eigenen Server",
     },
     "fr": {
@@ -169,22 +145,9 @@ UI = {
         "installer_unsigned": (f"Le programme d’installation n’est pas encore signé numériquement{NBSP}: Windows "
                                f"peut afficher <i>«{NBSP}Windows a protégé votre ordinateur{NBSP}»</i>. Cliquez sur "
                                "<i>Informations complémentaires</i>, puis sur <i>Exécuter quand même</i>."),
-        "apk_button": "Télécharger pour Android",
-        "apk_warn": ("Si le téléphone signale un développeur inconnu, touchez <i>Plus de détails</i> → "
-                     "<i>Installer quand même</i>."),
-        "apk_note": ("Version {v} pour téléphones Android. {warn} L’app vous prévient quand une nouvelle version "
-                     "sort.<small>Bientôt sur Google Play.</small>"),
-        "apk_meta": ("Version {v} pour téléphones Android, {mb} Mo. {warn} Si on vous le demande, autorisez "
-                     "l’installation d’applications depuis votre navigateur. L’app vous prévient quand une nouvelle "
-                     f"version sort{NBSP}; elle s’installe par-dessus l’ancienne, et vos serveurs et réglages "
-                     "sont conservés."),
         "android_state": f"L’app pour votre téléphone{NBSP}: films, séries, musique et photos de vos serveurs.",
         "play_line": "Sur Google Play",
         "play_line_soon": "Bientôt sur Google Play",
-        "apk_note_play": f"Version {{v}}. Pas de Google Play sur votre téléphone{NBSP}? {{a}}Téléchargez le fichier de l’app</a>.",
-        "apk_meta_play": (f"Pas de Google Play sur votre téléphone{NBSP}? {{a}}Téléchargez le fichier de l’app</a> "
-                          "(version {v}, {mb} Mo). {warn} Si on vous le demande, autorisez l’installation "
-                          "d’applications depuis votre navigateur. L’app vous prévient quand une nouvelle version sort."),
         "og_alt": f"OwnMedia{NBSP}: films, musique et photos de votre propre serveur",
     },
     "es": {
@@ -228,21 +191,9 @@ UI = {
         "installer_unsigned": ("El instalador aún no tiene firma digital, así que Windows puede mostrar "
                                "<i>«Windows protegió su PC»</i>. Haz clic en <i>Más información</i> y luego en "
                                "<i>Ejecutar de todas formas</i>."),
-        "apk_button": "Descargar para Android",
-        "apk_warn": ("Si el teléfono avisa de un desarrollador desconocido, toca <i>Más detalles</i> → "
-                     "<i>Instalar de todas formas</i>."),
-        "apk_note": ("Versión {v} para teléfonos Android. {warn} La app te avisa cuando sale una versión nueva."
-                     "<small>Pronto en Google Play.</small>"),
-        "apk_meta": ("Versión {v} para teléfonos Android, {mb} MB. {warn} Si te lo pide, permite instalar apps "
-                     "desde tu navegador. La app te avisa cuando sale una versión nueva; se instala encima de la "
-                     "anterior y tus servidores y ajustes se conservan."),
         "android_state": "La app para tu teléfono: películas, series, música y fotos de tus servidores.",
         "play_line": "En Google Play",
         "play_line_soon": "Pronto en Google Play",
-        "apk_note_play": "Versión {v}. ¿Tu teléfono no tiene Google Play? {a}Descarga el archivo de la app</a>.",
-        "apk_meta_play": ("¿Tu teléfono no tiene Google Play? {a}Descarga el archivo de la app</a> (versión {v}, "
-                          "{mb} MB). {warn} Si te lo pide, permite instalar apps desde tu navegador. La app te "
-                          "avisa cuando sale una versión nueva."),
         "og_alt": "OwnMedia: películas, música y fotos de tu propio servidor",
     },
 }

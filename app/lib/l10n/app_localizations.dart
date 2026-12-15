@@ -2253,7 +2253,7 @@ abstract class AppLocalizations {
   /// No description provided for @updateText.
   ///
   /// In en, this message translates to:
-  /// **'It downloads in the browser; open the file and install it over this one. Your servers and settings stay.'**
+  /// **'It opens in Google Play: install it there over this one. Your servers and settings stay.'**
   String get updateText;
 
   /// No description provided for @noBrowser.

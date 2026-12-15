@@ -136,39 +136,19 @@ public sealed class SharingTests : IDisposable
     }
 
     [Fact]
-    public void TheJoinPageOpensTheAppOrDownloadsIt()
+    public void TheJoinPageOpensTheAppOrGooglePlay()
     {
-        var page = JoinPage.Html(InviteState.Waiting, "Anna's <Homeplay>", ["Movies", "Music"], "https://pc.ts.net", "ABC", "https://pc.ts.net/Homeplay/App");
+        var page = JoinPage.Html(InviteState.Waiting, "Anna's <Homeplay>", ["Movies", "Music"], "https://pc.ts.net", "ABC", Phone.PhoneLink.PlayStoreUrl);
         Assert.Contains("Anna&#39;s &lt;Homeplay&gt;", page, StringComparison.Ordinal);
         Assert.Contains("Movies, Music", page, StringComparison.Ordinal);
-        Assert.Contains("intent://join?server=https%3A%2F%2Fpc.ts.net&amp;code=ABC#Intent;scheme=homeplay;package=dev.homeplay.homeplay;S.browser_fallback_url=https%3A%2F%2Fpc.ts.net%2FHomeplay%2FApp;end", page, StringComparison.Ordinal);
+        Assert.Contains("intent://join?server=https%3A%2F%2Fpc.ts.net&amp;code=ABC#Intent;scheme=homeplay;package=dev.homeplay.homeplay;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Ddev.homeplay.homeplay;end", page, StringComparison.Ordinal);
         Assert.Contains("homeplay://join?server=https%3A%2F%2Fpc.ts.net&amp;code=ABC", page, StringComparison.Ordinal);
-        Assert.Contains("Download OwnMedia for Android", page, StringComparison.Ordinal);
-        Assert.Contains("Install anyway", page, StringComparison.Ordinal);
+        Assert.Contains("href=\"https://play.google.com/store/apps/details?id=dev.homeplay.homeplay\"", page, StringComparison.Ordinal);
+        Assert.Contains("Get OwnMedia on Google Play", page, StringComparison.Ordinal);
+        Assert.DoesNotContain(".apk", page, StringComparison.Ordinal);
+        Assert.DoesNotContain("Install anyway", page, StringComparison.Ordinal);
         Assert.DoesNotContain("Open in OwnMedia", JoinPage.Html(InviteState.Joined, "PC", [], "https://pc.ts.net", "ABC", "x"), StringComparison.Ordinal);
         Assert.Contains("expired", JoinPage.Html(InviteState.Expired, "PC", [], "https://pc.ts.net", "ABC", "x"), StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void TheInviteGetsTheNewestAppFromTheWebsite()
-    {
-        Assert.Equal("https://ownmedia.app/download/OwnMedia.apk", Phone.PhoneLink.AppUrl);
-        var page = JoinPage.Html(InviteState.Waiting, "PC", ["Music"], "https://pc.ts.net", "ABC", Phone.PhoneLink.AppUrl);
-        Assert.Contains("S.browser_fallback_url=https%3A%2F%2Fownmedia.app%2Fdownload%2FOwnMedia.apk", page, StringComparison.Ordinal);
-        Assert.Contains("href=\"https://ownmedia.app/download/OwnMedia.apk\"", page, StringComparison.Ordinal);
-        Assert.Contains("Download OwnMedia for Android", page, StringComparison.Ordinal);
-        Assert.Contains("Install anyway", page, StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void AGooglePlayAddressSaysGooglePlay()
-    {
-        var store = Phone.PhoneLink.PlayStoreUrl;
-        var page = JoinPage.Html(InviteState.Waiting, "PC", ["Music"], "https://pc.ts.net", "ABC", store);
-        Assert.Contains("Get OwnMedia on Google Play", page, StringComparison.Ordinal);
-        Assert.Contains("opens it in Google Play", page, StringComparison.Ordinal);
-        Assert.DoesNotContain("Install anyway", page, StringComparison.Ordinal);
-        Assert.Contains("S.browser_fallback_url=https%3A%2F%2Fplay.google.com", page, StringComparison.Ordinal);
     }
 
     // The installer turns on Tailscale Funnel and leaves the address: the owner does not type it.

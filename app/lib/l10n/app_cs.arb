@@ -353,7 +353,7 @@
   "kbps": "{kbps} kbit/s",
   "reportQuestion": "Co se stalo a co jste čekali?",
   "updateAvailable": "OwnMedia {version} je k dispozici",
-  "updateText": "Stáhne se v prohlížeči; otevřete soubor a nainstalujte ho přes tuto verzi. Servery a nastavení zůstanou.",
+  "updateText": "Otevře se v Google Play; nainstalujte ho tam přes tuto verzi. Servery a nastavení zůstanou.",
   "noBrowser": "Žádný prohlížeč ke stažení. Adresa: {url}",
   "sendInvite": "Poslat pozvánku",
   "linkCopied": "Odkaz zkopírován. Vložte ho do zprávy pro {friend}.",

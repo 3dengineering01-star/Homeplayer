@@ -353,7 +353,7 @@
   "kbps": "{kbps} kbps",
   "reportQuestion": "O que aconteceu e o que esperava?",
   "updateAvailable": "O OwnMedia {version} está disponível",
-  "updateText": "É transferido no navegador; abra o ficheiro e instale-o por cima desta versão. Os seus servidores e definições ficam.",
+  "updateText": "Abre no Google Play; instale-o a partir daí por cima desta versão. Os seus servidores e definições ficam.",
   "noBrowser": "Não há navegador para o transferir. O endereço: {url}",
   "sendInvite": "Enviar convite",
   "linkCopied": "Link copiado. Cole-o numa mensagem para {friend}.",

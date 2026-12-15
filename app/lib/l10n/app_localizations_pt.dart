@@ -1384,7 +1384,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get updateText =>
-      'É transferido no navegador; abra o ficheiro e instale-o por cima desta versão. Os seus servidores e definições ficam.';
+      'Abre no Google Play; instale-o a partir daí por cima desta versão. Os seus servidores e definições ficam.';
 
   @override
   String noBrowser(String url) {

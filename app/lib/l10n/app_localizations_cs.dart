@@ -1395,7 +1395,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get updateText =>
-      'Stáhne se v prohlížeči; otevřete soubor a nainstalujte ho přes tuto verzi. Servery a nastavení zůstanou.';
+      'Otevře se v Google Play; nainstalujte ho tam přes tuto verzi. Servery a nastavení zůstanou.';
 
   @override
   String noBrowser(String url) {
