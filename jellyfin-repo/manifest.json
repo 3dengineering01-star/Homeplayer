@@ -9,12 +9,12 @@
     "imageUrl": "https://raw.githubusercontent.com/3dengineering01-star/Homeplayer/main/docs/play/icon-512.png",
     "versions": [
       {
-        "version": "1.11.0.0",
+        "version": "1.12.0.0",
         "changelog": "See https://github.com/3dengineering01-star/Homeplayer",
         "targetAbi": "12.1.0.0",
-        "sourceUrl": "https://raw.githubusercontent.com/3dengineering01-star/Homeplayer/main/jellyfin-repo/homeplay-backup_1.11.0.0.zip",
-        "checksum": "ad6f98a5a5d2efa074f2957a99cc2f05",
-        "timestamp": "2026-12-15T22:42:38Z"
+        "sourceUrl": "https://raw.githubusercontent.com/3dengineering01-star/Homeplayer/main/jellyfin-repo/homeplay-backup_1.12.0.0.zip",
+        "checksum": "e4e0402ed268351cfd492244d5ef7612",
+        "timestamp": "2026-12-16T08:36:16Z"
       }
     ]
   }
