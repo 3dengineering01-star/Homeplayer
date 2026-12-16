@@ -25,6 +25,11 @@ public static class PhoneLink
     public const string OldSetupName = "HomeplaySetup.exe";
 
     /// <summary>
+    /// The server installer on the OwnMedia site: a plugin from the catalogue has no installer next to it.
+    /// </summary>
+    public const string SetupUrl = "https://ownmedia.app/download/OwnMediaSetup.exe";
+
+    /// <summary>
     /// The server installer next to the plugin, under its name or the old one.
     /// </summary>
     /// <param name="folder">The plugin's folder.</param>

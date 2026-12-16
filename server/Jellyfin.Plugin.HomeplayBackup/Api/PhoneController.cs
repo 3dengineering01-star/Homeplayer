@@ -56,17 +56,22 @@ public class PhoneController : ControllerBase
     /// <summary>
     /// The server installer for Windows, for a friend who wants a Homeplay server of their own.
     /// </summary>
-    /// <returns>HomeplaySetup.exe.</returns>
+    /// <returns>OwnMediaSetup.exe, or a redirect to it on the OwnMedia site.</returns>
     [HttpGet("Setup")]
     [ProducesResponseType(StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public ActionResult Setup()
-    {
-        var setup = PhoneLink.FindSetup(PluginFolder);
-        return setup is null
-            ? NotFound("The OwnMedia installer is not on this server.")
-            : PhysicalFile(setup, "application/vnd.microsoft.portable-executable", PhoneLink.SetupName);
-    }
+    [ProducesResponseType(StatusCodes.Status302Found)]
+    public ActionResult Setup() => SetupFrom(PluginFolder);
+
+    /// <summary>
+    /// Where the installer comes from: the file next to the plugin, or the OwnMedia site when the
+    /// plugin came from the catalogue and has no such file.
+    /// </summary>
+    /// <param name="folder">The plugin's folder.</param>
+    /// <returns>The file, or a temporary redirect.</returns>
+    public static ActionResult SetupFrom(string folder) =>
+        PhoneLink.FindSetup(folder) is { } setup
+            ? new PhysicalFileResult(setup, "application/vnd.microsoft.portable-executable") { FileDownloadName = PhoneLink.SetupName }
+            : new RedirectResult(PhoneLink.SetupUrl);
 
     /// <summary>
     /// The app for Android: links and QR codes made when the app file was next to the plugin lead
