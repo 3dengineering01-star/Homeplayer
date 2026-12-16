@@ -69,8 +69,8 @@ SETTINGS = {
     "INSTALLER_URL": "{{root}}download/OwnMediaSetup.exe",
     # The release the site serves: the build copies it to site/download/OwnMediaSetup.exe. The file is
     # too big for git: it stays in the release folder (git ignores the copy in site/).
-    "INSTALLER_FILE": r"D:\APP\OwnMedia-release\0.3.13\OwnMediaSetup.exe",
-    "INSTALLER_VERSION": "0.3.13",
+    "INSTALLER_FILE": r"D:\APP\OwnMedia-release\0.3.22\OwnMediaSetup.exe",
+    "INSTALLER_VERSION": "0.3.22",
     # The Jellyfin plugin catalogue for NAS, Docker and Linux (jellyfin-repo/manifest.json).
     "CATALOG_URL": "https://raw.githubusercontent.com/3dengineering01-star/Homeplayer/main/jellyfin-repo/manifest.json",
     # Bing Webmaster Tools: proof that the site is ours (meta msvalidate.01 on the English home page).

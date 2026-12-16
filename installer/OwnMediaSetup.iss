@@ -1,8 +1,8 @@
 ; OwnMediaSetup.exe: a home media server in a few clicks. Asks where the movies, shows, music
 ; and photos are and for a name and password, downloads and installs Jellyfin, puts in the
 ; Homeplay Backup plugin, sets the server up (configure.ps1) and opens the page with
-; the QR code for the phone. On a computer that has Jellyfin already, only the plugin
-; is put in; its users and libraries stay as they are.
+; the QR code for the phone. On a computer that has Jellyfin already, only the plugin and its
+; catalogue are put in; its users and libraries stay as they are.
 ;
 ; Silent, for tests (e.g. in Windows Sandbox), the answers come from the command line:
 ;   OwnMediaSetup.exe /VERYSILENT /SUPPRESSMSGBOXES /NAME=Test /PASSWORD=test1234 [/MOVIES=... /SHOWS=...
@@ -11,7 +11,7 @@
 ; Built with Inno Setup 6 (installer/build.sh). Needs, built first: the plugin in
 ; server/Jellyfin.Plugin.HomeplayBackup/bin/Release/net10.0. Phones get the app from Google Play.
 
-#define AppVersion "0.3.8"
+#define AppVersion "0.3.22"
 ; Jellyfin's installer is downloaded during setup and checked against this hash: the file is not
 ; signed, so the hash is what says it is the real one. Version 12.1, the one the plugin is built for.
 #define JellyfinUrl "https://repo.jellyfin.org/files/server/windows/stable/v12.1/amd64/jellyfin_12.1_windows-x64.exe"
@@ -206,8 +206,9 @@ function UpdateReadyMemo(Space, NewLine, MemoUserInfoInfo, MemoDirInfo, MemoType
   MemoComponentsInfo, MemoGroupInfo, MemoTasksInfo: String): String;
 begin
   if HasJellyfin then
-    Result := 'Jellyfin is already on this computer. Setup adds OwnMedia to it; ' +
-      'its users and libraries stay as they are.'
+    Result := 'Jellyfin is already on this computer. Setup adds OwnMedia to it and restarts it if needed; ' +
+      'its users and libraries stay as they are.' + NewLine +
+      'After that OwnMedia updates itself on the server, from its own plugin catalogue.'
   else
     Result := 'Setup downloads and installs Jellyfin (about 200 MB), then sets it up:' + NewLine +
       Space + 'Movies: ' + FoldersPage.Values[0] + NewLine +

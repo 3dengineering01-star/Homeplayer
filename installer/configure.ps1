@@ -1,5 +1,6 @@
 # Sets up Jellyfin for OwnMedia, run by OwnMediaSetup.exe as administrator: puts the Homeplay
-# plugin (with the phone app) into Jellyfin's plugin folder, and on a fresh Jellyfin finishes its
+# plugin into Jellyfin's plugin folder, connects the OwnMedia plugin catalogue, so that the plugin's
+# next versions come by themselves, and on a fresh Jellyfin finishes its
 # first-run wizard with the person's name and password, adds the libraries
 # (movies, shows, music, photos), points the Homeplay plugin at the photo folder and lets phones
 # on the home network in. Windows PowerShell 5.1, nothing to install.
@@ -22,6 +23,10 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $PluginId = 'ca1d038a-d3f7-4ef4-9839-1e93a8105618'
+# The catalogue Jellyfin takes the plugin's next versions from (tools/make_plugin_repo.sh makes it).
+$CatalogUrl = 'https://raw.githubusercontent.com/3dengineering01-star/Homeplayer/main/jellyfin-repo/manifest.json'
+# The oldest Jellyfin the plugin runs on, as in the catalogue's manifest.json.
+$PluginAbi = '12.1.0.0'
 $LogDir = Join-Path $env:ProgramData 'Homeplay'
 New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
 $Log = Join-Path $LogDir 'setup.log'
@@ -176,21 +181,150 @@ function Retry([scriptblock] $action) {
     }
 }
 
-# The plugin goes to plugins\Homeplay Backup_<version>; older versions of it are taken away.
-# Nothing is touched, and Jellyfin keeps running, when the plugin is there already.
+# Jellyfin's settings. The catalogues are kept in them, and the owner's password, which Setup does
+# not know on a server set up before, is not needed to add one while Jellyfin is stopped.
+function Get-SettingsFile { Join-Path (Get-DataFolder) 'config\system.xml' }
+
+function Read-Xml([string] $File) {
+    $xml = New-Object Xml.XmlDocument
+    $xml.PreserveWhitespace = $true
+    $xml.Load($File)
+    return , $xml
+}
+
+# Whether Jellyfin knows the OwnMedia catalogue. One the owner turned off counts too: it stays off.
+function Test-Catalog {
+    $file = Get-SettingsFile
+    if (-not (Test-Path $file)) { return $false }
+    $urls = (Read-Xml $file).SelectNodes('/ServerConfiguration/PluginRepositories/RepositoryInfo/Url')
+    return @($urls | Where-Object { $_.InnerText.Trim() -eq $CatalogUrl }).Count -gt 0
+}
+
+# Adds the OwnMedia catalogue next to the ones there are. Only while Jellyfin is stopped: a running
+# one would write its settings over it.
+function Add-Catalog {
+    $file = Get-SettingsFile
+    if (-not (Test-Path $file)) { throw "no $file" }
+    $xml = Read-Xml $file
+    $list = $xml.SelectSingleNode('/ServerConfiguration/PluginRepositories')
+    if (-not $list) { throw "no list of catalogues in $file" }
+    $repo = $xml.CreateElement('RepositoryInfo')
+    foreach ($part in @('Name', 'OwnMedia'), @('Url', $CatalogUrl), @('Enabled', 'true')) {
+        $node = $xml.CreateElement($part[0])
+        $node.InnerText = $part[1]
+        $repo.AppendChild($node) | Out-Null
+    }
+    $list.AppendChild($repo) | Out-Null
+    # Written aside first and read back: a full disk must not leave Jellyfin with half its settings.
+    $new = "$file.ownmedia"
+    try {
+        $xml.Save($new)
+        Read-Xml $new | Out-Null
+        # Copied over, not moved: the file keeps its access rights.
+        Retry { Copy-Item -Force $new $file }
+    } finally {
+        Remove-Item -Force $new -ErrorAction SilentlyContinue
+    }
+    Write-Log 'Catalogue OwnMedia connected'
+}
+
+# Who Jellyfin runs as: its service's account (Network Service, as its installer sets it), or, for
+# a Jellyfin started from the tray, the person, whose name is on the settings file it writes.
+function Get-ServerAccount {
+    $service = Get-CimInstance Win32_Service -Filter "Name='JellyfinServer'"
+    if (-not $service) {
+        return (Get-Acl (Get-SettingsFile)).GetOwner([Security.Principal.SecurityIdentifier]).Value
+    }
+    if ($service.StartName -eq 'LocalSystem') { return 'S-1-5-18' }
+    $name = $service.StartName -replace '^\.\\', "$env:COMPUTERNAME\"
+    return (New-Object Security.Principal.NTAccount $name).Translate([Security.Principal.SecurityIdentifier]).Value
+}
+
+# Lets Jellyfin update the plugin by itself. It does so only when meta.json next to the plugin allows
+# it, and it writes to that file on every start: without the right to, it does not start at all. So
+# the right comes first, and without it there is no file: the plugin works, only not updated.
+function Enable-Updates([string] $Folder, [string] $Version) {
+    try {
+        $account = Get-ServerAccount
+        & icacls.exe $Folder /grant "*${account}:(OI)(CI)M" /T /Q | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw "icacls exit code $LASTEXITCODE" }
+        Write-Meta $Folder $Version
+    } catch {
+        Remove-Item -Force (Join-Path $Folder 'meta.json') -ErrorAction SilentlyContinue
+        Write-Log "The plugin will not update by itself: $($_.Exception.Message)"
+    }
+}
+
+# For a plugin without this file Jellyfin makes one that does not allow updates.
+function Write-Meta([string] $Folder, [string] $Version) {
+    $meta = [ordered] @{
+        category    = 'General'
+        changelog   = ''
+        description = 'OwnMedia: photo backup from the phone, invites for friends, the phone page with a QR code.'
+        guid        = $PluginId
+        name        = 'Homeplay Backup'
+        overview    = 'The server side of the OwnMedia app for Android.'
+        owner       = 'OwnMedia'
+        targetAbi   = $PluginAbi
+        timestamp   = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
+        version     = $Version
+        status      = 'Active'
+        autoUpdate  = $true
+        assemblies  = @()
+    }
+    # Without the byte order mark that Windows PowerShell's own UTF8 writes.
+    [IO.File]::WriteAllText((Join-Path $Folder 'meta.json'), ($meta | ConvertTo-Json))
+}
+
+# The version in a plugin folder's name, or $null.
+function Get-FolderVersion([string] $Name) {
+    $v = $null
+    if ([version]::TryParse(($Name -replace '^.*_', ''), [ref] $v)) { return $v }
+    return $null
+}
+
+# The version a plugin folder holds when Jellyfin uses it or will: not one it is done with and
+# deletes on its next start.
+function Get-LiveVersion($Dir) {
+    if (-not (Test-Path (Join-Path $Dir.FullName 'Jellyfin.Plugin.HomeplayBackup.dll'))) { return $null }
+    $meta = Join-Path $Dir.FullName 'meta.json'
+    if (Test-Path $meta) {
+        $status = try { (Get-Content -Raw -Encoding UTF8 $meta | ConvertFrom-Json).status } catch { '' }
+        if ($status -in 'Deleted', 'Superseded') { return $null }
+    }
+    return Get-FolderVersion $Dir.Name
+}
+
+# The plugin goes to plugins\Homeplay Backup_<version>; older versions of it are taken away. A newer
+# one, come from the catalogue, stays: an installer downloaded long ago does not put an old plugin back.
+# Nothing is touched, and Jellyfin keeps running, when the plugin and the catalogue are there already.
 function Install-Plugin {
     $dll = Join-Path $Plugin 'Jellyfin.Plugin.HomeplayBackup.dll'
     $version = (Get-Item $dll).VersionInfo.FileVersion
     $plugins = Join-Path (Get-DataFolder) 'plugins'
     $target = Join-Path $plugins "Homeplay Backup_$version"
-    $old = @(Get-ChildItem -Path $plugins -Directory -Filter 'Homeplay Backup_*' -ErrorAction SilentlyContinue |
-        Where-Object { $_.FullName -ne $target })
-    $files = @(Get-ChildItem -Path $Plugin -File | Where-Object {
-        $to = Join-Path $target $_.Name
-        -not (Test-Path $to) -or (Get-FileHash $to).Hash -ne (Get-FileHash $_.FullName).Hash
-    })
-    if ($old.Count -eq 0 -and $files.Count -eq 0) {
-        Write-Log "Plugin $version in $target, up to date"
+    $there = @(Get-ChildItem -Path $plugins -Directory -Filter 'Homeplay Backup_*' -ErrorAction SilentlyContinue)
+    $newer = @($there | Where-Object { $live = Get-LiveVersion $_; $live -and $live -gt [version] $version })
+    $old = @()
+    $files = @()
+    $needMeta = $false
+    if ($newer.Count -gt 0) {
+        Write-Log "Newer plugin $($newer[0].Name) is there already: it stays"
+    } else {
+        $old = @($there | Where-Object { $_.FullName -ne $target })
+        $files = @(Get-ChildItem -Path $Plugin -File | Where-Object {
+            $to = Join-Path $target $_.Name
+            -not (Test-Path $to) -or (Get-FileHash $to).Hash -ne (Get-FileHash $_.FullName).Hash
+        })
+        $needMeta = -not (Test-Path (Join-Path $target 'meta.json'))
+    }
+    $needCatalog = try { -not (Test-Catalog) } catch {
+        Write-Log "Could not read Jellyfin's catalogues: $($_.Exception.Message)"
+        $false
+    }
+    $needPlugin = $old.Count -gt 0 -or $files.Count -gt 0 -or $needMeta
+    if (-not $needPlugin -and -not $needCatalog) {
+        Write-Log 'Plugin and catalogue up to date'
         return
     }
 
@@ -208,11 +342,18 @@ function Install-Plugin {
             Write-Log "Removing old plugin $($dir.Name)"
             Retry { Remove-Item -Recurse -Force $dir.FullName }
         }
-        New-Item -ItemType Directory -Force -Path $target | Out-Null
-        foreach ($file in $files) {
-            Retry { Copy-Item -Force $file.FullName (Join-Path $target $file.Name) }
+        if ($needPlugin) {
+            New-Item -ItemType Directory -Force -Path $target | Out-Null
+            foreach ($file in $files) {
+                Retry { Copy-Item -Force $file.FullName (Join-Path $target $file.Name) }
+            }
+            if ($needMeta) { Enable-Updates $target $version }
+            Write-Log "Plugin $version in $target (new)"
         }
-        Write-Log "Plugin $version in $target (new)"
+        if ($needCatalog) {
+            # The server works without the catalogue as well, only updates do not come by themselves.
+            try { Add-Catalog } catch { Write-Log "Catalogue not connected: $($_.Exception.Message)" }
+        }
     } finally {
         # Whatever happened, the server runs again: on the new plugin, or on the old one.
         Start-Jellyfin $how
@@ -254,8 +395,8 @@ try {
     if ([bool] $cfg.HomeNetwork) { Open-Firewall } else { Write-Log 'Network and firewall left as they are' }
 
     if ($info.StartupWizardCompleted) {
-        # Jellyfin was here before: its users and libraries stay as they are. The plugin and the
-        # app file are in place already; only the phone page is left to show.
+        # Jellyfin was here before: its users and libraries stay as they are. The plugin is in
+        # place already; only the phone page is left to show.
         Write-Log 'Jellyfin was set up before: users and libraries left as they are'
         exit 0
     }
