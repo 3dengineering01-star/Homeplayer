@@ -138,7 +138,7 @@ public sealed class SharingTests : IDisposable
     [Fact]
     public void TheJoinPageOpensTheAppOrGooglePlay()
     {
-        var page = JoinPage.Html(InviteState.Waiting, "Anna's <Homeplay>", ["Movies", "Music"], "https://pc.ts.net", "ABC", Phone.PhoneLink.PlayStoreUrl);
+        var page = JoinPage.Html(InviteState.Waiting, "Anna's <Homeplay>", ["Movies", "Music"], "https://pc.ts.net", "ABC", Phone.PhoneLink.PlayStoreUrl, "y");
         Assert.Contains("Anna&#39;s &lt;Homeplay&gt;", page, StringComparison.Ordinal);
         Assert.Contains("Movies, Music", page, StringComparison.Ordinal);
         Assert.Contains("intent://join?server=https%3A%2F%2Fpc.ts.net&amp;code=ABC#Intent;scheme=homeplay;package=dev.homeplay.homeplay;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Ddev.homeplay.homeplay;end", page, StringComparison.Ordinal);
@@ -147,8 +147,8 @@ public sealed class SharingTests : IDisposable
         Assert.Contains("Get OwnMedia on Google Play", page, StringComparison.Ordinal);
         Assert.DoesNotContain(".apk", page, StringComparison.Ordinal);
         Assert.DoesNotContain("Install anyway", page, StringComparison.Ordinal);
-        Assert.DoesNotContain("Open in OwnMedia", JoinPage.Html(InviteState.Joined, "PC", [], "https://pc.ts.net", "ABC", "x"), StringComparison.Ordinal);
-        Assert.Contains("expired", JoinPage.Html(InviteState.Expired, "PC", [], "https://pc.ts.net", "ABC", "x"), StringComparison.Ordinal);
+        Assert.DoesNotContain("Open in OwnMedia", JoinPage.Html(InviteState.Joined, "PC", [], "https://pc.ts.net", "ABC", "x", "y"), StringComparison.Ordinal);
+        Assert.Contains("expired", JoinPage.Html(InviteState.Expired, "PC", [], "https://pc.ts.net", "ABC", "x", "y"), StringComparison.Ordinal);
     }
 
     // The installer turns on Tailscale Funnel and leaves the address: the owner does not type it.
@@ -270,13 +270,9 @@ public sealed class SharingTests : IDisposable
         var page = JoinPage.Html(InviteState.Waiting, "PC", ["Music"], "https://pc.ts.net", "ABC", "x", "https://pc.ts.net/Homeplay/Setup");
         Assert.Contains("Your own OwnMedia", page, StringComparison.Ordinal);
         Assert.Contains("href=\"https://pc.ts.net/Homeplay/Setup\"", page, StringComparison.Ordinal);
-        Assert.DoesNotContain("Ask whoever sent you this link for the file", page, StringComparison.Ordinal);
-
-        // A server without the installer next to the plugin: the friend asks for the file.
-        var without = JoinPage.Html(InviteState.Expired, "PC", [], "https://pc.ts.net", "ABC", "x");
-        Assert.Contains("Your own OwnMedia", without, StringComparison.Ordinal);
-        Assert.Contains("Ask whoever sent you this link for the file", without, StringComparison.Ordinal);
-        Assert.DoesNotContain("/Homeplay/Setup", without, StringComparison.Ordinal);
+        // Also when the invite itself is of no use any more.
+        var expired = JoinPage.Html(InviteState.Expired, "PC", [], "https://pc.ts.net", "ABC", "x", "https://pc.ts.net/Homeplay/Setup");
+        Assert.Contains("href=\"https://pc.ts.net/Homeplay/Setup\"", expired, StringComparison.Ordinal);
     }
 }
 

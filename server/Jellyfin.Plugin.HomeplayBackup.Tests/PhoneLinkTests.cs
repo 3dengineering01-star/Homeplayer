@@ -1,7 +1,9 @@
 using System;
 using System.IO;
 using System.Net;
+using Jellyfin.Plugin.HomeplayBackup.Api;
 using Jellyfin.Plugin.HomeplayBackup.Phone;
+using Microsoft.AspNetCore.Mvc;
 using QRCoder;
 using Xunit;
 
@@ -54,6 +56,21 @@ public sealed class PhoneLinkTests : IDisposable
         Assert.EndsWith(PhoneLink.OldSetupName, PhoneLink.FindSetup(_folder), StringComparison.Ordinal);
         File.WriteAllText(Path.Combine(_folder, PhoneLink.SetupName), "x");
         Assert.EndsWith(PhoneLink.SetupName, PhoneLink.FindSetup(_folder), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void TheInstallerComesFromThePluginFolderOrTheSite()
+    {
+        // A plugin from the catalogue has no installer next to it: the site has the same one.
+        Directory.CreateDirectory(_folder);
+        var redirect = Assert.IsType<RedirectResult>(PhoneController.SetupFrom(_folder));
+        Assert.Equal("https://ownmedia.app/download/OwnMediaSetup.exe", redirect.Url);
+        Assert.False(redirect.Permanent);
+
+        File.WriteAllText(Path.Combine(_folder, PhoneLink.SetupName), "x");
+        var file = Assert.IsType<PhysicalFileResult>(PhoneController.SetupFrom(_folder));
+        Assert.Equal(Path.Combine(_folder, PhoneLink.SetupName), file.FileName);
+        Assert.Equal(PhoneLink.SetupName, file.FileDownloadName);
     }
 
     [Fact]
